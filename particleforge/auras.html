@@ -49,7 +49,7 @@
 <li><a class='' href='../safertp/index.html'>SafeRTP</a>
 </li>
 <li><a class=' activo' href='../particleforge/index.html'>ParticleForge</a>
-<ul class='nav-sub'><li><a href='../particleforge/commands.html'>Commands and permissions</a></li><li><a href='../particleforge/config.html'>Configuration reference</a></li><li><a href='../particleforge/auras.html'>Worn auras</a></li><li><a href='../particleforge/bundled-effects.html'>Bundled effects</a></li><li><a href='../particleforge/developer-api.html'>Developer API</a></li><li><a href='../particleforge/placed-effects.html'>Placed effects</a></li><li><a href='../particleforge/writing-effects.html'>Writing effects</a></li></ul>
+<ul class='nav-sub'><li><a href='../particleforge/commands.html'>Commands and permissions</a></li><li><a href='../particleforge/config.html'>Configuration reference</a></li><li><a href='../particleforge/auras.html'>Worn auras</a></li><li><a href='../particleforge/bundled-effects.html'>Bundled effects</a></li><li><a href='../particleforge/developer-api.html'>Developer API</a></li><li><a href='../particleforge/placed-effects.html'>Placed effects</a></li><li><a href='../particleforge/writing-effects.html'>Writing effects</a></li><li><a href='../particleforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
 </li>
@@ -59,10 +59,13 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Worn auras</h1><p>Since 1.7.0 an aura is an effect a player <strong>wears</strong>: whoever has its permission carries it while online. It
-follows the player, restarts on its own when it ends and hides in spectator mode or while the player is
-invisible. Use it for rank or subscription perks.</p>
+follows the player, restarts on its own when it ends and hides in spectator mode, while the player is
+invisible, or while they are vanished (EssentialsX, SuperVanish, PremiumVanish, CMI and other vanish plugins
+that set the standard <code>vanished</code> flag). Use it for rank or subscription perks.</p>
 <pre><code class="language-yaml"># config.yml
 auras:
   - id: dragon
@@ -76,8 +79,13 @@ auras:
 <code>/lp user &lt;player&gt; permission set particleforge.aura.dragon true</code> (or to a group).</p>
 </li>
 <li>
-<p><code>/pf reload</code> re-reads the list.</p>
+<p>Players can hide their own aura with <strong><code>/pf aura off</code></strong> and bring it back with <code>/pf aura on</code> (<code>/pf aura</code>
+alone toggles). The choice is kept across relogs and restarts. Needs only <code>particleforge.use</code>.</p>
 </li>
+<li>
+<p><code>aura-disabled-worlds: [pvp_arena]</code> hides every aura in those worlds.</p>
+</li>
+<li><code>/pf reload</code> re-reads the list.</li>
 <li>
 <p>Bundled example: <code>cosmetics/dragon-aura</code> (violet flame rising around the player, gold sparks at the feet).
 On a server that already has an <code>effects/</code> folder, copy <code>effects/cosmetics/dragon-aura.yml</code> from the jar:
@@ -86,7 +94,7 @@ bundled effects are only extracted into an empty folder.</p>
 <li>
 <p>Every aura counts against the per-player effect budget (<code>budget.per-player-max-active-effects</code>).</p>
 </li>
-</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='bundled-effects.html'>Bundled effects</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placed-effects.html'>Placed effects</a></li><li><a href='writing-effects.html'>Writing effects</a></li></ul></main>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='bundled-effects.html'>Bundled effects</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placed-effects.html'>Placed effects</a></li><li><a href='writing-effects.html'>Writing effects</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

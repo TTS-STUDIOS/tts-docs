@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CraftBlockForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Decide what players can craft, and where">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class=' activo' href='../craftblockforge/index.html'>CraftBlockForge</a>
+<ul class='nav-sub'><li><a href='../craftblockforge/commands.html'>Commands and permissions</a></li><li><a href='../craftblockforge/config.html'>Configuration reference</a></li><li><a href='../craftblockforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CraftBlockForge</a></p><h1>Changelog</h1><h2 id='v1-6-0'>1.6.0 <small>2026-11-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>stations.brewing</code> (off by default): brewing stands follow the world lists and the global mode. A batch with a blocked potion is cancelled.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>stats-autosave-interval: 0</code> (or a negative number) no longer breaks startup; it falls back to 5 minutes.</li>
+<li>A player spam-clicking a blocked recipe (or using an auto-clicker) no longer floods staff chat and the console: <code>notify-admins</code> and <code>log-attempts</code> now report the same player and item once every <code>settings.notify-cooldown</code> seconds (10 by default, 0 = every click). The player's own message keeps its <code>message.cooldown</code>.</li>
+</ul><h2 id='v1-5-1'>1.5.1 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-19</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Items from other plugins.</strong> Any list (blocked, allowed, regions, custom messages) takes custom items by
+their id: <code>itemsadder:&lt;namespace:id&gt;</code>, <code>oraxen:&lt;id&gt;</code>, <code>nexo:&lt;id&gt;</code>, <code>executableitems:&lt;id&gt;</code>,
+<code>mmoitems:&lt;TYPE:ID&gt;</code>, and <code>pdc:&lt;namespace:key&gt;=&lt;value&gt;</code> for any plugin that tags its items. Wildcards work
+in the id (<code>oraxen:ruby_*</code>). None of those plugins is required: without them the entry simply never matches.</li>
+<li><code>/craftblock block hand [world]</code> blocks the item you are holding, by its custom id when it has one. The
+menu's "add held item" button does the same, and custom entries show as a name tag in the menu.</li>
+<li>Tested on Paper 1.17.1, 1.20.6 and 1.21.11. On 1.21.11 a player could not craft an item tagged <code>oraxen:id</code>
+from a recipe while it was listed as <code>oraxen:&lt;id&gt;</code> or as <code>pdc:oraxen:id=&lt;id&gt;</code>, and could still craft the
+plain material from the same kind of recipe.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A material entry such as <code>DIAMOND_SWORD</code> still covers custom items made from that material, as before.
+A custom message set for a custom id wins over the one set for its material.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-19</small></h2><h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li>Nothing to change. The new <code>stations.anvil</code> is off until you turn it on.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>MiniMessage in messages.</strong> Hex colours and gradients work anywhere you write a message:
+<code>&lt;#ff5555&gt;</code>, <code>&lt;gradient:red:gold&gt;No {item} here&lt;/gradient&gt;</code>. Old <code>&amp;</code> codes keep working, even
+mixed with tags.</li>
+<li><strong>Anvil</strong> (<code>stations.anvil</code>, off by default). A blocked item can't be renamed, repaired or
+combined: the result slot shows the barrier and the click is refused.</li>
+<li><strong>The menu edits the whitelist.</strong> In a world set to <code>whitelist</code>, <code>/craftblock gui</code> shows the
+allowed items: click one to remove it, or add the item in your hand.</li>
+<li>Tested on Paper 1.17.1, 1.20.6 and 1.21.11. On 1.21.11 a player saw the gradient message, and
+the anvil refused to rename a blocked sword while still renaming an allowed one.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-19</small></h2><h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li>Nothing to change: old configs keep working. The new <code>preview</code> setting and <code>stations</code> section
+use their defaults until you add them.</li>
+<li>The smithing table and the stonecutter now follow your block lists too (on by default). If you
+only meant to block the crafting table, set <code>stations.smithing</code> and <code>stations.stonecutter</code> to <code>false</code>.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Blocked items show as blocked before the click.</strong> The result slot of the crafting table and
+the smithing table shows a barrier named "Blocked" instead of the item. <code>settings.preview</code>:
+<code>barrier</code> (default), <code>hide</code> (empty slot) or <code>off</code> (the real item, refused on click as before).</li>
+<li><strong>More stations.</strong> The same lists, worlds and regions now apply to the smithing table, the
+stonecutter and, if you turn them on, furnaces, smokers and blast furnaces (<code>stations.furnaces</code>,
+off by default; nobody stands at a furnace, so only world lists and the global mode apply there).</li>
+<li><strong><code>%craftblockforge_...%</code> placeholders.</strong> Same values as before; the old <code>%dib_...%</code> ones keep working.</li>
+<li><strong>bStats.</strong> The plugin now reports anonymous usage to bStats (server count, mode, WorldGuard,
+language, preview). Turn it off for every plugin in <code>plugins/bStats/config.yml</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The plugin no longer started bStats with an empty id.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

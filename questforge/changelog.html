@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Quests you write in a file, played through a GUI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class=' activo' href='../questforge/index.html'>QuestForge</a>
+<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v1-10-0'>1.10.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Timed quests (contracts).</strong> <code>time-limit: 5m</code> on a quest: if it is not finished in that time it ends without a reward and can be taken again. The boss bar counts down and the quest menu shows the time left.</li>
+<li><strong>Kill objectives can ask how.</strong> <code>weapon: projectile</code>, <code>weapon: melee</code> or an item such as <code>weapon: BOW</code>, and <code>no-armor: true</code>, on <code>KILL</code> and <code>KILL_PLAYER</code>. "2 kills with a bow in 5 minutes" or "1 kill without armor" are now one quest file.</li>
+<li><strong>Wait between quests of a chain.</strong> <code>prerequisite-delay: 20h</code> opens a quest that long after its prerequisites were finished, for "come back tomorrow" chains. The quest menu shows "Opens in …", the NPC hides its <code>!</code> until then and taking it early says how long is left.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Removing a quest file no longer leaves its players without a progress bar.</strong> A player who had the removed quest tracked (or active) joined with the bar tied to a quest that no longer exists, and every quest they started afterwards was never tracked: no bar until they picked another one by hand. Now such quests are skipped when tracking, and the next quest you start takes the bar. Their saved progress is kept, so it comes back if the quest file does.</li>
+</ul><h2 id='v1-9-3'>1.9.3 <small>2026-11-09</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Works with an old ParticleForge installed.</strong> With ParticleForge 1.2.0 or older on the server, starting a quest or picking items up for one threw an error: the quest was saved but not tracked, with no progress bar or placeholders, and the pickup was cut short.
+Now the particle effects just turn off, the console says once to update ParticleForge to 1.2.1 or newer,
+and everything else works as usual.</li>
+<li><strong>Objective lines show block, item and mob names in Spanish with <code>language: es</code>.</strong> They used to read "Consigue Oak Log (2/3)" in the quest log, chat and the <code>%questforge_current_objective%</code> placeholder; now "Consigue Tronco de roble (2/3)" and "Mata Bacalao", with the game's own names for every vanilla block, item and mob. Names you set under <code>names:</code> in the lang file still win; English is unchanged.</li>
+<li>An item reward of more than 99 (<code>amount: 128</code>) given to a player with a full inventory was dropped as one pile that the server could not save: after a restart or once the area unloaded, it was gone. What does not fit now drops in normal stacks.</li>
+<li><strong>Killing a Citizens NPC no longer counts as a player kill.</strong> Sentinel guards and sparring bots made "defeat players" quests (and kill quests for the PLAYER entity) farmable. With recent Citizens the NPC had already lost its marker when the death was handled.</li>
+<li><strong><code>/quest admin start</code> no longer runs a one-time quest again once the player has finished it.</strong> Scripts, NPCs and staff could start it a second time, and its rewards (badges, keys, money) paid twice. The menus already blocked this. Now the player gets "You have already completed this quest", and whoever ran the command is told it did not start. Repeatable quests work as before.</li>
+</ul><h2 id='v1-9-2'>1.9.2 <small>2026-11-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>COLLECT objectives no longer count items a player already had.</strong> Putting ingots in a chest, breaking it and picking them up again used to count every time. Items that spill out of containers (chests, barrels, shulker boxes, hoppers, droppers, dispensers, furnaces and more), storage minecarts and boats, item frames, armor stands and a player's own death drops are now ignored. Mining, harvesting, mob loot, generator drops and items taken out of a furnace still count.</li>
+</ul><h2 id='v1-9-1'>1.9.1 <small>2026-11-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>COLLECT objectives now count items taken out of a furnace.</strong> Smelted items go straight to the inventory, so a quest asking for iron ingots ignored everything the player smelted. Items picked up from the ground still count.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>In-game quest editor.</strong> <code>/quest editor</code> (permission <code>questforge.editor</code>, ops by default) makes and changes quests with clicks: all 18 objective types, repeat, earlier quests, money, experience, commands and item rewards, without opening a file. The file as it was before the first change is copied to <code>backups/editor/</code>, and quests reload by themselves after each change.</li>
+<li><strong>Exact item rewards.</strong> Clicking an item in your inventory on the rewards menu pays that same item, with its name, lore and enchantments.</li>
+<li>Text goes in a window on Paper 1.21.6 and newer. On Spigot, older servers and older or Bedrock clients the editor asks in chat instead.</li>
+<li>The permission can add commands that run from the console, so give it only to people you trust with the console.</li>
+</ul><h2 id='v1-8-9'>1.8.9 <small>2026-11-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Names and ids now behave the same on every server language.</strong> On a server running in Turkish, some upper and lower case conversions gave a different letter, which could break lookups by name. Nothing changes on other servers: same commands, configs and data.</li>
+</ul><h2 id='v1-8-8'>1.8.8 <small>2026-11-04</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Bulk crafting now counts every crafted item in CRAFT objectives.</strong> Crafting several items at once
+no longer advances a quest by only the recipe's base output amount.</li>
+</ul><h2 id='v1-8-7'>1.8.7 <small>2026-11-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Finished repeatable quests no longer show as "in progress".</strong> A daily or weekly quest that is waiting
+for its reset is listed with the completed ones in <code>/quests</code> and in quest-giver menus, with its reset
+countdown.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The action bar is off by default</strong>: the boss bar already shows the tracked quest. <code>/quest reload</code> now
+turns the action bar on or off without a restart.</li>
+</ul><h2 id='v1-8-6'>1.8.6 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-8-5'>1.8.5 <small>2026-10-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Quest chains driven by reward commands now work.</strong> A reward command such as
+<code>quest admin start %player% &lt;next&gt;</code> ran before the quest was recorded as completed, so the next
+quest refused to start ("prerequisites missing") and placeholders or commands that checked the
+quest still saw it as unfinished. Rewards are now given after the quest is saved as completed (or
+as cooling down, for repeatable quests).</li>
+<li><strong>Deepslate ores count for MINE objectives.</strong> A <code>MINE</code> of <code>DIAMOND_ORE</code> ignored
+<code>DEEPSLATE_DIAMOND_ORE</code> (and the other way round), so a quest could get stuck below Y 0. Each ore
+now counts its deepslate twin: coal, iron, copper, gold, redstone, lapis, diamond and emerald.</li>
+</ul><h2 id='v1-8-4'>1.8.4 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The store moved.</strong> Licence keys are now checked against <code>studio.tiamatmc.net</code> and the documentation lives at <code>docs.tiamatmc.net</code> (tts-sdk 0.13.3). Keys bought before keep working; configs and data are not touched.</li>
+</ul><h2 id='v1-8-3'>1.8.3 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>currency-format</code> and <code>currency-locale</code></strong> in config.yml. Money rewards came out the English
+way ("Reward: $2,200") whatever the server's language. <code>currency-format</code> (default <code>"$%s"</code>, the old
+look) says how the amount is wrapped, and <code>currency-locale</code> ("es") writes the number that
+language's way: thousands with "." and decimals with ",", and no decimals when the amount is
+whole. <code>"%s $"</code> with <code>es</code> prints "1.500 $" and "2,50 $" in the quest log, the preview, the reward
+breakdown and the <code>+&lt;amount&gt;</code> line on completion. Empty (the default) changes nothing.</li>
+</ul><h2 id='v1-8-2'>1.8.2 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/quest reload</code> works from the console and RCON.</strong> It answered "Player only", so the only way
+to load new or edited quests on a running server was a restart.</li>
+<li><strong>A reload leaves nothing stale behind.</strong> The quest list is swapped in one go (nothing can read a
+half-loaded set), open quest menus close, boss bars pick up the new texts or go away when their
+quest is gone, and progress that pointed past the last objective of a quest that lost objectives
+moves onto its last one instead of getting stuck.</li>
+</ul><h2 id='v1-8-1'>1.8.1 <small>2026-10-09</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Every text a player reads is in the lang file.</strong> The quest log, the NPC quest giver, the quest
+preview, the accept screen, the reward breakdown, the objective lines ("Mine", "Kill", "Talk to"…),
+the delivery reminder and the command usage lines were written in the code, so a server set to
+Spanish still showed them in English. They now live in <code>lang/en.yml</code> and <code>lang/es.yml</code>.</li>
+<li>The quest id (a file name) and reward commands are shown to staff only; players see
+"1 extra reward" instead of the command.</li>
+<li>Prerequisites are listed by quest name, not by id.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>names:</code> in the lang file</strong> renames blocks, items and mobs in objective lines
+(<code>coal_ore: "Mena de carbón"</code>). Missing ones keep the prettified id ("Coal Ore").</li>
+<li>The shared menu buttons (Close, Previous, Next, Page 1/3, Confirm, Cancel) follow the language
+too (<code>sdk:</code> in the lang file).</li>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the " QuestForge:" chat prefix with your network's own
+(MiniMessage). Empty keeps the default.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+<li>Timed objectives (reach a place, walk, playtime) are checked on each player's region; <code>/quest admin start</code> from the console starts the quest there.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/quest admin start &lt;player&gt; &lt;quest&gt;</code> from the console</strong>, so other plugins (CrateForge prizes,
+command blocks, schedulers) can hand out a quest.</li>
+<li><strong>Menus for Bedrock players.</strong> On a server with Geyser, players on a phone, tablet or console get the menus as native Bedrock forms — one big button per option — instead of a chest they have to tap slot by slot. Java players see no change. Off with <code>-Dttsstudio.bedrock-forms=false</code>.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Twelve new objective types.</strong> <code>MINE</code>, <code>PLACE</code>, <code>FISH</code>, <code>SMELT</code>, <code>ENCHANT</code>, <code>BREED</code>, <code>TAME</code>,
+<code>SHEAR</code>, <code>CONSUME</code>, <code>KILL_PLAYER</code>, <code>WALK</code> (blocks) and <code>PLAYTIME</code> (minutes), each optionally
+narrowed to one block, item or mob. Blocks a player placed do not count for <code>MINE</code>, nothing counts
+in creative, and the same PvP victim counts once every ten minutes.</li>
+<li><strong>Custom items.</strong> Objectives (<code>COLLECT</code>, <code>CRAFT</code>, <code>DELIVER</code>, <code>FISH</code>, ...) and reward <code>items</code> take
+ItemsAdder (<code>itemsadder:ns:id</code>), Nexo (<code>nexo:id</code>), Oraxen (<code>oraxen:id</code>) and MMOItems
+(<code>mmoitems:TYPE:ID</code>) items. Only that exact item counts.</li>
+<li><strong>Rewards in any currency.</strong> <code>rewards.currencies</code> pays PlayerPoints, experience points,
+TokenManager tokens or any ExcellentEconomy / CoinsEngine currency. The preview and the Quest Log
+list them.</li>
+<li>Four bundled quests that use the new types.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Throwing items and picking them up again no longer finishes a <code>COLLECT</code> quest.</strong> Items a player
+dropped on the ground do not count.</li>
+<li><strong>The boss bar and action bar showed "x/1" for long objectives</strong> other than kill/collect/craft;
+they now show the real target.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Any cooldown for repeatable quests.</strong> Besides <code>daily</code> and <code>weekly</code>, <code>repeatable:</code> takes a
+duration (<code>30m</code>, <code>6h</code>, <code>1h30m</code>, <code>3d</code>, <code>2w</code>) or <code>always</code> to allow the quest again as soon as
+it is done.</li>
+<li>The Quest Log badge says how often a quest repeats ("Every 6h") and is now translated; the
+"Resets in" line and the action bar show seconds in the last minute.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A misspelt <code>repeatable:</code> value is reported.</strong> <code>dialy</code> used to turn a daily quest into a
+one-off without a word; it now logs a warning naming the quest at load.</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-06</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A licence key is now required.</strong> Without one QuestForge switches itself off and says why in the console. Copies downloaded from BuiltByBit carry their key inside the download, so there is nothing to paste; copies from the TTS-STUDIO store use the key from the account. If the licence server cannot be reached, the plugin keeps running. The licence is checked again every six hours.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The voxel.shop build and its download-signature check.</li>
+</ul><h2 id='v1-3-2'>1.3.2 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Licence keys bought on studio.journalbytts.xyz are accepted, next to BuiltByBit keys.</li>
+</ul><h2 id='v1-3-1'>1.3.1 <small>2026-10-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The text library is now shaded and relocated like in every other plugin of the suite (the first 1.3 build carried it unrelocated).</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 16 is enough on old servers.</li>
+<li>Quests that need a block, item or mob from a newer Minecraft are skipped on older servers, with one line in the log, instead of warning about each one.</li>
+</ul><h2 id='v1-2-20'>1.2.20 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/quest admin npc</code> sets up quest givers.</strong> Select a Citizens NPC with <code>/npc select</code>,
+then <code>/quest admin npc welcome bounty_hunter</code>. On its own it shows the NPC's quests;
+<code>clear</code> removes them. Until now the only way was editing Citizens' <code>saves.yml</code> by hand.</li>
+<li><strong>Unknown keys in a quest file are reported.</strong> A misspelt or unsupported key used to be
+ignored without a word; the console now names the key and the quest on load.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The wiki described a quest format the plugin does not read</strong> (<code>display-name</code>,
+<code>requires</code>, <code>xp-levels</code>, <code>{player}</code>, objective types MINE, FISH, TAME and
+INTERACT_NPC). The Quest Format, Objective Types, Rewards, Quest Chains, Citizens and
+PlaceholderAPI pages are rewritten from the code, in English and Spanish. A test loads
+every YAML example in the docs and fails if one would be ignored.</li>
+<li>The README example used <code>&lt;player&gt;</code> in a reward command; the placeholder is <code>%player%</code>.</li>
+<li><strong>Quest givers survive updates of the protected jar.</strong> The obfuscator renamed the field
+Citizens saves each NPC's quest list under, so a new build could not read the old list.</li>
+</ul>
+<hr /><h2 id='v1-2-19'>1.2.19 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+<li><strong>MythicMobs kill objectives count.</strong> The hook never registered, so killing a MythicMob
+did nothing.</li>
+<li><strong>Quest progress is saved exactly as it was</strong> at the moment of saving, even if the
+player keeps progressing while the write is pending.</li>
+<li><strong>No warnings on first start.</strong> Two example quests rewarded <code>WOOL</code> and <code>PRISMARINE_BLOCK</code>,
+names that no longer exist; they now give White Wool and Prismarine Bricks.</li>
+</ul>
+<hr /><h2 id='v1-2-17'>1.2.17 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+<li><strong>The download is a third of what it was.</strong> The jar shipped SQLite binaries for
+Android, FreeBSD, ppc64, riscv64 and 32-bit platforms — systems no Minecraft
+server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
+</ul>
+<hr /><h2 id='v1-2-18'>1.2.18 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul>
+<hr /><h2 id='v1-2-15'>1.2.15 <small>2026-08-26</small></h2><h3 id="docs">Docs</h3>
+<ul>
+<li><strong>README honesty pass.</strong> Corrected the objective-type count from "8" to the <strong>6</strong> types actually registered in <code>QuestRegistry</code> (KILL, COLLECT, CRAFT, REACH, TALK, DELIVER — KILL also matches MythicMobs). Reworded "branching quest chains" to "prerequisite quest chains (linear / DAG)", since <code>prerequisites:</code> gating has no branching-path UX. Fixed the Objective Types table to use the real YAML keys (<code>mythic_mob</code>, <code>npc_id</code>, and DELIVER's nested <code>item: { material, amount }</code>) so the documented examples parse correctly. (en + es.)</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Per-tick tracker tasks now isolate failures per player.</strong> <code>ReachCheckTask</code> and <code>ActionBarTask</code> wrap each player's processing in a try/catch. A single malformed quest or message template can no longer throw out of the repeating <code>BukkitRunnable</code> — Bukkit permanently cancels a timer that propagates an exception, which previously could silently disable REACH detection or the action-bar tracker server-wide until reload.</li>
+</ul><h2 id='v1-2-14'>1.2.14 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>DEC-021 vertical: all remaining <code>.replace("&lt;x&gt;", ...)</code> substitutions in chat sends migrated to <code>TagResolver</code> placeholders</strong> (12 call sites across <code>QuestManager</code>, <code>QuestPreviewGui</code>, <code>QuestCommand</code>). <code>&lt;quest&gt;</code> (operator-authored quest name with MM color tags) uses <code>Placeholder.parsed</code>; plain-text values (<code>&lt;time&gt;</code>, <code>&lt;amount&gt;</code>, <code>&lt;count&gt;</code>, and the <code>&lt;quest&gt;</code>-as-id fallback when a quest is unknown) use <code>Placeholder.unparsed</code> for safe escaping. Visible behaviour preserved — both old (raw string concat into MM body) and new code paths render quest-name colors. The new path is consistent with the rest of the suite post-DEC-021 and immune to template-breaking input (e.g. a quest name containing a stray <code>&lt;/tag&gt;</code>). Closes the QF DEC-021 vertical noted in session 34 §5.</li>
+</ul><h2 id='v1-2-13'>1.2.13 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><code>progress.objective-complete</code> and <code>progress.quest-progress</code> chat lines now pass the objective description as a <code>Placeholder.component</code> resolver via the SDK 0.1.5 <code>ChatPrefix.send(..., TagResolver...)</code> overload (DEC-021). The previous <code>MM.serialize(component) String.replace("&lt;objective&gt;", ...) MM.deserialize(template)</code> round-trip is gone — the live <code>Component</code> (with its explicit colors) is spliced in directly. Visible behaviour is unchanged; this closes the §11.1 audit item from session 33 (no PlainText round-trip was present, but the substitution pattern was inconsistent with the rest of the suite).</li>
+</ul><h2 id='v1-2-12'>1.2.12 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Picks up SDK 0.1.7 with the metadata-backed <code>ActionbarBroker</code>. Previously, QuestForge's own broker instance had no visibility into SkillsRPG's HIGH cast-feedback locks, so the AMBIENT quest-progress refresh would overwrite them inside ~0.2s. With 0.1.7 the locks live on <code>Player</code> metadata and every plugin's broker reads every other plugin's entries — cross-plugin priority arbitration now works as documented in 1.2.11.</li>
+</ul><h2 id='v1-2-11'>1.2.11 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Ambient quest progress now flows through the suite-wide <code>ActionbarBroker</code> (SDK 0.1.6).</strong> Previously, <code>ActionBarTask</code> called <code>player.sendActionBar(...)</code> directly on its repeating timer, which would immediately overwrite high-priority bursts emitted by sibling plugins (e.g. SkillsRPG cast feedback). Quest progress is now sent at <code>PRIORITY_AMBIENT</code> with a 1500ms duration, so higher-priority entries from other plugins hold for their declared window before ambient progress resumes. The broker is installed via <code>ServicesManager</code> on enable (or looked up if SkillsRPG/another plugin installed it first), and only the installing plugin calls <code>shutdown()</code> on disable. To keep all suite plugins talking to the SAME broker instance, the shade-plugin's <code>com.ttsstudio.sdk</code> relocation now excludes <code>com.ttsstudio.sdk.chat.ActionbarBroker</code>.</li>
+</ul><h2 id='v1-2-10'>1.2.10 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Action bar left MiniMessage tags in quest names as literal text.</strong> A quest named <code>"&lt;blue&gt;The Blue Stuff"</code> rendered correctly in chat but appeared as the raw string in the action bar. <code>ActionBarTask</code> passed the quest name via <code>Placeholder.unparsed</code>, which escapes MM tags; switched both the cooldown and progress paths to <code>Placeholder.parsed</code> so the action bar mirrors the chat path that inlines <code>quest.name()</code> directly into the MM template.</li>
+<li><strong>Raw <code>Material</code> enum names in objective descriptions.</strong> Collect/Craft/Deliver objectives showed <code>LAPIS_LAZULI</code> instead of <code>Lapis Lazuli</code>. Added <code>Objective.prettyMaterial(Material)</code> helper (title-cased, spaces) and routed all three call sites through it. <code>KillObjective</code> got the same treatment for vanilla <code>EntityType</code> names (MythicMob IDs are still rendered as-is).</li>
+<li><strong>Duplicated <code>(0/32) (0/32)</code> progress counter in the action bar.</strong> The objective's own <code>getDescription()</code> already embeds the counter, and the action-bar template appended a second <code>&lt;done&gt;/&lt;total&gt;</code> group. Removed the trailing <code>&lt;gray&gt;(&lt;done&gt;/&lt;total&gt;)&lt;/gray&gt;</code> from the default <code>action-bar.format</code> in both <code>lang/en.yml</code> and <code>lang/es.yml</code>. The <code>&lt;done&gt;</code> / <code>&lt;total&gt;</code> placeholders are still resolved at send time so operator-customised templates keep working.</li>
+</ul><h2 id='v1-2-9'>1.2.9 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Bundled quests were never extracted on first run.</strong> The jar ships 253 quest YAMLs under <code>quests/</code>, but <code>QuestRegistry.reload()</code> only lists files in <code>&lt;dataFolder&gt;/quests/</code>. Operators saw an empty quest folder and 0 quests in-game despite the advertised library. <code>onEnable</code> now walks its own jar via <code>JarFile</code> and extracts every <code>quests/*.yml</code> to the data folder before <code>QuestRegistry.reload()</code>. A marker file <code>.quests-extracted</code> makes the extraction one-shot so operator deletions stick, and per-file existence checks preserve operator edits to retained quests.</li>
+</ul><h2 id='v1-2-7'>1.2.7 <small>2026-05-17</small></h2><h3 id="refactored">Refactored</h3>
+<ul>
+<li><code>QuestLogGui</code>: split <code>open(...)</code> into <code>open(...)</code> (thin wrapper) + <code>handle(...)</code> (factory returning <code>GuiHandle</code>).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Adopted SDK 0.1.3 <code>ConfirmGui</code> fluent API in <code>QuestLogGui.openAcceptConfirm</code>. Uses <code>.parent(() -&gt; handle(plugin, player, 1))</code> so cancel returns to the quest log page 1 declaratively. Confirm starts the quest and the SDK auto-closes the dialog.</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-05-16</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>GuiListener registry-wipe on chained opens</strong> — <code>onInventoryClose</code> was unconditionally clearing the player's <code>GuiHandle</code> from <code>GuiRegistry</code> on every close event. When a click chained a new GUI (e.g. <code>QuestLogGui</code> <code>QuestDetailGui</code>), Bukkit fires the previous view's <code>InventoryCloseEvent</code> synchronously inside <code>player.openInventory(newInv)</code> AFTER the new handle is already in the registry — so the close listener wiped the just-installed registration and every click on the new GUI silently no-op'd. The handler now only clears the registry when the closing inventory matches the registered one. Same root cause as the ShopForge <code>ed0ee82</code> fix.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Repeatable quests</strong> — Set <code>repeatable: daily</code> or <code>repeatable: weekly</code> on any quest YAML. On completion the quest enters cooldown (24h / 7d) instead of the permanent completed list. The state stays in <code>activeStates</code> while cooling down; <code>loadPlayer</code> auto-resets expired cooldowns on join. QuestLogGui shows ⟳ badge and countdown timer for repeatable quests.</li>
+<li><strong>Action bar progress</strong> — The tracked quest's current objective progress is shown in the action bar every second. Shows a countdown timer when the tracked quest is on cooldown. Configurable via <code>action-bar:</code> section in <code>config.yml</code> (<code>enabled</code>, <code>interval-ticks</code>).</li>
+<li><strong><code>Repeatability</code> enum</strong> — <code>NONE</code>, <code>DAILY</code> (86 400 s), <code>WEEKLY</code> (604 800 s) with <code>parse(String)</code> and <code>cooldownSeconds()</code>.</li>
+<li><strong><code>QuestState.isCoolingDown()</code></strong> — convenience check: <code>completedAt &gt; 0</code>.</li>
+<li><strong>Example quest YAML</strong> — <code>src/main/resources/quests/example_quests.yml</code> ships a one-time and a daily quest ready to copy into the data folder.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>Quest</code> record gains <code>Repeatability repeatability</code> as last component; existing quests without <code>repeatable:</code> default to <code>NONE</code> (no behaviour change).</li>
+<li><code>QuestManager.completeQuest()</code> branches on <code>isRepeatable()</code>: repeatable quests mark cooldown and stay active; non-repeatable quests follow the previous path unchanged.</li>
+<li><code>QuestManager.progressObjective()</code> skips quests that are cooling down, preventing accidental completion-state corruption.</li>
+<li><code>QuestManager.loadPlayer()</code> routes repeatable cooling-down states to <code>activeStates</code> rather than <code>completedQuests</code>; expired cooldowns are reset automatically.</li>
+</ul>
+<h3 id="build">Build</h3>
+<ul>
+<li><code>pom.xml</code> bumped to <strong>1.2.0</strong>.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/quest preview &lt;questId&gt;</code></strong> — new read-only 3-row GUI that previews a quest's name, description, prerequisites, objectives, and rewards before the player accepts it. If the player is eligible (prerequisites met, not active, not completed), a green "Accept Quest" button starts the quest from inside the preview. Otherwise a gray pane explains why it's unavailable. Tab-completes on quest ids.</li>
+<li><strong><code>gui/GuiRegistry</code></strong> helper — routes <code>InventoryClickEvent</code> to the right TTS SDK <code>GuiHandle</code>. Mirrors the pattern used by <code>mc-shopforge</code>, <code>mc-crateforge</code>, and EnchantsForge.</li>
+<li><strong><code>gui/GuiListener</code></strong> — single, suite-uniform inventory click listener; replaces the previous PDC-based <code>QuestGuiListener</code>.</li>
+<li><strong><code>gui/QuestPreviewGui</code></strong> — new 3-row GUI driving <code>/quest preview</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong><code>QuestLogGui</code> migrated to TTS SDK primitives</strong> (<code>GuiBuilder</code> + <code>Filler.PERIMETER</code> + <code>Navigation.standardBottom</code> + <code>Paginator</code>). 6-row layout with 28 inner content slots and a standard navigation row (close · prev · page · next · summary book). Quests are now ordered active available completed across pages instead of paged per-tab.</li>
+<li><strong>Click semantics in the Quest Log</strong> — clicking an active quest toggles which quest the BossBar tracks; clicking an available quest opens a TTS <code>ConfirmGui</code> to accept; clicking a completed quest prints the reward breakdown in chat.</li>
+<li><strong><code>QuestGuiListener</code> removed</strong>, replaced by the slim <code>GuiListener</code> + <code>GuiRegistry</code> pair. Click dispatch now relies on lambdas captured at GUI build time — no more PersistentDataContainer ghost-click edge cases.</li>
+<li><strong><code>config.yml</code> and <code>messages.yml</code></strong> annotated with section dividers and per-key inline comments. No value or message changes.</li>
+<li><strong><code>README.md</code></strong> expanded to ~250 lines with features grid, Quick Start, Your First Quest walkthrough, full Objective Types catalogue, Citizens NPC quest-giver guide, commands and permissions tables verified against <code>plugin.yml</code> and source, PlaceholderAPI catalogue verified against <code>PapiHook</code>, integrations table, and a Compatibility section.</li>
+</ul>
+<h3 id="build">Build</h3>
+<ul>
+<li><code>pom.xml</code> bumped to <strong>1.1.0</strong>.</li>
+<li><code>plugin.yml</code> already uses <code>'${project.version}'</code>; the Maven <code>&lt;resources&gt;</code> block applies <strong>selective filtering</strong> so only <code>plugin.yml</code> is token-substituted — <code>config.yml</code>, <code>messages.yml</code>, and any future binary resources pass through untouched.</li>
+<li>README jar reference updated from <code>questforge-1.0.0.jar</code> to <code>questforge-1.1.0.jar</code>.</li>
+</ul>
+<h3 id="preserved">Preserved</h3>
+<ul>
+<li>Citizens-safe loader from session 3: <code>NpcInteractListener</code> is only registered when <code>isPluginEnabled("Citizens")</code> is true <em>and</em> the trait registration didn't throw. A <code>Throwable</code>-wide <code>try/catch</code> around <code>TraitFactory.registerTrait</code> keeps the plugin alive when Citizens loads-then-auto-disables.</li>
+<li>TTS-Studio brand identity: chat prefix, <code>ConsoleBanner</code>, GUI title format <code>QuestForge › ...</code>.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>YAML quest definitions in <code>quests/*.yml</code>.</li>
+<li>Eight objective types: KILL, COLLECT, CRAFT, REACH, TALK, DELIVER, and MythicMobs-aware KILL.</li>
+<li>Quest chains via <code>prerequisites:</code>.</li>
+<li>Persistent player progress via async HikariCP + SQLite.</li>
+<li>BossBar tracker for the currently tracked quest's objective.</li>
+<li>Rewards: money (Vault), XP, item stacks, commands.</li>
+<li>Citizens NPC quest givers via the <code>questgiver</code> trait.</li>
+<li>PlaceholderAPI integration (<code>active_count</code>, <code>completed_count</code>, <code>current_quest_name</code>, <code>current_objective</code>).</li>
+<li>MythicMobs integration for custom-mob KILL objectives.</li>
+<li>BuiltByBit license validation with graceful grace-mode fallback.</li>
+<li>bStats metrics.</li>
+<li><code>/quest</code>, <code>/quest list</code>, <code>/quest abandon</code>, <code>/quest track</code>, <code>/quest reload</code>, <code>/quest admin start</code>.</li>
+</ul>
+<h3 id="brand">Brand</h3>
+<ul>
+<li><strong>TTS-Studio brand integration</strong> — <code>tts-sdk</code> 0.1.0 shaded into the jar; chat prefix unified across the suite; console enable/disable banners use <code>ConsoleBanner</code>; quest log title uses the <code>QuestForge › ...</code> format.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Citizens-safe guards</strong>: <code>NpcInteractListener</code> is gated on <code>isPluginEnabled("Citizens")</code> and trait registration runs inside <code>try/catch</code> to survive Citizens versions that load-then-auto-disable.</li>
+<li><code>plugin.yml</code> resource-filtered by Maven so <code>version</code> shows as the actual artefact version instead of the literal <code>${project.version}</code> token.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='rewards.html'>Rewards</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

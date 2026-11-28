@@ -27,7 +27,7 @@
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
 <li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
-<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li></ul>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ShopForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>license-key</code>, <code>shop</code>, <code>dynamic-pricing</code>, <code>stock-refill-task-interval-minutes</code>, <code>confirm-gui-threshold</code>, <code>sell-hand-confirm</code>.</p><pre class='config'><code># =============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ShopForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>license-key</code>, <code>shop</code>, <code>dynamic-pricing</code>, <code>stock-refill-task-interval-minutes</code>, <code>stock-daily-timezone</code>, <code>confirm-gui-threshold</code>, <code>sell-hand-confirm</code>.</p><pre class='config'><code># =============================================================================
 #                        ShopForge — main configuration
 # =============================================================================
 # Edit this file then run /shop reload (or restart the server) to apply.
@@ -137,6 +137,21 @@ shop:
   # /shop log. Lower this if your chat is cramped, raise it for power users.
   log-page-size: 10
 
+  # The quantity window (buying) has -1/+1, -10/+10 and one bigger step on
+  # each side. 64 is a full stack; set it to what suits your items.
+  quantity-big-step: 64
+  # Most a player can pick in that window (2304 = a full inventory of stacks).
+  quantity-max: 2304
+
+  # Worlds where buying and selling is refused (world folder names, any case).
+  # Example: [world_nether, creative]
+  disabled-worlds: []
+
+  # Game modes whose players cannot buy or sell (SURVIVAL, CREATIVE, ADVENTURE,
+  # SPECTATOR, any case). Creative players can spawn items for free, so [CREATIVE]
+  # closes the classic &quot;sell what you just spawned&quot; loophole.
+  disabled-gamemodes: []
+
 
 # ===== Market prices =====
 # Prices that follow demand: every unit bought pushes the price up by `step`,
@@ -163,6 +178,10 @@ dynamic-pricing:
 # lighter load. 5 is a sane default for most servers.
 stock-refill-task-interval-minutes: 5
 
+# Time zone for items with `stock-refill-hours: daily` (per-player stock resets
+# at midnight of this zone instead of N hours after the first purchase).
+stock-daily-timezone: America/Mexico_City
+
 
 # ===== Transactions =====
 # When a player tries to buy &gt;= this many items in one transaction, ShopForge
@@ -177,7 +196,7 @@ confirm-gui-threshold: 64
 # /sell hand gets the same screen). false = sell straight away, as before 1.12.0.
 # Default: true
 sell-hand-confirm: true
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

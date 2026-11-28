@@ -55,14 +55,14 @@
 <li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
 </li>
 <li><a class=' activo' href='../afkguard/index.html'>AfkGuard</a>
-<ul class='nav-sub'><li><a href='../afkguard/commands.html'>Commands and permissions</a></li><li><a href='../afkguard/config.html'>Configuration reference</a></li><li><a href='../afkguard/developer-api.html'>Developer API</a></li><li><a href='../afkguard/placeholderapi.html'>PlaceholderAPI integration</a></li></ul>
+<ul class='nav-sub'><li><a href='../afkguard/commands.html'>Commands and permissions</a></li><li><a href='../afkguard/config.html'>Configuration reference</a></li><li><a href='../afkguard/developer-api.html'>Developer API</a></li><li><a href='../afkguard/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../afkguard/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> AfkGuard writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>afk</code>, <code>reasons</code>, <code>rewards</code>, <code>auto-kick</code>.</p><pre class='config'><code># ============================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> AfkGuard writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>afk</code>, <code>reasons</code>, <code>rewards</code>, <code>auto-kick</code>.</p><pre class='config'><code># ============================================================
 #  AfkGuard v1.0.0  ·  Configuration
 # ------------------------------------------------------------
 #  Part of the TTS-Studio plugin suite.
@@ -74,6 +74,10 @@
 # Missing keys fall back to en automatically. Operators can drop extra
 # lang/&lt;code&gt;.yml files in plugins/AfkGuard/lang/.
 language: en
+
+# Chat prefix in front of every message (MiniMessage). Empty keeps the built-in
+# &quot;◈ AfkGuard:&quot;. Example for a network style: &quot;&lt;aqua&gt;☾ AFK &lt;dark_gray&gt;»&quot;
+chat-prefix: &quot;&quot;
 
 afk:
   # Seconds of inactivity before a player is auto-marked AFK.
@@ -130,6 +134,15 @@ afk:
     teleport-back-on-activity: true
     auto-feed: true
     invulnerable: true
+
+  # Console commands run when a player goes AFK and when they come back
+  # (also when they leave or the server stops while AFK, so on-return can undo
+  # what on-afk did). {player} and {uuid} are filled in; on-return also gets
+  # {seconds}, the time spent AFK. Example: on-afk: [&quot;lp user {player} parent add afk&quot;]
+  # and on-return: [&quot;lp user {player} parent remove afk&quot;]
+  commands:
+    on-afk: []
+    on-return: []
 
   mob-cap-exclusion:
     # Cancel natural mob spawns near AFK-only players so the cap
@@ -212,6 +225,13 @@ rewards:
 auto-kick:
   enabled: false
   threshold-seconds: 600
+  # Only kick while at least this many players are online (keeps slots free when
+  # the server is full, leaves AFK players alone when it is empty). 0 = always.
+  min-online: 0
+  # When someone can&#x27;t join because the server is full, kick the player who has
+  # been AFK the longest and let them in. Works even with enabled: false.
+  # afkguard.bypass.kick and groups at -1 below are never picked.
+  kick-when-full: false
   warn-at:
     - 60
     - 30
@@ -221,7 +241,7 @@ auto-kick:
   per-permission-thresholds:
     &quot;afkguard.kick.vip&quot;: 1200
     &quot;afkguard.kick.premium&quot;: -1
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

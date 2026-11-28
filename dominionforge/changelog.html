@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars and 1.8 raiding physics, 1.20.4 to 26.x">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v1-33-0'>1.33.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Import from Lands</strong> (<code>/df import lands</code>). Lands keeps its data in its own database, so it is read
+through Lands' API while it runs. Each land becomes a faction: the owner leads, members promoted above
+the land's entry role are officers, the rest members; its chunks become its land and its spawn its
+home. A player trusted in several lands keeps the one they own. Admin lands stay out and are named in
+the dry run; nations, relations, sub-area tenants and the land bank are counted, not brought.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Promote and demote reach offline members.</strong> <code>/df promote</code> and <code>/df demote</code> answered "not in your faction" when the member wasn't connected; the stored rank is changed now and they see it when they log in.</li>
+<li><strong>A sell wand handed out with 0 uses no longer sells once.</strong> <code>/df sellwand &lt;player&gt; 0</code> (or <code>sellwand.uses: 0</code>) now gives a one-use wand, and a 0-use wand from before breaks on the first click without selling.</li>
+<li><strong>A promotion bought while offline is given once on a fast rejoin.</strong> Joining, leaving and joining again before the first delivery was saved could run the rank commands twice.</li>
+<li><strong>The API's <code>factions()</code> lists only player factions.</strong> Safezone and Warzone were in it, so a top plugin could rank them.</li>
+<li><strong>A KOTH whose area is removed with <code>/df reload</code> ends with an announcement</strong> and a console line, instead of disappearing without a word.</li>
+<li><strong><code>/df ec &lt;player&gt;</code> for an offline player no longer freezes the server.</strong> Looking them up among every player who ever joined now runs off the main thread.</li>
+<li><strong><code>shield.gui-rows</code> below 6 keeps all 24 hours.</strong> With 3, 4 or 5 rows some hours had no button; the clock now shrinks to fit.</li>
+</ul><h2 id='v1-32-2'>1.32.2 <small>2026-10-19</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Rank promotions are saved before their commands run.</strong> If the server stopped in between, the order stayed pending and the rank was given again on the next join. Now the row is saved first, and if saving fails nothing is run and the order can be sent again.</li>
+<li><strong>Ore missions count deepslate.</strong> A mine mission written with <code>DIAMOND_ORE</code> also counts <code>DEEPSLATE_DIAMOND_ORE</code> (and the other way round).</li>
+</ul><h2 id='v1-32-1'>1.32.1 <small>2026-10-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Custom heads show their own texture.</strong> Heads built from a texture hash, URL or base64 blob no longer fall back to the default skin (tts-sdk 0.13.6).</li>
+</ul><h2 id='v1-32-0'>1.32.0 <small>2026-10-11</small></h2><p>The rest of the October code review: about 85 fixes in money, claims, raids, wars, commands and the
+database. Nothing to migrate by hand; the database upgrades itself (a backup is taken first).</p>
+<h3 id="changed-read-before-updating">Changed — read before updating</h3>
+<ul>
+<li><strong>Outposts count against the claim limit</strong> for as long as they stay outposts. Factions with many
+scattered outposts may now be at their limit.</li>
+<li><strong>Recruits need rank permissions for some entities on their own land</strong> (chest minecarts and boats,
+item frames, armour stands, villagers).</li>
+<li><strong>Warps must be set on your own land</strong> (<code>warps.require_own_claim: true</code>); a warp on land you lost is
+removed when someone uses it.</li>
+<li><strong>War points need a real siege</strong> (<code>points.war_requires_siege: true</code>) and the same two factions pay at
+most once every 24 h (<code>points.war_pair_cooldown_hours: 24</code>).</li>
+<li><strong><code>/df disband</code>, and <code>/df leave</code> by the last member, ask for <code>confirm</code>.</strong></li>
+<li><strong>A disbanded faction's bank is paid to its leader</strong> (<code>/df disband</code> and the last member's <code>/df leave</code>).
+The vault items are still lost. If the economy refuses the payment, or there is no economy and the bank
+holds money, the faction is not disbanded and keeps its bank. <code>/df season reset</code> is still a full wipe:
+banks are not paid out. Before, the bank was always wiped.</li>
+<li><strong>At most 5 alts per faction</strong> (<code>members.max_alts</code>, <code>-1</code> for no limit). Inviting or joining past it is
+refused. Factions that already have more keep them.</li>
+<li><strong>Alts</strong> obey the DTR roster lock and can't be promoted; "Alt" is a reserved rank name.</li>
+<li><strong><code>database.type</code></strong> accepts <code>mysql</code>, <code>mariadb</code> and <code>sqlite</code>; anything else stops the plugin. A second
+server pointed at the same database refuses to start.</li>
+<li><strong><code>armor-damage-multiplier</code></strong> starts at 1 (lower values never did anything).</li>
+<li><strong>Dispensers remember the faction of whoever placed them.</strong> Under <code>explosions: war_only</code>, TNT and TNT
+minecarts from a cannon in the wilderness now count as that faction's, so they only damage factions it is
+at war with (a cannon inside a claim still counts as the claim owner's). Before, a wilderness cannon had no
+owner and could hit any faction at war with anyone. Cannons built before this update, or placed by a player
+with no faction, stay ownerless: break the dispensers and place them again to mark them.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<h4 id="money-and-items">Money and items</h4>
+<ul>
+<li><strong>TNT bank: a database hiccup no longer duplicates TNT.</strong> The bank's balance is now written in the background. A failed write is logged and repaired by the next one, and the wand and <code>/df tnt add</code> always take out of the chest exactly what went into the bank. Before, a failed write left the TNT in the bank and in the chest at once.</li>
+<li><strong>Faction shop: TNT is bought only when all of it fits in the bank.</strong> Before, a partial fit kept the TNT that went in and refunded every point, so the same points bought TNT over and over.</li>
+<li><strong>Faction points never go below zero.</strong> A war loss or strike penalty on a faction with no points used to store a negative balance.</li>
+<li><strong>Missions can't be farmed and never pay twice.</strong> A finished mission is written to the database at once; before it waited up to 30 s, and a crash in that window paid it again. A placed ore is remembered in its chunk, so it survives restarts and pistons and never counts when mined. One spawner spot and one victim count once per mission and period, so placing and breaking one spawner, or killing the same alt, no longer completes a mission.</li>
+<li><strong>Sell wand: filled shulker boxes and bundles are left in the chest.</strong> Before, they were sold at the empty box's price and their contents were lost. The wand's name and lore now show the uses it has left.</li>
+<li><strong>Ender chest: the blocked list also looks inside shulker boxes and bundles.</strong></li>
+<li><strong>Printer: breaking a container the printer did not place keeps its contents.</strong> Only blocks the session placed drop nothing. Printer rules now follow the world where the session started, not the world the player is standing in.</li>
+<li><strong>Coinflip: a relog no longer refunds a live bet.</strong> Only refunds that failed at boot are retried on join. The pot is paid before either wager is released; if the economy refuses the payment, both players get their wager back and are told. Before, the owner's wager could vanish. The owner can no longer cancel a bet a challenger has just taken.</li>
+<li><strong>Bets and bounties: a refund is never paid twice.</strong> If the database row can't be deleted after the money moved, the delete is retried in the background and the hold is not reopened.</li>
+<li><strong>Bounties: a payout the economy refuses keeps the bounty open.</strong> The hunter is told, and the target pays no death penalty. Before, the bounty was deleted and the poster's money stayed locked forever.</li>
+<li><strong>Faction bank: two officers withdrawing at the same moment can't both be paid.</strong> Checking the balance and taking from it now happen as one step per faction, which matters on Folia. The sand bot menu empties the bot in one step and puts the money back if the economy refuses.</li>
+<li><strong>Faction vault: a save that fails half-way no longer duplicates or loses items.</strong> The saved state is updated after each slot is written. Before, the next save could skip deleting an item that had been taken out.</li>
+<li><strong>Vault rows: a purchase that can't be saved gives the money back, and a row price of 0 works.</strong></li>
+<li><strong>Config menu: a value set above or below the menu's range steps from where it is.</strong> Before, one click jumped it to the cap. A key missing from the file now shows and steps from the shipped default instead of the menu's minimum.</li>
+<li><strong>Faction Discord webhooks are dropped only when Discord says they no longer exist (401/404).</strong> Outages and rate limits now pause sending (honouring Retry-After) instead of deleting the webhook. Large withdrawals are rate-limited per player. Faction and player names can no longer inject Discord formatting or masked links.</li>
+<li><strong><code>/df disband</code> and the last member's <code>/df leave</code> now ask for <code>confirm</code>.</strong> The warning says that the land and every vault item go with the faction and the bank goes to the leader. Before, one typed command erased them.</li>
+</ul>
+<h4 id="claims-raids-explosions-and-wars">Claims, raids, explosions and wars</h4>
+<ul>
+<li><strong>Season grace really stops cannons.</strong> During the grace period obsidian and other hardened blocks no longer lose durability, and dispensers keep their TNT. Before, the explosion was cancelled but the walls still wore down and the dispensers were emptied.</li>
+<li><strong>Hardened walls behave like the rest of the blast.</strong> <code>disable-block-drops</code> now covers obsidian broken by durability, which used to drop and was a free obsidian source. Lava, bubble columns, kelp, seagrass and waterlogged blocks now stop a blast like water does. A creeper or bed mixed into a TNT volley no longer changes how the TNT is judged by shields and <code>only-damage-from-tnt</code>.</li>
+<li><strong>Raid alerts fire for obsidian walls.</strong> Hardened blocks worn down or broken by a cannon now trigger the chat and Discord alert. Before, the faction only heard about it once an ordinary block broke.</li>
+<li><strong><code>war_only</code> only opens a base to its enemies.</strong> TNT lit by a player with no faction, TNT from dispensers or TNT minecarts coming out of a third faction's claim, and hoppers or dispensers placed in the wilderness no longer count as having no author. Before, while a faction was at war with anyone, the whole server could wear down its walls or drain its chests.</li>
+<li><strong>Liquids stay out of claims.</strong> A water bucket emptied on a slab, stair or fence at the border is checked where the water actually goes. Dispensers can no longer pour water or powder snow into a claim with fish, axolotl, tadpole or powder-snow buckets, or take liquid out with an empty bucket.</li>
+<li><strong>More blocks need permission.</strong> Crafters, chiseled bookshelves and decorated pots need container access; beds need door access; pressure plates and tripwire need button access (refused quietly, without a message every tick); the dragon egg needs break permission. Before, anyone could use them.</li>
+<li><strong>Ranks count for entities on your own land.</strong> Opening chest minecarts and chest boats, using item frames and armour stands needs container access; killing villagers or breaking frames, stands and vehicles needs build. Before, any recruit could.</li>
+<li><strong>Spawn and alliances also stop TNT, pets, potions and clouds.</strong> TNT a player lit, wolves and other pets, evoker fangs, lingering clouds and harmful splash potions now follow the safezone, ally, truce, same-faction and peaceful rules. Explosions nobody can be blamed for (end crystals, cannons) no longer hurt players standing in spawn. Healing potions still reach allies.</li>
+<li><strong>The dismount fix no longer undoes teleports.</strong> <code>/f home</code>, <code>/spawn</code>, warps, staff teleports and respawning while mounted no longer pull the player back to the vehicle a tick later.</li>
+<li><strong>Pearl guard.</strong> <code>block-into-claims</code> also stops chorus fruit. The pearl and door cooldowns survive a relog. A refunded pearl drops at the player's feet when the inventory is full. On Paper 1.20.4–1.21.1 a pearl that phases through a block now comes out past it, instead of burning phases and repeating the territory message.</li>
+<li><strong>Riding out of an invisibility region shows the player again.</strong> Before, a hidden player stayed hidden until dismounting.</li>
+<li><strong>Protected loot is safe from mobs and hoppers</strong>, not only from other players.</li>
+<li><strong>Crop hoppers no longer take cactus or sugar cane that players throw.</strong></li>
+<li><strong>The phase check also watches players gliding with an elytra.</strong> Only the long-jump check is skipped for them.</li>
+<li><strong>Stacked-TNT hiding only hides TNT inside another visible one</strong>, and shows it again once it drifts away. Before, a TNT high up in a column hid the one aimed at the wall below.</li>
+<li><strong>A war objective must stay the defender's.</strong> If the objective chunk is unclaimed, released or claimed by someone else, the siege stops and the attacker is told to set a new one. Claiming an objective the defender let go no longer wins the war.</li>
+<li><strong><code>/df war objective</code> and <code>/df war cancel</code> act on the right war.</strong> The objective goes to the war against the owner of the chunk you stand in. Cancel only touches wars you declared, and asks for <code>/df war cancel &lt;tag&gt;</code> when there is more than one.</li>
+<li><strong>War points can no longer be farmed.</strong> A war pays points only if the attackers stood on the objective at least once, and the same two factions pay at most once every 24 hours by default (<code>points.war_requires_siege</code>, <code>points.war_pair_cooldown_hours</code>).</li>
+<li><strong>Warps must be on your own land.</strong> A warp can only be set inside your territory, and a warp whose land is no longer yours is deleted the next time someone uses it (<code>warps.require_own_claim</code>). Before, one warp set inside an enemy base let the whole faction teleport in at will.</li>
+<li><strong>Outposts keep costing what they cost.</strong> The outpost surcharge now counts against the claim limit for as long as the chunk stays an outpost. Before, a faction allowed 30 chunks could scatter 25 single-chunk outposts.</li>
+</ul>
+<h4 id="commands-combat-and-movement">Commands, combat and movement</h4>
+<ul>
+<li><strong>Command rules run the command as it was typed.</strong> Capitals and spacing are kept when a command has a price, cooldown or warmup. Before, <code>/msg Steve Meet me</code> ran as <code>/msg steve meet me</code>, and case-sensitive homes or warps broke. An alias keeps the case of the words it carries.</li>
+<li><strong>An alias can't get around the command blocker.</strong> A modifier that turns <code>/w staff</code> into a blocked <code>/warp staff</code> is refused, including with the default <code>operators-bypass: true</code>. Before, that re-check never ran under the default config.</li>
+<li><strong>A priced command is only paid for, and only cooled down, when it really runs.</strong> If another plugin or the printer cancels it, the money comes back and no cooldown starts. A warmed-up command starts its cooldown when it fires. Before, the player paid and waited for a command that never ran.</li>
+<li><strong>Chunkbusters are never lost.</strong> A restart during the countdown gives the item back, and a death another plugin cancels no longer drops it into nothing.</li>
+<li><strong>A chunkbuster only clears land for a faction its placer still belongs to.</strong> Membership and rank are checked again at confirm and when the countdown ends; if they changed, the item comes back. A member who leaves or is kicked, or a disband, stops demolitions already running. Before, a kicked member's buster still levelled the old faction's land.</li>
+<li><strong>Alt accounts stay alts.</strong> They obey the DTR roster lock, can't be promoted, demoted or given the leadership, and "Alt" can't be used as a custom rank name. Before, uncounted alts could be promoted to full ranks past <code>members.max</code>.</li>
+<li><strong>Own land is <code>Rel:Member</code> for every rank.</strong> Territory rules on commands no longer depend on the rank's name. Before, leaders and renamed ranks failed a <code>Rel:Member</code> whitelist, and a rank named "Enemy" matched enemy rules.</li>
+<li><strong>Combat tag counts pets, lingering potions, lit TNT and evoker fangs.</strong> Both sides are tagged and running teleports are cancelled, as with a sword hit.</li>
+<li><strong>The spawner upgrade cuts the delay once per spawn.</strong> Before, a 4-mob batch cut it four times over (87% instead of 40% at level 5).</li>
+<li><strong><code>/df wild</code> in the Nether lands under the roof.</strong> With <code>avoid-nether-roof</code> on, it looks for open ground below the bedrock ceiling. Before, it put players on the roof or always answered "blocked".</li>
+<li><strong><code>/df wild</code> checks the spot again just before the teleport</strong>, after the warmup: a claim made meanwhile, or ground that changed, stops the trip.</li>
+<li><strong>Teleport warmups can't be escaped by riding.</strong> Riding a horse or boat away during <code>/df home</code>, <code>/df warp</code>, <code>/df wild</code> or a command-rule warmup now cancels it.</li>
+<li><strong>Home and warp trips are checked again when the countdown ends.</strong> Kicked, or home or warp lost in the meantime, means no trip.</li>
+<li><strong>Sand bots can be destroyed by explosions</strong> when <code>sandbot.explosion-destroy</code> is on (they were spawned invulnerable). Existing bots are fixed on their next round. A marked block in a corner of a bot's area is refilled again after being broken and replaced.</li>
+<li><strong>An elevator DOWN sign at eye height goes to the floor below</strong>, not the current one.</li>
+<li><strong><code>max-punch-level</code> works on 1.21.</strong> A Punch bow over the cap pushes as the cap.</li>
+<li><strong>Extra armour wear respects Unbreakable and Unbreaking</strong>, and a piece that runs out breaks like a normal break. <code>armor-damage-multiplier</code> now starts at 1, since values below 1 never did anything.</li>
+<li><strong><code>tab.max-inherit-depth</code> is used</strong> (per world), and a cut inheritance chain is reported in the console.</li>
+<li><strong><code>kick-at-vls</code> kicks even when breaks are only reported</strong>, not only when they are cancelled.</li>
+<li><strong>Tab completion only shows the <code>/df</code> subcommands you can use.</strong> Admin subcommands no longer complete player names for everyone.</li>
+<li><strong>The war boss bar comes back after a quick relog.</strong></li>
+<li><strong>A faction can only be added to a coalition if it is an ally.</strong> Before, any faction could be added without its consent and was locked out of other coalitions.</li>
+<li><strong>config.yml top-up is safer.</strong> It recognises keys after a BOM and quoted keys (it used to append a duplicate <code>database</code> section that overrode yours), and writes the file atomically.</li>
+<li><strong>Expired items go when used and inside containers.</strong> An item that has expired is removed the moment it is placed, eaten or used, and the sweep also cleans shulker boxes and bundles.</li>
+<li><strong>Dynmap/BlueMap outlines keep both chunks when two claims touch only at a corner.</strong></li>
+</ul>
+<h4 id="database-performance-and-server-life-cycle">Database, performance and server life cycle</h4>
+<ul>
+<li><strong>A wrong <code>database.type</code> no longer starts an empty database.</strong> <code>mariadb</code> is accepted as MySQL, and any other value stops the plugin with an error. Before, a typo quietly switched the server to a fresh SQLite file and every faction looked gone.</li>
+<li><strong>Two servers on one database: the second one refuses to start.</strong> Servers copied from the same plugin folder are told apart by their port. Before, the plugin only warned once both were already running.</li>
+<li><strong>Updates: a failed backup is retried, and a version that changes the tables won't start without one.</strong> Before, a full disk skipped the backup silently and the update went ahead anyway.</li>
+<li><strong><code>/df reload</code> no longer empties the faction list when the database hiccups.</strong> Before, factions, tags and maps looked empty until a restart.</li>
+<li><strong>A failed delete, unclaim or relation change no longer comes back after a restart.</strong> The database is written first and memory follows. Before, a failed faction delete could return after a restart with its land but no leader.</li>
+<li><strong>Shutdown: one failed save no longer skips the others.</strong> Before, one ender chest that couldn't be saved also skipped faction vaults, last-seen times, queued writes and the database close.</li>
+<li><strong>Less lag from the database.</strong> Saving the TNT bank, ender chests, faction vaults, bounties, KOTH progress, shield hours and power no longer waits for the database during the game tick. Joining no longer checks the printer table for every player.</li>
+<li><strong>Spawners and raid sponges no longer cause lag spikes.</strong> The spawner sweep only reads chunks that have a spawner. The sponge scan runs in the background, a few chunks at a time, and isn't redone on every <code>/df reload</code>.</li>
+<li><strong>Raid sponge:</strong> follows <code>fluids.enabled</code>, and water comes back after the sponge is removed even with block updates on. Before, it left a permanent dry 5×5×5 hole.</li>
+<li><strong>Slower lava/water settings now work.</strong> A slowed liquid moves again when its turn comes and spreads in every direction. Before, it moved one way and then stopped.</li>
+<li><strong>DTR: members leaving and rejoining no longer refills it.</strong> Before, a raided faction could get back to full DTR at once this way.</li>
+<li><strong>Anti-disconnect kick filter: <code>never-cancel-bans</code> and <code>match-spam-cause</code> now work.</strong> Before, a ban whose reason matched a listed phrase was cancelled and the player stayed connected.</li>
+<li><strong>A custom KOTH duration survives a restart.</strong> Before, <code>/df koth start castle 900</code> came back with the config's time.</li>
+<li><strong>Block durability:</strong> a hit that lands during the minute save is no longer lost at a restart.</li>
+<li><strong>Spawners:</strong> the first batch of an unstamped spawner no longer fires twice.</li>
+<li><strong>Safe promote:</strong> a database error no longer blocks the order forever; the sender is told to send it again. Before, every retry said "already delivered" and the buyer got nothing.</li>
+<li><strong>Logins:</strong> a player refused after pre-login (ban, whitelist, full server) is no longer counted as online, and a kick made while they were logging in now sticks.</li>
+<li><strong>Menus:</strong> the relation-permissions menu only edits the faction you still belong to, and the sand-bot menu checks ownership on every click. Before, someone who left or was kicked could keep editing or empty the bot.</li>
+<li><strong>Importers (FactionsUUID, SaberFactions):</strong> a faction whose leader is already in a faction here is no longer created without a leader. Imported tags follow the reserved-name rules, and names and descriptions lose their formatting.</li>
+</ul><h2 id='v1-31-4'>1.31.4 <small>2026-10-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>MySQL works on Oracle MySQL, not only MariaDB.</strong> The MySQL schema used two MariaDB-only forms
+(<code>CREATE INDEX IF NOT EXISTS</code>, a default on <code>TEXT</code> columns), so with <code>database.type: mysql</code> on a stock
+MySQL 5.7/8.x host the plugin never enabled. The connection also allows MySQL 8's default login
+without SSL, which refused the first connection after every MySQL restart. Checked on MySQL 8.4,
+first boot and restart.</li>
+<li><strong>Faction bank: a database hiccup no longer creates or loses money.</strong> A withdrawal writes the ledger
+before paying, and a deposit that cannot be written is given back. Before, a withdrawal during a
+database stall paid the player and left the bank untouched, as many times as it was repeated.</li>
+<li><strong>Sand bots are no longer deleted at restart.</strong> Bots in a world loaded after DominionForge (Multiverse)
+are kept and come back when the world loads; before, the first save deleted them with their money.
+A boot that fails half-way no longer saves an empty list over every bot. Multiverse-Core is now a
+soft dependency, so its worlds load first.</li>
+<li><strong>Ranks respect the hierarchy.</strong> <code>/df rank delete</code> and <code>/df rank rename</code> only work on ranks below your
+own, a delete that would move members up past your rank is refused, and a new rank goes below its
+creator. Before, an officer with rank management could delete the ranks under them and promote
+everyone, themselves included. A deleted or renamed rank no longer comes back after a restart on
+SQLite when typed in another case, and renaming checks the new name (length, reserved names) and
+never leaves the members without a rank.</li>
+<li><strong>Hour shield: <code>max-hours</code> now counts a whole day.</strong> An hour you un-tick after it protected you keeps
+its slot for 24 hours. Before, moving hours around every hour kept a faction shielded around the clock
+and could stop any raid within the hour.</li>
+<li><strong>Printer: the default price only buys ordinary blocks, and printed blocks never drop.</strong> Ores,
+mineral blocks, TNT, heads, shulker boxes, ender chests, sponges and anything as blast-proof as
+obsidian need their own price in <code>prices</code>. Every block the printer places is remembered in its chunk
+and drops nothing however it is broken (mined, blown up, washed away, pushed, chunkbusted). Before, an
+ender chest printed for 1 coin dropped 8 obsidian worth 400 at the sell wand.</li>
+<li><strong><code>/df wild</code> is a trip like <code>/df home</code>.</strong> Refused while combat-tagged, it goes through the teleport
+warmup with its cancels, and has its own cooldown (<code>wilderness.cooldown-seconds</code>, 300 by default).
+Before, it was an instant, repeatable way out of any fight.</li>
+<li><strong>Phase check and pearl guard: stairs, slabs, soul sand, mud and honey are walkable.</strong> Full blocks are
+read from the collision shape; the outline box counted every stair as a full cube and sent players
+back on the first step.</li>
+</ul><h2 id='v1-31-3'>1.31.3 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The store moved.</strong> Licence keys are now checked against <code>studio.tiamatmc.net</code> and the documentation lives at <code>docs.tiamatmc.net</code> (tts-sdk 0.13.3). Keys bought before keep working; configs and data are not touched.</li>
+</ul><h2 id='v1-31-2'>1.31.2 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Printer: no more free items.</strong> While printing, the creative menu only hands out blocks the printer
+charges for (and the few items that place one, such as redstone and seeds); <code>/df tnt</code>, <code>/df tntfill</code>,
+<code>/df vault</code> and <code>/df enderchest</code> are refused; pots, chiseled bookshelves, jukeboxes, lecterns, flower
+pots, campfires, composters and shelves no longer accept items; and nothing is picked up off the
+ground. Before, TNT from the creative menu could be banked and taken out in survival, and any item
+could be left in a pot and collected after switching off.</li>
+<li><strong>Printer: a database hiccup can no longer leave a player in creative.</strong> The saved inventory is read
+before the printer switches off; if it cannot be read the printer stays on, and if it cannot be
+restored the player is taken out of creative with nothing and the saved copy is kept for staff. A
+player whose last session is still saved cannot start a new one over it. One failure at shutdown no
+longer stops the rest of the shutdown from saving.</li>
+<li><strong>Printer: not from a fight, not with outsiders around.</strong> It cannot be switched on while combat-tagged,
+and <code>printer.allow-near-members-only</code> with <code>printer.enemy-radius</code> now does what it says: an outsider
+in range stops it from starting and switches it off.</li>
+<li><strong>Faction vault:</strong> a rank only counts in its own faction's vault. Leaving the faction with the vault
+open no longer lets you use your new faction's rank on the old vault.</li>
+<li><strong>Faction vault:</strong> open vaults are saved every minute, not only when the last viewer closes them, so a
+crash no longer undoes what was moved.</li>
+<li><strong>Taxes:</strong> the daily run collects a few factions per tick instead of the whole server in one, and a
+member tax that cannot be written to the faction bank is given back to the member. One faction's
+failure no longer stops the others from being collected.</li>
+</ul><h2 id='v1-31-1'>1.31.1 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The Spanish <code>/df help</code> named its arguments in English (<code>&lt;player&gt;</code>, <code>&lt;faction&gt;</code>, <code>[name]</code>,
+<code>&lt;amount&gt;</code>, <code>[rank]</code>, <code>[password]</code>…). The 24 usage lines now say <code>&lt;jugador&gt;</code>, <code>&lt;facción&gt;</code>,
+<code>[nombre]</code>, <code>&lt;cantidad&gt;</code>, <code>[rango]</code>, <code>[contraseña]</code>; <code>&lt;tag&gt;</code> stays. Texts only, no key changed.</li>
+</ul><h2 id='v1-31-0'>1.31.0 <small>2026-10-10</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Printing works out of the box for a cannon.</strong> <code>printer-default-price</code> is <code>1</code> by default, so no
+building or redstone block is left unprintable; <code>printer.only-break-placed</code> is off in both
+profiles, so you can break what was there before to fix a cannon (it drops and refunds nothing).</li>
+<li><strong>Right-clicking a dispenser or chest with a block places it</strong> while printing (the click counts as
+sneaking, set back the same tick), instead of
+hitting the forbidden inventory and placing nothing. No sneaking needed for rows of dispensers.</li>
+</ul>
+<h3 id="docs">Docs</h3>
+<ul>
+<li>What to raise for client printer mods: ViaVersion's and Paper's packet limiters.</li>
+</ul><h2 id='v1-30-0'>1.30.0 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>build.printer-default-price</code></strong>: what printing a block that is not in <code>build.prices</code> costs. A
+cannon needs dozens of block types (slabs, repeaters, redstone wire, trapdoors) and before, any of
+them missing from the list could not be printed at all. Printer only: the sell wand still pays only
+what is listed, so an unlisted block can be printed but never sold. <code>-1</code> (the default) keeps the
+old behaviour.</li>
+<li><strong><code>build.printer-never</code></strong>: blocks never printed whatever their price (bedrock, spawners, command
+blocks, end portal frames, beacons...), with that list as the default.</li>
+</ul><h2 id='v1-29-0'>1.29.0 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Rank names in your language.</strong> <code>ranks.names</code> sets what the four ranks of a new faction are called
+(Leader, Officer, Member, Recruit out of the box). The leader is recognised by the configured name and
+by the original <code>Leader</code>, so existing data keeps working, and no rank can be created or renamed to
+either. Imports from other plugins use the configured names too.</li>
+</ul><h2 id='v1-28-0'>1.28.0 <small>2026-10-09</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Follows TTSCore's <code>mechanics</code>.</strong> On a TTSCore server, a world set to <code>mechanics: legacy</code> in
+<code>ttscore.yml</code> now also gets the <code>1.8-classic</code> profile in DominionForge's mechanics families
+(combat, block-health, fluids, anticheat, explosion, pearl, raidguard, spawner), and <code>modern</code> gets
+<code>vanilla</code>. You pick the old or the new game once, on the server. A profile you picked by hand for a
+world still wins, and a world's own values still sit on top. The absorbed features (cannon tools,
+chunkbuster, printer, events, commands, territory, items, base, gate) never follow it: a physics
+preset does not switch on a KOTH. In <code>/df adminconfig</code> the <code>Profile</code> item gains a <code>server</code> step that
+hands the world back to TTSCore, and values say when they come from the server. On plain Paper, or a
+TTSCore without <code>mechanics</code>, nothing changes. After editing <code>ttscore.yml</code> by hand, run <code>/df reload</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>TTSCore was never detected on a real server.</strong> The brand check called its methods through the
+objects' own classes, and Adventure's key class is not public, so the call failed silently and the
+<code>server</code> page of <code>/df adminconfig</code> never appeared. It now reads the brand through the public API
+types, with the server name as a fallback. Found by this release's buyer pass on a real TTSCore.</li>
+</ul><h2 id='v1-27-0'>1.27.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every timer, delayed step and teleport now runs on the thread that owns what it
+touches: players on their own thread, blocks and spawners on their region, server-wide work (wars,
+sieges, power, taxes, console commands) on the global one. Sand bots, chunkbusters, sponges, the
+base-value scan and explosion damage to hardened blocks each step on the region where they are; the
+roof-cannon guard follows each TNT and falling block, and the spawner and sponge sweeps look around
+players, since Folia has no list of loaded chunks. Paper and Spigot keep the same timing as before.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>On Folia only, the base-value scan values loaded ground (a region cannot load chunks it does not own).</li>
+<li>tts-sdk 0.13.0.</li>
+</ul><h2 id='v1-26-0'>1.26.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>DTR, the HCF way to open a base</strong> (<code>dtr.*</code>, off by default). Every member death costs the faction
+DTR; at 0 or below it is <strong>raidable</strong> and the protection lines in <code>dtr.opens</code> stop protecting its
+land from anyone outside it, no war needed. Frozen for <code>freeze_minutes</code> after a death, then it grows
+back to <code>base + per_member × members</code> (capped at <code>max</code>). While frozen nobody can join; while raidable
+it cannot claim; allies stay out unless <code>allies_can_raid</code>. The server is told when a faction becomes
+raidable and when it recovers. <code>/df dtr [tag]</code>, staff <code>set</code>, <code>freeze</code>, <code>reset</code>; DTR in <code>/df info</code> and
+four placeholders (<code>%df_faction_dtr%</code>, <code>_dtr_max</code>, <code>_dtr_status</code>, <code>%df_faction_raidable%</code>).</li>
+<li><strong>Taxes</strong> (<code>taxes.*</code>, off by default). Upkeep: land costs money every day from the faction bank, with
+free chunks and dearer outposts; a faction that cannot pay goes into debt and, after the grace days,
+loses land a chunk a day — outposts first, then the farthest from home. Member tax: each faction sets
+a daily amount (<code>/df tax set</code>) that members but the leader pay into the bank, with an optional kick
+after days unpaid. Collected once a day at <code>taxes.hour</code>; <code>/df tax</code> shows what your faction pays,
+<code>/df tax run</code> collects now. The day taxes are switched on is never charged.</li>
+<li>
+<p><strong>Moving in from ClaimsForge, Towny and GriefPrevention</strong> (<code>/df import claimsforge|towny|griefprevention</code>).
+ClaimsForge and GriefPrevention owners lead a faction named after them, with their land and the
+players they trusted as officers, members or recruits; Towny towns become factions with their mayor,
+assistants, residents, town blocks and spawn. GriefPrevention claims cover every chunk they touched,
+so nothing protected stops being so. Tested against saves made by Towny 0.103, GriefPrevention 16.18
+and ClaimsForge 1.4 on a real server.</p>
+</li>
+<li>
+<p><strong>Menus for Bedrock players.</strong> On a server with Geyser, players on a phone, tablet or console get the
+faction menus as native Bedrock forms — one big button per option — instead of a chest they have to
+tap slot by slot. Java players see no change. Off with <code>-Dttsstudio.bedrock-forms=false</code>.</p>
+</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Importing a faction whose tag is already taken here gives it a numbered tag instead of skipping it
+(for tags made from a player or town name); a faction whose leader already belongs to one here is
+not created and its land is left alone.</li>
+</ul><h2 id='v1-25-0'>1.25.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Updating without fear.</strong> The first start of a new version copies <code>data.db</code>, <code>config.yml</code> and
+the message files to <code>plugins/DominionForge/backups/pre-&lt;version&gt;-&lt;date&gt;/</code> before anything is
+changed, and keeps the last five (<code>backups.before-update</code>). Going back is: old jar, copy the
+folder back, start. Starting an older version on newer data is reported in the console.</li>
+</ul><h2 id='v1-24-0'>1.24.0 <small>2026-10-06</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A licence key is now required.</strong> Without one DominionForge switches itself off and says why in the console. Copies downloaded from BuiltByBit carry their key inside the download, so there is nothing to paste; copies from the TTS-STUDIO store use the key from the account. If the licence server cannot be reached, the plugin keeps running. The licence is checked again every six hours.</li>
+<li>Internal code moved to the com.ttsstudio namespace shared by the whole TTS-STUDIO suite. Commands, permissions, config and saved data are unchanged.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The voxel.shop build and its download-signature check.</li>
+</ul><h2 id='v1-23-0'>1.23.0 <small>2026-10-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Large servers no longer slow down with many factions.</strong> Member lists were read from the database every time, on the main thread: <code>/df list</code> and <code>/df top</code> asked once per faction, the faction power once per member, and placeholders on every refresh. Measured with 2,000 factions and 200 players online: 1,300 queries a second and 2-6 seconds a tick. Members are now kept in memory (loaded once at start, updated with every change): 6 queries a second, and the server runs as fast with DominionForge as without it.</li>
+<li>The play time of offline members is no longer read from their stats file on every power calculation.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Two servers on one database are detected.</strong> Each server writes a heartbeat with its own id; another one in the same database is reported in red in the console and to staff online, instead of both overwriting each other in silence.</li>
+</ul><h2 id='v1-22-0'>1.22.0 <small>2026-10-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Wall checks</strong> (<code>/df checks</code>): reminders every interval, marked done by whoever checks, an alarm in chat and Discord when nobody has for twice the interval.</li>
+<li><strong>Base value</strong> (<code>/df value</code>, <code>base_value.*</code>): what the spawners and valuable blocks in a faction's land are worth, recalculated in the background a few chunks a second; <code>top.weight_base</code> ranks <code>/df top</code> by it.</li>
+<li><strong>Spawner chunks</strong> (<code>/df spawnerchunk</code>, <code>spawnerchunks.*</code>): spawners only in the chunks a faction marked.</li>
+<li><strong>Focus</strong> (<code>/df focus</code>): one enemy marked for the whole faction, with distance on the action bar.</li>
+<li><strong>Alts</strong> (<code>/df alt</code>): second accounts with their own rank, no power and outside the member cap.</li>
+<li><strong>Strikes</strong> (<code>/df strike</code>, <code>strikes.*</code>): staff penalties in power and points, with commands at the limit.</li>
+<li><strong>Seasons</strong>: <code>/df grace</code> (no TNT explodes), <code>/df reserve</code> (a name kept for one player), <code>/df season reset confirm</code> (backup, disband everything, grace from <code>season.grace_hours</code>).</li>
+</ul><h2 id='v1-21-0'>1.21.0 <small>2026-10-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Faction points</strong>: a currency only playing earns — missions, KOTH captures (<code>points.koth_win</code>), wars won (<code>points.war_win</code>); a war lost costs <code>points.war_loss</code>. <code>/df points</code>, <code>%df_faction_points%</code>, and <code>top.weight_points</code> to count them in <code>/df top</code>.</li>
+<li><strong>Faction missions</strong> (<code>/df missions</code>): daily and weekly, from a configurable pool — kill players or mobs, mine, harvest, fish, place spawners, capture KOTHs — with rewards in points, money and console commands. The same for every faction, picked from the date; progress shared by the faction.</li>
+<li><strong>Faction shop</strong> (<code>/df shop</code>): items, TNT into the TNT bank, money into the bank or console commands, paid in points. Points come back if delivery fails.</li>
+<li>Both off by default (<code>missions.enabled</code>, <code>shop.enabled</code>) and shipped with a ready example pool and shop.</li>
+</ul><h2 id='v1-20-0'>1.20.0 <small>2026-10-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/df fly</code></strong> inside your own land (<code>fly.*</code>, off by default). It ends on leaving the land, changing world, being hit, or an enemy coming within <code>fly.enemy_radius</code>; the fall after it is forgiven. Optionally sold as an upgrade (<code>fly.requires_upgrade</code>).</li>
+<li><strong>Six new upgrades</strong> next to the claims one: crops, spawners, exp, members, warps and fly, each with its own levels and prices (<code>upgrades.&lt;name&gt;.*</code>). <code>/df upgrade</code> opens a menu with all of them.</li>
+<li><strong><code>members.max</code></strong>: a cap on members per faction (0 = none), raised by the members upgrade.</li>
+<li><strong><code>/df audit</code></strong>: who did what in the faction — joins, kicks, bans, ranks, titles, land, the vault per visit, the bank, the TNT bank, settings, upgrades, home and warps. Kept <code>audit.retention_days</code>.</li>
+<li><strong><code>/df discord &lt;webhook&gt;</code></strong>: each faction's own Discord channel for its land being hit, wars declared on it, members kicked or banned and large withdrawals (<code>discord.faction_*</code>, <code>discord.big_withdrawal</code>). Members online get the land notices in chat too.</li>
+</ul><h2 id='v1-19-0'>1.19.0 <small>2026-10-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The everyday commands from FactionsUUID:</strong> <code>/df list</code>, <code>/df desc</code>, <code>/df open</code>, <code>/df tag</code>, <code>/df title</code>, <code>/df invites</code>, <code>/df deinvite</code>, <code>/df ban</code>, <code>/df unban</code>, <code>/df banlist</code>, <code>/df stuck</code>, <code>/df near</code>, <code>/df coords</code>, <code>/df listclaims</code>, <code>/df status</code>, <code>/df announce</code>, <code>/df notices</code> and <code>/df unclaim all</code>. The FactionsUUID names that mean something else here keep working: <code>/f show</code>, <code>/f who</code>, <code>/f setwarp</code>, <code>/f delwarp</code>, <code>/f money</code>, <code>/f leader</code>.</li>
+<li><strong>What other factions may do in your land.</strong> <code>/df perm</code> sets, per relation (ally, truce, neutral, enemy), whether they may build, break, use doors, buttons, redstone or containers. All denied by default.</li>
+<li><strong>Whose land you walked into</strong> is shown as a title (or action bar, chat, off: <code>notices.land</code>), and faction-mates joining and leaving are announced (<code>notices.logins</code>). Each player can mute either with <code>/df notices</code>.</li>
+<li><strong>Staff tools:</strong> <code>/df chatspy</code>, <code>/df ahome</code>, <code>/df peaceful</code>, <code>/df permanent</code>, <code>/df powerboost</code>. A peaceful faction cannot fight or be fought and nothing explodes in its land; a permanent one outlives its last member.</li>
+<li><code>/df info</code> lists the members, online first, with their titles.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A faction's description could carry formatting and click tags.</strong> It was drawn as MiniMessage in <code>/df info</code>; it is now plain text, and setting one refuses tags.</li>
+<li>The description and the open flag existed but no command could change them, so every faction showed "—" and "closed".</li>
+</ul><h2 id='v1-18-6'>1.18.6 <small>2026-10-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Offline players no longer count as online.</strong> Renaming or deleting a rank, kicking an offline member or handing over the lead put that player in the online list; the power sweep then credited them with time played while they were away.</li>
+<li><strong>Sand bots are saved every minute on every server.</strong> The periodic save only ran when some world kept block health between restarts, so a crash lost every bot balance and mark since the last shutdown. The save also no longer writes to the database from the main thread.</li>
+<li><strong>Database type, reserved tags and command words work on any system language.</strong> On a Turkish-language machine <code>SQLITE</code> became <code>sqlıte</code> and was not recognised, and <code>WILDERNESS</code> slipped past the reserved-tag check.</li>
+<li>Turning on block-health persistence with <code>/df reload</code> now starts restoring and saving it, instead of waiting for a restart.</li>
+</ul><h2 id='v1-18-5'>1.18.5 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Licence keys bought on studio.journalbytts.xyz are accepted, next to BuiltByBit keys.</li>
+</ul><h2 id='v1-18-4'>1.18.4 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A blocked command could be used by adding a word.</strong> With <code>blocker.match-arguments</code> off, an entry such as <code>plugins</code> only stopped <code>/plugins</code> typed alone; <code>/plugins x</code> went through. An entry without arguments now covers the command whatever follows. Entries with arguments are still exact.</li>
+<li><strong>An economy plugin that starts after DominionForge is picked up.</strong> The bank, bounties, coin flips, the printer and the sell wand stayed off until the next restart when the economy registered late.</li>
+<li><strong>A mistyped Discord webhook address no longer breaks what was being announced.</strong> A stray space in the URL threw an error in the middle of creating or disbanding a faction; the webhook now stays off and says why.</li>
+<li><strong>A typo in a <code>#tag</code> of <code>pearl.phase-through</code> is reported in the console</strong> instead of stopping the configuration from loading.</li>
+<li><strong>The same shop order arriving twice in a row promotes once,</strong> and with <code>promote.log</code> off the order is still remembered, so <code>promote.once-per-order</code> keeps its promise.</li>
+<li><strong>The printer charges what it places.</strong> A block was free when the economy refused the withdrawal, and a session billed at the end took nothing if the balance had dropped below the total; it now takes what is there. An item held on the cursor when the printer turns on is kept.</li>
+<li><strong><code>/df expire</code> with an enormous number of hours</strong> no longer fails half way; the item shows ∞ as its date.</li>
+<li><strong>A rank in the tab rules that inherits from a missing rank</strong> is reported once, not once per key press.</li>
+<li><strong>A cancelled import removes every faction it created,</strong> including one whose ranks could not be written.</li>
+<li>A command alias with an absurdly large <code>%number</code> mark no longer errors.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Decimal settings changed from the admin menu are saved as <code>0.3</code>, not <code>0.30000000000000004</code>.</li>
+<li>Reloading the messages while players are chatting is safe.</li>
+</ul><h2 id='v1-18-3'>1.18.3 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A chunk buster that demolishes nothing gives the item back.</strong> It was lost when the area had no chunk of yours, the chunks were unloaded, or you stood below the lowest layer.</li>
+<li><strong>The chunk buster demolishes where you placed it,</strong> not where you are standing when the countdown ends.</li>
+<li><strong>A chunk that unloads or changes hands mid-demolition is left alone,</strong> and a job whose chunks are all unloaded no longer ends in one tick.</li>
+<li><strong>A mistyped chunk buster sound name</strong> no longer repeats the countdown message every second until you log out.</li>
+<li><strong>KOTH: the holder keeps the hill while they are inside.</strong> A second player walking in could take it, depending on who had joined the server first.</li>
+<li><strong><code>koth.hold-while-offline</code> works.</strong> It was ignored one second after the holder disconnected.</li>
+<li><strong><code>sandbot.fee-price</code> is charged.</strong> With <code>sandbot.fee-destroy</code> on, an enemy could open a rival's sand bot, empty its balance and take the bot for free. Now they can only pay the fee to remove it, and the balance goes back to the owner.</li>
+<li><strong>Sand bots work in caves and below y=0.</strong></li>
+<li><strong><code>/df wild</code> only says you arrived when you did,</strong> and a second <code>/df wild</code> no longer gets answers meant for the first.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The optional container sweep for expiring items visits each chunk and each double chest once per pass.</li>
+</ul><h2 id='v1-18-2'>1.18.2 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Any member could edit rank permissions.</strong> <code>/df rank perms</code> opened the editor without asking for the rank-management permission, so a recruit could give their own rank everything. It now needs that permission, checked again at every click, and you can only edit ranks below your own.</li>
+<li><strong><code>/df demote &lt;player&gt; Leader</code> made a second leader.</strong> Promote and demote now follow the ranks: only members below you, only to ranks below yours, and each command only in its own direction.</li>
+<li><strong>A smaller ender chest no longer loses what does not fit.</strong> With hand-back turned off, the hidden items were dropped at the next save; an admin looking into a player's chest could delete them too.</li>
+<li><strong>Removing a sand bot from two menus at once gave two bot items.</strong> A menu left open on a bot that is gone does nothing now.</li>
+<li><strong><code>/df tnt take</code> could destroy TNT</strong> when the only room was next to a renamed TNT item. Leftovers land at your feet, and renamed TNT is no longer counted as bank stock.</li>
+<li><strong><code>NaN</code> is not an amount.</strong> <code>/df bounty place</code> and <code>/df coinflip</code> accepted it.</li>
+<li><strong>Cancelling a bounty returns the hunters' contract fee.</strong> It used to stay held for ever.</li>
+<li><strong>The backup taken before an import is complete.</strong> It copied one of the database's files and could miss the latest changes.</li>
+<li><strong><code>/df tntfill</code> with "own land only"</strong> looks at your faction, not at the chunk you are standing in: it filled enemy dispensers from inside enemy land.</li>
+</ul><h2 id='v1-18-1'>1.18.1 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A faction could accept its own alliance or truce proposal.</strong> Only the other side can say yes now. Proposing back what the other faction proposed seals it.</li>
+<li><strong>Relations work whichever faction starts them.</strong> For about half of all pairs, a new enemy, ally or truce did not take effect until the next restart.</li>
+<li><strong>The bank shows the full balance after a restart.</strong> If the first movement was a deposit or a prize, the bank showed only that amount until the next restart.</li>
+<li><strong>Kicking follows the ranks.</strong> An officer could kick the leader or another officer. You can only kick members of a lower rank.</li>
+<li><strong>Deleting ranks never promotes anybody to Leader.</strong> The last rank besides Leader cannot be deleted.</li>
+<li><strong>New members get a rank that exists.</strong> After renaming or deleting Member, people who joined had no permissions in their own land. Same for a leader who handed over the faction.</li>
+<li><strong>The weekly activity bonus survives restarts and <code>/df reload</code>.</strong> It started again from zero each time for players who had never died.</li>
+<li><strong>A confirmed radius claim checks the limit and the rank at the click</strong>, not only when the menu opened.</li>
+<li><strong>A war that started late keeps its full length after a restart.</strong></li>
+<li><strong><code>/df home</code> no longer works on land the faction lost.</strong> The home is cleared and the faction is told to set a new one.</li>
+</ul><h2 id='v1-18-0'>1.18.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.20.4 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 17 is enough on 1.20.4.</li>
+<li>The floor is 1.20.4. Paper-only details are looked up by name and simply absent on Spigot: the kick cause in the gate filter, the arrow push tweak, stackable buckets before 1.20.5, and the crafter guard before 1.21. Vault items are stored in Paper's own format on Paper and in Bukkit's object format on Spigot.</li>
+</ul>
+<h2 id="unreleased">[Unreleased]</h2>
+<p>Nothing yet.</p>
+<hr /><h2 id='v1-17-8'>1.17.8 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Console messages in English.</strong> About forty warnings and notices (KOTH recovery, escrows,
+printer sessions, sell wand, command rules, TTSCore detection…) were written in Spanish.</li>
+</ul><h2 id='v1-17-7'>1.17.7 <small>2026-09-25</small></h2><h3 id="security">Security</h3>
+<ul>
+<li><strong>Double chests on a claim border.</strong> A chest placed from the wilderness against a
+claimed chest joined it, and opening the wilderness half opened both. Placing it is now
+refused, and opening, the sell wand, the TNT wand and hoppers check both halves.</li>
+<li><strong>Factionless players under <code>war_only</code>.</strong> A player with no faction counted as "no
+author", like a creeper, so while a faction was at war with anyone, any factionless
+player could break into its base. They are now treated as a player who is at war with
+no one.</li>
+<li><strong>No shooting out of spawn.</strong> Players inside the safezone could hit players outside
+with arrows and potions, and could not be hit back. Both directions are blocked now.</li>
+<li><strong>Dismounting no longer goes through ceilings.</strong> Getting out of a boat or minecart
+under a low ceiling moved you up through any blocks above to the first open space,
+which could be inside a base. You now stay where the vehicle is, or step onto the
+block it is stuck in, never further.</li>
+<li><strong>Liquids respect claims when they spread sideways.</strong> Lava stopped by a carpet or
+redstone below was spread to the sides without asking the claim rules, so a carpet on
+the border poured it into a claim.</li>
+<li><strong>Ender chest blocked items.</strong> Hotbar keys, the off-hand key and dragging could put a
+blocked item in the ender chest. All of them are checked now.</li>
+<li><strong>Elevator create permission.</strong> Without <code>dominionforge.elevator.create</code> a sign still
+became a working elevator; it now loses its <code>[elevator]</code> tag.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Cancelled deaths no longer duplicate the inventory.</strong> When another plugin cancelled
+a death, loot protection still dropped a copy of the inventory.</li>
+<li><strong>Bounty posting fee.</strong> The hunter was paid everything the poster paid, fee included.
+The hunter now gets the reward (plus the target's penalty) and the fee is kept by the
+server, as the broadcast already said.</li>
+<li><strong>Exploded sandbots.</strong> A sandbot destroyed by an explosion lost the money loaded into
+it; it now goes back to its owner.</li>
+<li><strong>Hidden players.</strong> Players who joined after someone entered an invisibility region
+could still see them.</li>
+<li><strong>Command warmups.</strong> Typing a warmup command again while the first was counting down
+refunded the price but still started the cooldown; it is now refused before anything
+is charged.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li><strong>Database off the main thread.</strong> Player data is loaded at pre-login instead of on
+join, and quit, printer, crop hopper and command cooldown writes are queued on their
+own thread. With MySQL a join, a quit or a printed block no longer waits for the
+network. If the data cannot be loaded the login is refused with a message, instead of
+letting the player in without their faction.</li>
+</ul>
+<hr /><h2 id='v1-17-6'>1.17.6 <small>2026-09-25</small></h2><h3 id="security">Security</h3>
+<ul>
+<li><strong>Hardened blocks respect claims and shields.</strong> Obsidian (and every block with
+durability) lost health to TNT set off next to a base whose claim denies explosions or
+whose shield was up: the durability pass ran on its own and never asked. It now asks
+the same claim and shield rules as ordinary block damage, chunk by chunk.</li>
+<li><strong>Phase-through pearls stop at the wall behind.</strong> A pearl that phases through a slab
+or stair kept going through any solid block after it; now it only comes out into free
+space right behind the block it phased through.</li>
+<li><strong>No more free ender pearls.</strong> A pearl that phased through a block and was then
+stopped by claim or nether-roof rules could be refunded twice. One pearl thrown is
+refunded at most once.</li>
+<li><strong>Printer refunds what you paid.</strong> Breaking a printed block refunded the price of
+whatever block was there at that moment, so a block changed after placing (sand turned
+into obsidian) paid out more than it cost. It now refunds the price paid, and only if
+it is still the same block.</li>
+<li><strong>Nothing leaves printer mode.</strong> Item frames, paintings, armour stands, boats,
+minecarts, end crystals, spawn eggs, emptied buckets and interacting with entities are
+blocked while printing: they could carry creative items into survival.</li>
+<li><strong>Faction vault double-click.</strong> Double-clicking to gather a stack pulled matching items
+out of the vault too; it now needs the withdraw permission like any other withdrawal.</li>
+<li><strong>Off-hand chunkbuster is spent.</strong> A chunkbuster placed from the off hand is the one
+consumed; before, the first one found elsewhere was, and the off-hand one was never used up.</li>
+</ul>
+<hr /><h2 id='v1-17-5'>1.17.5 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+</ul>
+<hr /><h2 id='v1-17-4'>1.17.4 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul>
+<hr /><h2 id='v1-17-3'>1.17.3 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-17-2'>1.17.2 <small>2026-09-12</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Una línea del <code>config.yml</code> que va DENTRO del jar estaba en español</strong>, y el
+jar ya estaba en la cola de venta: <code>containers: deny # abrir cofres, puertas,
+botones y redstone ajenos</code>. Es el primer fichero que abre quien paga.</li>
+<li><strong>Y el candado que tenía que impedirlo no la vio.</strong> <code>ShippedFilesTest</code> lleva
+«cofre» en su lista y la línea decía «cofres»: <strong>sólo miraba singulares</strong>. Ahora
+los sustantivos se buscan también en plural.
+El plural va en una lista <strong>aparte</strong> de las palabras de función a propósito:
+aplicar <code>(?:e?s)?</code> a todas convierte «los» en «loses» y pinta de rojo una línea
+en inglés impecable. Pasó al escribir el arreglo, y por eso están separadas.</li>
+</ul>
+<h3 id="sin-resolver-medido-y-anotado">Sin resolver — medido y anotado</h3>
+<ul>
+<li><strong>La obsidiana no cae con TNT a bocajarro.</strong> En un Paper limpio con
+<code>block-health</code> en <code>1.8-classic</code> (<code>obsidian.durability: 4</code>), ocho TNT
+simultáneas contra el mismo bloque: <strong>0 bloques rotos</strong>. En idénticas
+condiciones, <strong>la piedra pierde 29</strong>. El <code>inspect-item</code> sigue diciendo
+<code>4 of 4 charges (100%)</code> después de las explosiones.
+No se marca como fallo porque el modelo está tuneado para el <strong>cañón</strong> —una
+pila compacta empujada con arena—, no para TNT sueltas, y la referencia dice
+que una TNT suelta nunca abre obsidiana. <strong>Pero no consta medición de que el
+cañón sí la abra en este build</strong>, y eso es el <code>bench/</code>, no una sesión de fotos.</li>
+</ul>
+<hr /><h2 id='v1-17-1'>1.17.1 <small>2026-09-12</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>El vaciado rápido de líquidos no vaciaba nada, y encima escupía una traza
+por cada tick de líquido.</strong> <code>FluidLevelChangeEvent.setNewData</code> <strong>rechaza</strong>
+cualquier dato que no sea del mismo líquido —aire incluido— con un
+<code>IllegalArgumentException: Cannot change fluid type</code>, así que la línea que
+ponía el bloque a aire fallaba SIEMPRE. La palanca <code>fast-drain</code> estaba
+documentada, medida en banco y muerta en el servidor: cada bloque que cumplía
+las condiciones tiraba la excepción, el evento se abortaba y el agua se
+quedaba donde estaba. Ahora se corta el cambio de nivel y se vacía el bloque a
+mano, que es lo que <code>peelTop</code> ya hacía dos líneas más arriba.</li>
+</ul>
+<p><strong>Cómo salió:</strong> encendiendo <code>fluids</code> en <code>1.8-classic</code> en un Paper limpio y
+mirando el log — diez trazas en dos segundos. El banco no lo veía porque mide
+<code>FastDrain.applies</code>, que es una función pura, y nunca pasa por el listener.
+<em>Una palanca medida en el banco no está probada hasta que la ejecuta el
+servidor.</em></p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>SoftDependIsolatedTest</code></strong>: ninguna clase que el plugin principal nombre
+puede extender un tipo de una dependencia blanda. Aquí nunca falló —los hooks
+implementan interfaces propias, son package-private y nadie los nombra— pero
+es el fallo que mató a TradeForge 1.0.0 el mismo día, y el candado es para el
+próximo hook. Lleva su propia autocomprobación: el detector se ejecuta contra
+la forma rota tal y como se distribuyó.</li>
+</ul>
+<hr /><h2 id='v1-17-0'>1.17.0 <small>2026-09-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/f</code> works out of the box.</strong> Anyone who plays factions types <code>/f</code>, not
+<code>/df</code>, so it is registered on start and <code>aliases.allow_f_alias</code> defaults to
+<code>true</code>. The other names (<code>/df</code>, <code>/faction</code>, <code>/factions</code>, <code>/dominionforge</code>) are
+unchanged.</li>
+<li><strong>And the help teaches <code>/f</code>, not <code>/df</code>.</strong> The usage messages had <code>df</code> hard
+coded, so typing <code>/f help</code> answered with a list of <code>/df …</code> — sending the
+player to a command they had not used. It now shows whichever name this
+server actually registered.</li>
+<li><strong>It never takes <code>/f</code> from another plugin.</strong> The name is checked first;
+if somebody already owns it, it is left alone and said so in the log. That is
+the case the setting was invented for, and now it is real.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Three settings that did nothing.</strong> <code>aliases.allow_f_alias</code> promised to
+register <code>/f</code> and <strong>no line of code read it</strong>. <code>debug.bstats</code> promised to turn
+metrics off and nothing read it either. <code>brand.server-name</code> was used nowhere at
+all. All three shipped in <code>config.yml</code> and were documented. For a buyer a
+setting that does nothing is worse than no setting: they change it, see no
+effect, and cannot tell whether the fault is the plugin or their config. The
+first two now work; the third is gone. <strong>A test now fails if a setting in the
+shipped <code>config.yml</code> is never named in the code</strong> — and it was checked against
+a deliberately fake setting before being trusted.</li>
+</ul>
+<h3 id="measured-and-rejected">Measured and rejected</h3>
+<ul>
+<li><strong>The two deprecated-event warnings at boot stay, and now we know why.</strong> The
+combat listeners were moved to Paper's <code>EntityPushedByEntityAttackEvent</code> —
+not deprecated, and it does carry who hit and the vector — and then measured
+against the reference. The horizontal passes through untouched; <strong>the vertical
+is rewritten by the server afterwards</strong>, in all three cases:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>case</th>
+<th>reference</th>
+<th>with Paper's event</th>
+<th>off by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ground</td>
+<td>Y 0.3207</td>
+<td>Y 0.2424</td>
+<td>−0.0784</td>
+</tr>
+<tr>
+<td>sprinting</td>
+<td>Y 0.3808</td>
+<td>Y 0.3024</td>
+<td>−0.0784</td>
+</tr>
+<tr>
+<td>mid-air</td>
+<td>Y 0.2104</td>
+<td>Y 0.0552</td>
+<td>−0.1552</td>
+</tr>
+<tr>
+<td>sprinting, mid-air</td>
+<td>Y 0.2704</td>
+<td>Y 0.1152</td>
+<td>−0.1552</td>
+</tr>
+</tbody>
+</table>
+<p>All six cases failed, and the gap is <strong>identical within each group</strong> — one
+value on the ground, another in the air. That is not measurement noise: it is
+a subtraction the server makes afterwards.</p>
+<p>Reverted and <strong>re-measured to prove the parity came back</strong>: all six cases green
+again, worst deviation 0.0001 — the resolution of 1.8's own packet. Changing
+the event a measured behaviour rides on and not re-measuring afterwards is a
+guess, and so is changing it back.</p>
+<p>Paper's <code>setKnockback</code> is the knockback <em>before</em> vanilla touches the vertical;
+Bukkit's <code>setFinalKnockback</code> is the one after, and it is the only one that
+pins 1.8's knockback. Reverted. The two warnings are the price of that parity
+and it is worth paying — the alternative is a knockback that is nobody's.</p>
+<hr /><h2 id='v1-16-1'>1.16.1 <small>2026-09-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The warning about a missing permissions plugin pointed at the wrong
+command.</strong> It said <code>/df promote</code>, which is a different thing entirely (the
+faction <em>role</em>); the rank handover is <code>/df safepromote</code>. A server owner reading
+it would go looking in the wrong place.</li>
+</ul>
+<hr /><h2 id='v1-16-0'>1.16.0 <small>2026-09-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The clock a farm runs on.</strong> A new <code>spawner</code> section, per world, with the same
+two profiles as everything else and <strong>off out of the box</strong>. In a factions
+server the mob spawner is the economy, and on the 1.8 reference its rhythm does
+not come from the block: it comes from the server's own config.</li>
+<li><strong>10 settings</strong>, all per world and hot-reloadable.</li>
+<li><code>persist-configurable-data</code> is the one that matters. With it off — how the
+reference runs — that server <strong>ignores what each spawner has saved inside</strong>
+(<code>Delay</code>, <code>MinSpawnDelay</code>, <code>MaxSpawnDelay</code>, <code>SpawnCount</code>,
+<code>RequiredPlayerRange</code>) and uses the global values; only <code>MaxNearbyEntities</code>
+and <code>SpawnRange</code> come from the block. In 1.21 the block wins, so a map moved
+across behaves differently unless this reproduces it.</li>
+<li>It reproduces it the only way a plugin can: by <strong>writing the numbers onto the
+block</strong>, at the moment the old server would have read them (chunk load),
+after each batch, and when one is placed — and only when something actually
+differs, because setting a block state marks it to be saved.</li>
+<li><strong>And <code>restamp-seconds</code>, which the bench forced into existence.</strong> Placing a
+spawner raises an event and so does loading a chunk, but <strong>pasting a room
+with WorldEdit or a schematic raises nothing</strong> — the normal way rooms appear
+on a factions server. Measured: five rounds with the spawner placed by
+<code>/setblock</code> gave <strong>1 against the reference's 4</strong>. The sweep walks loaded
+chunks only, looks at their block entities, and writes nothing already right.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Writing the pair of delays in a fixed order took down the whole
+<code>/df reload</code>.</strong> Bukkit checks min-against-max on <em>every</em> call, so a spawner
+sitting at 1200/1200 refuses a new maximum of 100 — and that
+<code>IllegalArgumentException</code>, thrown inside <code>applyConfig</code>, aborted the reload for
+<strong>every other section too</strong>. The order is now decided per spawner, and a
+spawner that still refuses is logged and skipped instead of taking the reload
+with it. Same family as the AWD bug this release describes: a write that fails
+dragging down everything behind it. Caught by running the obfuscated jar.</li>
+</ul>
+<h3 id="notes-what-is-deliberately-not-here-with-the-reason">Notes — what is deliberately not here, with the reason</h3>
+<ul>
+<li><strong><code>spawner.disable-nearby-player-particles</code> does nothing on a server.</strong> Its
+code lives inside <code>if (this.a().isClientSide)</code>. A dedicated server never runs
+it: the smoke and sparks are drawn by the client from the block. Dead config.</li>
+<li><strong><code>spawner.disable-spawn-particles</code> cannot be done from a plugin.</strong> It is
+server-side (<code>triggerEffect(2004, …)</code>), but a level event passes through no
+Bukkit event. It belongs to the server fork.</li>
+<li><strong>The six <code>chunk-generation.*</code> settings are not portable.</strong> A Bukkit
+<code>BiomeProvider</code> replaces biome selection wholesale and gives no way to ask what
+the vanilla biome would have been, so "vanilla except inside this radius"
+cannot be expressed; <code>replace-terrain</code> and <code>remove-lakes</code> have no modern
+equivalent at all. They also only affect <strong>newly generated chunks</strong>, and on the
+reference five of the six are switched off (<code>radius: -1</code>, which never matches,
+and the biome replacer still holding its placeholder).</li>
+</ul>
+<hr /><h2 id='v1-15-1'>1.15.1 <small>2026-09-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/df adminconfig</code> was hiding settings without saying so.</strong> One section was
+one screen and the loop that painted it stopped at slot 28
+(<code>i &lt; options.size() &amp;&amp; i &lt; SLOTS.length</code>): anything past that was <strong>not drawn
+and not reported</strong>. For a buyer, a setting the menu does not show is a setting
+that does not exist. It was found from the other side — TTSCore's B6 pushed the
+<code>server</code> page to 30 settings and its last two became invisible with no warning.
+Sections are now <strong>split into numbered screens</strong> (<code>combat (2/3)</code>), the arrows
+walk them, and <code>/df adminconfig &lt;section&gt;</code> lands on that section's first
+screen. The catalogue grows with every phase of the server fork, so this is not
+"widen the hole once": a hundred settings are four screens and nobody has to
+remember anything.</li>
+<li><strong>And the cut was in two places, not one.</strong> The TTSCore bridge also stopped
+translating at 28 (<code>if (out.size() == PAGE_LIMIT) break;</code>), so the settings the
+server published past that never even reached the menu. Worse, a test was
+<em>guarding</em> it — it asserted the server page had exactly 28 "whatever the server
+says". What has to be guaranteed is not that they fit: it is that <strong>none is
+lost</strong> and that the menu spreads them over as many screens as it takes.
+Verified in game with the obfuscated jar on TTSCore: the page is now
+<code>server (1/2)</code> and <code>server (2/2)</code>, and the two settings that were invisible
+(<code>raid.spawner.retry-one-block-up</code>, <code>raid.legacy-precision</code>) are there and
+clickable.</li>
+</ul>
+<hr /><h2 id='v1-15-0'>1.15.0 <small>2026-09-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The gatekeepers: who gets in, who stays and who moves up.</strong> A new <code>gate</code>
+section, per world, with the same two profiles as everything else and <strong>off out
+of the box</strong>. This absorbs <strong>AWD</strong>, <strong>AntiDisconnectSpam</strong> and the
+<code>safepromote</code> of <strong>FBasics</strong> — three plugins that share no code but share a
+job: they stand between the player and the door.</li>
+<li><strong>23 settings</strong>, all per world and hot-reloadable, plus four named lists in
+<code>config.yml</code>: <code>gate.mapdownload-commands</code>, <code>gate.kick-reasons</code>,
+<code>gate.promote-success-commands</code> and <code>gate.promote-failed-commands</code>.</li>
+<li>Two commands: <code>/df safepromote &lt;player&gt; &lt;old-rank&gt; &lt;new-rank&gt; [order]</code> — the
+same word FBasics uses, so a shop panel only needs <code>fbasics</code> swapped for
+<code>df</code> — and <code>/df promotions [n]</code>.</li>
+<li><strong>Schema v13</strong>: <code>df_promotions</code> — one row per promotion, with a <strong>unique</strong>
+key so the database itself refuses a second delivery. The key is the order
+number <strong>plus the rank</strong>: shops hand one order number to a whole basket, and
+keying on the bare number would swallow the second rank of one purchase.</li>
+<li>New nodes: <code>dominionforge.mapdownload.allow</code> (<strong><code>false</code>, not <code>op</code></strong>),
+<code>dominionforge.gate.notify</code>, <code>dominionforge.admin.safepromote</code> and
+<code>dominionforge.admin.promotions</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A bad line in <code>gate.mapdownload-commands</code> can no longer take the gate down with
+it: every command is dispatched inside a guard and a line the server refuses —
+or one that throws on its own — is logged and the player is still kicked. AWD
+reads its command from a <code>getString</code> with no default and dispatches it bare, so
+a missing key is a <code>NullPointerException</code> that swallows the kick behind it.</li>
+</ul>
+<h3 id="fixed-in-the-plugins-this-replaces">Fixed (in the plugins this replaces)</h3>
+<ul>
+<li><strong>AWD switches itself off depending on which digits it is handed.</strong> Its list of
+supported versions ends at <code>"1.20"</code> and it checks with
+<code>Bukkit.getVersion().contains(version)</code> — a substring, not a version. On
+1.21.10 it passes <strong>by accident</strong> (the string contains <code>1.10</code>); on 1.21.4 it
+would disable itself and leave the server with no protection and no message.
+There is no version list here.</li>
+<li><strong><code>antiwdl.allow</code> ships as <code>default: op</code></strong>, so every operator may download the
+whole map — the exact thing the plugin exists to prevent.</li>
+<li><strong>AWD dispatches a config string with no default.</strong> A <code>config.yml</code> without the
+<code>Command</code> key is a <code>NullPointerException</code> inside a plugin-channel handler.
+Here kicking is a lever, extra commands are checked before they run, and a
+command that does not exist is reported.</li>
+<li><strong>AntiDisconnectSpam compares backwards</strong>, <code>pattern.contains(reason)</code>. With a
+real kick reason it never matches and the plugin looks inert; with an <strong>empty</strong>
+reason, <code>contains("")</code> is always true and it cancels <strong>every</strong> kick on the
+server, a ban included. Here the reason contains the pattern, blank lines are
+ignored, an empty reason matches nothing, and five causes — <code>BANNED</code>,
+<code>IP_BANNED</code>, <code>WHITELIST</code>, <code>RESTART_COMMAND</code>, <code>DUPLICATE_LOGIN</code> — are never
+cancelled.</li>
+<li><strong>And it keeps <code>Player</code> objects as map keys</strong>, released from an async task 200
+ticks later. Here the original reason is remembered inside the event itself and
+cleared in the same event.</li>
+<li><strong><code>safepromote</code> only works on a connected player.</strong> A purchase made with the
+buyer offline — which is the normal purchase — answers <em>cannot find the player</em>
+and the rank is <strong>never delivered</strong>: no queue, no retry, and the shop believes
+it went through. Here it waits in the database and lands on join.</li>
+<li><strong>And it promotes the wrong person.</strong> With <code>safepromote-autocomplete</code>,
+<code>Bukkit.matchPlayer(name).get(0)</code> returns partial matches ordered by login
+time. The name is exact here, with no lever to loosen it.</li>
+<li><strong>No trace and no idempotency</strong>: running it twice runs the commands twice, and
+they run <strong>as whoever typed it</strong> rather than as the console. Here every attempt
+is a row with its order number, and <code>/df promotions</code> answers "I paid and got
+nothing" without digging through logs.</li>
+</ul>
+<hr /><h2 id='v1-14-0'>1.14.0 <small>2026-09-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The base: the ender chest and the elevator.</strong> A new <code>base</code> section, per world,
+with the same two profiles as everything else and <strong>off out of the box</strong>. This
+absorbs <strong>CustomEnderChest</strong> and <strong>ElevatorSignsRevamped</strong>, which are one family
+because they are the same thing seen from two sides — your base from the inside:
+where you keep what a raid must not reach, and how you move between its floors.</li>
+<li><strong>20 settings</strong>, all per world and hot-reloadable, plus one named list in
+<code>config.yml</code>: <code>base.enderchest-blocked</code>.</li>
+<li>One command: <code>/df enderchest [player]</code>, and <code>[Elevator]</code> signs.</li>
+<li><strong>Schema v12</strong>: <code>df_enderchests</code> — one row per player, contents and the rows
+it was saved with.</li>
+<li><strong>The permission nodes of A5.6a, A5.6b and A5.6c-1, declared at last.</strong>
+<code>dominionforge.rename.protected</code>, <code>dominionforge.admin.expire</code>,
+<code>dominionforge.commands.bypass</code> and the two <code>commands.warmup.*</code> were used by the
+code and <strong>declared nowhere</strong> — which is exactly what this plugin holds against
+FluentShield and Rename. An undeclared node behaves as <code>default: op</code> and a
+permissions plugin cannot see it to hand it to a rank.</li>
+</ul>
+<h3 id="fixed-what-the-originals-do-and-this-does-not">Fixed — what the originals do and this does not</h3>
+<ul>
+<li><strong>Losing a rank loses the items.</strong> <code>EnderChestUtils.openMenu</code> copies the
+first <code>size</code> slots into the smaller chest and leaves the rest behind; from then
+on <code>saveInventory</code> rewrites <code>EnderChestSize</code> with <strong>today's</strong> size on every slot
+it writes, so the next load never reads the ones above again. No warning, no
+log, nothing dropped: for the player, the items are gone. Here what no longer
+fits is put back in their hands, what does not fit there lands at their feet,
+and the chest is written immediately.</li>
+<li><strong>The chest is only saved when it closes.</strong> It lives in a <code>HashMap</code> from the
+moment it opens and reaches disk in the <code>InventoryCloseEvent</code> and nowhere else:
+a crash, a hard stop or a <code>/reload</code> with the chest open takes whatever was
+inside. The plugin knows — it messages anyone who types <code>/reload</code>. Here there is
+a periodic save while it is open (<code>enderchest.autosave-seconds</code>).</li>
+<li><strong>An admin and the owner get two different inventories of the same chest.</strong>
+The <code>admin</code> map holds a second <code>Inventory</code> alongside the owner's <code>liveData</code>
+one, so with both open the same items exist twice and whoever closes last
+wins. Here there is one inventory per owner and the admin opens <em>that</em> one —
+and by default cannot take from it (<code>enderchest.admin-read-only</code>).</li>
+<li><strong>A sign can stop the server.</strong> <code>SignInfo</code> reads the third line with
+<code>Integer.parseInt</code> and no ceiling, and the outer loop walks the whole column
+again from the same spot for every floor it fails to find: <code>999999</code> on a sign is
+hundreds of millions of block lookups <strong>on the main thread</strong>, fired by a right
+click. Here the column is walked once and the floors are counted on the way —
+measured: asking for a million floors costs the same as asking for one.</li>
+<li><strong>Elevators do not go below y=1.</strong> The version is read from
+<code>Bukkit.getServer().getClass().getName().split("\\.")[3]</code>, which stopped being
+the version in 1.20.5 and is now <code>CraftServer</code>: the plugin calls the version
+unknown and uses <code>1</code> instead of <code>getMinHeight()</code>, so its <code>down</code> loop never even
+starts from a cellar in a 1.21 world.</li>
+<li><strong>And "can I walk through this" is decided by the material's name.</strong>
+<code>name.contains("DOOR")</code> is true for a closed trapdoor and a closed iron door;
+the branch that did check whether it was open asks for
+<code>org.bukkit.material.Openable</code> on a <code>BlockState</code>, which has not implemented it
+since 1.13 — dead code. Here it asks <code>Block#isPassable()</code>.</li>
+<li><strong>The elevator cooldown is everybody's.</strong> A <code>Set</code> of who just rode is
+<strong>emptied whole</strong> once a second, so the wait you get is between nothing and one
+second depending on when in the tick you clicked. Here it is a timestamp per
+player, in milliseconds.</li>
+<li><strong>Two seconds after joining, the chest does not exist.</strong> Its load is a
+<code>runTaskLaterAsynchronously</code> at 40 ticks and until then the plugin answers
+"wait". Here it is read when it is needed.</li>
+<li><strong><code>/df enderchest &lt;player&gt;</code> resolves by exact name.</strong> The original's admin
+command goes through <code>Bukkit.getOfflinePlayer(name)</code>, which never returns null:
+a typo opens the empty chest of a UUID belonging to nobody, and anything left
+in there is saved to that ghost row.</li>
+</ul>
+<h3 id="fixed-in-this-plugin-caught-while-measuring">Fixed — in this plugin, caught while measuring</h3>
+<ul>
+<li><strong>"Look but do not touch" was stored on the chest, not on the viewer.</strong> The
+holder carried a <code>readOnly</code> flag, and there is exactly <strong>one</strong> inventory per
+owner with <strong>several</strong> people able to look at it. Since the owner opens it
+first — and the owner may take from it — the flag said "may take", so an admin
+arriving afterwards could empty it with <code>enderchest.admin-read-only</code> on.
+Measured against a live server: the emerald ended up in the admin's inventory.
+It is now a question about the viewer (<code>mayTake</code>), with its own tests. Same
+shape of mistake as FluentShield asking who owns the chunk the TNT stands in.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li><strong>The elevator no longer refuses a floor that is one block tall — it skips
+it.</strong> <code>require-safe-landing</code> means "do not drop me inside a block", not "give
+up": the search carries on to the next floor where a person fits. The original
+cannot do either, since it decides what a floor is by counting two passable
+blocks, one of which may be a closed trapdoor.</li>
+<li><strong>Measured against the real server</strong> (<code>bench/medir-base.sh</code>): two ties — what
+you leave in the chest is still there, and a normal two-storey building takes
+you up — and five separations: a rank going down <strong>loses the items there and
+hands them back here</strong>; an admin and the owner with the chest open at once
+<strong>destroys the emerald there</strong> (their two inventories are saved from two
+threads with no order between them) and keeps it here; a <code>kill -9</code> with the
+chest open loses everything there and keeps it here; a sign asking for 500,000
+floors <strong>stops the server for 4.1 seconds there</strong> and answers in 6 ms here; and
+a closed trapdoor over a floor <strong>drops you under it there</strong> and is stepped on
+here.</li>
+<li><strong>And played as a buyer</strong> on clean Paper with the obfuscated jar: 12/12,
+including the things the bench cannot see — the chest opening from its own
+block, sneaking with a block in hand still building, the blocked list, the
+rank going down through a config change, a sign <strong>written by hand</strong> coming out
+with the capped floor count, and riding up and down <strong>below y=0</strong>.</li>
+<li><strong><code>df_enderchests.contents</code> is <code>MEDIUMTEXT</code> on MySQL</strong>, not <code>TEXT</code>: 54 slots
+of shulker boxes full of written books go past the 64 KiB of a <code>TEXT</code>, and what
+MySQL does with that is <strong>truncate</strong>. A truncated base64 is an unreadable chest.
+<code>df_printer_sessions.contents</code> is still <code>TEXT</code> and carries the same exposure for
+a player inventory — noted, not changed, because it would need a column
+migration of its own.</li>
+</ul>
+<hr /><h2 id='v1-13-0'>1.13.0 <small>2026-09-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Items: how they stack, what they are called, when they go.</strong> A new <code>items</code> section, per world,
+with the same two profiles as everything else and <strong>off out of the box</strong>. This absorbs <strong>four</strong>
+of the smaller things the server this was measured against runs — <strong>PotionStacker</strong>,
+<strong>Rename</strong>, <strong>BetterExpirations</strong> and <strong>BlazeDamageFix</strong> — which are one family because they all
+answer questions about the same thing: the item in your hand.</li>
+<li><strong>18 settings</strong>, all per world and hot-reloadable, plus one named list in <code>config.yml</code>:
+<code>items.rename-protected</code>.</li>
+<li>Three commands: <code>/df stack</code>, <code>/df rename &lt;text&gt;</code> and <code>/df expire &lt;hours&gt; [player]</code>.</li>
+<li>No schema change: a deadline lives in the item's own data, which is the point.</li>
+</ul>
+<h3 id="fixed-what-the-originals-do-and-this-does-not">Fixed — what the originals do and this does not</h3>
+<ul>
+<li><strong>Stacking potions destroys them and rebuilds them.</strong> PotionStacker collects what it
+finds, deletes it and drops <code>new ItemStack(POTION, 16, durability)</code> — the name, the lore, the
+enchantments and every other piece of data are <strong>gone</strong>. Measured against the real server: a
+potion renamed with that server's own <code>/rename</code> and then stacked with its own <code>/stack</code> came out
+the other side with <strong>no name at all</strong>. Here the slot limit is a property of the item
+(<code>minecraft:max_stack_size</code>, which 1.8 could only get by patching the server) so nothing is
+rebuilt — and the potions then pile up in chests and on the ground too, which a command cannot do.</li>
+<li><strong>And that command can leave an inventory half-emptied.</strong> It calls <code>remove</code> before adding
+anything back, and <code>Potion.fromItemStack</code> throws on a potion it cannot read: what was taken is
+taken and what should replace it never arrives.</li>
+<li><strong>A name has no length limit.</strong> Measured: an eighty-character name went straight onto the
+item. Here it is refused above <code>rename.max-length</code>, counted in <em>visible</em> characters so that
+colour codes do not eat the budget.</li>
+<li><strong>Colour and format share one permission.</strong> So anyone who may paint a name red may also use
+the scrambled format — measured: <code>&amp;kSecreto</code> was accepted — or bold, to imitate a staff item.
+Here they are three separate settings.</li>
+<li><strong>The rename command casts before it checks.</strong> <code>Player p = (Player) sender;</code> sits <em>above</em>
+<code>if (sender instanceof Player)</code>, so the "players only" branch is unreachable and the command
+throws from the console.</li>
+<li><strong>BetterExpirations expires nothing.</strong> It writes a <code>Fecha de Vencimiento:</code> line into the
+lore and <strong>no line of code ever reads it back</strong> — no task, no listener, no check on use. And what
+it hands over is not what it says: <code>new ItemStack(120, 1, 0)</code> is an End portal frame, while the
+message says "Spawner de Iron Golem". Measured: the item that arrived was an End portal frame.
+Its own <code>plugin.yml</code> promises <code>/betterexpirations give &lt;player&gt; &lt;itemID&gt; &lt;expirationHours&gt;</code> and
+the code accepts <strong>only the player</strong>, with the hours and the item hardcoded.</li>
+<li><strong>And the deadline cannot live in the lore.</strong> Here it lives in the item's persistent data and
+the lore line is repainted from it, so editing the text by hand changes nothing.</li>
+<li><strong>Neither PotionStacker nor Rename declares its permissions.</strong> <code>potionstack.stack</code> and
+<code>sr.name</code> do not exist for Bukkit, so <code>hasPermission</code> is false for anyone who is not an operator
+and <strong>both commands work for nobody</strong> without a permissions plugin inventing the nodes. That is
+the third and fourth time this pattern has turned up, after FluentShield in 1.12.0.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li><strong><code>fixes.blazes-dont-drown</code> ships off, including in the 1.8 profile</strong>, which is the opposite of
+the server it was copied from. Measuring it did not show anything to protect against: with the
+original plugin's jar removed, a blaze dropped into water was <strong>still alive twelve seconds
+later</strong>. The setting is documented and switched off until there is something to point at.</li>
+</ul>
+<hr /><h2 id='v1-12-0'>1.12.0 <small>2026-09-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The shield and the map.</strong> A new <code>territory</code> section, per world, with the same two profiles as
+everything else and <strong>off out of the box</strong>. This absorbs <strong>two</strong> of the things the server this
+was measured against runs — <strong>FluentShield</strong> (the hours of the day a faction picks, during which
+its claims cannot be blown up) and the <strong><code>wilderness</code> module of FBasics</strong> (<code>/wild</code>, which drops a
+player far from every claim). They are one family because they are the same question from
+opposite ends: <em>where on this map am I safe?</em> One answers with an hour, the other with a place.</li>
+<li><strong>23 settings</strong>, all per world and hot-reloadable, plus two named entries in <code>config.yml</code>:
+<code>territory.denied-blocks</code> and <code>territory.wilderness-default-world</code>.</li>
+<li>Two commands: <code>/df shield</code> (<code>shields</code>, <code>escudo</code>) and <code>/df wild</code> (<code>wilderness</code>, <code>rtp</code>).</li>
+<li>Not to be confused with the existing <code>shield:</code> block, which stays: that one is the <em>server's</em>
+decision (nobody online, outside the raid window), this one is the <em>faction's</em>. Both can run.</li>
+<li><strong>Schema v11</strong>: <code>df_faction_shields</code>. Every ticked hour is a row written inside the click.</li>
+</ul>
+<h3 id="fixed-what-the-originals-do-and-this-does-not">Fixed — what the originals do and this does not</h3>
+<ul>
+<li><strong>The shield can be walked around from the chunk next door.</strong> FluentShield listens on
+<code>ExplosionPrimeEvent</code> and asks Factions <em>who owns the spot the charge is standing on</em>. If that is
+unclaimed land, <code>isNormal()</code> is false and the whole blast goes through. But a wall is broken
+<strong>from the outside</strong>: the charge sits against its outer face, in the next chunk over, and that
+chunk is almost never claimed. The shield looks at the wrong place and sees nothing. Measured
+against the real server, with all the hours ticked: <strong>28 blocks gone, exactly the same as with
+no shield at all</strong>, and not one line in the log — it never even considered the explosion. Here
+the <strong>blocks</strong> are protected, so where the charge was standing does not matter: 0.</li>
+<li><strong>A charge lit inside the claim goes through too.</strong> There <code>sourceLoc == destination</code> reads
+as <em>this is yours</em>, which also lets through anyone who manages to light one inside. Measured:
+<strong>39 blocks, the same as with no shield</strong>. Here it is a setting, off by default.</li>
+<li><strong>TNT created by a plugin takes the whole shield down.</strong> <code>getSourceLoc()</code> is only filled in
+by the constructor a TNT <strong>block</strong> goes through when it is lit; TNT born from <code>world.spawn</code> —
+which is how chunkbusters, cannon fillers and any raiding plugin create it — leaves it <code>null</code>,
+and FluentShield dereferences it without looking. <code>NullPointerException</code> inside its own handler,
+the explosion carries on, and one stack trace per charge. Measured: <strong>3 charges, 3 traces, 78
+blocks</strong>. That trace is also what proves the shield was armed at all: to reach the crash it had
+to get past <code>isFactionShieldActive</code> first.</li>
+<li><strong>And it declares no permissions.</strong> Its <code>plugin.yml</code> has no <code>permissions:</code> block, so
+<code>factionshield.use</code> does not exist for Bukkit and <code>hasPermission</code> is false for anyone who is not
+an operator: without a permissions plugin to invent the node, <strong>the menu opens for nobody</strong>. And
+when the permission is missing the event is not cancelled either, so <code>/f shield</code> carries on to
+Factions, which answers "strange argument".</li>
+<li><strong>Protected hours are inherited by the next faction.</strong> The original's <code>data.yml</code> is keyed
+by the Factions <strong>id</strong>, a short integer that is <strong>reused</strong> when a faction disbands — in the real
+server's file the two shielded factions are literally <code>'9'</code> and <code>'21'</code>. The next faction to take
+that number finds eight hours of protection already set, and the faction that set them no longer
+exists to remove them. Here the key is the faction UUID, and disbanding deletes the rows.</li>
+<li><strong>An hour ticked takes effect the same second.</strong> There is no delay anywhere in the original,
+so whatever protection the shield does give can be switched on in the middle of a raid: tick the
+hour that is running and it applies at once. An hour ticked here starts protecting on the <strong>next</strong>
+hour (<code>shield.protects-from-next-hour</code>), which is what makes the menu a schedule rather than a
+panic button. Un-ticking is still immediate. (This one is read from the code and locked down in
+the tests, not staged on the bench: the original's shield does not stop any charge the bench can
+produce, so there is no raid there to interrupt.)</li>
+<li><strong>Any member decides for the whole faction.</strong> The permission <code>factionshield.use</code> is the only
+check: the newest recruit can un-tick all eight hours. Here there is a minimum rank weight, as
+with the chunkbuster.</li>
+<li><strong>Nobody is told anything.</strong> Not the attacker — whose TNT simply does nothing, so they spend
+the night firing at a wall wondering whether the cannon is broken — and not the faction.</li>
+<li><strong>The hours are printed wrong.</strong> <code>append(", ")</code> followed by <code>delete(0, 1)</code> removes one
+character of a two-character separator, so the list comes out with a leading space; with no hours
+set it prints <code>Protected hours:</code> and stops there.</li>
+<li><strong><code>/wild</code> generates world on the main thread.</strong> <code>getHighestBlockYAt</code> on a spot nobody has
+visited generates that chunk then and there, once a tick, up to a hundred times per command with
+a 7000-block range. Here the chunk is requested with <code>getChunkAtAsync</code>, which 1.8 did not have —
+and which is why the original could not have done it any other way.</li>
+<li><strong>Several <code>/wild</code> searches can run at once.</strong> Each one starts a new repeating task and the
+previous is never cancelled; only the reference stored on the player is overwritten. Measured
+with five sent in the same tick: <strong>five teleports there, one here</strong> and four commands answered
+with "you are already looking for a spot".</li>
+<li><strong>A world with <code>range: 0</code> costs the console one stack trace per attempt.</strong> <code>Random.nextInt(0)</code>
+throws and Bukkit logs it, once a tick. The accusation this started from was "and it never
+answers": the bench trimmed it, because the attempt counter is incremented <strong>before</strong> the line
+that throws, so after a hundred ticks the task cancels itself and the player does get a reply —
+one blaming the world for having no free spot when what is actually wrong is the config file.
+Measured: <strong>100 exceptions</strong> per <code>/wild</code>. Here a world with no range set is refused before
+anything starts.</li>
+<li><strong><code>range</code> is not what the file says it is.</strong> The original's own comment reads <em>"Maximum
+distance in blocks away from the center co-ordinates"</em> and the arithmetic is
+<code>centerX + nextInt(range) - range / 2</code> — a <strong>diameter</strong>. Measured with <code>range: 1000</code> on both
+sides and eight jumps each: <strong>the furthest the original reached was 437 blocks; this reached
+829</strong>. The real server's <code>range: 7000</code> never sends anyone past 3500.</li>
+<li><strong>The spot is checked once and never again.</strong> Between finding it and teleporting there is a
+claim scan — asynchronous on the real server — so ticks pass. Here it is checked again the moment
+before the player is dropped (<code>wilderness.safe-landing</code>).</li>
+<li><strong>The Nether roof.</strong> <code>getHighestBlockYAt</code> in a world with a ceiling returns the top bedrock,
+so <code>/wild</code> leaves you on top of it. It did not matter in 1.8 because the module was only enabled
+in the overworld; here the settings are per world, so it is checked.</li>
+<li><strong>1.8 material names still work.</strong> The real server's denied-block list contains
+<code>STATIONARY_WATER</code> and <code>STATIONARY_LAVA</code>, which <code>Material.valueOf</code> rejects on 1.21: FBasics logs
+a warning nobody reads and carries on with three of the five blocks the admin wrote.</li>
+</ul>
+<hr /><h2 id='v1-11-0'>1.11.0 <small>2026-09-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Command rules: what may be typed, what it costs, what it becomes.</strong> A new <code>commands</code> section,
+per world, with the same two profiles as everything else and <strong>off out of the box</strong>. This absorbs
+<strong>two</strong> of the things the server this was measured against runs — <strong>EasyCommandBlocker</strong> (the
+blocked-command list and the per-rank tab list) and the <strong><code>commands</code> module of FBasics</strong> (the
+modifiers: rewrite a command into another, charge for it, make it wait, restrict it by
+territory). They are one family because they are the same question asked twice: <em>may this player
+type this, and what happens when they do?</em></li>
+<li><strong>20 settings</strong>, all per world and hot-reloadable, plus three named lists in <code>config.yml</code>:
+<code>commands.blocked</code>, <code>commands.modifiers</code> and <code>commands.tab</code>.</li>
+<li>No new commands: this batch is rules about commands that already exist.</li>
+<li><strong>Schema v10</strong>: <code>df_command_cooldowns</code>. Cooldowns survive a restart, because the original's do
+— FBasics writes its own to a file every five minutes and reads them back on boot, and keeping
+them in memory would have taken something away from a server that already had it.</li>
+</ul>
+<h3 id="fixed-what-the-originals-do-and-this-does-not">Fixed — what the originals do and this does not</h3>
+<ul>
+<li><strong>Being hit does not cancel a command warmup.</strong> FBasics has the permission check
+<strong>inverted</strong>: the handler that cancels on movement reads "if they hold the permission, leave them
+alone", and the one that cancels on damage reads "if they hold the permission, cancel them". So
+<code>warmup-cancel-on-damage: true</code> — which is how the real server's <code>/wild</code> is configured — does
+nothing for a normal player: <strong>you can walk out of a fist fight by typing a command</strong>, which is
+the one thing a warmup exists to prevent.</li>
+<li><strong>A warmed-up command skips the blocker.</strong> When the count finishes, FBasics runs
+<code>Bukkit.dispatchCommand</code>, which does not fire the command event, so nothing watching that event
+hears about it — including the command blocker installed right next to it. A blocked command with
+a warmup on it runs anyway, and on the real server both plugins are installed at once: together
+they are less safe than either alone. Here the command is announced again as what it is and only
+runs if nobody stops it.</li>
+<li><strong>A negative price paid the player.</strong> Its two guards disagree — <code>price &lt;= 0</code> to check whether
+you can afford it, <code>price == 0.0</code> to charge it — so <code>price: -10</code> slipped past and reached
+<code>withdrawPlayer(-10)</code>, a deposit in every Vault economy.</li>
+<li><strong>You were charged before anybody knew the command existed</strong>, with nothing to refund it, and
+the charge never read what the economy answered. Here the server is asked first, the charge comes
+after, and a warmup that never runs is refunded — on cancel, on quit and on shutdown.</li>
+<li><strong>One list, not two.</strong> A blocked command was still <em>suggested</em> to the player, because the
+blocked list and the tab list never spoke to each other.</li>
+<li><strong>A typo in the config no longer takes tab-completion down.</strong> The original dereferences a
+<code>default</code> group it never checked for and a parent group that may not exist — both inside tab
+completion, which runs on every keystroke — and a circular <code>extends</code> silently returns the empty
+list, leaving that rank with no suggestions at all.</li>
+<li><strong>An entry covers what it says it covers.</strong> Comparing whole strings forces the original's list
+to spell out every way of writing the same command, and it still misses the ones nobody wrote:
+every Bukkit command can be called with its namespace in front. Here an entry without a namespace
+covers them all, and one with a namespace covers only that spelling.</li>
+<li><strong><code>%10</code> is argument ten</strong>, not the first argument with a zero stuck to it.</li>
+<li><strong>Groups go by permission</strong>, not by a "primary group" read through Vault that a server without
+that hook loses with no warning.</li>
+</ul>
+<hr /><h2 id='v1-10-0'>1.10.0 <small>2026-09-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Events and money: the KOTH, bounties and the coin.</strong> A new <code>events</code> section, per world, with
+the same two profiles as everything else and <strong>off out of the box</strong>. This absorbs <strong>three</strong>
+plugins the server this was measured against runs — <strong>iKoth</strong>, <strong>HeroBounty</strong> and <strong>CoinFlips</strong> —
+because all three are the same problem: money changing hands <em>between players</em>, which is
+different from 1.9.0's, where money entered and left the server.</li>
+<li><strong><code>/df koth [list|start|stop] &lt;name&gt;</code></strong> — a box on the map you capture by standing in it.
+Boxes live in <code>config.yml</code> with their rewards, in the same <code>x/y/z</code> format the real server uses.</li>
+<li><strong><code>/df bounty [list|place|accept|abandon|cancel|locate]</code></strong> — put a price on a head.</li>
+<li><strong><code>/df coinflip [amount] [heads|tails]</code></strong> (<code>/df cf</code>) — bet against another player.</li>
+<li><strong>26 settings</strong>, all per world and hot-reloadable.</li>
+<li><strong>Escrow.</strong> Everything withdrawn is held as a row with its owner, its amount and its reason,
+written to the database <em>before</em> the economy is touched and deleted <em>after</em> the money reaches
+its destination. A bet that never got played is refunded when the server comes back.</li>
+<li><strong>Schema v9</strong>: <code>df_escrows</code> and <code>df_bounties</code>.</li>
+</ul>
+<h3 id="fixed-what-the-originals-do-and-this-does-not">Fixed — what the originals do and this does not</h3>
+<ul>
+<li><strong>A restart takes the whole KOTH with it.</strong> iKoth keeps running koths in an <code>ArrayList</code> and
+writes nothing anywhere: a crash — or the ordinary nightly restart — erases the event, how long
+each player had held it and the reward that was about to be handed out. Everyone who had been
+fighting over it has nothing to point at. Here the clock is written every five seconds, on every
+change of hands and on shutdown, and comes back where it was.</li>
+<li><strong>iKoth has koths that never end.</strong> The capture time is read with <code>Double.parseDouble</code> and
+the end is checked with <code>timeRestante == 0.0</code>, decrementing by one: <code>/koth start x 2.5</code> counts
+2.5 1.5 0.5 −0.5 and <strong>never passes through zero</strong>. That koth is never won, hands out no
+reward, and its task keeps counting down for as long as the server is up. Here the seconds are
+an integer, <code>/df koth start &lt;name&gt; [seconds]</code> refuses a decimal and says why, and the end is
+checked with <code>&lt;=</code>.</li>
+<li><strong>CoinFlips charges two players for the same bet.</strong> Its menu is open to the whole server and
+the bet lives in a <code>HashMap</code>: two clicks in the same tick both pass the "is it still alive?"
+check before either removes it. Only one plays; the other paid for nothing, is not told, and
+there is no record.</li>
+<li><strong>And its payout lives inside an animation.</strong> Both bettors have already been charged and the
+deposit happens at the end of a seven-round timer: a shutdown in that second and a half takes
+the whole pot. Its open bets have the same problem — a <code>HashMap</code> with the money already
+withdrawn.</li>
+<li><strong>You could not accept a bet with exactly enough.</strong> Its two paths disagree: creating a bet
+checks <code>!(getBalance(p) &lt; amount)</code> and accepting somebody else's checks <code>getBalance(p) &gt; amount</code>,
+strictly greater. With exactly a thousand you could put up a thousand bet and not take one.</li>
+<li><strong>HeroBounty's death penalty reaches nobody, and can leave you in the red.</strong> (Its posting and
+contract fees are fees: the server keeps them here too. The penalty is not — it is what the dead
+player loses, and it simply vanished.) It is now the hunter's, and it is taken with
+<code>withdrawPlayer</code>'s result checked, so whoever cannot pay is charged what they have and no more.</li>
+<li><strong>Nothing goes to the network from the main thread.</strong> iKoth posts its Discord webhook with
+<code>HttpsURLConnection.getOutputStream()</code> from inside the koth's constructor; HeroBounty runs its
+expiry timer with <code>runTaskTimerAsynchronously</code> over the bounty list and then stops it with
+<code>cancelTasks(plugin)</code>, which cancels every task the plugin owns.</li>
+<li><strong>Everybody is a UUID.</strong> All three store people by name — bounties, hunters, captures and
+bets — so a name change moves a bounty to somebody else.</li>
+<li><strong>A spectator no longer captures</strong>, a koth whose box falls outside the world will not start,
+and the coin is drawn from <code>SecureRandom</code> rather than <code>Math.random()</code>.</li>
+<li><strong>Nobody can put a price on their own head</strong>, which there is the simplest way to move money
+between two of your own accounts for the price of the fee.</li>
+</ul>
+<h3 id="fixed-in-this-plugin">Fixed — in this plugin</h3>
+<ul>
+<li><strong>The coin flip menu never opened.</strong> It worked out its grid with <code>Math.max(1, …)</code>, and a
+Minecraft grid is three to six rows: with fewer than 19 open bets — that is, always — the SDK
+refused it and the player got "an unexpected error occurred" instead of a menu. The chunk
+buster's confirmation had the same one-line bug for any server that set fewer than three rows in
+its config. Both are clamped now, and there is a test walking the whole range.</li>
+<li><strong>A failed refund could stop the plugin from starting.</strong> Vault's legacy layer resolves a
+player to their <strong>name</strong>, and <code>getOfflinePlayer(uuid).getName()</code> is <code>null</code> for somebody this
+server has never seen — which is exactly the state right after a crash. Refunding a bet on boot
+then threw, and DominionForge stayed disabled, taking factions, claims and everything else with
+it. Every economy call now fails towards the safe side instead of throwing, the deposit stays
+saved, and it is <strong>retried the moment its owner logs in</strong>.</li>
+</ul>
+<h3 id="retracted-an-accusation-the-bench-took-back">Retracted — an accusation the bench took back</h3>
+<ul>
+<li><strong>iKoth does <em>not</em> award the KOTH to players who have logged out.</strong> It looked like it should:
+the loop that decides whether the holder is still inside walks <strong>online players</strong>, and somebody
+who quits is not in it. But iKoth also has a <code>PlayerQuitEvent</code> handler that takes control off
+them, and on the bench it was heard doing exactly that. Both sides drop the zone on quit. What
+is different here is that you can ask for the opposite on purpose
+(<code>koth.hold-while-offline</code>), which there you cannot. The claim that its per-capture timer is
+orphaned and drains the clock twice as fast went the same way: every path that clears the holder
+cancels it first.</li>
+</ul>
+<hr /><h2 id='v1-9-0'>1.9.0 <small>2026-09-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Building and farming: the printer, the wand, the hopper and the crafting table.</strong> A new
+<code>build</code> section, per world, with the same two profiles as everything else and <strong>off out of the
+box</strong>. This absorbs <strong>four</strong> plugins the server this was measured against runs — <strong>Printer
+3.2.1</strong>, <strong>SellWands</strong>, <strong>CropHopper</strong> and <strong>NoHopperCraft</strong> — because they all move the same
+thing: the faction's money. The printer spends it, the wand brings it in, the hopper fills what
+the wand sells, and the hopper you cannot craft is what makes a hopper worth money.</li>
+<li><strong><code>/df printer [on|off]</code></strong> builds from an infinite palette and charges for every block. Break
+what you placed and the money comes back.</li>
+<li><strong><code>/df sellwand [player] [uses]</code></strong> hands out the wand that sells a whole container in one
+click, with a breakdown that adds up to the total.</li>
+<li><strong><code>/df crophopper [player] [amount]</code></strong> hands out hoppers that catch their chunk's harvest.</li>
+<li><strong>24 settings</strong>, all per world and hot-reloadable.</li>
+<li><strong>Schema v8</strong>: <code>df_printer_sessions</code> and <code>df_crop_hoppers</code>.</li>
+</ul>
+<h3 id="fixed-what-the-originals-do-and-this-does-not">Fixed — what the originals do and this does not</h3>
+<ul>
+<li><strong>Printer keeps your whole inventory in memory and nowhere else.</strong> Switching it on empties
+your inventory and armour into a field on an object and puts you in creative; switching it off
+gives them back. If the process dies in between — a crash, a <code>/reload</code>, a <code>kill</code> — <strong>the player
+has lost everything they were carrying</strong>, with no copy and no record of what it was. The row is
+now written to the database <em>before</em> anything is touched, deleted <em>after</em> the things are handed
+back, and a session left open is restored on the player's next join.</li>
+<li><strong>And the same crash built for free</strong>, because the cost only reached the economy when the
+printer was switched off. Each block is now paid for as it is placed.</li>
+<li><strong>Printer opens a thread pool on every activation and never closes it</strong>, running a
+<code>while (printing)</code> loop with <code>Thread.sleep</code> and sending the player packets from that thread.</li>
+<li><strong>SellWands empties the chest before it knows whether it can pay.</strong> It walks the inventory
+setting each slot to air as it adds up, then calls the economy; if the payment fails, all that
+happens is a line in the console — with the chest already empty. Same pattern as TntWand in
+1.7.0, and the second time. The sale is now computed as data, paid, and only then applied.</li>
+<li><strong>Its breakdown did not add up to its total</strong>: the data-value branch added the price to the
+detail twice.</li>
+<li><strong>Holding a sell wand cancelled every interaction in the world</strong> — the event was cancelled
+before the permission check and before knowing whether the clicked block was a chest, so doors,
+buttons and levers stopped working.</li>
+<li><strong>And its "can you break this chest?" check emptied the chest, turned the block into a
+CARPET, fired a fake <code>BlockBreakEvent</code>, put the chest back and restored the items.</strong> The
+question is now asked of the claims, which this plugin already answers.</li>
+<li><strong>Two price lists that never spoke to each other.</strong> Printer charged from one and SellWands
+paid from another, so nothing stopped selling a block from paying more than placing it costs.
+There is now one list and one sell multiplier.</li>
+<li><strong>A crop hopper's chunk key was two numbers glued together.</strong> <code>String.valueOf(x) +
+String.valueOf(z)</code> makes chunk (1, 23) and chunk (12, 3) the same key: the harvest of one farm
+landed in the other's hopper, the second hopper could not be placed, and breaking either deleted
+both.</li>
+<li><strong>A full crop hopper destroyed the harvest</strong> — the item spawn was cancelled and <code>addItem</code>'s
+leftovers were never read. And <strong>breaking one destroyed everything inside it</strong>.</li>
+<li><strong>It marked harvested items by renaming them <code>"1337CaCtUs"</code></strong> — a name the player could see,
+stuck to the item for ever. And it only ever looked at cactus, hard-coded in three places.</li>
+<li><strong>NoHopperCraft does not cover 1.21.</strong> It only watches <code>CraftItemEvent</code>; the crafter block
+makes hoppers with redstone and never fires it. There is also now a permission to bypass it,
+and the message is translatable.</li>
+<li><strong>The items are recognised by a mark in their data, not by their painted text</strong> — third
+family in a row. SellWands rebuilt the wand from its config and compared with <code>equals</code>, so
+changing the material or a comma of the text invalidated every wand already handed out.</li>
+<li><strong><code>/crophopper</code> lost the hopper when the inventory was full</strong>, and both plugins sent the
+"you gave N to X" line <strong>to X</strong> instead of to whoever typed the command.</li>
+</ul>
+<h3 id="fixed-what-playing-it-caught-in-this-plugins-own-code">Fixed — what playing it caught in this plugin's own code</h3>
+<ul>
+<li><strong>A server upgrading from an earlier version never saw the new section.</strong>
+<code>saveDefaultConfig()</code> writes the shipped file <em>only if it does not exist</em>, so every family a
+version brings — <code>raidguard</code>, <code>cannon</code>, <code>chunkbuster</code>, <code>build</code> — was missing from the config of
+anybody who already had the plugin. The plugin behaved as if the family did not exist, with no
+error anywhere, and the server had paid for something it could not find. The buyer pass hit it
+by accident, on a server coming from 1.8.0: the printer answered "switched off in this world"
+with every profile set. The config is now topped up on boot with the <strong>text</strong> of the missing
+sections, comments and all, and what the server had written is left untouched.</li>
+<li><strong>Breaking a crop hopper destroyed what was inside it</strong> — exactly what this batch blames the
+original for. <code>setDropItems(false)</code> silences the hopper's own drop <em>and</em> its contents. The
+contents are now taken out before the block goes and dropped alongside it.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A reload drops the running sell cooldowns, for the same reason as 1.8.0's chunkbuster: turning
+a rule off and still being told to wait is the rule outliving its own removal.</li>
+</ul>
+<hr /><h2 id='v1-8-0'>1.8.0 <small>2026-09-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The chunkbuster: flattening your own land, chunk by chunk.</strong> A new <code>chunkbuster</code> section, per
+world, with the same two profiles as everything else and <strong>off out of the box</strong>. This absorbs
+<strong>ChunkBuster 1.2.8</strong>, which the server this was measured against runs. It is the item that
+solves the most boring problem on a factions server — preparing the ground — and it is a product
+on its own: item, confirmation menu, warmup, cooldown, a queue with a budget per tick and a rule
+about who may use one.</li>
+<li><strong><code>/df chunkbuster &lt;area&gt; [player] [amount]</code></strong> (<code>/df cb</code>) hands them out. The area is the odd
+square of chunks it clears: 1, 3, 5. Place it on your own land, say yes, and everything in
+those chunks goes, top to bottom.</li>
+<li><strong>21 settings</strong>, all per world and hot-reloadable: how much the server spends per tick, how far
+down it reaches, the warmup and its countdown, the cooldown, the fall-damage grace, the menu,
+the minimum rank, the world border and how long water is kept out afterwards.</li>
+</ul>
+<h3 id="fixed-what-the-original-does-and-this-does-not">Fixed — what the original does and this does not</h3>
+<ul>
+<li><strong>The 256 of 1.8, for the third time.</strong> ChunkBuster ships <code>minimum-y: 0</code> / <code>maximum-y: 255</code> with
+a comment saying that is "the whole chunk". On a 1.21 map it leaves <strong>128 blocks of height
+untouched</strong> — the 64 below zero and the 64 above 255 — so a base at y=−40 or a platform at y=280
+survives whole while everything in between disappears. The <code>1.8-classic</code> profile carries
+<code>height.whole-world</code>, which is what those two numbers meant on the map they were written for.</li>
+<li><strong><code>blocks-per-tick</code> is the server's budget, not each buster's.</strong> The original starts one
+<code>BukkitRunnable</code> per chunkbuster placed, each spending the full number. With the real server's
+cooldown of <code>0</code>, ten in a row is 6,000 blocks a tick while the file still says 600 — and its own
+comment says the number is "per second" when the task runs every tick.</li>
+<li><strong>Air is not walked.</strong> Its budget hands the block back when it finds air, so the sky is free and
+therefore unlimited: one tick can walk a 1.21 map from 320 down to the terrain — some 590,000
+empty positions for a 3×3 — without spending any allowance. Columns here start at their real
+highest block, and there is a scan ceiling that does not care what gets removed.</li>
+<li><strong>No list of blocks is built.</strong> The original collects the whole area into a <code>LinkedList</code> in one
+main-thread pass before removing anything: 884,736 <code>Block</code> objects for a 3×3 on a 1.21 map, in
+the tick the player clicks "yes". A demolition here is a cursor.</li>
+<li><strong>The map is not loaded in order to be destroyed.</strong> <code>getChunkAt</code> loads and generates; a 5×5 at
+the edge of explored land generated up to 25 chunks unasked.</li>
+<li><strong>Water flows again.</strong> Its set of protected chunks is never emptied — not on finish, not on
+unload, not with time — so it grows until restart, holds live <code>Chunk</code> references and leaves
+places cleared weeks ago permanently dry. It ships a <code>/cb water</code> command its own help labels
+<code>[DEBUG]</code> to lift the block by hand. Here it lasts <code>flow.block-seconds</code> and expires itself.</li>
+<li><strong>Protection is not sampled at one height.</strong> It decides ownership from <code>chunk.getBlock(7, 60, 7)</code>
+and asks WorldGuard about the four corners at <code>maxHeight/2</code>; a region that misses those points
+does not exist to it. Land is owned by the chunk here, and ownership is re-checked as the
+demolition falls, not once at the start.</li>
+<li><strong>The world border is read once per tick</strong>, not rebuilt with four <code>Location.clone().add(...)</code>
+calls for every block examined.</li>
+<li><strong>The menu has one yes and one no.</strong> The original fills columns 1–4 of every row with "accept" —
+twelve of them in the three rows it ships — and decides what you clicked from the item's display
+name without checking which inventory it came from, so an anvil-renamed item confirms from your
+hotbar.</li>
+<li><strong>The chunkbuster you placed is the one you spend.</strong> If you are not holding it at confirm time
+the original takes the first one it finds in slots 0–40 and uses <em>its</em> area.</li>
+<li><strong>Dying or logging off during the warmup cancels it and returns the item.</strong> Nothing cancelled it
+before, and the per-second message went to a <code>null</code> player: an NPE every second until the
+countdown ended.</li>
+<li><strong>The area has a ceiling and the amount stays inside a stack.</strong> <code>/cb give p 99</code> handed out a
+99×99-chunk buster, and asking for 500 built a single stack of 500.</li>
+<li><strong>Whoever typed the command is the one told it worked</strong>, instead of the receiver being told
+"you gave N chunkbusters to X".</li>
+<li><strong>The four sounds have modern names.</strong> <code>random.levelup</code> and <code>mob.villager.hit</code> are 1.8 keys: a
+modern client ignores them silently, and nobody noticed because they ship disabled.</li>
+</ul>
+<h3 id="fixed-what-playing-it-caught-in-this-plugins-own-code">Fixed — what playing it caught in this plugin's own code</h3>
+<ul>
+<li><strong>Dying during the warmup lost the chunkbuster.</strong> The refund was put back into the player's
+inventory from inside <code>PlayerDeathEvent</code> — an inventory the server empties a moment later. The
+player ended up with neither the demolition nor the item, which is exactly what this batch says
+it fixes about the original. It now falls with the rest of their things: they had paid for it at
+confirm time, so it was theirs to drop, and what a player drops is the killer's.</li>
+<li><strong>A reload that set <code>cooldown-seconds: 0</code> left the old wait running.</strong> Turning the rule off and
+still being told "wait 54s" is the rule being applied after it was removed. A reload now drops
+the running waits. (Deliberately unlike <code>raidguard</code>'s loot protection, where lowering the number
+does not shorten loot already on the ground: that timer belongs to one particular death, this
+one belongs to nothing but the rule.)</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>CannonAccess</code> is now <code>RaidAccess</code>. It was named for the cannon when only the cannon asked it
+"may this player do that here"; the chunkbuster asks the same question, so the name says what it
+is: the door the absorbed raid plugins share.</li>
+</ul>
+<hr /><h2 id='v1-7-0'>1.7.0 <small>2026-09-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The cannon: loading it, banking it, and the bot that builds its sand.</strong> A new <code>cannon</code>
+section, per world, with the same two profiles as everything else and <strong>off out of the box</strong>.
+Where <code>raidguard</code> absorbed one plugin, this one absorbs <strong>three</strong> — TNTFill 1.0.2, TntWand 2.3
+and LunarSandBot 2.5 — because on a 1.8 factions server they are one thing seen from three
+angles: making a cannon something you can build and reload without an hour of clicking. They
+share the ammunition, so they share a family.</li>
+<li><strong><code>/df tntfill &lt;amount&gt; [radius]</code></strong> loads every dispenser around you with that much TNT
+<strong>each</strong>. Radius, ceiling, per-dispenser cap and an optional cooldown are settings; the
+default and the maximum are the real server's 10 and 30.</li>
+<li><strong><code>/df tnt [add|take &lt;amount&gt;]</code></strong> — the faction's TNT bank, with an optional ceiling and a
+per-withdrawal cap. It is the piece TntWand assumed somebody else provided.</li>
+<li><strong><code>/df tntwand [player]</code></strong> hands out the wand that empties a chest's TNT into that bank.</li>
+<li><strong><code>/df sandbot [player] [amount]</code></strong> hands out sand bots: place one on your own land, mark
+blocks near it, and it keeps sand under every one of them out of its own balance. Right
+click it for its menu — switch it on, put money in, take money out, take the bot back.</li>
+</ul>
+<h3 id="fixed-things-the-three-originals-get-wrong">Fixed — things the three originals get wrong</h3>
+<ul>
+<li><strong>The 1.8 <code>256</code> is gone.</strong> TNTFill clamps its sweep to <code>max(0, y−r) … min(256, y+r)</code> by hand,
+so on a 1.21 map (−64 to 320) a cannon at y=−10 or a base above 256 <strong>cannot be loaded at all</strong>
+— and the command reports "0 dispensers" rather than saying why. Height is asked of the world.
+Second time this exact constant has turned up in an absorbed plugin.</li>
+<li><strong>You are charged for the TNT that went in.</strong> The original inserts with <code>addItem</code> and never
+reads what comes back (that TNT is destroyed), while working the charge out from a separate
+count. Measured, the two agree for a normal dispenser — occupancy plus room always come to 576
+across nine 64-cap slots — so nothing is lost in ordinary play; but nothing holds them together
+either, and one stack that is not capped at 64 (NBT, or 1.21's <code>max_stack_size</code>) separates them
+with the difference silently destroyed. There is now one sum.</li>
+<li><strong>The wand looks before it empties the chest.</strong> TntWand strips the chest and checks the bank
+ceiling <em>afterwards</em>: over the limit it says "you have exceeded the max tnt limit" with the TNT
+already gone from both the chest and the bank. A full double chest is 3,456 charges destroyed
+by one click too many. What does not fit now stays in the chest.</li>
+<li><strong>Left click works too</strong>, as the original's own wand description has always claimed and its
+code has never done.</li>
+<li><strong>The wand and the bot are recognised by a mark on the item, not by its display name.</strong> Both
+originals compare the painted name against the config text, so renaming anything in the config
+kills every wand already handed out, anybody with an anvil can forge one, and translating the
+server breaks the item.</li>
+<li><strong><code>sandbot.explosion-destroy</code> breaks the bot; it never eats the blast.</strong> Turning it on in
+LunarSandBot makes the bot <strong>cancel the whole explosion</strong> within ten blocks of itself. That is
+why the real server has it off.</li>
+<li><strong>Nothing touches the world off the main thread.</strong> The original animates the armour stand and
+saves its data with <code>runTaskTimerAsynchronously</code>, walking the same list the server is editing.</li>
+<li><strong>A reload does not leak a timer per bot.</strong> <code>/sandbot reload</code> reschedules without cancelling
+what it had; every reload leaves one more animation task running forever.</li>
+<li><strong>A marked block on the floor of the world is skipped.</strong> There is nothing below the bottom of
+the map, so the original rained sand into the void, charging for every round, until the balance
+was gone.</li>
+<li><strong>Placing your last bot takes one bot.</strong> <code>inventory.remove(item)</code> removes <em>every</em> matching
+stack, so a spare kept in the backpack went with it.</li>
+<li><strong>A bot taken by fee gives its balance back</strong> instead of the money disappearing with it.</li>
+<li><strong>A marked block is marked once</strong>, and a block placed or broken in the overlap of two bots is
+seen by <strong>both</strong> — the original stops at the first and appends without checking for duplicates.</li>
+<li><strong>A block whose placement or breaking was cancelled no longer changes the bot's list.</strong></li>
+<li><strong>A world that no longer exists does not stop the server booting.</strong> LunarSandBot rebuilds a
+<code>Location</code> with a null world and asks it for its block, so renaming a map — exactly what a
+migration does — kills the whole bot load.</li>
+<li><strong>The bot's armour and the sand in its hand cannot be taken off it.</strong></li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li><code>sandbot.faction-limit</code> is <strong>4</strong> in the <code>1.8-classic</code> profile, not 2. The real server's file
+says 4; both sentences that quote the number there — the "no more bots" message and the item
+description — still say 2, because nobody updated them when the ceiling went up.</li>
+<li><code>sandbot.min-separation</code> is a setting here. In LunarSandBot it is <code>2 × bot-fill-radius</code> worked
+out in code, so changing how far a bot reaches silently moved where bots could be placed.</li>
+<li>Schema version 7: <code>df_faction_tnt</code> and <code>df_sandbots</code>.</li>
+</ul>
+<hr /><h2 id='v1-6-0'>1.6.0 <small>2026-09-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The holes you win a siege through.</strong> A new <code>raidguard</code> section, per world, with the same two
+profiles as everything else and <strong>off out of the box</strong>. Every other family in this plugin copies
+a <em>server</em> toggle; this one absorbs a <em>plugin</em> — FBasics, the box of factions fixes the 1.8
+server runs — read out of its jar and measured against its real configuration.</li>
+<li><strong>Walking through a full block puts you back</strong> (<code>phase.*</code>). The perfect raid: you are inside
+the base without having broken a block, so no land protection ever hears about it. It looks
+for a <strong>path</strong>, not for a block in the way, so turning a corner, stepping up a stair and
+dropping through a two-block gap are all left alone — and a one-block hole is not a path,
+because a player is two blocks tall.</li>
+<li><strong>The faction map exploit</strong> (<code>faction-map.*</code>). Fake movement packets from a mounted player
+load the whole world at once: every base on screen, and the server on the floor. Only the
+travel is taken away, never the camera.</li>
+<li><strong>Dismount clipping</strong> (<code>dismount-clipping</code>) — getting off a boat parked inside a wall.</li>
+<li><strong>The nether roof</strong> (<code>nether-roof.*</code>), as a <strong>setting, not a constant</strong>. Above the ceiling
+there is nothing to break and nothing to protect, so the map gets crossed over the top.</li>
+<li><strong>Bone-meal dispensers</strong> (<code>bonemeal-dispensers</code>), <strong>the mcMMO piston double-mine</strong>
+(<code>piston-ore-glitch</code>, with <code>SLIME_BLOCK</code> one line away from also stopping the cheapest wall
+pull there is), <strong>zero-amount item duplication</strong> (<code>inventory-dupe</code>) and <strong>the chest next to a
+sugar cane</strong> (<code>crop-dupe</code>).</li>
+<li><strong>A page cap on written books</strong> (<code>book-page-limit</code>). Not a raid trick: it is how a modified
+client drops the server in the middle of one.</li>
+<li><strong>The pearl, which is how you actually get in</strong> (<code>pearl.*</code>): not from inside a block, landing
+on the floor instead of half above it, a wait between pearls and after opening a door, and a
+refusal to land in territory this plugin says you may not build on — asked to <strong>its own</strong>
+claims, not to another factions plugin. A refused pearl is always given back.</li>
+<li><strong>Loot protection</strong> (<code>loot-protection.*</code>). What a kill drops belongs to the killer for a few
+seconds: the time it takes to walk over to it. The victim can always pick their own things
+back up, and when the clock runs out anybody can.</li>
+<li>Four permissions: <code>dominionforge.raidguard.{phase,exploits,pearl,loot}</code>.</li>
+<li>Nine messages, in both languages.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The book page cap of the plugin this absorbs never worked.</strong> FBasics builds an empty book and
+asks <em>it</em> for the pages to trim, so with a limit of 50 the trim runs against an empty list. Here
+the pages of the book the player actually wrote are the ones trimmed, and to the limit rather
+than to the limit minus one.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li><strong>No height is hard-coded.</strong> The plugin this absorbs carries the 256 of 1.8 in its anti-phase
+code, which on a 1.21 map reaching 320 leaves sixty-four blocks of height where walking through
+a wall is free — exactly where the tall bases are. Both the world floor and ceiling are read
+from the world; the nether roof stays a setting.</li>
+<li>The <code>1.8-classic</code> profile is the <strong>real</strong> configuration of the server this was measured against,
+read off disk by a test so that the two cannot drift apart.</li>
+</ul>
+<hr /><h2 id='v1-5-0'>1.5.0 <small>2026-09-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The anti-cheats of a raid, what a cannon shot leaves behind, and the pearl that goes
+through.</strong> Three new sections — <code>anticheat</code>, <code>explosion</code> and <code>pearl</code> — plus three bow settings
+in <code>combat</code>. Per world, with the same two profiles as everything else, and <strong>off out of the
+box</strong>. A raid lasts hours and moves a faction's whole bank, so it is exactly where people cheat,
+and none of these are stopped by a modern server.</li>
+</ul>
+<p><code>anticheat</code>:
+- <strong>A cap on blocks broken in one tick</strong> (<code>max-block-breaks.*</code>). A player with a pickaxe never
+reaches two; a tocked client opens a wall inside a single tick. Over the limit the block goes
+back where it was. Strikes pile up, fade on their own one per tick, and staff — and only
+staff — get told.
+- <strong>Roof cannons</strong> (<code>roof-cannons.*</code>). TNT and sand flying <strong>sideways</strong> above the ceiling cannot
+be seen, cannot be crossed and cannot be answered from inside a base. They are removed. TNT
+going straight up is a tower, not a cannon, and is left alone.
+- <strong>A pearl landing inside its own thrower is dropped</strong>
+(<code>disable-players-pearling-into-themselves</code>) — the old trick for walking through a wall.
+- <strong>A blown-up dispenser drops what it held except the TNT</strong>
+(<code>disable-tnt-drop-from-exploded-dispensers</code>). Blowing up their cannon should not also pay you
+its ammunition, nor seed the floor with hundreds of items mid-raid.
+- <strong>Stacked TNT is only drawn once</strong> (<code>minimal-tnt-visibility</code>). Sixty charges in one column are
+sixty entities a client draws on top of each other; only the first is sent. The physics does
+not change at all — it is a frame-rate setting for whoever is defending.
+- <strong>Invisibility boxes</strong> (<code>invis-regions</code>), by coordinates, with no region plugin required.</p>
+<p><code>explosion</code>:
+- <strong>No rubble</strong> (<code>disable-block-drops</code>) — hundreds of shots against an obsidian wall stop
+seeding the floor with blocks the server then has to carry around, and stop paying the
+attacker in free cobble.
+- <strong>TNT that does not hurt players or destroy dropped items</strong>
+(<code>disable-player-and-item-damage</code>) — and <strong>still pushes them</strong>, which is a different setting
+and lives in <code>combat.disable-explosion-knockback</code>.</p>
+<p><code>pearl</code>:
+- <strong>Pearls go through slabs, stairs, chests, anvils and daylight detectors</strong>
+(<code>phase-through-blocks</code> + the <code>pearl.phase-through</code> list, which takes block <strong>tags</strong> so it
+does not age). Most raid entries are not a hole in a wall: they are a pearl through the gap of
+a stair. Optional pass-through for <strong>open fence gates</strong> and <strong>tripwire</strong>, and an optional end
+to water dragging a pearl down.</p>
+<p><code>combat</code>, the bow:
+- <strong><code>max-punch-level</code> is back</strong>, and this time it works. It was written, measured and removed in
+the knockback release because it capped the <em>effect</em> of the enchantment, which on 1.21 pushes
+on its own. The 1.8 server trims the level <strong>on the arrow</strong> as it leaves the bow, and that can
+be done from outside.
+- <strong><code>arrow.punch-velocity-modifier</code></strong> scales the sideways push Punch gives an arrow.
+- <strong><code>arrow.determine-kb-from-direction</code></strong> decides whether an arrow pushes along its own flight
+(what a modern server already does) or <strong>away from where the archer is standing</strong>, which is
+what the 1.8 server runs. With a diagonal shot those are not the same place, and at the mouth
+of a breach it decides who gets in.</p>
+<p>Everything here was <strong>measured against the 1.8 server it comes from</strong>, not guessed from the
+setting names — which is how the dispenser setting turned out to keep dropping everything
+<em>except</em> the TNT, and how the arrow setting turned out to read backwards.</p>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>block-health.custom</code> never loaded.</strong> The per-material durabilities you could write under
+it were read straight off <code>getValues(false)</code>, which hands back configuration <em>sections</em>, not
+maps — so the reader's type check failed <strong>silently</strong>, skipped every entry and left the list
+empty. Nothing complained at boot and the file looked correct; the feature simply did not
+exist. It had been that way since the release that introduced it, and it went unnoticed because
+the shipped default is an empty list, so there was nothing visible to miss. Found while playing
+the new invisibility boxes on a clean server, which were being dropped the same way.</li>
+</ul>
+<p>The existing behaviour of a world left on <code>vanilla</code> is otherwise unchanged, and the three new
+sections are off until someone turns them on.</p>
+<hr /><h2 id='v1-4-0'>1.4.0 <small>2026-09-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Water and lava, the way a raid uses them.</strong> In a factions raid the liquids are the defence:
+whoever is inside floods the corridor and pours lava down the shaft, whoever is coming in brings
+sponges to dry it. On a 1.21 server none of that behaves the way a factions player expects, and
+the new <code>fluids</code> section gives it back — per world, with the same two profiles as <code>combat</code> and
+<code>block-health</code>, and <strong>off out of the box</strong>.</li>
+</ul>
+<p>The four that decide a raid:
+- <strong>The sponge stops being the vanilla sponge.</strong> With <code>sponge.radius</code> above zero it never turns
+wet, does not follow the water and does not stop at 64: it empties a <strong>cube</strong> of side
+<code>2 × radius + 1</code> and keeps it empty, lava included. Put it down and the corridor is dry.
+- <strong>Water can be made to respect your wiring</strong> (<code>break-redstone-and-carpet</code>). Today it rips out
+redstone, repeaters, levers, buttons and carpets on its way past, so the defender who floods his
+own corridor destroys his own cannon. Cobwebs are separate and still wash away.
+- <strong>Falling lava can be stopped from making cobble</strong> (<code>do-old-cobble-gens</code>). Today any lava that
+is not a source turns to cobblestone against water, so one bucket off the roof plugs the breach
+you spent twenty TNT opening.
+- <strong>Fast drain</strong> (<code>fast-drain.water</code> / <code>.lava</code>). Cut the source and what hung off it is gone at
+once instead of stepping down a level every few ticks. Half a minute waiting for a corridor to
+empty is a lifetime in a raid.</p>
+<p>Plus stackable water, lava and milk buckets, water that can be poured in the nether, an optional
+end to infinite water, and three flow-speed settings that can <strong>slow</strong> a liquid down.</p>
+<p>Everything here was <strong>measured against the 1.8 server it comes from</strong>, not guessed from the
+setting names — which is how <code>do-old-cobble-gens</code> turned out to be about falling lava, and how
+the sponge turned out to soak lava as well as water.</p>
+<hr /><h2 id='v1-3-0'>1.3.0 <small>2026-09-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Obsidian a cannon can open.</strong> On a modern server obsidian does not break: it takes whatever you
+throw at it, for ever, which is the single reason raiding does not exist on 1.21 out of the box.
+<code>block-health</code> gives it back the way the old servers did it — every hardened material holds a
+number of <strong>charges</strong>, a charge that gets through takes one off it (a big one takes several), and
+the block falls when it runs out. A stick of TNT left at the door still does nothing; a cannon
+gets in.</li>
+</ul>
+<p>Per world and with the same two profiles as <code>combat</code>, so the war map can be raidable while the
+lobby is not, and off out of the box. <code>1.8-classic</code> is the server this was measured against:
+obsidian 4 charges, bedrock 50, end stone and cobblestone 1, nothing but TNT chipping them and
+the bottom layer of bedrock out of reach.</p>
+<p>Right-click a hardened block with a potato (or whatever <code>inspect-item</code> says) and it tells you what
+it has left — the trick that server's players have used for years to decide whether to keep
+hitting a wall or go around it.</p>
+<p>It was <strong>measured, not guessed</strong>: the same cannon fired at the same wall on the 1.8 server and on
+1.21 with this plugin leaves the same wall standing, charge by charge — 3, 5 and 10 sticks do
+nothing to it, 20 open eight blocks and 40 open thirteen, on both.
+- <strong>The 1.8 PvP, per world, in one click.</strong> A factions raid is decided by the knockback: whether a
+hit lifts somebody who is already in the air, whether the second swing still pushes, how far a
+healing potion reaches. Minecraft changed all of that in 1.9. <code>combat.default.profile: 1.8-classic</code> gives
+it back — 33 settings under one name — and <code>vanilla</code> leaves the server exactly as Paper ships it,
+which is what the plugin does out of the box: on <code>vanilla</code> nothing in this feature runs at all.</p>
+<p>It is the first section of the plugin that is <strong>per world</strong>: the war map can fight like 2015
+while the lobby next door does not, and <code>/df adminconfig</code> (pages <code>combat</code> and <code>knockback</code>) edits
+the world you are standing in, telling you for every value whether it is that world's own or
+where it is inherited from. Everything applies on <code>/df reload</code>.</p>
+<p>The numbers are not a guess. They were read out of the 1.8 server they are meant to reproduce and
+out of its own code: <code>1.8-classic</code> carries that server's <code>wine.yml</code> values, including the two its
+owner tuned by hand. Where the old server's own setting is misleading, the documentation says so
+instead of copying the confusion — <code>potion-velocity-modifier</code> multiplies a potion's <em>gravity</em>,
+not its speed, and two of its settings are swapped internally over there and are not here.</p>
+<p>What that gets you, playing: sprinting no longer resets on every swing, hits lift a player in the
+air, Strength goes back to being a potion instead of a cheat code (+1.3 per level, not +3),
+potions drop twice as fast, explosions stop throwing defenders off their own wall, a shield lets
+half the hit through the way sword blocking did, and Knockback is capped at 2.</p>
+<p>What is <strong>not</strong> in it, said out loud: the Punch cap. On 1.21 that enchantment no longer pushes
+through the arrow's own knockback value, so capping it from outside does nothing — measured, not
+assumed. It ships with the archery settings, working, instead of sitting here as a switch wired
+to nothing.</p>
+<hr /><h2 id='v1-2-0'>1.2.0 <small>2026-09-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on any Paper server; on TTSCore, it goes further.</strong> When the server underneath is TTSCore
+(the TTS-Studio server fork), <code>/df adminconfig</code> grows a <code>server</code> page with the raid settings that
+no plugin can reach from the outside — the ones decided inside the server's own tick loop. They
+are edited per world, the same as everything else on that server, and each item says whether the
+world has its own value or is inheriting the default. On a normal Paper server the page simply
+does not exist and nothing else changes: the plugin is complete on its own.
+The page is not a hardcoded list — the server publishes what it has, so settings added to TTSCore
+later show up here without updating the plugin.</li>
+</ul>
+<hr /><h2 id='v1-1-0'>1.1.0 <small>2026-08-30</small></h2><p>The release that closes the gap between "it works" and "it is a factions server". A claim is
+protected against every way in, not only against hands; a war is fought by holding ground instead
+of typing a command; the spawn is real territory; there is a leaderboard; and the whole config can
+be changed from inside the game without a restart.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>A claim is finally protected against everything, not just hands.</strong> Until now the plugin watched
+three things — breaking a block, placing a block and clicking one — so anybody could set fire to
+someone else's base, pour a bucket of lava into it, blow it up with TNT, drain its chests with a
+hopper placed across the border, pull its blocks out with a piston, empty its item frames, kill its
+animals and trample its crops without belonging to the faction and without declaring any war.
+All of it is now checked: explosions, pistons, liquids, fire, buckets, hoppers, item frames and
+paintings, armour stands, animals and villagers, boats and minecarts, mob griefing, crop trampling,
+trees growing in from outside, portals and dispensers.</li>
+<li><strong>A new <code>protection:</code> section in <code>config.yml</code>, one line per family, three possible values:</strong>
+<code>deny</code> (never — the default), <code>war_only</code> (only while a war is active) and <code>allow</code>. <code>war_only</code> is
+the siege window: a server that wants raiding opens it there. A faction is never restricted inside
+its own land, and <code>dominionforge.admin.bypass</code> still skips everything.</li>
+<li>
+<p>Anything that pushes blocks from one chunk into another — pistons, liquids, dispensers, a growing
+tree — is checked at <strong>both</strong> ends, the chunk it comes from and the chunk it lands in.</p>
+</li>
+<li>
+<p><strong>A war is now something you fight, not something you type.</strong> Taking the objective used to be
+standing in the chunk and running <code>/df claim</code>: instant, uncontested, over in two seconds. Now the
+attacker has to <strong>hold</strong> the chunk for <code>wars.capture_seconds</code> (120 by default), a defender standing
+in it pushes the count backwards, and the boss bar shows how far along the siege is. When it fills,
+the chunk changes hands on its own and the war ends.</p>
+</li>
+<li><strong>A siege window.</strong> <code>protection.building</code> and <code>protection.containers</code> join the list, so
+<code>war_only</code> lets an attacker break in and loot during an active war. They stay <code>deny</code> by default —
+the 1.0.0 behaviour does not change unless a server asks for it.</li>
+<li>
+<p><strong>The objective has to be reachable.</strong> It could be set anywhere in the defender's land, so a
+defender could pick a chunk buried in the middle of their own territory — which, with no way to
+break a block, made the war impossible to win. It must now sit on the edge of their territory.</p>
+</li>
+<li>
+<p><strong>A safezone and a warzone at last.</strong> <code>/df adminzone safe|war|none</code> turns the chunk you are
+standing in into server territory. Nothing is built or broken in either; nobody fights in the
+safezone and everybody fights in the warzone. Until now the spawn was wilderness like anywhere
+else: claimable by the first faction that walked past, and a place where you could kill somebody
+who had just logged in.</p>
+</li>
+<li><strong><code>/df top</code>, with a value you decide.</strong> The leaderboard used to live in a different plugin that
+is not for sale, so buyers of DominionForge simply had no <code>/f top</code>. The value of a faction is now
+bank + chunks + power + members, each with its own weight in <code>top.*</code>, and any of them can be
+switched off. Two new placeholders: <code>%df_faction_value%</code> and <code>%df_faction_top_rank%</code>.</li>
+<li>
+<p><strong>Importing brings the spawn with it.</strong> FactionsUUID stores its safezone and warzone as system
+factions (ids <code>-1</code> and <code>-2</code>); the importer used to throw both away, so a migrating server lost the
+protection of its spawn without being told. They now land in our own two zones.</p>
+</li>
+<li>
+<p><strong>The config, from inside the game.</strong> <code>/df adminconfig</code> opens <code>config.yml</code> as a menu: one page
+per section, left click up, right click down, shift for ten at a time, and the protection stances
+cycle deny war_only allow. Every change writes to the file and <strong>applies immediately</strong> — no
+restart, no editing YAML over FTP, no plugin refusing to boot because a line lost two spaces.
+Only settings that can actually be applied live are offered; the database and the language stay in
+the file, because a button that promised to change those would be lying.</p>
+</li>
+<li><strong>Shields, so nobody wakes up to an empty base.</strong> <code>shield.offline</code> protects a faction's land while
+none of its members are online (with a grace period, so logging off is not an instant shield), and
+<code>shield.window_*</code> limits raiding to a stretch of the day. A shield does not stop PvP or pause the
+war clock: it closes the <code>war_only</code> lines and stops a siege from advancing.</li>
+<li>
+<p><strong>The bank is something you spend now.</strong> <code>/df upgrade claims</code> buys territory: each step costs more
+than the last and adds power, which is what decides how many chunks a faction holds. Off by
+default. It also puts the <code>power_bonus</code> column to work — it had been stored and read by nobody
+since the first release.</p>
+</li>
+<li>
+<p><strong><code>/df kick</code> and <code>/df transfer</code>.</strong> Both operations were written into the plugin from the first
+release and <strong>nothing called them</strong>: there was no command, no menu entry and no test. Playing it
+through, that meant a leader could not remove anybody — an invite sent to the wrong person was
+permanent — and could not hand the faction over either, so <code>/df leave</code> answered "hand the lead
+over first" and <code>/df promote</code> answered "use <code>/df transfer</code>", both pointing at a command that did
+not exist. The only way out of leading a faction was to disband it and lose the land, the bank
+and the chest.</p>
+</li>
+<li><strong>The faction is told what happens to it.</strong> Joining, leaving, being kicked, being promoted or
+demoted, and the lead changing hands are all announced to the members, and the person it happened
+to is told directly. Until now every one of those was silent: a leader invited somebody and never
+learned whether they arrived, and a member promoted to Officer found out by noticing they could
+suddenly claim.</li>
+<li><strong>The safezone and the warzone have their own square on the map</strong> — <code>and</code>. They were added
+as ordinary factions under the hood, so the map drew the server's spawn exactly like an enemy's
+base: the one place where nobody can hurt you was indistinguishable from the one place where
+everybody can.</li>
+</ul>
+<h3 id="upgrading-from-100">Upgrading from 1.0.0</h3>
+<ul>
+<li>Language files you already have are never overwritten, which is what you want — but it also means
+an existing <code>messages-en.yml</code> keeps the <strong>old map legend</strong>, without the two new symbols for the
+safezone and the warzone. New keys are added for you; changed ones are not. Copy the <code>map-legend</code>
+line from the jar if you want them listed.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>database.type: mysql</code> did not start at all.</strong> The connection string asked the driver for a
+character encoding called <code>utf8mb4</code>, which is a MySQL collation and not a Java charset, so the
+pool failed to initialise and the plugin disabled itself on boot. In other words the MySQL option
+had never been run once. It is now verified end to end against MariaDB 11.8 — schema creation,
+factions, claims, zones and the leaderboard — and the docs say plainly that one database serves
+one server, because the caches have no cross-server invalidation yet.</li>
+<li><strong>Importing is now all or nothing.</strong> A failure halfway used to leave the database with half a
+migration inside and the only way out was restoring the backup by hand. Anything that goes wrong
+now rolls the whole import back and says so.</li>
+<li><strong>Paging the new config menu left a ghost screen.</strong> Opening an inventory from inside the click
+event is the classic Bukkit trap: the server swaps the menu and the client keeps drawing the old
+one, so the page buttons appeared dead. Both fixed before release.</li>
+<li><strong>A captured chunk could vanish instead of changing hands.</strong> Handing the objective to the winner
+released it from the defender and then failed to insert it for the attacker (a <code>NOT NULL</code> column
+fed a null), so the chunk disappeared from the map entirely: owned by nobody and impossible to
+claim or release. The record now refuses to carry a null there at all, and a failed hand-over puts
+the chunk back where it was.</li>
+<li>
+<p><strong>Renaming or deleting a rank left its members with no permissions at all.</strong> <code>/df rank rename
+Member Citizen</code> is one of the first things any leader does: the rank changed name and everyone
+holding it stayed pointed at the old one, so they could no longer build, break, open the chest,
+use the bank or the warps <strong>in their own land</strong>. Renaming now carries its members along, and
+deleting drops them to the rank immediately below. The gap had been marked as a TODO in the code
+since batch DF-7 and shipped in 1.0.0.</p>
+</li>
+<li>
+<p><strong>The obfuscated jar — the one a buyer downloads — disabled itself on startup.</strong> ProGuard
+renames methods, and <code>EnumMap</code> builds its key universe by calling the enum's <code>values()</code> through
+reflection: with that method renamed the reflection returns null and the constructor throws
+before the plugin finishes enabling. The development jar was fine, all the tests were green, and
+the thing that shipped was dead. The build now keeps every enum's <code>values()</code>, and there is a
+check over the built jar so this cannot ship again.</p>
+</li>
+<li><strong>The in-game config menu turned two whole numbers into decimals.</strong> One click on the siege length
+wrote <code>capture_seconds: 5.0</code> into a file whose own comment says "seconds". It still worked, but an
+admin opening <code>config.yml</code> found a decimal where there had never been one.</li>
+</ul>
+<hr /><h2 id='v1-0-0'>1.0.0 <small>2026-08-29</small></h2><p>First release. Everything below was already in 0.16.0; what makes this the 1.0 is that the plugin
+now has its ids — bStats <code>33725</code> and BuiltByBit resource <code>123471</code> — so metrics are sent and the
+licence key is actually checked, and that it has been run end to end on a live server as a buyer
+would: install, found a faction, invite, ranks, claim, menus, bank, home, warps, shared chest and a
+war from declaration to result, with the obfuscated jar.</p>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>You could declare war on a faction that holds no land.</strong> The objective has to be a chunk the
+defender owns, so that war could only ever run out of time — the attacker had no way to win it.</li>
+<li><code>/df version</code> reported the development batch it was written in ("DF-3"). It now says which
+Minecraft version it is running on.</li>
+</ul>
+<hr /><h2 id='v0-16-0'>0.16.0 <small>2026-08-29</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/df help</code> was broken from top to bottom</strong> — the first screen anyone opens. Four lines came out
+as <code>[df: missing message]</code> (the language file is read with a loader that treats dots as paths, so
+<code>usage.rank</code> was swallowed by <code>usage.rank.create</code>), and half the rest read <code>/vault vault</code> or <code>/map</code>
+instead of <code>/df vault</code> and <code>/df map</code>. Every usage line is now written the same way, and two tests
+keep it that way.</li>
+<li><strong><code>/df reload</code> said it had reloaded and reapplied nothing.</strong> All 27 config values were read once at
+startup: change the file, reload, and the plugin quietly kept the old numbers. Now everything is
+reapplied and the repeating tasks are rescheduled; the database settings, the one exception, are
+called out in the reply.</li>
+<li><strong>Two screens disagreed about the same number.</strong> <code>/df info</code> printed a stored <code>powerBase</code> of 10
+while the menu — and the actual claim limit — said 5, so the sixth claim was refused with no
+explanation. Both now come from the same service, and <code>/df info</code> shows land as <code>1 of 5</code>.</li>
+<li><strong><code>/df rank list</code> said the Leader had <code>64/26</code> permissions.</strong> The Leader holds all 64 bits on
+purpose (so a permission added in a future version is already theirs); only the ones that exist
+are counted now.</li>
+<li>The diplomacy menu showed <code>NEUTRAL</code> for a faction you were at war with. It now says so.</li>
+<li>"Not enough power: you need 8.0 and have 4" told a player with 5 power something impossible. It
+now reads "that square costs 8 power, and your faction only has room for 4 more chunks".</li>
+<li><strong>A brand new faction could not claim anything.</strong> Its first plot was charged as an outpost, and
+with the shipped defaults (power base 5, outpost surcharge 5) that first <code>/df claim</code> cost 6 and
+answered <em>"you have hit your claim limit (0/5)"</em>. A faction with no land is not away from home —
+the first plot is the home. Found by having a player create a faction on a live server.</li>
+<li><strong>Importing from FactionsUUID brought nothing in.</strong> <code>factions.json</code> and <code>players.json</code> are JSON
+<em>arrays</em> with the id inside each record, not maps keyed by id — the importer read them as maps and
+came back with zero factions and zero members, while their claims pointed at factions that were
+never created. Found by generating a dump with FactionsUUID 1.6.9.5-U0.7.1 running on a real
+1.21.10 server instead of writing one by hand. Both shapes are accepted now, and that dump is in
+the test suite.</li>
+<li><strong>Importing a whole server froze it.</strong> 200 factions, 600 members and 5.000 claims were written row
+by row with a disk sync each: the server stopped responding for over a minute and Paper's watchdog
+killed it. The same import now takes <strong>288 ms</strong>.</li>
+<li><strong>Territory showed up in the wrong worlds.</strong> The BlueMap layer matched worlds by substring, and
+<code>world_nether</code> contains <code>world</code>, so the overworld's territory was drawn on the nether and end maps
+as well.</li>
+<li>The faction home did not survive the import: FactionsUUID stores the world under <code>world</code>, and only
+<code>worldName</code> was read.</li>
+<li>FactionsUUID's own placeholder description ("Default faction description :(") was imported as if
+the server had written it.</li>
+</ul>
+<h3 id="verified">Verified</h3>
+<ul>
+<li>A full first-day run on a freshly installed server with two players: create, invite, join, ranks,
+claims, map, menus, bank and its ledger, home, warps, the shared chest, and a war from declaration
+to bossbar to result. The six fixes above came out of that run.</li>
+<li>Both web map layers checked on live servers: <strong>BlueMap 5.16</strong> (Paper 1.21.10) and <strong>Dynmap
+3.7-beta-8</strong> (Paper 1.21.4, the newest Paper build Dynmap has). Outlines appear in the right world
+only, follow claims and unclaims, and are removed when the plugin shuts down.</li>
+<li>Import of a 200-faction / 5.000-claim server: <strong>288 ms</strong>, startup with that data <strong>166 ms</strong>, TPS 20.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The plugin has its ids.</strong> bStats <code>33725</code> and BuiltByBit resource <code>123471</code>: metrics are sent for
+real and the licence key in <code>config.yml</code> is checked against the resource. No key still starts
+normally — only a key BuiltByBit reports as inactive disables the plugin.</li>
+<li>SQLite now runs in WAL mode with <code>synchronous=NORMAL</code>: writes stop waiting on the disk and reads
+no longer block behind them.</li>
+<li>Discord webhook embeds ("War declared", "Attacker", …) come from the language file — they were the
+last player-visible strings hardcoded in Java, and they were in Spanish.</li>
+<li><code>/df mapsync</code> says when a map plugin has not finished starting instead of reporting polygons that
+nobody has drawn yet.</li>
+<li>bStats is not started at all while no metrics id is assigned.</li>
+</ul>
+<hr /><h2 id='v0-15-0'>0.15.0 <small>2026-08-27</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>English is now the shipped default.</strong> <code>en</code> and <code>es</code> ship inside the jar; pick one with
+<code>language:</code> in config.yml, or drop in your own <code>messages-&lt;code&gt;.yml</code>. Anything missing from a
+translation falls back to English instead of showing a broken key.</li>
+<li>Every string a player can see now lives in the language file, menus included. Menu labels used
+to be hardcoded in Java where no config could reach them.</li>
+<li>The shared SDK moved from 0.1.9 to 0.1.11, which is what paints <code>Close</code>, <code>Page X/Y</code> and the
+navigation arrows inside every menu.</li>
+<li><code>config.yml</code> comments are in English.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Numbers followed the <em>operating system's</em> locale, so an English server on a Spanish machine
+printed <code>3,5</code> instead of <code>3.5</code>.</li>
+<li>Switching to the ally chat channel asked for a message that existed in no language file, so the
+player saw a raw missing-key error.</li>
+<li>The permissions menu title ended with a literal <code>&lt;/color&gt;</code>.</li>
+<li>The faction menu had a double blank line in three of its panels.</li>
+</ul>
+<hr /><h2 id='v0-14-0'>0.14.0 <small>2026-08-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/df bench</code> with the performance figures from the spec: player-cache hit ratio, database
+connection p95 over a rolling window, chunks indexed, factions loaded, members online and power
+recalculations per minute.</li>
+<li>Full documentation set: README, CONFIG, PERMISSIONS, PLACEHOLDERS, API, CHANGELOG.</li>
+</ul><h2 id='v0-13-0'>0.13.0 <small>2026-08-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Importers for <strong>FactionsUUID</strong> and <strong>SaberFactions</strong>. <code>/df import &lt;plugin&gt;</code> reports exactly what
+would be imported and what would be skipped; only <code>/df import &lt;plugin&gt; confirm</code> writes, and it
+backs up the database first. Nothing is ever overwritten.</li>
+<li>BuiltByBit licence check. Runs in the background; only a key the API reports as inactive
+disables the plugin.</li>
+<li>ProGuard <code>release</code> profile.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li>KingdomsX is not supported yet: its storage is configurable and no real dump was available to
+test against. A wrong importer is worse than no importer.</li>
+</ul><h2 id='v0-12-0'>0.12.0 <small>2026-08-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>PlaceholderAPI expansion with 14 placeholders.</li>
+<li>Outgoing Discord webhook with per-event filters. Asynchronous, and it disables itself after five
+consecutive failures.</li>
+<li>Territory drawn on Dynmap and BlueMap as outlines rather than one square per chunk.</li>
+<li>Read-only <code>DominionForgeApi</code> in Bukkit's <code>ServicesManager</code> for top/scoreboard plugins.</li>
+<li><code>/df mapsync</code> to redraw the web map on demand.</li>
+</ul><h2 id='v0-11-0'>0.11.0 <small>2026-08-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Shared faction chest (<code>/df vault</code>), one inventory instance while anyone has it open, saved by
+diff when the last viewer closes. <code>/df vault upgrade</code> buys a row from the bank.</li>
+<li>Faction bank (<code>/df bank</code>) whose balance <strong>is</strong> the ledger, so <code>/df bank log</code> always answers
+"who emptied the vault".</li>
+<li>Faction warps with optional passwords, stored as a per-faction salted SHA-256.</li>
+<li>Faction home, plus a shared teleport warm-up that breaks on movement or damage and a combat tag
+that prevents travelling at all.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The main menu advertised features as "coming in v0.7 / v0.9 / v1.0" that had already shipped.
+Every panel now opens the real thing.</li>
+<li>The MySQL schema could not be applied: two <code>CREATE INDEX IF NOT EXISTS</code> statements are not valid
+MySQL. Indexes now live inside their <code>CREATE TABLE</code>.</li>
+<li>Usage messages printed a literal <code>&lt;cmd&gt;</code>.</li>
+</ul>
+<h2 id="0100-2026-08-27-beta-milestone">[0.10.0] — 2026-08-27 — Beta milestone</h2>
+<h3 id="added_1">Added</h3>
+<ul>
+<li>Scheduled wars: declared in advance, with a capturable objective chunk, a boss bar counting down
+for both sides, and PvP governed by relations.</li>
+<li>Power v2: weekly activity, reputation, death penalties that decay, and inactivity decay.</li>
+<li>Claims v2: outposts, <code>/df claimradius</code>, autoclaim, ASCII map, map GUI and particle border.</li>
+<li>Diplomacy: relations, treaties and coalitions.</li>
+<li>Configurable ranks with a permission matrix.</li>
+<li>Chat channels and the faction overview menu.</li>
+<li>Claim system, service layer, storage layer and project scaffold.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

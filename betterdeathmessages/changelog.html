@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterDeathMessages — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Death messages your server reads out loud">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class=' activo' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+<ul class='nav-sub'><li><a href='../betterdeathmessages/commands.html'>Commands and permissions</a></li><li><a href='../betterdeathmessages/config.html'>Configuration reference</a></li><li><a href='../betterdeathmessages/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../betterdeathmessages/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>BetterDeathMessages</a></p><h1>Changelog</h1><h2 id='v1-4-6'>1.4.6 <small>2026-11-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the " Deaths:" prefix of command replies with your network's own
+(MiniMessage). Empty keeps the default. Built on tts-sdk 0.16.0.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Citizens NPCs that die (a Sentinel guard, a sparring bot) no longer get a death message, the "first to die today" line or stats, and killing one no longer counts as a player kill. With recent Citizens the NPC had already lost its marker when the death was handled.</li>
+</ul><h2 id='v1-4-5'>1.4.5 <small>2026-11-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>disabled-worlds</code> in <code>config.yml</code>: list the worlds (a minigame, a build world) where deaths keep the vanilla message and are not counted in stats or sounds. Empty by default.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Kill streaks can no longer be farmed. Killing the same player again and again (an alt, a friend) stops raising the streak after 3 kills in 10 minutes, and a player killed less than 10 seconds after respawning or joining does not count either. These kills still add to total kills. Tune or turn off both in <code>kill-streaks.same-victim</code> and <code>kill-streaks.min-victim-alive-seconds</code>.</li>
+<li>Odd values in <code>config.yml</code> no longer misbehave: a negative or huge <code>death-sound.radius</code>, a zero/negative/NaN <code>death-sound.volume</code> or <code>pitch</code>, and kill-streak <code>thresholds</code> that are 0, negative or repeated are now corrected on load.</li>
+</ul><h2 id='v1-4-4'>1.4.4 <small>2026-11-05</small></h2><h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li><strong><code>{inventory_value}</code> is now a real value.</strong> It used to show how many items the victim carried. It now adds up the price of each item from the new <code>inventory-value</code> section of <code>config.yml</code> (diamonds, netherite, gear, golden apples, totems, elytra...). Items not on the list count as <code>default-price</code>, 0 out of the box. Your current <code>config.yml</code> keeps working: the bundled prices apply until you add the section to change them.</li>
+<li><strong>Vault is no longer used.</strong> The token works on every server, with or without Vault or an economy plugin.</li>
+</ul><h2 id='v1-4-3'>1.4.3 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-4-2'>1.4.2 <small>2026-10-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Kills the killer did not land himself are credited to him</strong>: an end crystal or TNT he set off, a fall or
+lava after his hit. New lists <code>messages.pvp-&lt;cause&gt;</code> (<code>pvp-explosion</code>, <code>pvp-fall</code>, <code>pvp-lava</code>, <code>pvp-void</code>…)
+and <code>messages.pvp-indirect</code>; without them the line comes from <code>pvp</code>.</li>
+<li><strong>Mobs with their own name are called by it</strong> (a MythicMobs boss, a name tag, an NPC), with its colours.
+New list <code>messages.mob-named</code>; without it the mob's type list is used.</li>
+<li><strong><code>{killer_papi:&lt;placeholder&gt;}</code> and <code>{player_papi:&lt;placeholder&gt;}</code></strong>: a PlaceholderAPI value of the killer or
+the victim inside a death line (for example the hearts of a lifesteal killer). A line whose value cannot be
+read is skipped.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Weapons, mobs and biomes without a name of their own show in each player's game language</strong>
+("Espada de diamante", "Zombi") instead of the English name of the material or type. Older chat routes
+keep the English name as fallback. Items named with <code>item_name</code> (1.20.5+) keep that name.</li>
+<li>Spanish lines: mob names in Spanish, a typo, and streak lines that say "bajas" with one exclamation at most.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Citizens NPCs are not players</strong>: a dying NPC (a combat-logger stand-in) no longer gets a death line, a
+death or a kill in the stats, and an NPC that kills a player reads as a named mob instead of PvP.</li>
+<li><strong>A plugin that kills a player on purpose can keep it quiet</strong>: with the <code>bdm-silent</code> metadata on the player
+(set right before the kill), there is no death line and nothing goes to the stats. Meant for combat-logger
+penalties on rejoin, which would otherwise read "died in mysterious ways".</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-12</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Crashing into a wall with an elytra has its own death lines</strong> instead of «died in mysterious ways».
+New <code>messages.kinetic</code> category, in English and Spanish.</li>
+<li><strong>New message categories reach servers that already edited their language file.</strong> A missing key now
+falls back to the plugin's own lines instead of the generic one.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-12</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong><code>{weapon}</code> keeps the weapon's own colours.</strong> A named weapon shows in the message as it does on
+the item, gradient and symbols included. The name goes in as finished text, never read as
+MiniMessage, so a name typed on an anvil still cannot add tags to a message everyone sees.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>messages.pvp-unarmed</code></strong> (optional): the lines for a killer with an empty hand. With it, <code>pvp</code> can
+be all <code>{weapon}</code> lines and every armed kill names the weapon.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+</ul><h2 id='v1-2-3'>1.2.3 <small>2026-10-05</small></h2><h3 id="security">Security</h3>
+<ul>
+<li><strong>A weapon renamed in an anvil can no longer put clickable tags in the death message.</strong> The name went into the message sent to the whole server with its MiniMessage tags interpreted, so a sword named like a tag could show text that ran a command when clicked. Last words had the same hole behind a leading backslash. Both are now shown exactly as written.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/deaths top</code> shows names for players who are offline</strong> instead of the first characters of their id.</li>
+<li><strong>Two deaths at the same moment no longer damage <code>deaths.json</code>,</strong> and a damaged file is set aside with a warning instead of stopping the plugin from starting.</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-09-27</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Death messages no longer fail on 1.21.3 and newer</strong> when the biome is read (the biome type became an interface and the old call broke).</li>
+<li><strong>Last words on Paper.</strong> Since 1.2.0 the quote in a death message came out as a block of
+internal text instead of what the player said. Spigot was not affected.</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-09-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>On Spigot 1.20.5 and newer, <code>/deaths</code> and <code>/bdm</code> replies never reached the player</strong>, and a
+death message with a hover card was lost too. The plugin carried its own copy of a JSON library
+that the server did not recognise. It now uses the server's own, and every message arrives.
+Paper was not affected.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.
+Tested on a clean server with a player joining, chatting and dying on Paper 1.17.1, 1.20.4,
+1.21.11, 26.1.2 and 26.2 and on Spigot 1.21.11. On Paper everything looks exactly as before;
+on Spigot the same messages, hover cards and colours are sent through a bundled chat library.</li>
+</ul><h2 id='v1-1-7'>1.1.7 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Cactus, lightning and other deaths no longer fall into "died in mysterious ways".</strong> Damage
+dealt by the <code>/damage</code> command or by other plugins arrives with cause <code>CUSTOM</code>, so only the
+generic lines were used. The death type is now read from the damage itself (cactus,
+lightning, freezing, explosions, the Warden…) and each one gets its own message.</li>
+<li><strong>Arrows are credited to whoever shot them.</strong> A skeleton's arrow used to say "slain by a
+Arrow"; it now uses the Skeleton, Stray or Bogged lines, and <code>{distance}</code> is how far away
+the shooter stood instead of how far the victim had fallen.</li>
+<li><strong>"an Iron sword", not "a Iron sword".</strong> In English, the "a" before <code>{weapon}</code> and <code>{mob}</code>
+now changes to "an" when the name starts with a vowel.</li>
+<li><strong>Biomes read as names.</strong> <code>{biome}</code> shows "Lukewarm Ocean" instead of <code>lukewarm_ocean</code>.</li>
+<li>Sweet berry bushes no longer use the cactus lines.</li>
+<li><strong>Last words work with channel chat plugins.</strong> A message only counted as public if the
+console was among its readers, and plugins like ChattyChannels hand the chat to players
+only, so nothing was ever captured. Public now means every online player can read it;
+local, staff and private channels are still left out.</li>
+<li><strong>No empty quotes or empty weapons.</strong> "X's last words: — then Y arrived" came up when the
+player hadn't said anything, and "defeated by Y wielding" when Y fought bare-handed. Lines
+that need a value that isn't there are skipped.</li>
+</ul><h2 id='v1-1-5'>1.1.5 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-1-6'>1.1.6 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul>
+<hr /><h2 id='v1-1-4'>1.1.4 <small>2026-09-12</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The plugin did not start on a server without Vault.</strong> <code>VaultHook.setup()</code>
+read <code>Economy.class</code> with no guard, and resolving that class without Vault
+installed is a <code>NoClassDefFoundError</code> in <code>onEnable</code>: BetterDeathMessages
+disabled itself on any server that never asked for Vault. Vault is listed as a
+<strong>soft</strong> dependency and the resource sells it as optional — it was mandatory.
+The lookup now happens only after <code>isPluginEnabled("Vault")</code>.</li>
+<li><strong>How it came out:</strong> booting every plugin of the suite on a bare Paper 1.21.11
+with none of the optional dependencies installed. It is the same family as the
+one caught in TradeForge the same day, and <code>paper-test</code> hides both because it
+has Vault and PlaceholderAPI installed.</li>
+</ul>
+<hr />
+<p>All notable changes to BetterDeathMessages are documented here.</p><h2 id='v1-1-2'>1.1.2 <small>2026-08-26</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is English</strong> (<code>language: en</code>), and every <code>config.yml</code> comment is
+now in English. The build published on BuiltByBit was still shipping the Spanish default.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Last Words</strong> — captures each player's last public chat message and
+injects it into death templates via the new <code>{last_words}</code> token.</li>
+<li><code>LastWordsCache</code> with configurable TTL (default 60s) and periodic
+janitor that purges expired entries every minute.</li>
+<li><code>ChatCaptureListener</code> for <code>AsyncChatEvent</code> (priority <code>MONITOR</code>,
+<code>ignoreCancelled = true</code>) with a conservative public-chat policy:
+if any other plugin has narrowed the audience (whispers, channel
+chat, party chat, etc.), the message is silently discarded.</li>
+<li>New <code>last-words</code> section in <code>config.yml</code> (<code>enabled</code>, <code>cache-seconds</code>,
+<code>fallback</code>).</li>
+<li>Banner hook label <code>LastWords</code> shown on <code>onEnable</code> when the feature
+is active.</li>
+</ul>
+<h3 id="privacy">Privacy</h3>
+<ul>
+<li>Last Words only captures messages whose final audience is the full
+online roster + console. Whispers, <code>/msg</code>, and channel-scoped chat
+(e.g. ChatChannels <code>#trade</code>) never enter the cache.</li>
+<li>Cached messages are dropped after <code>cache-seconds</code> and on <code>onDisable</code>
+(the cache lives only in memory).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>MessagePicker</code> now performs <code>{last_words}</code> substitution. Player
+chat content is escaped for MiniMessage (<code>&lt;</code> <code>\&lt;</code>) before
+insertion so user input cannot break or inject formatting.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Initial release with 110+ narrative death message templates across
+17 cause categories (fall, lava, fire, drown, void, explosion, magic,
+lightning, and more) plus 42 per-mob categories with a DEFAULT fallback.</li>
+<li>Random template selection per category.</li>
+<li>Hover stats on notable deaths (ENDER_DRAGON, WITHER, pvp) showing
+total deaths, kills, KDR, and longest killstreak.</li>
+<li>First-death-of-day broadcast with automatic midnight reset.</li>
+<li>Persistent per-player stats via Gson (<code>deaths.json</code>).</li>
+<li><code>/deaths [player]</code> command.</li>
+<li><code>/bdm reload</code> admin command.</li>
+<li>PlaceholderAPI expansion (<code>%bdm_deaths_total%</code>, <code>%bdm_kills%</code>,
+<code>%bdm_kdr%</code>, <code>%bdm_killstreak%</code>).</li>
+<li>bStats metrics (plugin ID 31359).</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

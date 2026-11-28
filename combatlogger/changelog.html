@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CombatLogger — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Log out of a fight and your body stays behind">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class=' activo' href='../combatlogger/index.html'>CombatLogger</a>
+<ul class='nav-sub'><li><a href='../combatlogger/commands.html'>Commands and permissions</a></li><li><a href='../combatlogger/config.html'>Configuration reference</a></li><li><a href='../combatlogger/worldguard-integration.html'>WorldGuard integration</a></li><li><a href='../combatlogger/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CombatLogger</a></p><h1>Changelog</h1><h2 id='v1-13-0'>1.13.0 <small>2026-11-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>No AxEnvoy crates in combat.</strong> <code>combat.block-envoy-collect</code> (on by default): a tagged player cannot open an
+AxEnvoy crate and gets «You cannot open envoy crates in combat (N s left)». Permission <code>combatlogger.bypass.envoy</code>
+skips it. AxEnvoy is found by itself, no setup; without it nothing changes.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Elytra while tagged.</strong> A player already gliding when tagged, or whose glide slipped past the event, is now brought
+down on the next second's check, not only at the moment of the hit.</li>
+<li><strong>Flight no longer sticks after a fight.</strong> A player tagged while in the air with a plugin's double-jump flight
+(EnchantsForge Wings) got <code>allowFlight</code> back when the tag ended and could fly without the chestplate. Flight taken
+in mid-air without flying is no longer handed back; <code>/fly</code> and rank fly (on the ground or flying) still are.</li>
+</ul><h2 id='v1-12-1'>1.12.1 <small>2026-11-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Flight is taken from a player already flying when a PvP tag starts.</strong> Tagged players who got flight back from
+another plugin (rank fly, <code>/fly</code>) kept flying; the tag now re-checks every second. A player stripped while in
+the air gets Slow Falling for 6 s instead of dropping to their death. The option is now
+<code>combat.disable-flight-on-tag</code> (the old <code>combat.disable-flight</code> is still read).</li>
+</ul><h2 id='v1-12-0'>1.12.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the " Combat:" chat prefix with your network's own
+(MiniMessage). Empty keeps the default. Built on tts-sdk 0.16.0.</li>
+<li><strong><code>combat.teleport-pass-tag</code></strong> lets your own datapack or item commands move a tagged player. With
+<code>block-teleport</code> on, every <code>/tp</code> from the console was refused in combat, so a swap item or a datapack that
+lifts players out of a refilling arena did nothing. Add the tag right before the <code>minecraft:tp</code>; it lets
+that one teleport through and is removed. Empty by default: nothing changes until you set it.</li>
+<li><strong><code>combat.disabled-worlds</code>.</strong> List the worlds (lobby, event arena) where nobody gets combat-tagged, by players or mobs.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A zero or negative <code>combat.duration-seconds</code> or <code>npc.duration-seconds</code> no longer breaks combat.</strong> Both are kept
+between 1 and 3600 seconds; before, 0 expired every tag at once and the logout ghost vanished the moment it spawned.</li>
+<li><strong>The combat bar, "out of combat", the logout NPC's name and the now-playing line follow <code>language</code>.</strong> They lived
+in config.yml in English, so a Spanish server still showed "In combat". They are in <code>lang/&lt;language&gt;.yml</code> now
+(<code>hud-bossbar</code>, <code>hud-out-of-combat</code>, <code>npc-name</code>, <code>music-now-playing</code>); a text you changed in config.yml still wins.
+The unused <code>npc.death-broadcast</code> key is gone (the message is <code>npc-killed</code>).</li>
+<li><strong>Citizens NPCs are no longer put in combat.</strong> Hitting a sparring bot or a Sentinel guard (or being hit by one) still tags you, but the NPC itself was tagged too, and kept a place in the combat list until its tag ran out. Combat-log stand-ins work as before.</li>
+<li><strong>Works with an old ParticleForge installed.</strong> With ParticleForge 1.2.0 or older on the server, entering or leaving combat could throw an error halfway through.
+Now the particle effects just turn off, the console says once to update ParticleForge to 1.2.1 or newer,
+and everything else works as usual.</li>
+</ul><h2 id='v1-11-2'>1.11.2 <small>2026-10-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Getting yourself kicked no longer escapes combat.</strong> With <code>combat.exempt-kicks</code> only kicks from staff, plugins,
+bans and the whitelist are exempt. Kicks the player can cause on purpose (chat spam, illegal characters,
+timeouts, bad packets) leave the usual NPC or kill. Paper tells the kick cause; on Spigot the kick message is
+checked instead.</li>
+<li><strong>Relogging keeps a PvP tag as PvP.</strong> A player who comes back while their NPC stands gets the tag they left
+with: safe-zone wall, flight and elytra limits and the <code>in-combat</code> metadata all apply again. Before, the tag
+came back as a mob tag and spawn was open.</li>
+<li><strong>A friend dying no longer frees you.</strong> <code>combat.untag-on-enemy-death</code> now remembers every player who hit you
+during the tag, and the tag only ends when all of them are dead or offline.</li>
+<li><strong>Combat-log NPCs no longer come back days later.</strong> They are destroyed after <code>npc.duration-seconds</code> even when
+their chunk is unloaded, they are never saved by Citizens, leftovers are removed on start, and a returning
+player's NPC is removed wherever it is.</li>
+<li><code>/combatlog clear</code> now leaves the player as if the tag had ended: the <code>in-combat</code> metadata goes and flight
+comes back. It still sends no message.</li>
+</ul><h2 id='v1-11-1'>1.11.1 <small>2026-10-20</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/combatlog tag &lt;player&gt; [seconds]</code> marks a player as in combat by hand. Without seconds it uses
+<code>combat.duration-seconds</code>; the most you can set is 3600. It counts as a hit from another player, so the
+player gets the usual combat message, boss bar, safe-zone wall, flight and teleport limits and combat music.
+Players with <code>combatlogger.bypass</code> are skipped.</li>
+<li><code>/combatlog untag &lt;player&gt;</code> ends the combat of a tagged player the normal way (out-of-combat message and bar).</li>
+<li>Both are admin-only (<code>combatlogger.admin</code>), work from the console and tab-complete player names. Messages
+are in <code>lang/en.yml</code> and <code>lang/es.yml</code>.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li><code>/combatlog clear &lt;player&gt;</code> is unchanged: it silently removes the tag without the out-of-combat message.</li>
+</ul><h2 id='v1-10-1'>1.10.1 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-10-19</small></h2><h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li><strong>End crystals, respawn anchors, beds, TNT, lingering potions and tamed pets now tag the player behind
+them</strong> (<code>combat.tag-indirect</code>, on by default). Before, a kill with a crystal or TNT tagged nobody, so the
+attacker could log out freely. Set it to <code>false</code> to go back to direct hits and projectiles only.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Indirect damage counts as a player hit: crystal PvP, anchor and bed blasts, TNT someone lit, lingering
+potion clouds and a pet biting a player tag both players. A pet fighting mobs does not tag its owner.</li>
+<li>Hurting yourself (your own arrow, crystal or TNT) never tags you.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>combat.tag-indirect</code> (on).</li>
+<li>Tested on Paper 1.17.1, 1.20.6 and 1.21.11. On 1.21.11 with two players: a crystal, TNT and a respawn
+anchor set off by one player next to the other tagged both; an arrow shot at yourself tagged no one.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-10-19</small></h2><h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li><strong>Without Citizens, logging out in combat now kills the player</strong> where they stood, and their
+items drop there. Before, they were only counted. To keep the old behaviour, set
+<code>npc.without-citizens: none</code>. With Citizens installed, nothing changes: the body stays behind as before.</li>
+<li><strong>Teleports from commands and other plugins are refused while tagged</strong> (<code>combat.block-teleport</code>,
+on by default). Warp and home menus used to get around the blocked-commands list. Ender pearls
+and portals still work. Give <code>combatlogger.bypass.teleport</code> to anyone who must be moved anyway.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>npc.without-citizens: kill | none</code>: what happens to a player who logs out in combat on a
+server without Citizens. The kill goes to their last opponent if that player is still online,
+and everyone sees a message.</li>
+<li><code>combat.exempt-kicks</code> (on): a player kicked by staff, or a server shutting down, is not
+counted or punished as a combat log.</li>
+<li><code>combat.block-teleport</code> and the permission <code>combatlogger.bypass.teleport</code>.</li>
+<li>Messages <code>teleport-blocked</code> and <code>logout-killed</code>.</li>
+<li>Tested on Paper 1.17.1, 1.20.6 and 1.21.11. On 1.21.11, with two players and no Citizens: a
+player who logged out mid-fight died with their items on the ground; a kicked player kept everything;
+a /tp on a tagged player was refused.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-10-19</small></h2><h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li><strong>Flight and elytra are now off while tagged by another player</strong> (on by default). A player
+flying with /fly drops to the ground when hit and gets flight back when the tag ends. Creative
+and spectator players are left alone. Turn it off with <code>combat.disable-flight: false</code> and
+<code>combat.disable-elytra: false</code>, or give <code>combatlogger.bypass.flight</code> to whoever should keep it.</li>
+<li><strong>The tag ends when your opponent dies</strong> (<code>combat.untag-on-enemy-death</code>, on by default).</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>combat.disable-flight</code> and <code>combat.disable-elytra</code>: no flying and no gliding while tagged.
+<code>combat.restrictions-pvp-only</code> (on): only a hit from another player counts, a mob hit does not.</li>
+<li><code>combat.pearl-cooldown-seconds</code>: a longer ender pearl cooldown while tagged (0 = vanilla).</li>
+<li><code>combat.untag-on-enemy-death</code>: when the last player who hit you dies, you are out of combat.</li>
+<li>New permission <code>combatlogger.bypass.flight</code> and messages <code>flight-disabled</code> and <code>elytra-disabled</code>.</li>
+<li>bStats now also counts which features servers use (safe-zone wall, combat music, penalty mode,
+NPC ghost, tag length). Anonymous; turn it off in <code>plugins/bStats/config.yml</code>.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Combat music, off by default.</strong> Turn it on in the new <code>combat-music</code> section and every player
+tagged in a fight hears a track that only they hear. When it ends, a different one follows.
+When the tag runs out, the player dies or logs out, the music stops.</li>
+<li>A track can be any sound the game knows: a vanilla one (the defaults are the Pigstep and
+otherside discs, so it works with no resource pack) or your own from the server resource pack.</li>
+<li>The game's own background music goes quiet while the fight lasts (1.19+), so the two never
+play over each other.</li>
+<li><code>pvp-only</code> (on by default): only a hit from another player starts the music, not a zombie.</li>
+<li>An action bar names the track as it starts (<code>now-playing</code>, empty = off).</li>
+<li>Players turn it off and on for themselves with <code>/combatmusic</code> (alias <code>/musica</code>). Their choice
+is kept across restarts. Permission <code>combatlogger.music</code>, given to everyone by default.</li>
+<li>Existing configs get the section with music off; nothing changes until you turn it on.</li>
+<li>Tested on Paper 1.21.11 with two players: music on the first hit, a new track every time one
+ends, silence when the tag runs out, <code>/combatmusic</code> off and back on mid-fight, and silence on death.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Safe-zone wall, on by default.</strong> A player tagged by another player can no longer run into
+spawn to end a fight. Safe zones are WorldGuard regions with <code>pvp: deny</code> and, when installed,
+DominionForge's spawn.</li>
+<li>Near the border the player sees a wall of red glass that comes and goes as they walk. Only
+they see it; nothing is placed in the world.</li>
+<li>The glass is only a sign. The server refuses the step and pushes the player back, so a
+hacked client that ignores the glass still cannot walk in.</li>
+<li>Ender pearls and chorus fruit into the zone are refused.</li>
+<li>Whoever still gets in (a glitch, a vehicle…) is taken back to the last spot they stood
+outside and killed there: the loot drops where their opponent can reach it, and the kill
+goes to that opponent.</li>
+<li>New <code>safe-zone</code> section in <code>config.yml</code> (<code>breach-penalty: kill | teleport-back</code>, wall
+material and radius, knockback, pearls, <code>pvp-tag-only</code>) and permission
+<code>combatlogger.bypass.safezone</code>. Existing configs get it with the defaults, no edit needed.</li>
+<li>Tested in game on Paper 1.21.11 with WorldGuard 7.0.17 and DominionForge: wall shown and
+removed when the tag ends, step refused with the wall turned off, pearl refused (and allowed
+once out of combat), and a player caught inside killed with their items dropped.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+</ul><h2 id='v1-4-2'>1.4.2 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>TradeForge now sees the combat tag.</strong> A tagged player carries the <code>in-combat</code> marker that
+TradeForge (and any other plugin) checks, so trades are refused mid-fight out of the box.</li>
+<li><strong>The suite's escape routes are blocked by default:</strong> <code>rtp</code>, <code>back</code>, <code>sethome</code>, <code>trade</code> and
+<code>shop</code> join the default <code>blocked-commands</code> list (new installs; existing configs keep theirs).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Aliases no longer slip past <code>blocked-commands</code>.</strong> Blocking <code>rtp</code> used to leave <code>/wild</code> open;
+the list now matches the real command behind any alias, and namespaced labels like
+<code>/safertp:rtp</code>.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.
+Tested on clean servers with two players fighting, one logging out mid-fight and the
+leaderboard afterwards, on Paper 1.17.1, 1.20.4, 1.21.11 and 26.1.2 and on Spigot 1.17.1
+and 1.21.11. On Paper everything looks as before.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-09-26</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>CombatLogger is now free.</strong> No licence key is needed any more: the BuiltByBit licence check has
+been removed, along with the <code>license-key</code> setting. An old <code>license-key</code> line left in your
+<code>config.yml</code> is simply ignored.</li>
+</ul><h2 id='v1-2-12'>1.2.12 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The combat-log NPC can be killed.</strong> Citizens protects its NPCs by default and the ghost
+was never unprotected, so nobody could kill it and <code>penalty.mode</code> never applied.</li>
+<li><strong>Logging out no longer heals.</strong> The ghost used to spawn at full health and hand that
+health back to the player on rejoin; it now spawns with the player's current health.</li>
+<li><strong>One death message.</strong> The ghost's death no longer adds a vanilla "was slain by" line
+next to CombatLogger's own broadcast.</li>
+</ul>
+<hr /><h2 id='v1-2-11'>1.2.11 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+<li><strong><code>penalty.mode: kill</code> kills.</strong> Players whose combat NPC died used to rejoin with almost no
+health instead of dying.</li>
+</ul>
+<hr /><h2 id='v1-2-9'>1.2.9 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-2-7'>1.2.7 <small>2026-08-26</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is English</strong> (<code>language: en</code>). The build published on BuiltByBit
+was still shipping the Spanish default; the store download now matches the listing.</li>
+<li>Last Spanish <code>config.yml</code> comment (combat HUD section) translated to English.</li>
+</ul><h2 id='v1-2-6'>1.2.6 <small>2026-08-19</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>/combatlog reload</code> now actually applies HUD changes. <code>bossbar-text</code>, <code>bossbar-color</code>,
+<code>bossbar-style</code> and the combat duration were read once in the constructor, so editing them
+required a full server restart. Live bars are dropped on reload and rebuilt with the new
+settings on the next tick.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Combat HUD defaults are now English (<code>In combat · {seconds}s</code>, <code>Out of combat</code>).
+Translations belong in <code>lang/</code>, not in the shipped <code>config.yml</code>.</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li>Removed the license bypass from <code>BbbLicenseValidator</code>. It was keyed on an environment variable,
+which the server owner also controls — anyone reading the (unobfuscated) jar could set the same
+value in both places and skip validation. Self-hosted servers do not need it: with no
+<code>license-key</code> the status is <code>UNKNOWN</code> and the plugin runs in trial mode.</li>
+</ul><h2 id='v1-2-5'>1.2.5 <small>2026-05-17</small></h2><h3 id="removed">Removed</h3>
+<ul>
+<li>Orphan <code>ParticleForgeHook.playCombatTagRefresh(Player)</code> method, dead since 1.2.3 dropped the on-re-tag particle dispatch. No remaining callers in the codebase; removal is source-level cleanup only.</li>
+</ul><h2 id='v1-2-4'>1.2.4 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Combat-log relog escape closed.</strong> When a player reconnected while their combat-log NPC was still alive, no penalty was applied — they could disengage by quitting and rejoin moments later untouched. <code>LoginPenaltyListener</code> now detects a living NPC on join, captures its current HP, despawns it, applies that HP to the reconnecting player, and re-enters them into combat. The existing NPC-killed-while-offline path is unchanged.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>login-while-tagged</code> localised message (es + en) shown when a player reconnects to a still-living NPC. Operators can edit to taste.</li>
+</ul><h2 id='v1-2-3'>1.2.3 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Combat-enter particle now fires only on the out-of-combat in-combat transition; it no longer re-fires on every subsequent hit that extends the combat tag.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li><code>playCombatTagRefresh</code> particle dispatch on re-tags (it caused visual spam and was perceived as the entry animation firing repeatedly). The orphan method on <code>ParticleForgeHook</code> is removed in 1.2.5.</li>
+</ul>
+<hr /><h2 id='v1-2-2'>1.2.2 <small>2026-05-16</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Combat-log-kill particle wired through <code>ParticleForgeHook</code>: when a player's combat-log NPC is slain, the suite-wide <code>combat/kill</code> effect plays at the death location via the ParticleForge service.</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-05-16</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>ParticleForge integration scaffolding (<code>ParticleForgeHook</code>): soft-dep lookup against the ParticleForge service, with combat-tag enter/refresh/exit dispatch sites. Effects are no-ops when ParticleForge is absent or disabled — CombatLogger keeps its standalone footprint intact.</li>
+</ul>
+<hr /><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Combat-log stats</strong> — persistent per-player combat-log counter saved to <code>plugins/CombatLogger/combat_logs.yml</code>; survives restarts</li>
+<li><strong>Staff notifications</strong> — when a player disconnects while tagged, online players with <code>combatlogger.notify</code> receive a broadcast with the player name and total log count (<code>notifications.staff-broadcast: true</code> in <code>config.yml</code> to toggle)</li>
+<li><strong><code>/combatlog status &lt;player&gt;</code></strong> — now shows lifetime combat-log count for the target player</li>
+<li><strong><code>/combatlog top [page]</code></strong> — leaderboard of top combat-loggers, paginated 10 per page; requires <code>combatlogger.admin</code></li>
+<li>New permission: <code>combatlogger.notify</code> (default: op) — receives combat-log broadcast notifications</li>
+</ul>
+<hr /><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Combat HUD</strong> — BossBar countdown durante combate, con color y estilo configurables (<code>combat-hud.*</code> en <code>config.yml</code>). Al expirar sin morir, el jugador ve un actionbar de "Fuera de combate".</li>
+<li><code>CombatHudManager</code> independiente y opcional: si <code>combat-hud.enabled: false</code>, el plugin se comporta exactamente igual que en v1.0.0 (sin HUD, sin overhead extra).</li>
+<li>Cleanup automático en muerte del jugador (<code>PlayerDeathEvent</code>) — sin actionbar fantasma en la pantalla de respawn.</li>
+<li>README expanded to commercial v1.1.0 format.</li>
+<li><code>config.yml</code> annotated with curated comments.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>BossBar rendering moved out of <code>CombatListener</code> and <code>CombatTickTask</code> into the dedicated <code>CombatHudManager</code> (cleaner separation, configurable visuals, safer shutdown).</li>
+<li>Console banner now reports whether the Combat HUD is on/off.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Combat tagging on PvP (player vs player) and PvE (player vs hostile mob) damage</li>
+<li>Configurable combat duration with boss-bar countdown</li>
+<li>Command blocking during combat (configurable list)</li>
+<li>Citizens NPC ghost spawned at logout location when tagged player disconnects</li>
+<li>NPC inherits player skin and full equipment</li>
+<li>NPC auto-destroys after configurable duration</li>
+<li>NPC death tracked: owner is penalised on re-login (kill or inventory-clear, configurable)</li>
+<li>Death broadcast on NPC kill</li>
+<li>WorldGuard PVP flag support</li>
+<li>PlaceholderAPI: <code>%combatlogger_in_combat%</code>, <code>%combatlogger_time_left%</code></li>
+<li><code>/combatlog status|reload|clear</code> admin commands</li>
+<li>BuiltByBit license validation with graceful degradation</li>
+<li>bStats metrics</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='worldguard-integration.html'>WorldGuard integration</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
