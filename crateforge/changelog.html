@@ -62,7 +62,21 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v1-20-0'>1.20.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v1-21-0'>1.21.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Nexo support. A prize or key <code>material</code>, and a crate body's <code>item</code> / <code>open-item</code>, take <code>nexo:&lt;id&gt;</code>, <code>oraxen:&lt;id&gt;</code> or <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code>, and the item comes out exactly as that plugin builds it, model included. Crates are read again by themselves once the plugin has loaded its items, so nothing breaks on startup.</li>
+<li>Crate body <code>custom-model-data</code> / <code>open-custom-model-data</code>: for packs that dress the item by number (Nexo's <code>Pack: custom_model_data</code>), with <code>item: PAPER</code> or whatever material the pack uses.</li>
+<li>Daily key: <code>daily-bonus.reset-time</code> (e.g. <code>"00:00"</code>) with <code>timezone</code> gives the key back every day at that hour instead of 24 h after each claim; <code>give-on-join</code> (with <code>give-on-join-delay-seconds</code>) hands it out by itself on join when it is ready.</li>
+<li>Placeholders <code>%crateforge_daily_claimed%</code> (texts in <code>daily-bonus.placeholders</code>), <code>%crateforge_daily_left%</code> ("5h 12m") and <code>%crateforge_daily_left_seconds%</code>.</li>
+<li><code>chat-prefix</code> in config.yml replaces the " Crates:" in front of every message.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A crate body with <code>model:</code> pointing at a model file (<code>assets/&lt;ns&gt;/models/...</code>) instead of an item definition showed a black and purple cube. The example crate now explains the difference and the Nexo options above avoid it.</li>
+<li><code>oraxen:</code> and <code>itemsadder:</code> prize materials, and the <code>itemsadder-item</code> / <code>oraxen-item</code> fields of the wiki, were documented but never worked: the prize was skipped or showed the plain material. They work now (plus <code>nexo-item</code>), and the <code>visual-hooks</code> switches are on by default.</li>
+<li><code>/cf set</code> on a block that already was a crate also opened it and spent the key in your hand.</li>
+<li><code>/cf remove</code> said "removed at {location}" with the placeholder left in.</li>
+</ul><h2 id='v1-20-0'>1.20.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><code>/cf takekey &lt;player&gt; &lt;keyId&gt; [amount] [--then &lt;console command&gt; [;; &lt;another&gt;]]</code> takes keys (items or virtual), all or nothing, and logs it. The commands after <code>--then</code> (split with <code>;;</code>) run only if the keys were really taken, so a menu can swap a key for something without ever giving it away. Texts in es/en.</li>
 <li>Crate option <code>sold-out-message</code>: what the player reads when nothing in the crate can go to them (the key is still kept), instead of the stock text.</li>
