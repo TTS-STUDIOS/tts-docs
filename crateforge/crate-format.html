@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -386,6 +386,30 @@ display-name: &quot;&lt;red&gt;&lt;bold&gt;Epic Prize&lt;/bold&gt;&lt;/red&gt;&q
 display-name: &quot;&lt;rainbow&gt;Rainbow Prize&lt;/rainbow&gt;&quot;
 display-name: &quot;&lt;aqua&gt;Normal Prize&lt;/aqua&gt;&quot;
 </code></pre>
+<p>Since 1.16.0 the old colour codes work too, in every text (names, holograms, titles, <code>lang/</code> files): <code>&amp;a</code>, <code>&amp;l</code>, <code>&amp;#RRGGBB</code> and <code>&amp;x&amp;R&amp;R&amp;G&amp;G&amp;B&amp;B</code> (also with <code>§</code>). They are turned into MiniMessage, so both styles can share a file. A colour code after a format code (<code>&amp;l&amp;aText</code>) resets the format, as in the old chat.</p>
+<pre><code class="language-yaml">display-name: &quot;&amp;#FFD54F&amp;lLegendary &amp;7Crate&quot;
+</code></pre>
+<h2 id="design-the-prize-preview-1160">Design the prize preview (1.16.0)</h2>
+<p>Without a <code>preview:</code> section a crate keeps the built-in preview (6 rows, framed, prizes in order). Add it to lay the window out yourself:</p>
+<pre><code class="language-yaml">preview:
+  rows: 5                       # 3 to 6 (default 6)
+  filler: all                   # perimeter (default) | all | none
+  filler-item: BLACK_STAINED_GLASS_PANE   # default: the plugin's own frame / grey pane
+  prize-slots: [&quot;10-16&quot;, 28]    # where the other prizes flow, in order (default: the inside of the window)
+  slots:                        # prizes you place by hand: prize id -&gt; slot (0 is top left)
+    netherite_helmet: 11
+    netherite_chestplate: 20
+    netherite_leggings: 29
+    netherite_boots: 38
+    netherite_sword: 15
+  buttons:                      # slot of each button, or none to hide it
+    close: 40
+    info: 4
+    prev: 39
+    page: none
+    next: 41
+</code></pre>
+<p>Placed prizes show on every page; the rest fill <code>prize-slots</code> (minus placed prizes and buttons) and get pages when they do not fit. Page buttons only show when there is more than one page. Wrong slots or names are skipped with a warning in the console, so one typo never breaks the crate. Button names are in <code>lang/</code> (<code>gui.preview.close</code>, <code>prev</code>, <code>next</code>, <code>page</code>).</p>
 <h2 id="placeholder-substitution-v100-fix">Placeholder substitution (v1.0.0 fix)</h2>
 <p>CrateForge interpolates <code>{name}</code> style placeholders inside <code>messages.yml</code> and per-prize <code>command:</code> strings. A v1.0.0 release fix corrected a regression where these brace placeholders were being passed through unreplaced (the renderer used a non-matching key syntax internally). Every templated message and command now substitutes correctly:</p>
 <pre><code class="language-yaml"># messages.yml — brace placeholders now resolve correctly
@@ -398,7 +422,7 @@ rewards:
     command: &quot;lp user {player} parent set vip&quot;
     run-as-console: true
 </code></pre>
-<p>If you customized <code>messages.yml</code> and noticed literal <code>{player}</code> / <code>{crate}</code> / <code>{prize}</code> text appearing in chat on an earlier build, this fix makes them render properly without any config change on your part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li></ul></main>
+<p>If you customized <code>messages.yml</code> and noticed literal <code>{player}</code> / <code>{crate}</code> / <code>{prize}</code> text appearing in chat on an earlier build, this fix makes them render properly without any config change on your part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

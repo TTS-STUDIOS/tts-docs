@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -74,6 +74,11 @@
 </thead>
 <tbody>
 <tr>
+<td>Nexo</td>
+<td>1.x</td>
+<td>Custom items for keys, prizes and the crate body (1.21.0)</td>
+</tr>
+<tr>
 <td>ItemsAdder</td>
 <td>3.6+</td>
 <td>Custom item models for crate keys and prizes</td>
@@ -100,6 +105,27 @@
 </tr>
 </tbody>
 </table>
+<h2 id="nexo">Nexo</h2>
+<p><a href="https://nexomc.com">Nexo</a> items work anywhere CrateForge takes a material (1.21.0). Write the item id with <code>nexo:</code> in front, or use the <code>nexo-item</code> field and keep <code>material</code> as the fallback:</p>
+<pre><code class="language-yaml"># keys/legendary_key.yml
+material: &quot;nexo:blueflame_key&quot;
+</code></pre>
+<pre><code class="language-yaml"># crates/legendary.yml
+body:
+  item: &quot;nexo:blueflame_chest&quot;        # the crate's look over the block
+  open-item: &quot;nexo:aetherburn_chest&quot;  # while it is being opened
+prizes:
+  - id: ruby_sword
+    display-name: &quot;&lt;red&gt;Ruby Sword&quot;
+    material: &quot;nexo:ruby_sword&quot;
+    weight: 5
+    rewards:
+      - type: ITEM
+</code></pre>
+<p>The item comes out as Nexo builds it, model included. Nexo loads its items after the server starts; CrateForge reads the crates again by itself when they are ready. The same prefixes work for the others: <code>oraxen:&lt;id&gt;</code> and <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code>.</p>
+<blockquote>
+<p><strong>Black and purple cube?</strong> <code>body.model</code> takes an item definition id (<code>assets/&lt;ns&gt;/items/&lt;path&gt;.json</code>), not a model file path like Nexo's <code>Pack: model</code>. Use <code>item: "nexo:&lt;id&gt;"</code>, or <code>item: PAPER</code> with <code>custom-model-data: &lt;the number in Nexo's Pack section&gt;</code>.</p>
+</blockquote>
 <h2 id="itemsadder">ItemsAdder</h2>
 <p><a href="https://www.spigotmc.org/resources/itemsadder.73355/">ItemsAdder</a> allows you to use custom item models (from a resource pack) for crate keys and prize items.</p>
 <h3 id="how-it-integrates">How It Integrates</h3>
@@ -232,7 +258,7 @@ holograms:
 [CrateForge] DecentHolograms: FOUND ✓
 [CrateForge] CMI: NOT FOUND (optional)
 </code></pre>
-<p>Only detected integrations will be activated.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='token-economy.html'>Token economy</a></li></ul></main>
+<p>Only detected integrations will be activated.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

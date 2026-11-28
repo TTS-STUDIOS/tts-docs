@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> CrateForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>storage</code>, <code>cooldown</code>, <code>shop</code>, <code>mass-open</code>, <code>left-click-preview</code>, <code>broadcast</code>, <code>daily-bonus</code>, <code>world-animations</code>, <code>holograms</code>, <code>ambient</code>, <code>body</code>, <code>visual-hooks</code>, <code>economy</code>.</p><pre class='config'><code># ============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> CrateForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>storage</code>, <code>cooldown</code>, <code>disabled-worlds</code>, <code>shop</code>, <code>mass-open</code>, <code>left-click-preview</code>, <code>broadcast</code>, <code>daily-bonus</code>, <code>key-upgrade</code>, <code>world-animations</code>, <code>holograms</code>, <code>ambient</code>.</p><pre class='config'><code># ============================================================================
 # CrateForge — main configuration
 # ----------------------------------------------------------------------------
 # Free crate plugin for Paper and Spigot 1.19.4+. Every option below is annotated.
@@ -77,6 +77,10 @@
 # lang/&lt;code&gt;.yml files in plugins/CrateForge/lang/.
 language: en
 
+# Chat prefix in front of every message (MiniMessage). Empty keeps the built-in
+# &quot;◈ Crates:&quot;. Example for a network style: &quot;&lt;gold&gt;🎁 Crates &lt;dark_gray&gt;»&quot;
+chat-prefix: &quot;&quot;
+
 # ===== Storage ==============================================================
 # Persistence backend for placed crates, key history, token balances, and the
 # top-winners leaderboard.
@@ -89,6 +93,11 @@ storage:
 # from triggering two animations simultaneously.
 cooldown:
   open-ms: 500       # Minimum milliseconds between two consecutive opens by the same player.
+
+# ===== Disabled worlds ====================================================
+# Worlds where placed crates cannot be opened (lobbies, creative plot worlds).
+# Previews and key commands still work. Empty = crates open everywhere.
+disabled-worlds: []
 
 # ===== Key shop (1.8.1) =====================================================
 # /cf shop sells every key with a SHOP obtain-method. false = the command only
@@ -129,6 +138,43 @@ daily-bonus:
   enabled: true
   key-id: &quot;legendary_key&quot;
   cooldown-hours: 24
+  # Reset every day at a fixed time instead (1.21.0): &quot;00:00&quot; = the key comes back at midnight
+  # whenever it was claimed. Empty = rolling `cooldown-hours` from each claim.
+  reset-time: &quot;&quot;
+  timezone: &quot;&quot;             # e.g. &quot;Europe/Madrid&quot;; empty = the server&#x27;s clock
+  # Hand the key out by itself when a player joins and can claim it (1.21.0).
+  give-on-join: false
+  give-on-join-delay-seconds: 5
+  # PlaceholderAPI: %crateforge_daily_claimed% shows claimed/available, %crateforge_daily_left%
+  # the time to the next key (&quot;5h 12m&quot;, from the lang file) or `ready` when it can be claimed,
+  # %crateforge_daily_left_seconds% the plain number. Any format your scoreboard reads.
+  placeholders:
+    claimed: &quot;Claimed&quot;
+    available: &quot;Available&quot;
+    ready: &quot;Now&quot;
+
+# ===== Lucky key upgrade (1.19.0) ==========================================
+# A key a player EARNS (vote through the API, mob drop, daily bonus) may turn into
+# the next key up, and that one into the next, chaining. Admin /cf givekey (unless
+# you add --subir: /cf givekey &lt;player&gt; &lt;key&gt; 1 --subir), the key shop and keys owed to
+# offline players are never rolled. Each key rolls on its own.
+# chance is a percentage (1 = 1 %). broadcast: true tells the whole server when the
+# roll reaches `to`. Off by default: turn it on and name your own key ids.
+key-upgrade:
+  enabled: false
+  chain: {}
+  # chain:
+  #   vote_key:
+  #     to: rare_key
+  #     chance: 1
+  #   rare_key:
+  #     to: epic_key
+  #     chance: 0.5
+  #     broadcast: true
+  #   epic_key:
+  #     to: legendary_key
+  #     chance: 0.2
+  #     broadcast: true
 
 # ===== World animations (1.12.0) ============================================
 # ROLL3D, ORBIT and METEOR play in the world, over the crate, with display
@@ -198,9 +244,13 @@ body:
 # ===== Visual hooks =========================================================
 # Optional cosmetic integrations. Each is opt-in even when the plugin is
 # present, so you can disable a hook without removing the dependency.
+# `material:` of a prize or a key and `item:` / `open-item:` of a crate body take
+# `nexo:&lt;id&gt;`, `oraxen:&lt;id&gt;` or `itemsadder:&lt;namespace&gt;:&lt;id&gt;`: the item as that
+# plugin builds it, model included. Crates are read again once it has loaded its items.
 visual-hooks:
-  items-adder: false       # Resolve `itemsadder:namespace:id` references in prize materials.
-  oraxen: false            # Resolve `oraxen:itemId` references in prize materials.
+  nexo: true
+  items-adder: true
+  oraxen: true
   model-engine: false      # Use ModelEngine for animated crate displays (advanced).
 
 # ===== Economy ==============================================================
@@ -213,7 +263,7 @@ economy:
 # Anonymous usage stats via bStats. Players themselves can opt out globally
 # via plugins/bStats/config.yml — this id is only the project identifier.
 bstats-id: 24002
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

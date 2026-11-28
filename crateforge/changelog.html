@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Sixteen reveal animations and keys that survive anything">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v1-20-0'>1.20.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/cf takekey &lt;player&gt; &lt;keyId&gt; [amount] [--then &lt;console command&gt; [;; &lt;another&gt;]]</code> takes keys (items or virtual), all or nothing, and logs it. The commands after <code>--then</code> (split with <code>;;</code>) run only if the keys were really taken, so a menu can swap a key for something without ever giving it away. Texts in es/en.</li>
+<li>Crate option <code>sold-out-message</code>: what the player reads when nothing in the crate can go to them (the key is still kept), instead of the stock text.</li>
+</ul><h2 id='v1-19-1'>1.19.1 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/cf givekey &lt;player|*&gt; &lt;keyId&gt; [amount] --subir</code> (also <code>--upgrade</code> or <code>-u</code>) rolls the lucky key upgrade for the keys it gives, each one on its own, so a key that arrives by command (a vote-party link, a console reward) can turn into the next one up. Without the switch <code>/cf givekey</code> works as before and never upgrades. Keys queued for offline players are still not rolled.</li>
+</ul><h2 id='v1-19-0'>1.19.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Lucky key upgrade.</strong> A key a player earns (vote through the API, mob drop, daily bonus) can turn into the next key up, and that one into the next, so a vote key may end as a legendary one. Set the chain and the chances under <code>key-upgrade</code> in <code>config.yml</code> (off by default). The player gets a title and a sound; a link marked <code>broadcast: true</code> tells the whole server. Keys from <code>/cf givekey</code>, the shop and offline deliveries are never rolled.</li>
+</ul><h2 id='v1-18-0'>1.18.0 <small>2026-11-23</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>lore:</code> on a prize (a list of lines, MiniMessage or <code>&amp;</code> colors) shows extra text under the prize name in the preview GUI, above rarity and chance. The lines can use <code>{chance}</code>, <code>{rarity}</code> and <code>{weight}</code>.</li>
+<li><code>/cf givekey * &lt;keyId&gt; [amount]</code> (also <code>@a</code> or <code>all</code>) gives a key to every player online. Tab completion suggests <code>*</code> and the online names.</li>
+</ul><h2 id='v1-17-0'>1.17.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Virtual keys.</strong> Put <code>virtual: true</code> in a key file and that key stops being an item: <code>/cf givekey</code>, mob drops, the daily bonus, the key shop and the API add to a balance per player, and opening a crate with that key spends from the balance (shift + right-click opens many, as before). Players see their balances with <code>/cf keys</code>; <code>%crateforge_keys_&lt;keyId&gt;%</code> gives the number. Keys offline players are owed still wait for the next login. Physical keys stay the default and nothing changes for them.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>In <code>/cf editor</code>, a prize made from an item without a name of its own now gets its name in the server's language ("Tronco de roble" with <code>language: es</code>) instead of the English one.</li>
+<li><strong>Works with an old ParticleForge installed.</strong> With ParticleForge 1.2.0 or older on the server, opening a crate with the particles animation or the ParticleForge aura could throw an error.
+Now the particle effects just turn off, the console says once to update ParticleForge to 1.2.1 or newer,
+and everything else works as usual.</li>
+<li>A prize of more than 99 items (<code>amount: 128</code>) given to a player with a full inventory was dropped as one pile that the server could not save: after a restart or once the area unloaded, it was gone. What does not fit now drops in normal stacks.</li>
+</ul><h2 id='v1-16-0'>1.16.0 <small>2026-11-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Old colour codes work everywhere.</strong> <code>&amp;a</code>, <code>&amp;l</code>, <code>&amp;#RRGGBB</code> and <code>&amp;x&amp;R&amp;R&amp;G&amp;G&amp;B&amp;B</code> (also with <code>§</code>) are now accepted next to MiniMessage in crate and key names, hologram lines, window titles and the <code>lang/</code> files. Text that does not use them stays exactly as it was.</li>
+<li><strong>Design the prize preview of each crate in its yml.</strong> A new optional <code>preview:</code> section sets the rows (3 to 6), the filler (frame, whole window or none, with the item you choose), the slots where prizes flow, a slot for each prize you want to place by hand (armour and tools laid out as a set) and the slot of every button (or hide it). Crates without the section keep the current preview. Wrong slots are skipped with a warning.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Citizens NPCs no longer drop crate keys.</strong> With a <code>player</code> chance in <code>mob-drops</code>, killing Sentinel guards or sparring bots dropped keys, and a guard killing mobs dropped keys too. With recent Citizens the NPC had already lost its marker when the death was handled.</li>
+</ul><h2 id='v1-15-0'>1.15.0 <small>2026-11-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>disabled-worlds</code> in <code>config.yml</code>.</strong> Worlds where placed crates cannot be opened, for lobbies or creative worlds. Players are told why; empty by default, so nothing changes.</li>
+<li><code>/cf scatter &lt;crate&gt; &lt;count&gt; &lt;radius&gt;</code>: places that many physical crates at random surface spots around you (kept apart from each other, skipping water and lava). Handy for treasure hunts; <code>/cf find &lt;crate&gt;</code> lists where they landed.</li>
+</ul><h2 id='v1-14-0'>1.14.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/cf editor</code>: make and change crates without opening a file.</strong> Create a crate and its key, then click any item in your inventory to make it a prize. The prize hands over that exact item, with its name, lore and enchantments. From the menus you set the chance, rarity, amount, limits, money, XP levels, commands and required permissions of each prize, and the animation, pity, hologram and key of each crate. You can try an animation, see the prizes as players do and place the crate from the same menus.</li>
+<li>Names and other text go in a window on Paper 1.21.6 and newer. On Spigot, older servers and older or Bedrock clients the editor asks in chat instead.</li>
+<li>Every change is saved at once and takes effect without <code>/cf reload</code>. The file as it was before your first change goes to <code>backups/editor/</code> (the last five per file are kept). Anything the editor has no button for, such as token or suite rewards, stays as it is in the file.</li>
+<li>New permission <code>crateforge.editor</code>, for operators by default. It can add commands that run from the console, so give it only to people you trust with the console.</li>
+<li>Prizes accept an <code>item</code> key with a full saved item. The editor writes it; files without it work as before.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A key used during <code>/cf reload</code> can no longer find its crate missing for a moment: crates and keys are now swapped in one step.</li>
+</ul><h2 id='v1-13-1'>1.13.1 <small>2026-11-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The big title that shows the prize now names its rarity in the server's language ("Poco común", "Épico"…) instead of always in English ("UNCOMMON"). It uses the same <code>world.rarity</code> lines of the lang file as the in-world animations.</li>
+<li><code>/cf reload</code> now re-reads <code>mob-drops</code>: before, new or changed key chances from mobs only applied after a restart.</li>
+</ul><h2 id='v1-13-0'>1.13.0 <small>2026-11-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>broadcast.skip-crates</code> in <code>config.yml</code>: a list of crate ids whose prizes are never announced to the whole server. Useful for vote crates, which are opened so often (and in bulk with mass open) that announcing every prize floods the chat, while the rest of the crates keep announcing. Empty by default, so nothing changes until you fill it.</li>
+</ul><h2 id='v1-12-1'>1.12.1 <small>2026-10-30</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Players now read the key's name (for example "Rare Key") instead of its internal id (<code>rare_key</code>) when they receive a key from <code>/cf givekey</code>, from the key shop, from keys waiting for them at login, and in the daily bonus messages. The confirmation sent to the admin uses the name too.</li>
+</ul><h2 id='v1-12-0'>1.12.0 <small>2026-10-30</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Three animations that play in the world, over the crate.</strong> No menu opens: the show happens on top of the crate with display entities, and the players standing around watch it too. They are made only of what the game already has (items, blocks, particles and sounds), so they still look like Minecraft.</li>
+<li><code>ROLL3D</code>: the case opening in 3D. A curved reel of prizes sweeps across a black screen over the crate, ticks louder and higher as it brakes, crawls the last slots with the name of the prize under the marker, and the winner rises out of the reel.</li>
+<li><code>ORBIT</code>: the prizes rise out of the crate one by one and circle it while the enchanting glyphs stream in. The ring winds down showing the name of the prize in front, lightning strikes the winner and the rest are blown away.</li>
+<li><code>METEOR</code>: a burning block of magma falls out of the sky and slams into the crate, rock flies, and what is left cracks three times, the last crack in the prize's colour, before bursting open with the prize inside.</li>
+<li>Every world animation ends with the prize floating over the crate with its name, its rarity and a beam of light, and the celebration (title, sound, particles, fireworks from epic up) goes off over the crate instead of in the opener's face. The crate's own hologram and floating item step aside while the show runs.</li>
+<li><strong>Older clients still get their animation.</strong> Players whose client cannot draw display entities (older than 1.19.4 through ViaVersion, or Bedrock through Geyser) get the classic animation set in <code>world-animations.fallback</code> (<code>CSGO</code> by default), and win the same prize. A crate that is already showing someone's opening gives the next player the classic animation too, so two shows never overlap.</li>
+<li>New <code>world-animations</code> section in <code>config.yml</code>: turn them off, choose who watches (<code>all</code>, <code>proximity</code> within a radius, or only the <code>opener</code>) and the fallback animation.</li>
+<li><code>/cf demo</code> plays the world animations over the crate you are looking at (or the nearest one within 8 blocks).</li>
+<li>Nothing is ever saved to the world: the show's entities are never written to disk, not even after a crash, and they are removed when the show ends, when the opener leaves or when the server stops.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The example crate (<code>crates/legendary.yml</code>) now opens with <code>ROLL3D</code>. Existing crate files are not touched.</li>
+</ul><h2 id='v1-11-0'>1.11.0 <small>2026-10-25</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Prizes only for who can use them.</strong> A prize accepts <code>requires-permission</code> (one permission or a list, any of them counts). It only enters the draw of players who have it, so a crate of pet skins never hands a skin to someone without the pet. When nothing left in the crate can go to a player, the key is not spent and the message says why.</li>
+</ul><h2 id='v1-10-1'>1.10.1 <small>2026-10-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Mass open no longer freezes the server.</strong> Opening 64 keys with shift + right-click used to write to the database about 128 times in a single tick. The pity counter is now read once, and pity and history are written together in one go on a background thread. <code>%crateforge_opens%</code> still counts every open before its reward runs. A single open also saves its history in the background. Player lookups in the history (<code>/cf history</code>, <code>/cf top</code>, <code>%crateforge_opens%</code>) use a new index.</li>
+<li><strong>The rockets of a crate win no longer hurt anyone.</strong> The fireworks of an epic or legendary prize (and of the <code>fireworks</code> animation) exploded for real, damaging the opener and every player standing at the crates. They are now decoration only.</li>
+<li><strong><code>/cf demo</code> no longer lets staff take prize items out of the reel.</strong> A demo now counts as a running opening, so clicks in the animation are blocked, as in a real opening.</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-10-20</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Crate bodies.</strong> A crate file can carry a <code>body:</code> section with a resource-pack <code>item_model</code> (and an optional <code>open-model</code>): the model is drawn over the placed block, so each crate can look like its own object while the block underneath stays a plain chest and keeps handling the clicks. While the crate is being opened the model switches to its open version and back. Players on a client older than 1.21.4 or without the server's resource pack never receive it and keep seeing the block, so nobody gets a missing-model cube. See <code>body:</code> in <code>config.yml</code> and <code>crates/legendary.yml</code>.</li>
+</ul><h2 id='v1-9-2'>1.9.2 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-9-1'>1.9.1 <small>2026-10-19</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Mass open counts every open before its rewards run.</strong> With shift + right-click the history was saved afterwards and in the background, so a reward command that read <code>%crateforge_opens%</code> saw the old number. Each open is now saved just before its reward, as in a single open.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-10-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Prize icons can show a custom head.</strong> A prize accepts <code>skull-texture</code> (a short texture hash,
+a <code>textures.minecraft.net</code> URL or the base64 blob from minecraft-heads.com). Heads now appear
+in the crate menu, the animations and the preview instead of a plain Steve head. Without
+<code>material</code>, the prize is a player head. With any other material the crate reports the mistake.</li>
+<li><strong>Prize icons can wear your pack's drawing.</strong> A prize accepts <code>custom-model-data</code>, the same
+number a key already takes. Nothing changes for prizes that leave both fields out.</li>
+</ul><h2 id='v1-8-3'>1.8.3 <small>2026-10-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Keys can wear your resource pack's drawing.</strong> A key file accepts <code>custom-model-data</code>
+(the number your pack maps on the key's material) and, on 1.21.4+, <code>item-model</code>
+(<code>namespace:path</code>). Without the pack players see the plain material, as before. Keys that
+players already hold get the new look the next time they join. Nothing changes if you
+leave both fields out.</li>
+<li><strong>Left-click a crate to see its prizes.</strong> Left-clicking a placed crate opens the same
+menu as <code>/cf preview &lt;crate&gt;</code>; the block is never broken and right-click still opens it
+with a key. Admins (<code>crateforge.admin</code>) who sneak keep the old left-click. On by default;
+<code>left-click-preview.enabled: false</code> in <code>config.yml</code> turns it off.</li>
+<li>When a player right-clicks without the key, a second line tells them they can left-click
+to see the prizes (<code>crate.preview-hint</code>, in every bundled language). The sample crate's
+hologram gains a "Left-click to preview" line on new installs.</li>
+<li><strong>Crate holograms can show your resource pack's text.</strong> With the built-in hologram on Paper,
+<code>&lt;lang_or:key:'fallback'&gt;</code> in <code>hologram-lines</code> now reaches the player: with the pack they see
+its drawing, without it the fallback. Spigot, DecentHolograms and CMI show the fallback, as
+before.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Folia: stopping the server with a placed crate no longer throws.</strong> Removing the hologram and
+the floating key failed on Folia's shutdown thread and cut the rest of the shutdown short. Each
+cleanup step now runs on its own, so the database is always closed.</li>
+</ul><h2 id='v1-8-2'>1.8.2 <small>2026-10-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The roulette glass now really follows the player's pack on Paper.</strong> Paper answers the
+<code>server.properties</code> pack before the player joins and sends no event for it, so in 1.8.1 most
+players with the pack still got the glass. CrateForge now also reads Paper's own record of the
+pack answer: with the pack, no glass under a <code>menu-title</code> that paints the window; without it,
+the glass and the  marker as before. The prize preview follows the same rule.</li>
+</ul><h2 id='v1-8-1'>1.8.1 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The key shop can be switched off.</strong> <code>shop.enabled: false</code> in <code>config.yml</code> turns <code>/cf shop</code>
+off: it answers "The key shop is not available" (<code>shop.disabled</code> in the lang file) and drops
+out of tab-complete. The new <code>crateforge.shop</code> permission (everyone by default) does the same
+per player or group. Nothing changes if you leave both alone.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The roulette glass now follows each player's resource pack.</strong> A <code>menu-title</code> that paints
+the window only removes the CSGO glass and the  marker for players who loaded the server
+pack. Players without it (declined, failed, or an old client that never answers) keep the
+glass and the marker, so they still see where the reel stops. The prize preview does the same
+with its frame.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Window titles per crate.</strong> <code>menu-title</code> sets the title of the opening animation and
+<code>preview-title</code> the one of the prize preview (MiniMessage, <code>&lt;crate&gt;</code> = the crate name), so each
+crate can carry its own resource-pack background. Without them, nothing changes: the animation
+shows the crate name and the preview the lang title.</li>
+<li>When <code>menu-title</code> paints the window (a resource-pack glyph, <code>&lt;lang_or&gt;</code>, <code>&lt;font&gt;</code>), the CSGO
+roulette leaves out its glass frame, marker and winner panes so they do not cover the art.</li>
+<li>Menus that draw their own background (a pack glyph, <code>&lt;lang_or&gt;</code>, <code>&lt;font&gt;</code> in the title) no longer
+get the glass frame on top; <code>sdk.filler</code> / <code>sdk.filler-glyph</code> in the lang file pick the frame
+(tts-sdk 0.13.5).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Confirmation screens show colours instead of the raw tags, and titles are never cut inside a
+tag or a pack glyph (tts-sdk 0.13.5).</li>
+</ul><h2 id='v1-7-3'>1.7.3 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The rest of the player-facing English is gone.</strong> "The shop has no items right now", every <code>Usage: /cf ...</code>, "Unknown subcommand", the <code>/cf demo</code> and <code>/cf find</code> messages, the shop item lore ("Price", "Click to buy", "Your balance", "Offers") and the "This block is a crate" notice now come from the lang file (<code>usage.*</code>, <code>demo.*</code>, <code>find.*</code>, <code>shop.empty</code>, <code>gui.shop.*</code>, <code>placement.break-blocked</code>), with Spanish. The daily-bonus countdown reads <code>daily.time-hours</code> / <code>daily.time-minutes</code> ("2 h 15 min" in Spanish).</li>
+</ul><h2 id='v1-7-2'>1.7.2 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Key shop and confirm screens follow the server language.</strong> "Key Shop", "Buy <key>", "Cost:", "Purchase cancelled" and the remove-crate confirm were English on every server; they now come from the lang file (<code>gui.shop.*</code>, <code>gui.remove.*</code>), with Spanish. Confirm and navigation buttons read <code>sdk.*</code>.</li>
+<li>Menu titles use <code>sdk.title</code> (TTS-SDK 0.13.2), so a network can drop the studio brand from them.</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>"You need a key" names the key as players know it.</strong> It printed the key's id
+(<code>legendary_key</code>); it now prints its display name.</li>
+<li><strong>The prize preview title is the crate's own</strong> ("Legendary crate · Prizes", "· Premios" in
+Spanish) instead of "CrateForge ... preview": no plugin name, and translated. New lang key
+<code>gui.preview.title</code>; servers with an older lang file read it from the jar.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Opening animations follow the player; the floating items, auras and holograms of
+each crate are spawned and animated on the crate's own region; prize commands run on the global thread
+(console) or the player's (as player). A player who leaves mid-animation still gets the prize. Paper and
+Spigot keep the same timing as before.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>tts-sdk 0.13.0.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Open many at once.</strong> Shift + right-click a crate with several keys opens up to <code>mass-open.max</code> (64)
+in one go: no animation, one summary line in chat with every prize, the best one revealed. Pity, prize
+limits and the open events apply to every crate. <code>mass-open.*</code> in the config, permission
+<code>crateforge.massopen</code> (everyone by default).</li>
+<li><strong>Prize limits.</strong> <code>limit: {global: N, per-player: N}</code> on a prize: how many times it can be won in total
+and by each player. A prize at its limit leaves the draw; when nothing is left the key is not spent.
+<code>/cf limits &lt;crate&gt;</code> shows what is left, <code>/cf limits &lt;crate&gt; reset [prize]</code> starts again.</li>
+<li><strong>Prizes from the rest of the suite.</strong> <code>ENCHANT_BOOK</code> (an EnchantsForge or addon book), <code>ENCHANT_ORB</code>
+(an EFV2Addon orb), <code>SKILL_XP</code> (SkillsRPG experience) and <code>QUEST</code> (starts a QuestForge quest), handed
+over by each plugin itself. A missing plugin is said once when the crates load.</li>
+<li><strong>Menus for Bedrock players.</strong> On a server with Geyser, players on a phone, tablet or console get the menus as native Bedrock forms — one big button per option — instead of a chest they have to tap slot by slot. Java players see no change. Off with <code>-Dttsstudio.bedrock-forms=false</code>.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Sell keys for any currency.</strong> <code>shop-currency</code> on a key's <code>SHOP</code> method: <code>TOKENS</code> (CrateForge's
+own, as before), <code>vault</code>, <code>playerpoints</code>, <code>xp-levels</code>, <code>xp-points</code>, <code>tokenmanager</code> or
+<code>coinsengine:&lt;id&gt;</code>. The shop shows each price in its currency and your balance in each one it uses.</li>
+<li><strong><code>CURRENCY</code> rewards.</strong> <code>type: CURRENCY</code> with <code>currency:</code> and <code>amount:</code> pays PlayerPoints,
+experience points, TokenManager tokens, an ExcellentEconomy / CoinsEngine currency or CrateForge
+tokens (<code>crate-tokens:&lt;type&gt;</code>). An unknown currency name is reported when the crate loads.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Config header no longer calls CrateForge "premium": it is free.</li>
+<li>Keys and crates load in file-name order, so <code>/cf shop</code> shows them in the same order everywhere
+(it depended on the disk).</li>
+</ul><h2 id='v1-4-2'>1.4.2 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/cf givekey</code> works for a player who is offline.</strong> The keys wait under that name and are handed over at the next login, so a store that pays out while the buyer is away no longer loses the purchase.</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A prize is no longer lost when you leave during the animation.</strong> The key was spent and the item went into the inventory of a player who was gone. The prize now waits and is handed over the next time you log in. The same goes for openings cut short by a server stop.</li>
+<li><strong><code>/cf daily</code> gives one key.</strong> Sending the command several times at once gave several.</li>
+<li><strong>Keys that do not fit in the inventory drop at the player's feet</strong> with <code>/cf givekey</code>, <code>/cf daily</code> and the API. They used to vanish, which could lose keys bought in a store.</li>
+<li><strong><code>/cf givekey &lt;player&gt; &lt;key&gt; 0</code></strong> gave nothing and said it had; the amount is at least 1.</li>
+<li><strong>A key can no longer be placed as a block.</strong> A tripwire-hook key placed by accident was destroyed.</li>
+<li><strong>A crate block cannot be broken by hand.</strong> Use <code>/cf remove</code>; breaking it left the hologram floating over nothing.</li>
+<li><strong>Right-clicking a crate answers once.</strong> On blocks that are not containers the click arrived twice and the second one said "already opening".</li>
+<li><strong><code>cooldown.open-ms</code> works.</strong> It was read from the config and never applied.</li>
+<li><strong>A crate file with no readable prize is reported and left out</strong> instead of throwing an error at every click.</li>
+<li><strong>Money prizes are paid when the economy plugin starts after CrateForge,</strong> and the console says so when one cannot be paid.</li>
+<li><strong><code>/cf history</code> shows a date.</strong> It showed the raw number of milliseconds.</li>
+<li>Items dragged onto the animation window are no longer lost.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.19.4 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 17 is enough on old servers.</li>
+<li>The floor is 1.19.4 (not 1.17): the floating hologram and the reveal animations need the display entities that arrived in that version. Particle names in <code>config.yml</code> and prize enchantments are looked up by name, so a config written for 1.21 loads on 1.19.4.</li>
+</ul><h2 id='v1-3-3'>1.3.3 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/cf shop</code> opens again.</strong> The key file shipped with the plugin priced the legendary key at
+<code>500.0</code>, and the shop only accepted whole numbers written without decimals: opening it
+failed with "An unexpected error" on every fresh install. Prices, prize amounts, XP levels,
+token rewards and enchantment levels now accept <code>500</code> and <code>500.0</code> alike; a price that is
+not a whole number leaves that key out of the shop with a clear warning in the console
+instead of breaking the menu.</li>
+<li>The key shop was half in Spanish: "Precio:", "Tu saldo", "Ofertas", "Coste:" and "Compra
+cancelada" are now "Price:", "Your balance", "Offers", "Cost:" and "Purchase cancelled".</li>
+</ul><h2 id='v1-3-2'>1.3.2 <small>2026-09-20</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/cf demo &lt;animation&gt; [crate]</code></strong> — plays any of the thirteen reveal animations without
+spending a key, giving a prize or touching the history. Picking an animation used to mean
+creating a crate for each one.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A legendary crate now opens like one.</strong> Of the thirteen animations only three made a
+sound, three spawned particles and none showed a title: a legendary prize looked exactly
+like a common one. Every animation now ends with the prize named in a title, a sound, and
+fireworks from epic upwards — wrapped so that no decoration can ever abort an opening and
+cost a player their key.</li>
+<li><strong>CS:GO reveal rewritten</strong>: three rows with a / marker on the centre, real easing on the
+slowdown instead of skipping frames, a tick that rises in pitch, and a pause to read the
+prize before the menu closes.</li>
+<li><strong>Roulette rewritten</strong>: the prizes stay still and a highlight travels and slows down,
+instead of reshuffling all 27 slots at random and stopping dead.</li>
+<li><code>/cf</code> announced v1.2.0 on a 1.3.1 plugin — the version was typed by hand and is now read
+from <code>plugin.yml</code>.</li>
+<li>Prize messages used internal ids («won legendary_gear from the legendary crate»). They now
+use the display names, and no longer repeat the word «crate».</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+<li><strong>The download is a third of what it was.</strong> The jar shipped SQLite binaries for
+Android, FreeBSD, ppc64, riscv64 and 32-bit platforms — systems no Minecraft
+server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
+</ul>
+<hr /><h2 id='v1-3-0'>1.3.0 <small>2026-08-19</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Living crates</strong> — a placed crate is no longer a dead block. An item floats and slowly spins
+above it, wrapped in a particle aura, so players spot a crate across the map. Until now the
+twelve animations only played <em>inside</em> the menu.</li>
+<li>New <code>ambient:</code> section in <code>config.yml</code>: item (<code>key</code> = the crate's own key item, any material,
+or <code>none</code>), height, scale, spin speed, float amplitude, full-bright glow, aura particle,
+colour, radius and density.</li>
+<li>Per-crate overrides in <code>crates/&lt;id&gt;.yml</code> (<code>ambient.enabled/item/particle/color</code>) — anything
+omitted inherits <code>config.yml</code>, and a typo degrades to the inherited value instead of killing
+the ambience.</li>
+<li>Optional <code>ambient.aura.particleforge-effect</code> replaces the built-in ring with a ParticleForge
+effect (ParticleForge has no repeat-until-cancelled primitive yet, so the ambience re-triggers
+the effect on its own cadence).</li>
+<li>Costs nothing when nobody is around: crates outside <code>ambient.view-distance</code> are skipped,
+particles are sent per player, and <code>ambient.max-rendered</code> caps how many crates animate per pass.</li>
+<li>Displays are non-persistent and PDC-tagged like the holograms, so a crash cannot leave orphan
+entities behind; they follow their chunk in and out of play.</li>
+<li>The item is tilted (<code>ambient.item.tilt-degrees</code>, default 22°) so a flat item sprite — most keys
+are one — never turns fully edge-on and vanishes mid-spin.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is now English</strong> (<code>language: en</code>), the shared SDK navigation
+included. <code>lang/es.yml</code> still ships complete — set <code>language: es</code> for Spanish.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Holograms are really created for every placed crate (three chained bugs), and the COSMIC
+animation no longer blocks the crate from opening.</li>
+</ul><h2 id='v1-2-5'>1.2.5 <small>2026-05-17</small></h2><h3 id="refactored">Refactored</h3>
+<ul>
+<li><code>ShopGui</code>: split <code>open(...)</code> into <code>open(...)</code> (thin wrapper) + <code>handle(...)</code> (factory returning <code>GuiHandle</code>).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Adopted SDK 0.1.3 <code>ConfirmGui</code> fluent API in <code>ShopGui.handlePurchaseClick</code> (uses <code>.parent(() -&gt; handle(...))</code> for cancel re-open) and <code>CrateForgeCommand</code> removephysical (no-parent, just <code>.opener(GuiRegistry::open).open()</code>).</li>
+<li>Removed manual <code>p.closeInventory()</code> calls from confirm/cancel callbacks; the SDK wrapper auto-closes.</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-05-16</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>GuiListener registry-wipe on chained opens</strong> — <code>onInventoryClose</code> was unconditionally clearing the player's <code>GuiHandle</code> from <code>GuiRegistry</code> on every close event. When a click chained a new GUI (e.g. <code>CrateListGui</code> <code>CratePreviewGui</code>), Bukkit fires the previous view's <code>InventoryCloseEvent</code> synchronously inside <code>player.openInventory(newInv)</code> AFTER the new handle is already in the registry — so the close listener wiped the just-installed registration and every click on the new GUI silently no-op'd. The handler now only clears the registry when the closing inventory matches the registered one. Same root cause as the ShopForge <code>ed0ee82</code> fix.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Broadcast rarity filter</strong> — <code>broadcast.min-rarity</code> in <code>config.yml</code> is now wired: only prizes at or above the configured <code>Tier</code> (default <code>RARE</code>) trigger a server-wide broadcast.</li>
+<li><strong>Daily bonus key</strong> — Players claim one free key per day via <code>/cf daily</code>. Configurable via <code>daily-bonus:</code> section (<code>key-id</code>, <code>cooldown-hours</code>). Cooldown shown as "Xh Ym" remaining.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-05-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/cf find &lt;crateId&gt;</code></strong> — admin command listing all world coordinates of a placed crate type, with click-to-teleport for ops.</li>
+<li><strong>GuiRegistry helper</strong> for routing InventoryClickEvent to the right GuiHandle (TTS SDK pattern, mirrors mc-shopforge v1.1.0).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>GUI refactor</strong> — <code>PreviewGui</code> and <code>ShopGui</code> migrated to TTS SDK primitives (<code>GuiBuilder</code>, <code>Filler.PERIMETER</code>, <code>Navigation.standardBottom</code>, <code>Paginator</code>, <code>ConfirmGui</code>). Visual: framed perimeter in TTS purple, standard close/prev/page/next/info buttons in the bottom row.</li>
+<li><strong>Auto-pagination</strong> when a crate has more than 28 prizes or the token shop has more than 28 keys.</li>
+<li><strong>Token-shop confirm</strong> — buying a key with tokens now opens a <code>ConfirmGui</code> showing the cost summary before charging.</li>
+<li><strong><code>config.yml</code> and <code>messages.yml</code></strong> annotated with section dividers and per-key inline comments.</li>
+<li>README expanded with feature grid, Quick Start, animations gallery section, integrations table, and full commands and permissions reference.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Click handlers no longer rely on PersistentDataContainer lookups — they're now lambda-captured at GUI build time.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>11 reveal animations: CSGO, Roulette, Wheel, Quad, Slot, Cosmic, War, Fireworks, Cascade, Auction, Mystery, Portal</li>
+<li>Physical world crates (place crate blocks via <code>/cf set</code>, persisted in SQLite)</li>
+<li>PDC-tracked keys</li>
+<li>Pity system (configurable guarantee of minimum-rarity prize after N opens)</li>
+<li>5 reward types: Item, Money (Vault), XP Levels, Tokens, Command</li>
+<li>Token economy with multi-type balances</li>
+<li><code>/cf shop</code> — token shop for buying keys</li>
+<li>Mob key drops (configurable per mob type)</li>
+<li>Preview GUI with rarity and weight display</li>
+<li>ConfirmGui safety on <code>/cf remove</code> (TTS-Studio brand)</li>
+<li>History (<code>/cf history</code>) and leaderboard (<code>/cf top</code>)</li>
+<li>PlaceholderAPI placeholders</li>
+<li>Public API (<code>CrateForgeApi</code> interface + 3 Bukkit events)</li>
+<li>Soft dependencies: ItemsAdder, Oraxen, ModelEngine, DecentHolograms, CMI</li>
+<li>TTS-Studio brand integration: console banner, chat prefix, ConfirmGui</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
