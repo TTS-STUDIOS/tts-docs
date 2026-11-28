@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="One shared window, and nothing moves until both say yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class=' activo' href='../tradeforge/index.html'>TradeForge</a>
+<ul class='nav-sub'><li><a href='../tradeforge/commands.html'>Commands and permissions</a></li><li><a href='../tradeforge/config.html'>Configuration reference</a></li><li><a href='../tradeforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Changelog</h1><h2 id='v1-6-1'>1.6.1 <small>2026-11-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The "you cannot trade" message names the blocked item in the server's language ("Tronco de roble" with <code>language: es</code>) instead of its id (<code>oak_log</code>).</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-11-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Request cooldown.</strong> <code>trade.request-cooldown</code> (default 5 s, 0 = off) sets the wait between two invitations from the same player, so <code>/trade</code> cannot be spammed at someone.</li>
+<li><strong>Worlds without trading.</strong> <code>trade.blocked-worlds</code> lists worlds where <code>/trade</code> refuses to start (an arena, a PvP world). Staff with <code>tradeforge.bypass.worlds</code> are exempt. It is checked again when the trade opens, so walking into one of those worlds before <code>/trade accept</code> does not get around it.</li>
+</ul><h2 id='v1-5-3'>1.5.3 <small>2026-11-05</small></h2><h3 id="security">Security</h3>
+<ul>
+<li>Stronger protection of the paid jar. Nothing changes in game: same commands, configs and data.</li>
+</ul><h2 id='v1-5-2'>1.5.2 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The store moved.</strong> Licence keys are now checked against <code>studio.tiamatmc.net</code> and the documentation lives at <code>docs.tiamatmc.net</code> (tts-sdk 0.13.3). Keys bought before keep working; configs and data are not touched.</li>
+</ul><h2 id='v1-5-1'>1.5.1 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Spanish answers.</strong> <code>/trade aceptar</code>, <code>/trade rechazar</code> and <code>/trade cancelar</code> do what <code>accept</code>,
+<code>deny</code> and <code>cancel</code> do, with tab completion; the Spanish usage line and the request message
+now show them.</li>
+<li>The "just now / 5m ago" in <code>/trade log</code> comes from the lang file (<code>log-ago-*</code>).</li>
+<li>tts-sdk 0.13.2.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+<li>On Folia both traders must stand on the same region of the server (they always do within the default 15 blocks); otherwise the trade is refused as too far apart.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Trade in any currency.</strong> <code>money.currency</code> picks what the money button trades: Vault (as
+before), PlayerPoints, TokenManager tokens or an ExcellentEconomy / CoinsEngine currency
+(<code>coinsengine:&lt;id&gt;</code>).</li>
+<li><strong>Two more currencies on the table.</strong> <code>extra-currencies</code> adds up to two, each with its own
+button beside the experience one (click +1/-1, Shift ×10) and <code>/trade offer &lt;currency&gt; &lt;amount&gt;</code>.
+All currencies move in one all-or-nothing step: if an economy refuses one payment, the ones
+already made are given back and the trade stays open.</li>
+<li><code>trades.log</code> records the extra currencies each side gave (older lines still load).</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Trade experience.</strong> Each side has a bottle button: left click adds a level, right click
+takes one off, Shift moves ten. <code>/trade xp &lt;levels&gt;</code> does the same. Levels move as the
+experience points they are worth: the giver keeps their progress bar and the receiver gets
+exactly those points, so a trade never creates or destroys experience. Nothing leaves the
+giver until both confirm, and spending the levels mid-trade stops the deal.</li>
+<li><code>experience.enabled</code> and <code>experience.max-levels</code> in <code>config.yml</code>, and the <code>tradeforge.xp</code>
+permission (default true).</li>
+<li><code>trades.log</code> records the experience points each side gave (older lines still load).</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-10-06</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A licence key is now required.</strong> Without one TradeForge switches itself off and says why in the console. Copies downloaded from BuiltByBit carry their key inside the download, so there is nothing to paste; copies from the TTS-STUDIO store use the key from the account. If the licence server cannot be reached, the plugin keeps running. The licence is checked again every six hours.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The voxel.shop build and its download-signature check.</li>
+</ul><h2 id='v1-1-2'>1.1.2 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Licence keys bought on studio.journalbytts.xyz are accepted, next to BuiltByBit keys.</li>
+</ul><h2 id='v1-1-1'>1.1.1 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A double click could take the other trader's offer.</strong> Double-clicking in your own inventory swept matching stacks out of both halves of the window. It is blocked wherever the click lands.</li>
+<li><strong>Confirmations fall the moment an offer is touched.</strong> They used to fall one tick later, so a confirm click sent together with the change could close the trade on an offer that had just been emptied.</li>
+<li><strong>Money is all or nothing.</strong> If the economy refuses a payment (a balance cap on the receiving side, for example) the trade stays open and nobody loses money. It used to hand over the items anyway.</li>
+<li>Goods owed from interrupted trades are written to disk from a copy, not from the list the server is still changing.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 16 is enough on old servers.</li>
+<li>Content that came after 1.17 (blocks, items, mobs, particles) is looked up by name, so a config written for 1.21 loads on an older server.</li>
+</ul><h2 id='v1-0-4'>1.0.4 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+</ul>
+<hr /><h2 id='v1-0-3'>1.0.3 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-0-2'>1.0.2 <small>2026-09-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>bStats, registered at last.</strong> The metrics id was <code>0</code>, which meant the plugin
+sent nothing at all — and <code>debug.bstats</code> was a switch that turned off something
+that was already off. Both are real now: id <code>34014</code>, and the switch is back in
+<code>config.yml</code> because it finally governs something.</li>
+</ul>
+<hr /><h2 id='v1-0-1'>1.0.1 <small>2026-09-12</small></h2><p>First public release. 1.0.0 was submitted to BuiltByBit and pulled the same
+morning, before a moderator or a buyer ever saw it, for the reason below.</p>
+<h3 id="caught-before-it-shipped-129">Caught before it shipped (12/9)</h3>
+<ul>
+<li><strong>The plugin did not start on a server without PlaceholderAPI.</strong> <code>PapiHook</code>
+<em>was</em> the <code>PlaceholderExpansion</code>, and the main class named it, so the JVM
+resolved the PAPI supertype while loading the hook: <code>NoClassDefFoundError</code> at
+enable, plugin disabled, and every <code>/trade</code> answering <em>"plugin is disabled"</em>.
+PlaceholderAPI is a <strong>soft</strong> dependency and the listing calls it optional — it
+was mandatory. The expansion now lives in <code>TradeForgePapi</code>, behind an entry
+point that names no PAPI type, the way DominionForge already did it.</li>
+</ul>
+<p><strong>How it came out:</strong> a clean Paper 1.21.11 with neither PlaceholderAPI nor
+Vault. <code>paper-test</code> has both installed, so every earlier session tested the one
+server where the bug cannot happen. <em>A soft dependency is only optional on a
+server that does not have it.</em></p>
+<ul>
+<li>
+<p><strong>The console banner claimed <code>PAPI</code> whenever PlaceholderAPI was enabled</strong>, not
+when the expansion had actually registered. It now reports what happened.</p>
+</li>
+<li>
+<p><strong><code>SoftDependIsolatedTest</code></strong>: no class the main plugin names may extend a
+soft-dependency type. Both directions were measured on that clean server —
+<code>VaultHook</code> holds an <code>Economy</code> field and locals and enables fine, because only
+a <em>supertype</em> is resolved when a class is defined. The lock checks itself
+against the broken shape as it shipped, because breaking it on purpose does
+not compile.</p>
+</li>
+</ul>
+<hr /><h2 id='v0-1-0'>0.1.0 <small>2026-09-11</small></h2><p>First release.</p>
+<ul>
+<li>Shared trade window with a configurable number of slots per side.</li>
+<li>Confirmation that clears on any change to either offer, money included.</li>
+<li>All-or-nothing settlement: room and balances checked before anything moves.</li>
+<li>Money on the table through Vault, with an optional per-trade ceiling.</li>
+<li>Distance limit, checked on request and again on settlement.</li>
+<li>Optional refusal while either player is in combat.</li>
+<li>Blocked material list with a bypass permission.</li>
+<li>Trade log for staff (<code>/trade log</code>).</li>
+<li>English and Spanish language files, English as fallback.</li>
+<li>PlaceholderAPI: <code>%tradeforge_trading%</code>, <code>%tradeforge_partner%</code>, <code>%tradeforge_open_trades%</code>.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

@@ -59,8 +59,10 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> AtlasForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>license-key</code>.</p><pre class='config'><code># AtlasForge
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> AtlasForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>license-key</code>, <code>brush</code>.</p><pre class='config'><code># AtlasForge
 #
 # Cultures, pieces and palettes have their own files next to this one. This
 # file only holds what is about your copy of the plugin.
@@ -70,6 +72,11 @@
 # blank there. Checked in the background at startup and every six hours; if the
 # licence server cannot be reached, AtlasForge keeps running.
 license-key: &quot;&quot;
+
+brush:
+  # Biggest radius /atlas brush accepts on this server, 0.5 to 50. Lower it if big
+  # strokes lag your server.
+  max-size: 50
 </code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>

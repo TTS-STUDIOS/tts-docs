@@ -23,7 +23,7 @@
 <li><a class='' href='../dominionforge/index.html'>DominionForge</a>
 </li>
 <li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
-<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li></ul>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>SkillsRPG</h1><p class='linea'>Eight skills, sixty abilities and a reason to specialise</p><p class='entradilla'>SkillsRPG adds eight skills to Paper and Spigot servers (1.17 to 26.x) that level from 1 to 100 as players mine, fight, farm and fish. Levels give points to unlock and rank up abilities, which players fire from a three-slot ability bar using mana. Milestone challenges and cross-skill synergies unlock 40 more abilities along the way. It works on the first start with nothing to configure.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>SkillsRPG</h1><p class='linea'>Eight skills, sixty abilities and a reason to specialise</p><p class='version'>Current version <strong>1.8.0</strong> (2026-11-21) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>SkillsRPG adds eight skills to Paper and Spigot servers (1.17 to 26.x) that level from 1 to 100 as players mine, fight, farm and fish. Levels give points to unlock and rank up abilities, which players fire from a three-slot ability bar using mana. Milestone challenges and cross-skill synergies unlock 40 more abilities along the way. It works on the first start with nothing to configure.</p>
 <h2>How it works in play</h2><ul>
 <li><strong>Skills:</strong> Swords, Axes, Archery and Defense for combat; Mining, Woodcutting, Farming and Fishing for gathering. Each one levels from 1 to 100.</li>
 <li><strong>Abilities:</strong> each skill has four abilities bought with points and ranked up to 5, and four more won in milestone challenges. 64 in total.</li>
@@ -88,7 +88,7 @@
 <li>Everyone: <code>/skills</code> (the hub), <code>/skills bar</code>, <code>/skills challenges</code>, <code>/skills synergies</code>, <code>/skills respec</code>, <code>/skills top [skill]</code> for the leaderboards, and <code>/skill &lt;skill&gt;</code> for one skill.</li>
 <li>Respec: the first one is free, then each costs more through Vault (1,000 to start, times 1.5 each time).</li>
 <li>Operators (<code>skillsrpg.admin</code>): reload, set a level, add XP, reset a player, unlock or lock an ability, and import levels from mcMMO or AuraSkills.</li>
-</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%skillsrpg_level_&lt;skill&gt;%</code>, <code>%skillsrpg_xp_&lt;skill&gt;%</code>, <code>%skillsrpg_xp_pct_&lt;skill&gt;%</code>, <code>%skillsrpg_total_level%</code>, <code>%skillsrpg_mana%</code>, <code>%skillsrpg_synergies%</code> and <code>%skillsrpg_unspent%</code>.</p><h2>SkillsRPG or the free AuraSkills?</h2><p>AuraSkills is a strong pick on recent servers, but its current releases need Java 21 and no longer run on Minecraft 1.17 to 1.19. SkillsRPG runs from 1.17 to 26.x on the Java your server already uses, and works on the first start with nothing to configure: eight skills, a three-slot ability bar with mana, and 40 more abilities from milestones and synergies.</p><h2>Requirements</h2><ul>
+</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%skillsrpg_level_&lt;skill&gt;%</code>, <code>%skillsrpg_xp_&lt;skill&gt;%</code>, <code>%skillsrpg_xp_pct_&lt;skill&gt;%</code>, <code>%skillsrpg_total_level%</code>, <code>%skillsrpg_mana%</code>, <code>%skillsrpg_synergies%</code> and <code>%skillsrpg_unspent%</code>.</p><h2>Requirements</h2><ul>
 <li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
 <li>Optional: Vault (paid respec), WorldGuard (respects no-PvP regions), PlaceholderAPI (placeholders) and MySQL (shared progress on a network).</li><li>With Geyser, Bedrock players on phones and consoles get the skill menus as native Bedrock forms instead of a chest.</li>
 </ul>
@@ -99,7 +99,7 @@
 <p><strong>Can I translate the messages?</strong><br>Yes. English and Spanish are included in <code>lang/</code>, in MiniMessage, and missing keys fall back to English.</p>
 <p><strong>Are there leaderboards?</strong></p><p>Yes. <code>/skills top</code> and the Leaderboards button in <code>/skills</code> show the top players of each skill and of the total level, with your own position. They're worked out in the background every few minutes, and <code>%skillsrpg_top_&lt;board&gt;_&lt;n&gt;_name%</code> and <code>%skillsrpg_rank_&lt;board&gt;%</code> put them on holograms and scoreboards.</p><p><strong>Can I reward players for reaching a level?</strong></p><p>Yes. <code>level-rewards</code> in <code>config.yml</code> runs console commands and sends a message at a given level or every N levels, for one skill or for all of them. Each level pays once per player, even after a reset.</p><p></p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='synergies.html'>Synergies</a></li></ul></main>
+<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

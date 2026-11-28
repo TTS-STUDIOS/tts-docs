@@ -45,7 +45,7 @@
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
 <li><a class=' activo' href='../smarthomes/index.html'>SmartHomes</a>
-<ul class='nav-sub'><li><a href='../smarthomes/commands.html'>Commands and permissions</a></li><li><a href='../smarthomes/config.html'>Configuration reference</a></li><li><a href='../smarthomes/home-limits.html'>Home limits</a></li><li><a href='../smarthomes/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../smarthomes/sharing-homes.html'>Sharing homes</a></li></ul>
+<ul class='nav-sub'><li><a href='../smarthomes/commands.html'>Commands and permissions</a></li><li><a href='../smarthomes/config.html'>Configuration reference</a></li><li><a href='../smarthomes/home-limits.html'>Home limits</a></li><li><a href='../smarthomes/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../smarthomes/sharing-homes.html'>Sharing homes</a></li><li><a href='../smarthomes/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../safertp/index.html'>SafeRTP</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>sethome</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>sethome</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
 #  SmartHomes — config.yml
 #  by TTS-Studio · MiniMessage formatting throughout · all values hot-reloadable
 #  via /sh reload (warmups in flight finish on their original timing).
@@ -88,6 +88,12 @@ limits:
 # `smarthomes.bypass.worlds` can set homes anyway.
 sethome:
   blocked-worlds: []
+
+# ─── Leaving a world ──────────────────────────────────────────────────────────
+# Worlds players cannot /home or /back out of (case-insensitive), e.g. a
+# minigame or event world. `smarthomes.bypass.worlds` skips the rule.
+teleport:
+  blocked-from-worlds: []
 
 # ─── Warmup ───────────────────────────────────────────────────────────────────
 # Brief countdown before the teleport actually happens. Cancels on movement
@@ -129,7 +135,7 @@ home-options-gui:
 back:
   enabled: true              # false disables the /back command entirely
   clear-on-death: false      # true removes the saved location when the player dies
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='home-limits.html'>Home limits</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='sharing-homes.html'>Sharing homes</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='home-limits.html'>Home limits</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='sharing-homes.html'>Sharing homes</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

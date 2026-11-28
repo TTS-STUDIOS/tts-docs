@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParticleForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Effects you compose in a file, not in Java">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class=' activo' href='../particleforge/index.html'>ParticleForge</a>
+<ul class='nav-sub'><li><a href='../particleforge/commands.html'>Commands and permissions</a></li><li><a href='../particleforge/config.html'>Configuration reference</a></li><li><a href='../particleforge/auras.html'>Worn auras</a></li><li><a href='../particleforge/bundled-effects.html'>Bundled effects</a></li><li><a href='../particleforge/developer-api.html'>Developer API</a></li><li><a href='../particleforge/placed-effects.html'>Placed effects</a></li><li><a href='../particleforge/writing-effects.html'>Writing effects</a></li><li><a href='../particleforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-8-0'>1.8.0 <small>2026-11-16</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>aura-disabled-worlds</code> in <code>config.yml</code>: worlds where worn auras are not shown.</li>
+<li><code>/pf aura [on|off]</code>: players hide or show their own worn aura. Kept across relogs and restarts.</li>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the prefix of command replies with your network's own (MiniMessage).
+Empty keeps the default. Built on tts-sdk 0.16.0.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A vanished player's worn aura gave their position away. Auras now hide while the player is vanished
+(EssentialsX, SuperVanish, PremiumVanish, CMI and others that set the <code>vanished</code> flag).</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Worn auras</strong> (<code>auras:</code> in <code>config.yml</code>): a player with the aura's permission carries its effect while
+online; it follows them, restarts on its own and hides in spectator or while invisible. First matching entry
+wins. Aura permissions are nobody's by default (not even ops).</li>
+<li>New bundled effect <code>cosmetics/dragon-aura</code>: a violet flame rising around the player with gold sparks at the
+feet. Existing servers: copy <code>effects/cosmetics/dragon-aura.yml</code> from the jar (bundled effects are only
+extracted into an empty folder).</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-09</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Try a pose before pinning it.</strong> <code>/pf preview &lt;effect&gt; [options]</code> takes the same options as
+<code>/pf place</code> (<code>axis:+z</code>, <code>axis:look</code>, <code>pitch:90 yaw:45</code>, <code>offset:0,1,0</code>), shown only to you.</li>
+<li><strong><code>/pf place move &lt;name&gt;</code></strong> re-pins a placed effect where you stand, keeping its pose and pause.</li>
+<li><strong><code>nudge:x,y,z</code></strong> adds to the current offset (<code>/pf place set altar nudge:0,0.5,0</code> lifts it half a block).</li>
+<li><strong>Spin.</strong> <code>spin:30</code> keeps a placed effect turning around the vertical at 30 degrees per second. It
+follows the clock, so it turns smoothly across replays and pauses. Also in <code>placed.yml</code> (<code>spin: 30</code>),
+in <code>/pf preview</code>, and in the API (<code>.spin(degreesPerSecond)</code>).</li>
+<li><strong>A <code>pose:</code> block on any step of an effect file.</strong> <code>pose: {axis: +z, offset: 0 1 0, spin: 20}</code> turns,
+moves or spins that one step, and composes with the pose of the placed effect. Works inside
+PARALLEL and REPEAT. See <em>Writing effects</em>.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-09</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Placed effects can be turned and moved.</strong> Every effect is built pointing up; now you can point it
+along any axis (<code>axis:+z</code>, <code>axis:-x</code>...), tilt and turn it by degrees (<code>pitch:90 yaw:45</code>) or aim it
+where you look (<code>axis:look</code>), and shift it by blocks (<code>offset:0,1,0</code>). Give the options to
+<code>/pf place add</code>, or change a placed effect in place with <code>/pf place set &lt;name&gt; &lt;options&gt;</code>.
+In <code>placed.yml</code> the same is <code>axis</code>, <code>pitch</code>, <code>yaw</code> and <code>offset: x y z</code>, and <code>/pf place list</code> shows it.</li>
+<li><strong>Developer API:</strong> <code>.axis("+z")</code>, <code>.rotate(pitch, yaw)</code> and <code>.offset(dx, dy, dz)</code> on <code>Effects.named(...)</code>
+and the shape builders, and <code>ParticleForgeApi.play(..., EffectTransform)</code>. The turn and move apply to
+every step of every effect, bundled or your own.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+<li>On Folia each effect plays on the region where it is, or follows the entity it is attached to.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Placed effects.</strong> <code>/pf place add &lt;name&gt; &lt;effect&gt; [pause-seconds]</code> pins an effect where you stand and it
+replays on its own while a player is within <code>lod.far</code> blocks, with an optional pause between plays.
+<code>/pf place remove &lt;name&gt;</code> and <code>/pf place list</code> manage them. They are saved in <code>placed.yml</code>, which you can
+also write by hand (effect, world, x, y, z, pause) and load with <code>/pf reload</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Messages added in an update now show up on servers that already had <code>messages.yml</code> and the <code>lang</code>
+files from an older version.</li>
+<li>The console no longer warns that <code>messages.yml</code> already exists on every start.</li>
+<li>The YAML example in the README was missing the step <code>id</code>s and would not load.</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-10-07</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Zero effects on servers whose folder has a space or an accent in its path</strong> (for example
+<code>C:\Users\Me\Desktop\My Server</code>). The plugin could not find its own jar there, so the 56
+bundled effects were never copied out. Updating is enough: they are copied on the next start.</li>
+<li>An <code>effects</code> folder that exists but is empty now gets the bundled effects too.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.</li>
+<li><strong>Particle names work on every version.</strong> Minecraft 1.20.5 renamed about thirty particles
+(<code>VILLAGER_HAPPY</code> became <code>HAPPY_VILLAGER</code>, <code>REDSTONE</code> became <code>DUST</code>...). Effects can use either
+name and the right one is picked for the server they run on, so the bundled effects look the
+same everywhere.</li>
+<li>Particles that need extra data (dust, colour, spell) get it built from the step's <code>color</code> and
+<code>power</code> on every version, not only the newest.</li>
+</ul><h2 id='v1-1-4'>1.1.4 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The descriptions at the top of five bundled effect files were in Spanish.</li>
+</ul><h2 id='v1-1-3'>1.1.3 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-1-0'>1.1.0 <small>2026-08-19</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Effect library expanded from 51 56 with showcase effects:</li>
+<li><strong>combat</strong> (1): <code>anime-slash</code> — anime-style curved sweep arc with a crit flash.</li>
+<li><strong>skills</strong> (2): <code>anime-cast</code> (3-phase charge beam impact), <code>limit-break</code> (rising energy pillar + helix sparks).</li>
+<li><strong>quests</strong> (1): <code>ascension</code> — ascending column for a major milestone.</li>
+<li><strong>teleport</strong> (1): <code>portal-arcano</code> — arcane portal swirl.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is now English</strong> (<code>lang: en</code>), including the shared
+SDK navigation strings (<code>Page X/Y</code>, Close/Back/Next). <code>lang/es.yml</code> ships complete;
+set <code>lang: es</code> for Spanish.</li>
+</ul><h2 id='v1-0-3'>1.0.3 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>skills/mana-full</code> no longer dies silently in Paper 1.21.10. <code>Particle.INSTANT_EFFECT</code> now requires <code>Particle.Spell(color, power)</code> data; <code>SpawnUtil</code> branches on <code>Particle.getDataType()</code> and synthesizes the marker from new <code>color</code> + <code>power</code> YAML params (defaults: cyan <code>#66E1FF</code>, power <code>1.0</code>).</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>ParamUtil.color(...)</code> parses <code>#RRGGBB</code>, <code>RRGGBB</code>, <code>0xRRGGBB</code>, and a small set of named colors (RED, AQUA, LIGHT_BLUE, …) with safe fallback.</li>
+<li><code>VortexStep</code> reads <code>color</code> and <code>power</code> from YAML params (used by Spell-data particles; ignored by no-data particles).</li>
+<li><code>UnsupportedParticleDataException</code> — typed signal from <code>SpawnUtil</code> when a particle requires a data class the engine does not yet synthesize (BLOCK/ITEM/VIBRATION/etc.).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>EffectEngine.tickOnce</code> distinguishes <code>UnsupportedParticleDataException</code> from generic <code>Throwable</code>. The former is logged once per effect name and the handle continues — a single mis-curated step no longer cancels the entire effect timeline. Generic throwables still cancel as before.</li>
+<li><code>mana-full.yml</code> carries explicit <code>color: "#66E1FF"</code> + <code>power: 1.0</code> for the curated commercial look.</li>
+</ul><h2 id='v1-0-2'>1.0.2 <small>2026-05-16</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Effect library expanded from 24 51 so the rest of the suite can hook in with names that already exist out of the box. New effects by category:</li>
+<li><strong>skills</strong> (7): <code>ability-rank-up</code>, <code>mana-low</code>, <code>mana-full</code>, <code>challenge-complete</code>, <code>respec</code>, <code>synergy</code>, <code>crit</code>.</li>
+<li><strong>shops</strong> (5): <code>buy-success</code>, <code>sell-success</code>, <code>insufficient-funds</code>, <code>big-purchase</code>, <code>locked-item</code>.</li>
+<li><strong>claims</strong> (4): <code>claim-created</code>, <code>trust-add</code>, <code>trust-remove</code>, <code>own-claim-enter</code>.</li>
+<li><strong>combat</strong> (1): <code>tag-refresh</code>.</li>
+<li><strong>quests</strong> (2): <code>abandoned</code>, <code>npc-aura</code>.</li>
+<li><strong>enchants</strong> (8): <code>fusion-success</code>, <code>fusion-fail</code>, <code>orb-burst</code>, <code>lifesteal</code>, <code>wings</code>, <code>thunderstrike-plus</code>, <code>cleave</code>, <code>crit-iridescent</code>.</li>
+<li><code>enchants/orb-burst</code> uses <code>${particle}</code> interpolation so EFV2Addon can override the particle per orb tier (common/rare/epic/legendary).</li>
+</ul><h2 id='v1-0-1'>1.0.1 <small>2026-05-16</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>bStats plugin id <code>31357</code> assigned and live. Dropped the pre-release no-op guard in <code>BStatsBootstrap</code> (and its accompanying test) — metrics report on next enable.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-15</small></h2><p>Initial release.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li>Core effect engine with central per-tick scheduler and per-handle crash isolation.</li>
+<li>15 geometric primitives (BURST, RING, SPHERE, HELIX, VORTEX, SHOCKWAVE, CONE, RAIN, CYLINDER, CUBE, LINE, TRAIL, ORBIT, TEXT, SHAPE) and 3 flow steps (DELAY, REPEAT, PARALLEL).</li>
+<li>YAML effect definitions with <code>extends:</code> inheritance and <code>${param}</code> substitution.</li>
+<li>Fluent <code>Effects</code> static API for programmatic use.</li>
+<li>24 pre-built effects across 7 categories (crate, claims, skills, combat, quests, teleport, homes).</li>
+<li><code>/pf</code> command suite with <code>preview</code>, <code>list</code>, <code>info</code>, <code>debug</code>, <code>reload</code>, <code>stop</code> subcommands.</li>
+<li>Per-player and global budget caps with FIFO / NEWEST_FIRST eviction policies.</li>
+<li>LOD culling (near / mid / far) with per-bucket particle multipliers.</li>
+<li>English and Spanish translations.</li>
+<li>bStats integration (custom charts queued until plugin ID is assigned).</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='auras.html'>Worn auras</a></li><li><a href='bundled-effects.html'>Bundled effects</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placed-effects.html'>Placed effects</a></li><li><a href='writing-effects.html'>Writing effects</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

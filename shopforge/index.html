@@ -27,7 +27,7 @@
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
 <li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
-<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li></ul>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>ShopForge</h1><p class='linea'>Shops you edit and reload with players online</p><p class='entradilla'>ShopForge is a GUI shop plugin for Paper and Spigot, 1.17 to 26.x. Each shop is a YAML file with its own categories, items, buy and sell prices and stock, and <code>/shop reload</code> applies changes with players online. You can also build them without opening a file: <code>/shop editor</code> makes shops, categories and items with clicks. Five finished shops with 230 items are copied onto your server the first time it starts, so <code>/shop</code> has something to sell straight away.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>ShopForge</h1><p class='linea'>Shops you edit and reload with players online</p><p class='version'>Current version <strong>1.21.0</strong> (2026-11-27) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ShopForge is a GUI shop plugin for Paper and Spigot, 1.17 to 26.x. Each shop is a YAML file with its own categories, items, buy and sell prices and stock, and <code>/shop reload</code> applies changes with players online. You can also build them without opening a file: <code>/shop editor</code> makes shops, categories and items with clicks. Five finished shops with 230 items are copied onto your server the first time it starts, so <code>/shop</code> has something to sell straight away.</p>
 <h2>How it works in play</h2><ul>
 <li><strong>Browsing:</strong> <code>/shop</code> lists every shop with its categories and item count. Inside a shop, categories are tabs down the side and long categories get pages.</li>
 <li><strong>Buying:</strong> clicking an item opens a quantity window with -10, -1, +1 and +10. Buying 64 or more at once asks for a confirmation that shows the total.</li>
@@ -99,7 +99,7 @@ categories:
 <li>Everyone (<code>shopforge.use</code>): <code>/shop</code>, <code>/shop &lt;id&gt;</code>, <code>/shop list</code>, <code>/shop log</code> for their own history, <code>/sell hand</code>, <code>/sell all [shop]</code>.</li>
 <li>Operators (<code>shopforge.admin</code>): <code>/shop editor [shop]</code> (also on its own as <code>shopforge.editor</code>), <code>/shop reload</code>, <code>/shop audit</code>, <code>/shop log &lt;player&gt;</code>, <code>/shop give &lt;player&gt; &lt;item&gt;</code>, <code>/shop npc &lt;shop&gt;</code>, <code>/shop market &lt;shop&gt; [reset]</code>.</li>
 <li><code>shopforge.use.&lt;shop&gt;</code> opens a single shop. <code>shopforge.discount.&lt;percent&gt;</code> gives a discount.</li>
-</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%shopforge_total_spent%</code>, <code>%shopforge_total_earned%</code> and <code>%shopforge_transactions_count%</code>.</p><h2>ShopForge or the free EconomyShopGUI?</h2><p>The free EconomyShopGUI is a good vanilla shop. Its in-game GUI editor and per-player purchase limits come with the paid Premium version. ShopForge has both for $5: <code>/shop editor</code> builds shops, categories and items with clicks, items can have a global stock and a per-player limit, and five finished shops with 230 items are ready on the first start.</p><h2>Requirements</h2><ul>
+</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%shopforge_total_spent%</code>, <code>%shopforge_total_earned%</code> and <code>%shopforge_transactions_count%</code>.</p><h2>Requirements</h2><ul>
 <li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
 <li>For money prices: Vault and an economy plugin. A server without Vault can still run shops priced in points, experience or tokens.</li>
 <li>Optional: PlayerPoints, TokenManager, ExcellentEconomy / CoinsEngine (more currencies), ItemsAdder, Nexo, Oraxen, MMOItems (custom items), Citizens (shopkeeper NPCs), PlaceholderAPI (placeholders) and ParticleForge (effects).</li><li>With Geyser, Bedrock players on phones and consoles get the shop menus as native Bedrock forms instead of a chest.</li>
@@ -109,7 +109,7 @@ categories:
 <p><strong>Can I translate the messages?</strong><br>Yes. English and Spanish are included in <code>lang/</code>, in MiniMessage, and missing keys fall back to English.</p>
 <p><strong>What happens if I make a typo in a shop file?</strong></p><p>That shop keeps the version that was loaded before, and the reload tells you the file and the line. An item with an unknown material or a price that isn't a number is skipped on its own, with its name. The other shops, and the rest of that shop, keep working.</p><p></p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li></ul></main>
+<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

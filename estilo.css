@@ -158,3 +158,6 @@ main dd{margin:4px 0 0 18px;color:#D9D4E2}
   .ajustes td:nth-child(2)::before{content:"Default "}
   .ajustes td:nth-child(3)::before{content:"Range "}
 }
+
+.version{margin:.2rem 0 1rem;color:#bfb6cf;font-size:.95rem}
+main h2 small{font-weight:400;color:#8f869f;font-size:.7em;margin-left:.4em}

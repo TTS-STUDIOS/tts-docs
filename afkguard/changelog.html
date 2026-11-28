@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfkGuard — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Knows the difference between AFK and a macro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class=' activo' href='../afkguard/index.html'>AfkGuard</a>
+<ul class='nav-sub'><li><a href='../afkguard/commands.html'>Commands and permissions</a></li><li><a href='../afkguard/config.html'>Configuration reference</a></li><li><a href='../afkguard/developer-api.html'>Developer API</a></li><li><a href='../afkguard/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../afkguard/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Changelog</h1><h2 id='v1-7-0'>1.7.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>auto-kick.min-online</code>.</strong> Kick AFK players only while at least this many are online, so slots are freed when the server is busy and nobody is kicked on a quiet one. 0 (default) keeps the old behaviour.</li>
+<li><strong><code>auto-kick.kick-when-full</code>.</strong> When someone can't join because the server is full, the player who has been AFK the longest is kicked and the newcomer gets in. Players with <code>afkguard.bypass.kick</code> or a <code>-1</code> threshold are never picked. Works even with auto-kick off. Off by default.</li>
+<li><strong><code>afk.commands.on-afk</code> / <code>on-return</code>.</strong> Console commands run when a player goes AFK and when they come back, with <code>{player}</code>, <code>{uuid}</code> and <code>{seconds}</code> (time spent AFK). <code>on-return</code> also runs if they leave or the server stops while AFK, so it can undo what <code>on-afk</code> did (an LuckPerms group, a TAB tag). Empty by default.</li>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the " AfkGuard:" chat prefix with your network's own
+(MiniMessage). Empty keeps the default. Built on tts-sdk 0.16.0.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>AFK rewards.</strong> The new <code>rewards:</code> section pays players who stay AFK: every <code>interval-minutes</code>, up to <code>daily-limit</code> per day (saved, so relogging does not reset it), with console commands and permission tiers. <code>require-zone</code> pays only inside the AFK zone and <code>worlds</code> limits it to some worlds. Off by default, so nothing changes until you turn it on.</li>
+<li><strong><code>/afk rewards</code></strong> shows what was paid today and when the next one comes. New placeholder <code>%afkguard_rewards_today%</code>.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>afk.warn-before-seconds</code>.</strong> Tells the player N seconds before the timeout that they are about to be marked AFK. Off (0) by default.</li>
+<li><strong><code>afk.disabled-worlds</code>.</strong> List the worlds (lobby, minigames, events) where players are never auto-marked AFK. Empty by default, so nothing changes until you use it.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Using a menu no longer gets you marked AFK.</strong> Clicking in a chest, shop or crafting window, or scrolling the hotbar, now counts as activity. Before, someone standing still while trading or crafting was marked AFK after the timeout.</li>
+</ul><h2 id='v1-4-2'>1.4.2 <small>2026-10-29</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Players who are playing are no longer marked AFK by the anti-macro check.</strong> Six steps of any short loop were enough: jumping in place, pacing between two blocks, strafing in a fight or going up and down a step marked the player AFK at once, and an old loop kept doing it after they stopped walking. Now the same loop has to keep going for <code>afk.detection.cyclic-min-seconds</code> (120 by default) with recent steps; any step out of it starts the count again. Macro pools that run for hours are still caught.</li>
+<li><strong>Riding counts as moving.</strong> Steering a boat, horse or minecart did not reset the AFK timer.</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+<li>On Folia the floating [AFK] tag follows its player on that player's region; it is shown to everyone but its owner and taken down while the game hides the name (vanish, invisibility).</li>
+</ul><h2 id='v1-3-2'>1.3.2 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The AFK zone is no longer a way out of a fight.</strong> With the zone on, <code>/afk</code> teleported the player away and made them invulnerable at once. For 15 seconds after hitting or being hit by another player, <code>/afk</code> is refused and the timer marks the player AFK without moving them. <code>afk.zone.combat-block-seconds</code> sets the time; 0 turns it off.</li>
+</ul><h2 id='v1-3-1'>1.3.1 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A player who joins and never moves is marked AFK.</strong> Somebody who logged in and touched nothing was not being watched at all, so they were never marked AFK or kicked. Players already online after a <code>/reload</code> are watched too.</li>
+<li><strong>A free-text AFK reason is shown as typed.</strong> With <code>reasons.free-text</code> on, the reason went to every player with its formatting tags interpreted, so it could carry a clickable command.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.</li>
+<li>The floating <code>[AFK]</code> tag works on every version: a text display from 1.19.4, the classic
+name-tag hologram before. On 1.17, where a tag cannot be hidden from a single player, it is
+left out while the AFK player is vanished or invisible, so it never gives their position away.</li>
+</ul><h2 id='v1-2-6'>1.2.6 <small>2026-09-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The [AFK] tag shows up next to scoreboard and TAB plugins.</strong> It was a scoreboard team
+prefix on the main scoreboard, so it vanished as soon as a sidebar plugin gave each player
+their own scoreboard, and it fought with any plugin that styles names over the one team a
+player can hold. It is now a line floating above the name that follows the player across
+teleports and worlds. It hides with the name: invisibility, spectator mode, vanished players.
+The player doesn't see their own. Old configs keep working (<code>use-team-prefix</code> is still read,
+<code>&lt;player_name&gt;</code> is dropped from <code>name-tag</code>), and players stuck with the old prefix are
+cleaned up on start.</li>
+<li><strong>Coming back from AFK sticks.</strong> The anti-macro check kept the moves from before the AFK, so
+a few seconds after "Welcome back!" it flagged the player again, over and over. The path is
+now cleared on return and on every teleport.</li>
+<li><strong>Falling, climbing a ladder or pillaring up is not a macro.</strong> The loop check compared only
+X and Z, so going straight up or down looked like standing on one spot in a perfect loop.
+Height counts now; a real vertical loop (water elevator and drop) is still caught.</li>
+<li><strong>Leaving while in the AFK zone no longer keeps the player invulnerable.</strong> The flag is saved
+with the player, so they came back with god mode. They also return to where they were
+instead of logging back in inside the zone.</li>
+</ul>
+<hr /><h2 id='v1-2-4'>1.2.4 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+<li><strong>The download is a third of what it was.</strong> The jar shipped SQLite binaries for
+Android, FreeBSD, ppc64, riscv64 and 32-bit platforms — systems no Minecraft
+server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
+</ul>
+<hr /><h2 id='v1-2-5'>1.2.5 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul>
+<hr /><h2 id='v1-2-2'>1.2.2 <small>2026-08-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is now English</strong> (<code>language: en</code>). The Spanish
+translation ships untouched in <code>lang/es.yml</code> — set <code>language: es</code> to use it.
+Shared SDK strings (menu navigation, <code>Page X/Y</code>, buttons) are English too.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Players could stay invulnerable forever.</strong> <code>setInvulnerable(false)</code> only ran
+when the AFK zone was enabled, so disabling the zone while someone stood in it
+left that player unable to take damage for the rest of the session. Invulnerability
+is now always cleared when a player comes back from AFK.</li>
+<li>Placeholder markers written as <code>&lt;player&gt;</code> / <code>&lt;count&gt;</code> in the language files are
+now substituted (tts-sdk 0.1.11 accepts both <code>{key}</code> and <code>&lt;key&gt;</code> notations).</li>
+<li>One failing player no longer aborts a whole repeating task: the AFK check, the
+auto-kick pass and the cyclic-pattern detector isolate each player and log the error.</li>
+<li><code>/afk setspawn</code> no longer risks a NullPointerException when the player's world
+cannot be read; it reports the problem instead.</li>
+</ul>
+<hr /><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Auto-kick system</strong> — Kicks AFK players after a configurable threshold (<code>auto-kick.threshold-seconds</code>, default 600s). Countdown warnings sent at configurable checkpoints before kick (<code>auto-kick.warn-at: [60, 30, 10]</code>). Toggle on/off via <code>auto-kick.enabled</code> (default <code>false</code> — non-breaking). Per-permission thresholds mirror the existing timeout-tier pattern. Bypass with <code>afkguard.bypass.kick</code>.</li>
+<li>New permissions: <code>afkguard.bypass.kick</code>, <code>afkguard.kick.vip</code>, <code>afkguard.kick.premium</code></li>
+<li>New config section: <code>auto-kick.*</code></li>
+<li>New message keys: <code>auto-kick-warning</code>, <code>auto-kick-kicked</code>, <code>auto-kick-broadcast</code></li>
+</ul>
+<hr /><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>AFK status reasons</strong> — <code>/afk &lt;reason&gt;</code> annotates the AFK state with a curated
+label (e.g. <code>dinner</code>, <code>gaming</code>, <code>brb</code>). The reason is shown in the self-message,
+in the server-wide broadcast, and exposed via PlaceholderAPI.</li>
+<li><strong>PAPI placeholder <code>%afkguard_reason%</code></strong> — returns the current AFK reason, or an
+empty string if the player is not AFK / has no reason set.</li>
+<li><strong><code>reasons</code> section in <code>config.yml</code></strong> — <code>reasons.enabled</code>, <code>reasons.free-text</code>,
+and <code>reasons.allowed</code> curated list (<code>dinner</code>, <code>gaming</code>, <code>brb</code>, <code>working</code>,
+<code>sleeping</code> by default).</li>
+<li><strong><code>messages.yml</code> keys</strong> — <code>now-afk-with-reason</code>, <code>player-afk-with-reason</code>,
+<code>invalid-reason</code> for fully localizable reason flows.</li>
+<li><strong>Tab completion</strong> for <code>/afk</code> now suggests the configured reasons in addition
+to the existing subcommands.</li>
+<li><strong><code>ReasonValidator</code></strong> — pure helper class for validating reasons, fully unit-tested
+with JUnit (case-insensitive matching, free-text mode, null/blank handling).</li>
+<li><strong>README expanded</strong> to the commercial v1.1.0 format used across the TTS-Studio
+suite (features matrix, quick start, in-server experience preview, compatibility
+table, annotated config snippet).</li>
+<li><strong><code>config.yml</code> annotated</strong> with curated comments and a dedicated
+"AFK STATUS REASONS" section.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>AfkManager#markAfk</code> now has an overload <code>markAfk(Player, @Nullable String reason)</code>.
+The original <code>markAfk(Player)</code> delegates to it with <code>reason = null</code> so the API
+is fully backwards-compatible.</li>
+<li><code>AfkData#setAfk(false)</code> now clears the reason field automatically — leaving AFK
+also clears any annotation.</li>
+<li><code>plugin.yml</code> command usage line updated to reflect the new <code>[reason]</code> argument.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Initial commercial release.</li>
+<li>Real inactivity detection requiring block-level movement or rotation ≥ 5°.</li>
+<li>Anti-macro cyclic-pattern detector (piston AFK pools, water loops, <code>/macro</code>).</li>
+<li>Per-permission AFK timeouts (<code>afkguard.timeout.vip</code> 10 min,
+<code>afkguard.timeout.premium</code> 20 min, default 5 min).</li>
+<li>Optional AFK safe-zone with auto-teleport, auto-feed, and invulnerability.</li>
+<li>Mob-cap exclusion: cancels natural mob spawns near AFK-only players.</li>
+<li>Persistent lifetime AFK time stored in SQLite via HikariCP.</li>
+<li>Public <code>AfkApi</code> (registered through <code>ServicesManager</code>) with
+<code>AfkStateListener</code> callback support.</li>
+<li>PlaceholderAPI hook exposing <code>%afkguard_status%</code>, <code>%afkguard_time%</code>,
+<code>%afkguard_count%</code>.</li>
+<li>bStats anonymous metrics (plugin ID 31358).</li>
+<li><code>/afk</code>, <code>/afk list</code>, <code>/afk info [player]</code>, <code>/afk setspawn</code>, <code>/afk reload</code>
+commands with full tab-completion.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

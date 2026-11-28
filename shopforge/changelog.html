@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Shops you edit and reload with players online">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Changelog</h1><h2 id='v1-21-0'>1.21.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>stock-refill-hours: daily</code> resets a per-player limit at midnight of the zone set in <code>stock-daily-timezone</code> (default <code>America/Mexico_City</code>), instead of 24 hours after the first purchase.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Shop and category names written with a language tag (<code>&lt;lang_or:key:'fallback'&gt;</code>) lost it in the shop window and showed only the fallback, so TiamatIdioma could not translate them. The tags now survive; colours still follow the window's own style.</li>
+</ul><h2 id='v1-20-0'>1.20.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Buy several stacks at once, and keep shopping in the same window.</strong> The quantity window has three new buttons that buy 1, 2 or 4 stacks in one click (limited to what fits in the backpack, with the price on each button). Buying no longer closes the window: it draws again with the new balance and stock, so you can buy again or sell straight away.</li>
+<li><strong>Sell from the quantity window.</strong> Entries with a sell price show "Sell xN" and "Sell everything" next to the buy buttons. Selling also keeps the window open.</li>
+<li>Sell-only entries now open the same window instead of a single-item buy attempt.</li>
+<li>New lang keys: <code>gui.buy-stacks</code>, <code>gui.buy-stacks-lore</code>, <code>gui.sell-qty</code>, <code>gui.sell-all</code>, <code>gui.sell-lore</code>.</li>
+</ul><h2 id='v1-19-2'>1.19.2 <small>2026-11-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>ShopSellEvent.getMaterial()</code>: the material of the shop entry being sold, so listeners (BoosterForge) can leave chosen items out of a multiplier.</li>
+</ul><h2 id='v1-19-1'>1.19.1 <small>2026-11-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The shop shows the sell price a sell booster really pays.</strong> With a ×2 booster running (BoosterForge) the menu, the quantity window and the <code>/sell hand</code> confirmation still showed the normal price while the payout was doubled. They now show the boosted price plus a "Sell boost: x2" line (<code>gui.lore-sell-boost</code>). <code>ShopSellEvent</code> has <code>isPreview()</code> for this: listeners that count or announce sales must skip previews.</li>
+</ul><h2 id='v1-19-0'>1.19.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>shop.disabled-worlds</code>: close the shop in chosen worlds.</strong> Buying and selling (including <code>/sellall</code> and <code>/sellhand</code>) are refused there with a short message.</li>
+<li><strong><code>shop.disabled-gamemodes</code>: close the shop to chosen game modes.</strong> <code>[CREATIVE]</code> stops players from selling items they spawned for free. Same refusal as disabled worlds, with its own message.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Selling never takes worn gear or special items.</strong> <code>/sell all</code>, <code>/sell hand</code> and the shop's sell buttons only look at the backpack (never armor or the off hand) and skip any stack with an enchantment, a custom name, lore or plugin data when the shop entry is the plain material. An enchanted entry only buys that exact enchantment set.</li>
+<li><code>/sell all</code> prints one line per item and reports how many stacks it kept.</li>
+<li>Quantity window: +64 (<code>quantity-big-step</code>) from 1 now gives 64, not 65. Buttons are ordered -64 -10 -1 [item] +1 +10 +64.</li>
+<li><strong>Servers running with a Turkish locale no longer break shop lookups.</strong> Enchantments, materials, category icons, languages and sub-commands are matched in a locale-independent way (<code>I</code> no longer becomes dotless <code>ı</code>).</li>
+<li><strong>Works with an old ParticleForge installed.</strong> With ParticleForge 1.2.0 or older on the server, buying and selling could throw an error after the money moved.
+Now the particle effects just turn off, the console says once to update ParticleForge to 1.2.1 or newer,
+and everything else works as usual.</li>
+<li><strong>Item names follow your language.</strong> With <code>language: es</code>, an item without its own <code>display-name</code> showed its English name in purchase and sell messages ("Has comprado 16x Oak Log"). The same happened with the example shops, whose items are named in English ("Oak Log"). Both now use the game's Spanish name ("Tronco de roble"). Names of your own ("Wheat Sheaf", "Gavilla de trigo") are not touched.</li>
+</ul><h2 id='v1-18-1'>1.18.1 <small>2026-11-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Buy by the stack.</strong> The quantity window of <code>/shop</code> now has -64 and +64 buttons next to the -10/+10 ones, and stops at a full inventory (2304). The jump and the limit are set in <code>shop.quantity-big-step</code> and <code>shop.quantity-max</code> in config.yml.</li>
+</ul><h2 id='v1-18-0'>1.18.0 <small>2026-11-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The editor no longer sells its own Back arrow.</strong> Going back from an item's page to its category added the arrow to the shop as an item called " Back". If you have used the editor, open your shops and delete that item.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The shop editor asks in a window.</strong> On Paper 1.21.6 and newer, names, prices and other text go in a window instead of chat. Spigot, older servers and older or Bedrock clients keep using chat, as before.</li>
+</ul><h2 id='v1-17-3'>1.17.3 <small>2026-11-05</small></h2><h3 id="security">Security</h3>
+<ul>
+<li>Stronger protection of the paid jar. Nothing changes in game: same commands, configs and data.</li>
+</ul><h2 id='v1-17-2'>1.17.2 <small>2026-11-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Sell-only items can no longer be bought for free.</strong> An entry with a <code>sell-price</code> but no <code>buy-price</code>
+opened the quantity screen, whose buy button charged nothing. Buying now requires a buy price at every
+entry point (the screen, the confirmation and the API); clicking a sell-only item tells the player to
+sell it with <code>/sell</code>.</li>
+</ul><h2 id='v1-17-1'>1.17.1 <small>2026-10-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A renamed item no longer passes for a marked one.</strong> Items recognised by <code>custom-data</code> (shop entries,
+<code>/sell hand</code>, <code>/sell all</code> and trader payments) are now read from the item's real <code>custom_data</code>
+component. Before, a player could rename a cheap item of the same material in an anvil to
+<code>custom_data={...}</code> and sell or trade it as the valuable one. Where the server's own classes cannot be
+read, only a top-level <code>custom_data</code> entry counts: a name, a lore line or an item inside a shulker never
+does.</li>
+<li><strong><code>/shop audit</code> compares named items per item.</strong> A named item sold with <code>amount: 16</code> is now checked at
+its price per item against its sell price, and it is only compared with offers of that same named item
+instead of with plain <code>PAPER</code> or plain items of its material.</li>
+</ul><h2 id='v1-17-0'>1.17.0 <small>2026-10-20</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Attributes on named items.</strong> A new <code>attributes:</code> list in <code>items/*.yml</code> adds attribute modifiers
+(<code>armor</code>, <code>armor_toughness</code>, <code>attack_damage</code>, <code>movement_speed</code>...) with an <code>operation</code>
+(<code>add_value</code>, <code>add_multiplied_base</code>, <code>add_multiplied_total</code>) and a <code>slot</code>
+(<code>head</code>, <code>chest</code>, <code>legs</code>, <code>feet</code>, <code>hand</code>, <code>mainhand</code>, <code>offhand</code>, <code>armor</code>, <code>any</code>). An elytra can now give
+armor. The item keeps its default attributes for everything you do not name (a sword keeps its damage).
+Each modifier has a fixed key <code>shopforge:&lt;item&gt;_&lt;attribute&gt;</code>. A bad entry is reported with its file and
+item and the item loads without it. Works on 1.17 to 1.21.</li>
+<li><strong>Limits per player on trader trades.</strong> <code>stock-per-player</code> and <code>stock-refill-hours</code> now also work on every
+trade of a <code>type: trader</code> shop. The count is stored in the database, survives restarts and <code>/shop reload</code>,
+shows as used-up trades in the villager window and tells the player how many are left.</li>
+</ul><h2 id='v1-16-1'>1.16.1 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-16-0'>1.16.0 <small>2026-10-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Open a shop straight on one of its categories.</strong> Players can type <code>/shop &lt;shop&gt; &lt;category&gt;</code>
+(for example <code>/shop quarry wood_and_logs</code>). Staff and consoles use
+<code>/shop open &lt;player&gt; &lt;shop&gt; [category]</code>, and <code>/shop npc &lt;shop&gt; [category]</code> binds the selected
+Citizens NPC so each villager opens its own page. The other category tabs stay visible, so the
+player can still switch. A category that does not exist is reported once and the shop opens as
+before. Tab completion offers the category names.</li>
+<li>Opening a category that sits past the visible tabs now scrolls the tabs so it is shown; before it
+fell back to the first tab. This also fixes the return from the quantity screen in shops with
+more than four categories.</li>
+</ul><h2 id='v1-15-1'>1.15.1 <small>2026-10-16</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>skull-texture</code> in a shop item</strong>: only worked when you pasted the short texture hash.
+Pasting the full <code>https://textures.minecraft.net/...</code> link or the base64 code that
+minecraft-heads.com gives you silently did nothing (the head stayed blank). All three now work.</li>
+<li>Two shop heads with the same <code>skull-texture</code> now stack in the inventory; before, each copy got
+a different random skin profile and they never stacked. (tts-sdk 0.13.6)</li>
+</ul><h2 id='v1-15-0'>1.15.0 <small>2026-10-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>ShopSellEvent</code> for other plugins</strong>: fired right before a shop pays for items sold (GUI, <code>/sell hand</code>,
+<code>/sell all</code>). A listener can raise or lower the payout (<code>multiply(2)</code> for a x2 sell booster, <code>setPayout</code>),
+and it never goes below zero. Nothing changes when no plugin listens. See <em>Developer API</em> in the wiki.</li>
+</ul><h2 id='v1-14-0'>1.14.0 <small>2026-10-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Traders in the real villager window</strong> (<code>type: trader</code> in <code>shops/</code>). Each trade takes one or
+two items and gives one; open it with <code>/shop &lt;id&gt;</code>, from a Citizens NPC (<code>/shop npc &lt;id&gt;</code>) or
+with <code>/shop open &lt;player&gt; &lt;id&gt;</code>. <code>npc-only: true</code> keeps it to its NPC. What pays is checked on
+the server: shift-click, drag, double-click, number and drop keys cannot copy the result, and
+nothing is charged when it has nowhere to go.</li>
+<li><strong>Named items</strong> (<code>items/*.yml</code>): describe an item once (name, lore, enchantments, unbreakable,
+custom model data, armour trim, head texture, leather colour, glint, flags) and use it in
+trades and shops with <code>item: &lt;id&gt;</code> (<code>amount: 16</code> sells 16 per purchase). An item with <code>custom-data</code> or <code>pdc</code> is recognised by that
+mark alone, so heads dropped by a datapack (<code>custom_data</code>) are money whatever their name says.</li>
+<li><strong>CrateForge keys in trades</strong> (<code>crateforge-key: &lt;id&gt;</code>): recognised by CrateForge's own mark and
+handed out exactly as CrateForge makes them, so they stack with the rest.</li>
+<li><strong>Shops buy named items</strong> with <code>item: &lt;id&gt;</code>; an entry with a plain material never buys an item
+that carries a named item's mark (a kit piece is not sold as a plain sword).</li>
+<li><code>/shop inspect</code> shows the mark of the item in hand; <code>/shop give</code> takes named items and an amount.</li>
+<li>First installs get an example trader (<code>wandering-trader.yml</code>) and <code>items/example.yml</code>.</li>
+</ul><h2 id='v1-13-0'>1.13.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>menu-title</code> per shop.</strong> The window title is yours (MiniMessage, <code>&lt;shop&gt;</code> = the shop name);
+without it, the name in the house colour as before.</li>
+<li><strong>Menus with a drawn background.</strong> When a title paints the window (a resource-pack glyph,
+<code>&lt;lang_or&gt;</code> or <code>&lt;font&gt;</code>), the glass frame, shelf and accent panes are left out so they do not
+cover it. <code>sdk.filler</code> / <code>sdk.filler-glyph</code> in the lang file pick the frame for every menu
+(<code>none</code>, a material or <code>MATERIAL:custom-model-data</code>; tts-sdk 0.13.5).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Titles with pack glyphs or a long <code>&lt;lang_or&gt;</code> are no longer cut in the middle.</li>
+</ul><h2 id='v1-12-0'>1.12.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/sell hand</code> asks first.</strong> A small screen shows the held stack, how many and the total, with
+<strong>Sell</strong> and <strong>Cancel</strong>; it only sells if the hand still holds that stack. A shop NPC that runs
+<code>/sell hand</code> gets the same screen. <code>sell-hand-confirm: false</code> in config.yml sells straight away,
+as before.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Confirmation screens read colours and formatting in their text instead of showing the tags
+(tts-sdk 0.13.4).</li>
+</ul><h2 id='v1-11-3'>1.11.3 <small>2026-10-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>IMPORTANT FIX — update now.</strong> Selling a full stack did not take the item out of the inventory.
+Every sale now removes exactly what it pays for, whole stacks included. Configs and data are not
+touched.</li>
+</ul><h2 id='v1-11-2'>1.11.2 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The store moved.</strong> Licence keys are now checked against <code>studio.tiamatmc.net</code> and the documentation lives at <code>docs.tiamatmc.net</code> (tts-sdk 0.13.3). Keys bought before keep working; configs and data are not touched.</li>
+</ul><h2 id='v1-11-1'>1.11.1 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>shop.currency-locale</code></strong> in config.yml. Prices came out the English way ("$1,500.00",
+"$2.50") whatever the server's language. With a language tag ("es"), the number in
+<code>currency-format</code> (and in <code>currency-formats</code>) is written that language's way: thousands with
+"." and decimals with ",", and no decimals when the amount is whole. <code>currency-format: "%s $"</code>
+with <code>currency-locale: es</code> prints "1.500 $" and "2,50 $". Empty (the default) changes nothing.</li>
+</ul><h2 id='v1-11-0'>1.11.0 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Potions have a type.</strong> A shop potion was a water bottle with a name, and selling took ANY
+bottle at that price, so a stack of water turned into money. The new <code>potion:</code> key
+(<code>strength</code>, <code>long_swiftness</code>, <code>strong_healing</code>…) fills potions, splash and lingering potions
+and tipped arrows, and selling takes only that exact potion. An entry without it is a water
+bottle and only buys water bottles back.</li>
+<li><strong>Enchanted books work in an anvil.</strong> Their <code>enchants</code> went onto the book itself instead of
+being stored in it, so no anvil took them. They are now stored, and selling takes only books
+holding those stored enchantments at least at those levels (an empty book no longer sells as
+Sharpness IV).</li>
+<li>The example Wizard's Tower sold ten "potions" that were water bottles: each has its potion now.</li>
+<li>The editor keeps the potion and a book's stored enchantments when you add or swap an item.</li>
+<li><code>/shop audit</code> compares each potion with the same potion only.</li>
+<li><strong>Shops with more than four categories show them all.</strong> The arrow that scrolls the category
+tabs down sat under the Close button, so the fifth category on could never be opened. With
+more than four, the column now shows three tabs and the arrow takes the fourth cell.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>The console names a potion with a name but no <code>potion:</code>, an enchanted book with no <code>enchants</code>,
+and a <code>potion:</code> this server does not know (that item is skipped).</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-10-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>shop.plain-items</code></strong> in config.yml. On a server whose shop names are translations
+("Gavilla de trigo" on WHEAT), every vanilla item arrived renamed and with the shop's lore, so it
+never stacked with the wheat players farmed. With <code>plain-items: true</code> a vanilla item always
+arrives plain; the menu and the chat still show the shop name. Off by default: nothing changes
+for a shop that relies on named items.</li>
+<li><strong><code>keep-name</code></strong> per item (<code>true</code>/<code>false</code>) decides for that item alone, either way.</li>
+</ul><h2 id='v1-9-1'>1.9.1 <small>2026-10-09</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Every text a player reads is in the lang file.</strong> The quantity screen ("Select Quantity",
+"Confirm Buy", "Cancel"), the price and stock lines of each item, the shop list and the shop
+footer, and the /shop and /sell usage lines were written in the code, so a server set to Spanish
+still showed them in English. They now live in <code>lang/en.yml</code> and <code>lang/es.yml</code>.</li>
+<li>The five example shops are created on the first install only. Before, any of them that the owner
+deleted came back on the next start.</li>
+<li>The shop id (a file name) is shown to staff only in the shop list.</li>
+<li>Spanish: "Clic" instead of "Click", "objetos" instead of "ítems".</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>The shared menu buttons (Close, Previous, Next, Page 1/3, Confirm, Cancel) follow the language
+too (<code>sdk:</code> in the lang file).</li>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the " ShopForge:" chat prefix with your network's own
+(MiniMessage). Empty keeps the default.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Shop editor: make and change shops with clicks.</strong> <code>/shop editor</code> lists every shop and has a
+<em>New shop</em> button; inside, add and rename categories (icon = the item in your hand), reorder
+them, and open the shop as a player would. In a category, <strong>click any item in your own
+inventory to put it on sale</strong> — name, lore, enchantments and ItemsAdder / Nexo / Oraxen /
+MMOItems items come with it, and prices are copied from the same item elsewhere in your shops.
+Each item has buttons for buy and sell price, currency, market prices, stock, limit per player
+and refill time (-100 … +100, or click the number to type it exact), plus name, description,
+permission, swap-for-the-item-in-hand, reorder and remove. A <em>Price check</em> button warns when a
+price hands out free money, the same check as <code>/shop audit</code>.</li>
+<li>Every click is written to the shop file at once and reloaded, keeping the keys the editor does
+not touch (lore, skull textures, your comments at the top) and the file's own items format.
+The first change to a shop after a start copies its file to <code>backups/editor/</code> (last five kept);
+a deleted shop goes to <code>backups/editor/deleted/</code>. Permission <code>shopforge.editor</code> (op; included
+in <code>shopforge.admin</code>). Text is typed in chat (<code>cancel</code> to go back), so the editor also works as
+a form for Bedrock players.</li>
+<li>Setting an item's stock in the editor restocks it to that amount.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>/shop list</code> leaves out shops that sell nothing yet (one just made in the editor).</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+<li><code>/shop give &lt;player&gt;</code> and paid purchases reach the player's inventory on their own region.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Menus for Bedrock players.</strong> On a server with Geyser, players on a phone, tablet or console get the menus as native Bedrock forms — one big button per option — instead of a chest they have to tap slot by slot. Java players see no change. Off with <code>-Dttsstudio.bedrock-forms=false</code>.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Pay with more than Vault money.</strong> <code>currency:</code> on an item, or at the top of a shop file, prices
+it in PlayerPoints (<code>playerpoints</code>), experience levels (<code>xp-levels</code>) or points (<code>xp-points</code>),
+TokenManager tokens (<code>tokenmanager</code>) or any ExcellentEconomy / CoinsEngine currency
+(<code>coinsengine:&lt;id&gt;</code>). <code>shop.default-currency</code> sets the default and <code>shop.currency-formats</code> how
+each one is printed. Vault is no longer required. <code>/sell all</code> totals each currency apart.</li>
+<li><strong>Custom items from ItemsAdder, Nexo, Oraxen and MMOItems.</strong> <code>material: nexo:ruby_sword</code>
+(or <code>itemsadder:ns:id</code>, <code>oraxen:id</code>, <code>mmoitems:TYPE:ID</code>) sells the exact item the plugin makes
+and only buys that item back. Until the plugin has loaded it, the menu shows why it is missing.</li>
+<li><strong>Market prices.</strong> <code>dynamic: true</code> on an item (or <code>dynamic-pricing.enabled</code> for all) makes its
+price follow demand: up with each unit bought, down with each one sold, within <code>min</code>..<code>max</code> of the
+configured price, fading back with <code>half-life-hours</code>. The menu shows the change; the quantity
+menu shows the total. <code>/shop market &lt;shop&gt;</code> lists current prices, <code>/shop market &lt;shop&gt; reset</code>
+puts them back. The Farmer's Market demo has it on for wheat, carrots and potatoes.</li>
+<li><strong><code>/shop audit</code></strong> also lists items that cannot be traded right now (custom item not loaded,
+currency not installed), and compares prices only within one currency and at the extremes market
+prices can reach.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The Configuration page listed settings ShopForge never had</strong> (<code>economy.currency-symbol</code>,
+<code>tax-rate</code>, <code>gui.rows</code>, ...). It now shows the real <code>config.yml</code>. The commands page was missing
+<code>/sell all</code> and <code>/shop audit</code>.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/shop audit</code>.</strong> Lists every price that pays a player for nothing: buying an item and selling
+it back for more (in the same shop or another one — selling goes by material), or buying the
+ingredients of a crafting recipe (or a chain of them) for less than the shops pay for the result. Best first in chat,
+all of them in the console. Every start and <code>/shop reload</code> runs it and says in one line if
+anything turned up.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong><code>/shop reload</code> survives mistakes.</strong> A shop file that does not parse keeps the version that was
+loaded before, and both the console and the person who reloaded are told the file and the line.
+An item with no material, an unknown material, or a price that is not a number (or is negative)
+is skipped on its own and named — file, category and item — instead of a stack trace.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A plain item no longer sells at the price of an enchanted one.</strong> Selling matched on the
+material alone, so any diamond sword sold at the Blacksmith's Sharpness IV entry (900.00). An
+entry that sells an enchanted item now only buys back items that carry those enchantments.</li>
+<li><strong>Items renamed by Mojang keep working.</strong> On 1.21.9+ the Bazaar's chain (now <code>IRON_CHAIN</code>) was
+handed out as paper. <code>CHAIN</code>/<code>IRON_CHAIN</code>, <code>GRASS</code>/<code>SHORT_GRASS</code> and <code>SCUTE</code>/<code>TURTLE_SCUTE</code> are
+read either way, and an unknown material is reported and skipped instead of turning into paper.</li>
+<li><strong>Demo prices that paid for nothing</strong>, found with <code>/shop audit</code>: stone and wooden tools, the
+grindstone, the spyglass and the name tag sold for more than their ingredients cost.</li>
+<li><strong>The demo Bazaar paid for nothing.</strong> Five planks bought at the Quarry for 5.00 crafted into a
+boat the Bazaar bought back for 7.00, and the chest boat had the same gap through two crafts.
+Boats now sell for 4.00 and the chest boat for 10.00 (new installs; on an existing server,
+<code>/shop audit</code> lists what to change).</li>
+<li><code>/shop reload</code> no longer prints a "Could not save … already exists" line for each demo shop.</li>
+<li><code>config.yml</code> said to reload with <code>/shopforge reload</code>; the command is <code>/shop reload</code>.</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-06</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A licence key is now required.</strong> Without one ShopForge switches itself off and says why in the console. Copies downloaded from BuiltByBit carry their key inside the download, so there is nothing to paste; copies from the TTS-STUDIO store use the key from the account. If the licence server cannot be reached, the plugin keeps running. The licence is checked again every six hours.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The voxel.shop build and its download-signature check.</li>
+</ul><h2 id='v1-3-1'>1.3.1 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Licence keys bought on studio.journalbytts.xyz are accepted, next to BuiltByBit keys.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 16 is enough on old servers.</li>
+<li>Shop items that need a block or item from a newer Minecraft are skipped on older servers (one line in the log per category), instead of selling a piece of paper.</li>
+<li>Custom head skins work on 1.17 too.</li>
+</ul><h2 id='v1-2-15'>1.2.15 <small>2026-09-26</small></h2><h3 id="removed">Removed</h3>
+<ul>
+<li><strong>Four unused preset shops in the jar.</strong> <code>presets/</code> (food market, general store, materials,
+weapons and armor) was packed into the download but never extracted or loaded; the five demo
+shops that do install cover the same ground with more items. The jar is a little smaller.</li>
+</ul><h2 id='v1-2-14'>1.2.14 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The shop list button said "5 disponible(s)"; it now says "5 available".</li>
+</ul><h2 id='v1-2-13'>1.2.13 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Bought items stack with the ones players already have.</strong> An item whose shop name is just
+its own vanilla name in colour ("Iron Sword", "Diamond") is now delivered as the plain
+item, without the shop's name or description lines. Items with a name of their own
+("Wheat Sheaf") keep their name and lore, as configured.</li>
+<li><strong>Items without a <code>display-name</code> show their real name</strong> in the shop menu and in chat
+("Wheat" instead of <code>WHEAT</code>).</li>
+<li><strong>Category names show "&amp;" instead of <code>&amp;amp;</code></strong> ("Produce &amp; Grains"). The example shops
+shipped the escaped form, which MiniMessage prints as is; shops already on your server are
+read correctly too, no need to edit them.</li>
+</ul>
+<hr /><h2 id='v1-2-12'>1.2.12 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+<li><strong>Buying no longer gives items twice</strong> when the inventory is nearly full, and the
+per-player stock limit can't be passed by buying twice quickly.</li>
+<li><strong>Payment is confirmed before the item is handed over.</strong> If the economy refuses the
+charge, the stock goes back and nothing is given. Items that don't fit drop at your feet.</li>
+<li><strong>Bought items stack with normal ones.</strong> The price lines of the shop icon are no longer
+copied onto the item you receive.</li>
+<li><strong><code>shop.currency-format</code> is used everywhere</strong> (menus, chat, <code>/sell all</code>, placeholders).
+An invalid pattern falls back to <code>$%.2f</code> with a warning.</li>
+<li><strong>Limited items show their remaining stock</strong> in the shop menu.</li>
+<li><strong>Each shopkeeper NPC opens only its own shop.</strong></li>
+<li><strong>NPCs can be bound to a shop.</strong> New <code>/shop npc &lt;shop&gt;</code> binds the selected Citizens NPC
+(and adds the shopkeeper trait). <code>/trait shopkeeper &lt;shop&gt;</code>, as the docs said, never set
+the shop, so the NPC answered "This NPC has no shop configured".</li>
+<li><strong>Shops written from the docs load.</strong> The shop format page and the README example used
+a layout the plugin didn't read, so their categories came out empty. The docs now match
+the plugin, and the plugin also accepts that layout (items keyed by id,
+<code>per-player-limit</code>, <code>enchantments</code>). Unknown item keys are reported in the console.</li>
+</ul>
+<h3 id="docs">Docs</h3>
+<ul>
+<li>Shop format reference rewritten from the code (EN/ES): real keys and defaults, no <code>npc-id</code>
+or <code>size</code>; discounts don't stack, the highest applies; the bulk-buy prompt follows
+<code>confirm-gui-threshold</code>.</li>
+</ul>
+<hr /><h2 id='v1-2-11'>1.2.11 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul><h2 id='v1-2-9'>1.2.9 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+<li><strong>The download is a third of what it was.</strong> The jar shipped SQLite binaries for
+Android, FreeBSD, ppc64, riscv64 and 32-bit platforms — systems no Minecraft
+server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
+</ul>
+<hr /><h2 id='v1-2-5'>1.2.5 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Adopted SDK 0.1.3 <code>ConfirmGui</code> fluent API in <code>TransactionService</code> (buy-threshold confirm flow). Replaces external <code>GuiRegistry.open(player, builder.build())</code> with <code>.opener(GuiRegistry::open).open()</code>.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Unlimited category tabs</strong> — shops with more than 4 categories now show scroll arrows ( slot 0 / slot 45) to navigate a sliding window of 4 visible tabs. Shops with ≤ 4 categories are unaffected.</li>
+<li><strong><code>/sell all [shop-id]</code></strong> — sells every matching sellable item in the player's inventory at once, then sends a single summary message. Accepts an optional shop ID to limit to a specific shop. Tab-complete for both subcommands.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>PAPI blocking</strong> — <code>%shopforge_total_spent%</code>, <code>%shopforge_total_earned%</code>, <code>%shopforge_transactions_count%</code> no longer call <code>.join()</code> on the main thread; values are cached and refreshed asynchronously every 30 seconds.</li>
+<li><strong>ShopListGui permission filter</strong> — <code>/shop list</code> GUI now hides shops the player lacks <code>shopforge.use.&lt;id&gt;</code> (or <code>shopforge.use</code>) permission for, matching the behaviour of <code>/shop &lt;id&gt;</code>.</li>
+<li><strong>Dead <code>slot</code> field</strong> — <code>ShopItem</code> record dropped its unused <code>slot</code> component (was parsed from YAML but never read).</li>
+<li><strong>Hardcoded Spanish strings</strong> — <code>TransactionService.requestBuy()</code> confirm dialog and <code>ShopListGui</code> shop icon lore now read from lang files.</li>
+<li><strong>Reflection rebind</strong> — <code>ShopGui.rebind()</code> reflection hack eliminated; pagination handlers are now registered via <code>builder.item(slot, AIR, handler)</code> before <code>build()</code>.</li>
+</ul>
+<hr /><h2 id='v1-1-0'>1.1.0 <small>2026-05-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/shop list</code></strong> — paginated GUI listing every shop on the server, with click-to-open. Permission <code>shopforge.use</code>.</li>
+<li><strong>4 ready-to-use shop presets</strong> bundled in <code>src/main/resources/presets/</code>: <code>general-store</code>, <code>food-market</code>, <code>materials-shop</code>, <code>weapons-armor</code>. Realistically priced, MiniMessage-styled, drop-in templates.</li>
+<li><strong>Configurable bulk-buy threshold</strong> — <code>confirm-gui-threshold</code> in <code>config.yml</code> (default 64). Set to <code>0</code> to disable the confirmation step entirely.</li>
+<li><strong>GuiRegistry helper</strong> for routing <code>InventoryClickEvent</code> to the right <code>GuiHandle</code> (TTS SDK pattern).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>GUI refactor</strong> — <code>ShopGui</code>, <code>QuantityPromptGui</code>, and <code>GuiListener</code> migrated to TTS SDK primitives (<code>GuiBuilder</code>, <code>Filler.PERIMETER</code>, <code>Navigation.standardBottom</code>, <code>Paginator</code>). Visual: framed perimeter in TTS purple, standard close/prev/page/next/info buttons in the bottom row.</li>
+<li><strong>Sidebar tabs</strong> — category tabs moved from the top row (which now hosts perimeter filler) to the left column (slots 9, 18, 27, 36). Up to 4 categories per shop in this layout — multi-page tab navigation is on the roadmap.</li>
+<li><strong>Auto-pagination</strong> — categories with &gt; 28 items now paginate; previously items in slot ≥ 28 silently disappeared.</li>
+<li><strong><code>config.yml</code> and <code>messages.yml</code></strong> annotated with section dividers and per-key inline comments.</li>
+<li>README expanded with feature grid, Quick Start, Your First Shop walkthrough, integrations table, and full commands/permissions reference.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Click handlers no longer rely on PersistentDataContainer lookups — they're now lambda-captured at GUI build time, eliminating an entire class of "ghost click" edge cases.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Multi-shop YAML configuration (shops/*.yml)</li>
+<li>Shop categories with tab navigation</li>
+<li>Buy (left/right click) and sell (shift-click) via GUI</li>
+<li>Quantity picker (middle-click) for precise buy/sell amounts</li>
+<li>Global stock limits and per-player purchase quotas with auto-refill</li>
+<li>Vault economy integration (hard depend)</li>
+<li>Permission-based discount system (<code>shopforge.discount.&lt;n&gt;</code>)</li>
+<li>Item permission gates (<code>permission</code> field per item)</li>
+<li>Citizens NPC shopkeeper trait (<code>/trait shopkeeper &lt;shopId&gt;</code>)</li>
+<li>Transaction log with pagination (<code>/shop log</code>)</li>
+<li>Admin tools: <code>/shop reload</code>, <code>/shop give</code></li>
+<li><code>/sell hand</code> command to sell item in hand</li>
+<li>PlaceholderAPI: <code>%shopforge_total_spent/earned/transactions_count%</code></li>
+<li>BuiltByBit license validation with graceful degradation</li>
+<li>bStats metrics</li>
+<li>Bulk-buy ConfirmGui: purchases of ≥ 64 items (one full stack) now prompt for confirmation before charging</li>
+<li>Citizens-safe loader: missing or disabled Citizens silently skips the NPC trait — no crashes from version mismatches</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>plugin.yml</code> is now resource-filtered by Maven; the version shows as <code>v1.0.0</code> instead of the literal <code>${project.version}</code> token</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

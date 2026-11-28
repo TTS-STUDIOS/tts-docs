@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Eight skills, sixty abilities and a reason to specialise">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v1-8-0'>1.8.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>anti-abuse.disabled-worlds</code>: no skill XP in chosen worlds.</strong> List your lobby, plot or event worlds and players earn no XP there (so jobs pay nothing there either). Empty by default: nothing changes until you fill it.</li>
+<li><strong><code>jobs.disabled-worlds</code>: no jobs money in chosen worlds, XP still counts.</strong> Handy for a resource world you reset often: players level up there but cannot farm money. Empty by default.</li>
+<li><strong><code>anti-abuse.max-xp-per-day</code>: a daily XP limit per skill.</strong> Stops AFK farms and macros from maxing a skill overnight. Set one number for every skill under <code>default</code>, or a different one per skill (<code>mining: 50000</code>). The player gets one chat line when they reach it; it resets at midnight and relogging does not reset it. Admin grants are not counted. Off by default (0).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Killing a Citizens NPC no longer counts as a PvP kill.</strong> Milestones with <code>pvp_only</code> could be finished on Sentinel guards or sparring bots. With recent Citizens the NPC had already lost its marker when the death was handled. Kills made by an NPC don't count for anyone either.</li>
+<li><strong>Riposte no longer bounces between two blocking players.</strong> If both players had Riposte and both held up a shield, one hit made the counters go back and forth until the server threw a stack overflow (one hit filled the log with tens of megabytes of errors). Now a counter is never countered back.</li>
+<li><strong>Riposte now actually returns damage when a shield blocks from the front.</strong> It used the damage left after the shield, which is 0 on a clean block, so it returned nothing. It now returns 30% of the hit that came in, as its description says.</li>
+<li><strong>Works with an old ParticleForge installed.</strong> With ParticleForge 1.2.0 or older on the server, level-ups, rank-ups, respecs and challenges could throw an error halfway through.
+Now the particle effects just turn off, the console says once to update ParticleForge to 1.2.1 or newer,
+and everything else works as usual.</li>
+</ul><h2 id='v1-7-2'>1.7.2 <small>2026-11-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Names and ids now behave the same on every server language.</strong> On a server running in Turkish, some upper and lower case conversions gave a different letter, which could break lookups by name. Nothing changes on other servers: same commands, configs and data.</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-11-05</small></h2><h3 id="security">Security</h3>
+<ul>
+<li>Stronger protection of the paid jar. Nothing changes in game: same commands, configs and data.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-11-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Jobs: get paid for playing.</strong> With <code>jobs.enabled: true</code> (and a Vault economy), players earn money for the XP they get: mining, chopping, farming, fishing and fighting. Each skill has its own rate (<code>jobs.money-per-xp</code>), so <code>mining: 0.5</code> pays 0.5 for a stone block and 7.5 for a diamond ore. Off by default: nothing changes until you turn it on.</li>
+<li><strong>Built not to be farmed.</strong> It only counts XP SkillsRPG already gives, so placed blocks, spawner mobs, AFK players, creative and <code>/skills admin addxp</code> never pay. <code>jobs.max-per-hour</code> caps what one player earns from jobs in an hour (2000 out of the box), and logging out does not reset it.</li>
+<li>Payouts are added up and paid every few seconds (<code>jobs.pay-every-seconds</code>) with one line above the hotbar (<code>+12.5 $ · Mining</code>), not a chat message per block. Players without <code>skillsrpg.jobs</code> (on by default) are not paid.</li>
+</ul><h2 id='v1-6-5'>1.6.5 <small>2026-10-19</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Level rewards are never paid twice.</strong> The level is now marked as paid before the reward commands run, so a command that grants XP of the same skill can no longer trigger the same reward again.</li>
+<li><strong>Milestones count deepslate ores.</strong> A milestone written with <code>DIAMOND_ORE</code> now also counts <code>DEEPSLATE_DIAMOND_ORE</code> (and the other way round).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Copper gives mining XP out of the box (<code>COPPER_ORE: 4</code>, <code>DEEPSLATE_COPPER_ORE: 5</code> in <code>xp-sources.yml</code>).</li>
+</ul><h2 id='v1-6-4'>1.6.4 <small>2026-10-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Custom heads show their own texture.</strong> Heads built from a texture hash, URL or base64 blob no longer fall back to the default skin (tts-sdk 0.13.6).</li>
+</ul><h2 id='v1-6-3'>1.6.3 <small>2026-10-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>No empty boss bar on join.</strong> The mana bar showed up empty for every player, even those with no
+ability. It now appears only while you have an ability on your bar, and always with its text.</li>
+<li>Confirmation screens show colours instead of the raw tags, and menus with a resource-pack
+background no longer get the glass frame on top (tts-sdk 0.13.5).</li>
+</ul><h2 id='v1-6-2'>1.6.2 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The store moved.</strong> Licence keys are now checked against <code>studio.tiamatmc.net</code> and the documentation lives at <code>docs.tiamatmc.net</code> (tts-sdk 0.13.3). Keys bought before keep working; configs and data are not touched.</li>
+</ul><h2 id='v1-6-1'>1.6.1 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Every menu, the ability bar and the commands now speak the server's language.</strong> The hub and
+all its screens (skills, ability tree, equip, challenges, synergies, leaderboards, respec), the
+ability rank lines, the mana bar, <code>/skill</code>, <code>/skills top</code> and the admin and import commands were
+written in English in the code; they now come from <code>lang/&lt;language&gt;.yml</code> (new <code>skill</code>, <code>cmd</code>,
+<code>admin</code>, <code>import</code>, <code>hud</code>, <code>lore</code> and <code>gui</code> sections, Spanish included). An old lang file without
+the new keys falls back to the ones in the jar.</li>
+<li>The skill header said "Progreso" in English.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>tts-sdk 0.13.2: menu titles, shared buttons and the chat prefix are styled from the lang file
+(<code>sdk.*</code>) and <code>config.yml</code> (<code>chat-prefix</code>).</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Mana regeneration, the ability bar, the Provider synergy and damage-over-time
+abilities run on each player's (or target's) own thread; saves, imports and leaderboards off the world
+threads. Paper and Spigot keep the same timing as before.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>tts-sdk 0.13.0.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Menus for Bedrock players.</strong> On a server with Geyser, players on a phone, tablet or console get the menus as native Bedrock forms — one big button per option — instead of a chest they have to tap slot by slot. Java players see no change. Off with <code>-Dttsstudio.bedrock-forms=false</code>.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Import from mcMMO and AuraSkills.</strong> <code>/skills admin import &lt;mcmmo|auraskills&gt;</code> reads the old
+plugin's files (mcMMO flatfile, AuraSkills userdata; neither needs to be installed) and reports
+how many players it found and the highest level of each skill. With <code>confirm</code> it imports: levels
+only go up, each level gained brings its skill point, and level rewards are not paid for imported
+levels. <code>divide &lt;n&gt;</code> scales down mcMMO's 1–1000 levels. Players online are updated in place;
+everything else runs off the main thread. New permission <code>skillsrpg.admin.import</code> (op).</li>
+<li>Tab completion for <code>/skills admin</code>.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Leaderboards.</strong> <code>/skills top [total|&lt;skill&gt;]</code> and a new <strong>Leaderboards</strong> button in <code>/skills</code>
+show the top 28 of each skill and of the total level as player heads, with your own position.
+They are recalculated in the background every few minutes using the live numbers of everyone
+online (<code>leaderboards</code> in <code>config.yml</code>). New placeholders: <code>%skillsrpg_top_&lt;board&gt;_&lt;n&gt;_name%</code>
+(also <code>_level</code> and <code>_xp</code>, and they work without a player for holograms) and
+<code>%skillsrpg_rank_&lt;board&gt;%</code>. Permission <code>skillsrpg.top</code> (default true).</li>
+<li><strong>Level rewards.</strong> Console commands and an optional message at a given level or every N levels,
+per skill or for all of them (<code>level-rewards</code>, shipped off with two examples). A jump of several
+levels pays each one, and each level pays once per player and skill — a reset or <code>setlevel</code>
+never pays twice.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The database gains two columns (the player's name and the highest rewarded level per skill);
+they are added automatically on the first start.</li>
+<li><code>config.yml</code> points to the same documentation as the plugin (docs.journalbytts.xyz).</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-10-06</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A licence key is now required.</strong> Without one SkillsRPG switches itself off and says why in the console. Copies downloaded from BuiltByBit carry their key inside the download, so there is nothing to paste; copies from the TTS-STUDIO store use the key from the account. If the licence server cannot be reached, the plugin keeps running. The licence is checked again every six hours.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The voxel.shop build and its download-signature check.</li>
+</ul><h2 id='v1-1-3'>1.1.3 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Licence keys bought on studio.journalbytts.xyz are accepted, next to BuiltByBit keys.</li>
+</ul><h2 id='v1-1-2'>1.1.2 <small>2026-10-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Biome checks of the block-break challenges no longer fail on 1.21.3 and newer, where the biome type became an interface.</li>
+</ul><h2 id='v1-1-1'>1.1.1 <small>2026-10-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The text library is now shaded and relocated like in every other plugin of the suite (the first 1.3 build carried it unrelocated).</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 16 is enough on old servers.</li>
+<li>Materials that came after 1.17 (cherry, mangrove, pale oak logs) are skipped quietly on older servers.</li>
+<li>Mob and projectile bookkeeping no longer depends on a Paper-only event, so XP tracking behaves the same on Spigot.</li>
+</ul><h2 id='v1-0-25'>1.0.25 <small>2026-09-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Memory kept growing with mobs that despawned.</strong> Swords, Axes and Archery remember who hit a
+mob last so they can pay the kill bonus. A mob that despawned or was unloaded without dying
+stayed in that list until the server restarted. It is now forgotten as soon as it leaves
+the world.</li>
+</ul><h2 id='v1-0-24'>1.0.24 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Admin commands in English.</strong> <code>/skills admin setlevel</code> answered "Set Steve mining a level 62"
+(now "to level 62"), usage lines began with "Uso:", and unknown subcommands or abilities
+were reported in Spanish.</li>
+<li><strong>Menus in English.</strong> The hub ("Sube y especializa tus 8 skills", "Combos cross-skill
+exclusivos"), ability ranks, challenges, synergies and respec screens, plus the milestone and
+synergy unlock messages, still had Spanish lines. So did <code>/skills admin addxp</code> ("XP a Steve")
+and <code>debug-bar</code> ("Bar de Steve").</li>
+<li><strong>Milestone quests count what they say.</strong> The <code>params</code> of every quest were ignored: "Unearth
+100 diamond ores" finished after 100 blocks of dirt, and weapon, PvP, low-health, hostile-mob,
+long-range, treasure and biome conditions never applied. They all work now, and the shipped
+quests of each skill ask for that skill's weapon or blocks.</li>
+<li><strong>Timed milestones no longer lock for good.</strong> The five-minute clock started when the quest
+unlocked, not when the player fought, and a late kill failed the quest with no way back. The
+window now restarts on the next kill; quests failed on older versions come back by themselves.</li>
+<li><strong>Placing and breaking blocks no longer pays.</strong> The placed-block record was cleared before
+the XP listeners read it, so a placed block gave Mining, Woodcutting and Farming XP like a
+natural one. Blocks from lava/water generators (cobblestone, stone, basalt, obsidian) no
+longer give XP either, and neither kind counts for milestones.</li>
+<li><strong>Resource Surge could duplicate blocks.</strong> Its extra drop also fired on player-placed blocks,
+so a silk-touched ore could be placed and broken again and again. Placed blocks no longer
+trigger it, nor Stoneshield.</li>
+<li><strong>Menu icons without vanilla lines.</strong> Icons such as the swords and axes showed "When in Main
+Hand: 4 Attack Damage" under the description.</li>
+<li><strong>Challenges menu.</strong> Rewards showed as an internal id (<code>swords.bloodthirst</code>) instead of the
+ability name, and after a restart or a rejoin a quest said "In progress" with no count until
+the next event.</li>
+<li>Milestones in the wiki described a config format that does not exist; rewritten, with every
+<code>params</code> key explained.</li>
+</ul><h2 id='v1-0-23'>1.0.23 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+<li><strong>MySQL works.</strong> Saving a player used SQLite-only SQL, so every save failed on MySQL.</li>
+<li><strong><code>/skills equip</code>, <code>bar</code>, <code>challenges</code>, <code>synergies</code> and <code>respec</code> open their menus</strong>, and
+the <code>skillsrpg.equip</code> / <code>skillsrpg.respec</code> permissions are now checked (also from the hub).
+<code>top</code> and <code>info</code>, which never did anything, are gone from help and tab completion.</li>
+<li><strong>No lag spike when a player leaves.</strong> The quit save runs off the main thread.</li>
+<li><strong>No memory growth on long uptimes.</strong> Per-player state (mana, bars, milestones, combat,
+synergies) is released on quit; expired cooldowns and placed-block records are pruned.</li>
+<li><strong>Area mining respects protected regions.</strong> Each block is broken as the player, so
+claims and WorldGuard can cancel it.</li>
+</ul>
+<hr /><h2 id='v1-0-21'>1.0.21 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+<li><strong>The download is a third of what it was.</strong> The jar shipped SQLite binaries for
+Android, FreeBSD, ppc64, riscv64 and 32-bit platforms — systems no Minecraft
+server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
+</ul>
+<hr /><h2 id='v1-0-22'>1.0.22 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul>
+<hr /><h2 id='v1-0-19'>1.0.19 <small>2026-08-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is now English</strong> (<code>language: en</code>) — menus, commands
+and the shared SDK navigation (<code>Page X/Y</code>, buttons). <code>lang/es.yml</code> still ships
+complete; set <code>language: es</code> for Spanish.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>NoMissArrowsCondition</code> now resets the precision streak on a missed shot. Previously a miss (<code>ProjectileHitEvent</code> with no hit entity) was a no-op, so the Archery "no-miss" milestone counted lifetime hits regardless of misses and was effectively trivial to complete. Added <code>MilestoneTracker.resetAllByType</code> to zero out live progress for all active quests of a given condition type.</li>
+<li>PlaceholderAPI: <code>%skillsrpg_mana%</code>, <code>%skillsrpg_synergies%</code> and <code>%skillsrpg_unspent%</code> were stubbed to always return <code>0</code>. They now read the live values from <code>PlayerData</code> (current mana, unlocked synergy count, summed unspent ability points). The unimplemented <code>%skillsrpg_ability%</code> / <code>%skillsrpg_milestones%</code> placeholders no longer pretend to exist — they return <code>null</code> (unknown placeholder) until implemented.</li>
+</ul>
+<h3 id="docs">Docs</h3>
+<ul>
+<li>README (en/es): corrected the feature claims to match the shipping build. The ability count is now stated as "60+" instead of "72", patterns as "10 active" instead of "12" (PassiveTick and ResourceConvert moved to a new <strong>Roadmap</strong> section), since passive-tick abilities are not yet wired and resource-convert does not yet deposit mana. The PlaceholderAPI tables already listed only the now-working placeholders.</li>
+</ul><h2 id='v1-0-18'>1.0.18 <small>2026-05-18</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>SkillDetailGui</code> ability cards now show the current rank's stat line under the <code>Rank: X/N</code> row when the player has allocated at least one point. Same <code>LoreFormatter</code> body used in <code>AbilityRankGui</code>, so what the player sees on the overview matches the drilldown. Locked abilities and rank-0 cards are unchanged. Closes the DEC-029 follow-up flagged in sesión 32 §11.</li>
+</ul><h2 id='v1-0-17'>1.0.17 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Cast feedback (<code>PRIORITY_HIGH</code>) was being overwritten by QuestForge's ambient quest-progress within ~0.2s. Root cause was in the SDK <code>ActionbarBroker</code> (see SDK 0.1.7 changelog): each plugin had its own broker instance and they never shared their lock state. Picking up SDK 0.1.7 makes cross-plugin priority arbitration work as originally documented — HIGH cast feedback now holds its full 2000ms window against ambient senders from sibling plugins.</li>
+<li>Ability-ready cue (<code>fireReadyCue</code> in <code>AbilityBarHud</code>) bumped from <code>PRIORITY_AMBIENT</code> (1) to <code>PRIORITY_NOTICE</code> (5). It's a one-shot event cue, not idle state, and at AMBIENT it tied with QuestForge's continuous quest-progress sender, losing the slot on every QF refresh. NOTICE &gt; AMBIENT cleanly preempts quest-progress for the 1500ms window, then the slot yields back. Matches the priority taxonomy ("NOTICE: quest started/completed, achievement unlocked, ability-ready cue").</li>
+</ul><h2 id='v1-0-16'>1.0.16 <small>2026-05-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Pattern-aware rank-by-rank stat lines auto-generated in ability tooltips. <code>LoreFormatter</code> formats one line per rank from the ability's actual params: damage, magnitude (roman I-V), duration, mana, CD, range, pierce, etc. — replacing the generic "massive strength" flavor with actionable info. Operator-curated flavor lore is preserved on top; stat lines are appended.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>AbilityRankGui</code> renders the per-rank stat block beneath the flavor lore and the "Rango: X / N" line.</li>
+</ul><h2 id='v1-0-15'>1.0.15 <small>2026-05-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>"Ability ready" cue: when a bound ability finishes its cooldown, the player hears a discreet <code>BLOCK_BEACON_ACTIVATE</code> chime (pitch 1.6, volume 0.4) and sees a brief <code>&lt;ability-name&gt; listo/ready</code> line on the actionbar via the SDK broker at <code>PRIORITY_AMBIENT</code>. Burst-priority messages (cast feedback, quest pop-ups) preempt the cue cleanly. New <code>AbilityReadyTracker</code> is a pure edge-detector — fully unit-testable, no Bukkit dep.</li>
+<li>Lang keys: <code>ability.ready.body</code> (es + en).</li>
+</ul><h2 id='v1-0-14'>1.0.14 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Retuned 6 cast-flavor lines (es + en) flagged in sesión 31 review: <code>swords.execute</code>, <code>swords.duelist</code>, <code>axes.cleaver</code>, <code>farming.harvest_moon</code>, <code>defense.aegis</code>, <code>mining.tunneler</code>. Verbos activos donde había pasivos; <code>cleaver</code> se diferencia de <code>swords.bleed</code> (astilla armadura vs. abre herida); <code>aegis</code> corregido a self-only (no menciona aliados); <code>harvest_moon</code> recortado de 9 a 6 palabras; <code>tunneler</code> cambia "pura inercia" abstracto por "como un ariete".</li>
+</ul><h2 id='v1-0-13'>1.0.13 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Default targeting raycast range for melee-style ability casts bumped from 4.0 6.0 blocks. The previous value matched vanilla attack reach; 6.0 reads as a clearly premium ability without being unfair on PvP.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>Optional per-rank <code>target-range: &lt;blocks&gt;</code> field for <code>INSTANT_DAMAGE</code> (and any future targeted pattern). When present, the pattern rejects the cast if the target is beyond that distance, even if the listener raycast acquired it. Defaults to unbounded — pre-existing abilities are unaffected.</li>
+</ul><h2 id='v1-0-12'>1.0.12 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The ability-bar transient (shown on F-key cycle) was bypassing the broker — it sent directly via <code>Player.sendActionBar</code> from its 2 Hz tick, so QuestForge's ambient progress (AMBIENT priority via broker) and SkillsRPG's bar (no broker) raced and the bar segment never settled. <code>AbilityBarHud.showActionbarTransient</code> now goes through the broker at <code>PRIORITY_NOTICE</code> for the configured <code>hud.actionbar.duration</code> window; the broker's internal refresh keeps the segment visible across the duration. The dedicated <code>actionbarUntil</code> map is removed — the broker owns the lifetime now.</li>
+</ul><h2 id='v1-0-11'>1.0.11 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Actionbar feedback now goes through the SDK's <code>ActionbarBroker</code> (0.1.6) so it holds for 2 seconds at <code>PRIORITY_HIGH</code> before lower-priority senders (e.g. QuestForge's ambient quest-progress) can overwrite it. The broker class is intentionally kept at its original FQN (<code>com.ttsstudio.sdk.chat.ActionbarBroker</code>) — excluded from the shade relocation — so all suite plugins register and look up the same service object via Bukkit's <code>ServicesManager</code>.</li>
+</ul><h2 id='v1-0-10'>1.0.10 <small>2026-05-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Per-ability "cast success" flavor lines on the actionbar. When a cast succeeds (<code>AbilityCastDispatcher.Result.OK</code>), a short second-person one-liner fires whose color matches the ability's brand color (e.g. Berserker red, Crushing Blow gold, Diamond Sense aqua). Covers all 63 abilities in <code>lang/es.yml</code> and <code>lang/en.yml</code> under <code>ability.cast.flavor.&lt;skill&gt;.&lt;ability&gt;</code>. Missing keys are skipped silently — operators can delete any line to silence that ability without breaking the cast pipeline.</li>
+</ul><h2 id='v1-0-9'>1.0.9 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Abilities now fire on <strong>right-click</strong> (air or block) instead of left-click. Left-click is reserved for normal weapon attack so the cast pipeline no longer spams feedback on every swing. Right-click on a block is cancelled when an ability fires so vanilla side-effects (stripping logs, opening containers) don't trigger mid-cast.</li>
+</ul><h2 id='v1-0-8'>1.0.8 <small>2026-05-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>AbilityBarHud.buildActionbar</code>: ability-name MM tags (e.g. <code>&lt;gold&gt;</code> inside <code>def.nameMm()</code>) were bleeding through and recoloring the closing bracket of the bar segment, so an "active" <code>[Crushing Blow]</code> rendered with a purple <code>[</code> but gold name + gold <code>]</code>. Now the name is stripped of MM tags before being inserted, so the bracket color (purple = active, gray = inactive, red = cooldown) dominates the whole segment uniformly.</li>
+<li><code>AbilityFireListener</code>: cast failures were silent — <code>AbilityCastDispatcher.cast(...)</code> returned a <code>Result</code> the listener ignored, so players got no feedback on cooldown, missing mana, no target, or PvP blocks. The listener now consumes the result and emits a localized actionbar message plus a category-specific sound for each non-OK case (<code>ON_COOLDOWN</code>, <code>NO_MANA</code>, <code>INVALID_TARGET</code>, <code>PVP_BLOCKED</code>, <code>INVALID_RANK</code>/<code>UNKNOWN_ABILITY</code>).</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>ability.cast.*</code> keys in <code>lang/en.yml</code> and <code>lang/es.yml</code> (cooldown, no-mana, no-target, pvp-blocked, not-bound) for the new cast feedback. Cooldown remaining is interpolated via <code>{time}</code> (whole seconds, rounded up).</li>
+</ul><h2 id='v1-0-6'>1.0.6 <small>2026-05-17</small></h2><h3 id="refactored">Refactored</h3>
+<ul>
+<li><code>AbilityRankGui</code>: split <code>open(...)</code> into <code>open(...)</code> (thin wrapper) + <code>handle(...)</code> (factory returning <code>GuiHandle</code>). Enables lazy parent re-open from <code>ConfirmGui</code>.</li>
+<li><code>RespecGui</code>: same split for <code>open(...)</code> <code>handle(...)</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Adopted SDK 0.1.3 <code>ConfirmGui</code> fluent API in <code>AbilityRankGui</code> (upgrade slot — uses <code>.parent(...).thenOpenParentOnConfirm()</code> since both branches reopen the GUI) and <code>RespecGui.confirmRespec</code> (uses <code>.parent(...)</code> cancel-only; confirm still navigates to hub via <code>GuiNav.backToHub</code>).</li>
+<li>Confirm/cancel callback bodies no longer carry navigation imperatives — the SDK handles re-opening the parent declaratively.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Initial release. Full scaffold from zero to commercial-ready plugin.</li>
+<li>8 skills: Swords, Axes, Archery, Defense (combat) + Mining, Woodcutting, Farming, Fishing (gathering). 1..100 with per-skill polynomial XP curves.</li>
+<li>72 abilities: 32 base (4 per skill) + 32 milestone (quest-granted) + 8 synergies (auto-unlocked at lv 50+ in both skills).</li>
+<li>12 ability patterns: InstantDamage, AoeBurst, Dot, BuffSelf, DebuffTarget, Dash, ProjectileMod, BlockInteractMod, PassiveTick, HealSelf, Shield, ResourceConvert.</li>
+<li>32 milestone quests at levels 25/50/75/100 across all skills, with 8 condition types.</li>
+<li>8 cross-skill synergies: Riposte, BattleDance, Stoneshield, ResourceSurge, HuntersPatience, BerserkersEdge, Provider, Anchor.</li>
+<li>Active ability bar with F-key cycle, mana pool with combat-paused regen, cooldowns, BossBar HUD + actionbar.</li>
+<li>GUI hub: <code>/skills</code> opens a 6-icon navigation hub. Skill tree, ability rank, equip-bar, challenges (4-tab), synergies, respec.</li>
+<li>Respec GUI with first-respec-free + escalating Vault cost (formula: <code>(count+1) * base * scale^count</code>).</li>
+<li>Storage: hybrid SQLite (default) or MySQL via HikariCP, with cross-server stomp guard on MySQL.</li>
+<li>Anti-abuse: AFK gate (AfkGuard), placed-block tracker (configurable TTL), spawner-mob XP discount, adventure-mode gate.</li>
+<li>Integrations: Vault, PlaceholderAPI, WorldGuard (PvP flag), AfkGuard, ChunkClaim, CombatLogger. All soft-deps.</li>
+<li>BuiltByBit license validation with degraded-mode tolerance (DEC-005).</li>
+<li>bStats custom charts for storage backend, tracked players, license mode, integrations active.</li>
+<li>Full admin command set: setlevel, addxp, reset, unlock, lock, debug-bar, reload.</li>
+<li>Wiki: installation, configuration, abilities reference, milestones reference, synergies reference.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li>v1.0.1 hotfix is expected after first-buyer feedback for balance tuning; the v1.0.0 ability/XP-curve numbers are conservative but unproven at scale.</li>
+<li><code>BBB_RESOURCE_ID</code> and <code>BSTATS_PLUGIN_ID</code> are placeholders (<code>0</code>) in this initial cut — license heartbeat falls into DEGRADED mode and bStats no-ops. Both will be filled in v1.0.1 once the BuiltByBit listing and bStats plugin entry are created.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='synergies.html'>Synergies</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

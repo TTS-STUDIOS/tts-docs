@@ -59,7 +59,7 @@
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
 <li><a class=' activo' href='../craftblockforge/index.html'>CraftBlockForge</a>
-<ul class='nav-sub'><li><a href='../craftblockforge/commands.html'>Commands and permissions</a></li><li><a href='../craftblockforge/config.html'>Configuration reference</a></li></ul>
+<ul class='nav-sub'><li><a href='../craftblockforge/commands.html'>Commands and permissions</a></li><li><a href='../craftblockforge/config.html'>Configuration reference</a></li><li><a href='../craftblockforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CraftBlockForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> CraftBlockForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>settings</code>, <code>stations</code>, <code>message</code>, <code>worlds</code>, <code>regions</code>.</p><pre class='config'><code># CraftBlockForge — config.yml
@@ -80,6 +80,8 @@ settings:
   notify-admins: false
   # Write every blocked attempt to the console
   log-attempts: false
+  # Seconds before the same player and item alert staff or the console again (0 = every click)
+  notify-cooldown: 10
   update-checker: true
   # Minutes between stats saves
   stats-autosave-interval: 5
@@ -95,6 +97,8 @@ stations:
   furnaces: false
   # The anvil: a blocked item can&#x27;t be renamed, repaired or combined there.
   anvil: false
+  # Brewing stands. Same rule as furnaces: world lists and global mode; one blocked potion cancels the whole batch.
+  brewing: false
 
 message:
   enabled: true
@@ -130,7 +134,7 @@ regions: {}
 #    allowed:
 #      - &quot;*_PLANKS&quot;
 #      - STICK
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
