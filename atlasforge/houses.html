@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -124,11 +124,31 @@ facade features, and how yards are kept. The bundled ones are <code>medieval</co
 <code>alpine</code>, <code>mediterranean</code>, <code>desert</code>, <code>stone</code> and <code>ruins</code>.</p>
 <p>To make your own, copy one into <code>plugins/AtlasForge/cultures/</code>, rename it and change what you like.
 <code>base:</code> names a culture to start from, so the file only has to say what differs.</p>
+<p>A part can be one block or several with weights. Add <code>patch</code> to lay them in patches instead of
+block by block:</p>
+<pre><code class="language-yaml">blocks:
+  wall: {oak_planks: 8, stripped_oak_log: 2, patch: 6}
+</code></pre>
+<p><code>variants</code> keep a town from looking stamped out. Each house picks one tone by its seed; <code>plain</code>
+is how often a house keeps the blocks above, and each variant only lists the parts it swaps:</p>
+<pre><code class="language-yaml">variants:
+  plain: 3
+  birch:
+    weight: 2
+    blocks:
+      wall: birch_planks
+  spruce-roof:
+    weight: 2
+    blocks:
+      roof: {spruce_planks: 8, dark_oak_planks: 2, patch: 4}
+</code></pre>
+<p><code>variants: none</code> turns off the ones a <code>base:</code> culture brings. Mix neighbouring tones in a patch
+(oak with stripped oak, stone with andesite); strong contrasts look like squares from close up.</p>
 <pre><code>/atlas culture                 list them
 /atlas culture &lt;name&gt;          what one is made of
 /atlas culture check &lt;name&gt;    what is wrong with a file
 /atlas culture reload          pick up changes without a restart
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
