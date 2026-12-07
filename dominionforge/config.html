@@ -982,6 +982,56 @@ events:
       commands: []
 
 
+# ── Kill streaks ─────────────────────────────────────────────────────
+# Each valid kill adds one to the killer&#x27;s streak; dying ends it. From
+# `bounty.from-streak` kills the player gets a price on their head that
+# whoever kills them collects (Vault). Off by default: a factions server
+# usually wants the player-placed bounties above, a Full PvP server this.
+streaks:
+  enabled: false
+  # Worlds where it counts. Empty = every world.
+  worlds: []
+  bounty:
+    from-streak: 5
+    base: 50
+    per-kill: 25
+    max: 1000
+    # Most bounty money one player may collect per hour (0 = no cap).
+    hourly-cap: 3000
+    # server = the bounty is new money (default); victim = taken from the victim&#x27;s balance
+    # (up to what they have) and paid to the killer, so nothing is created.
+    funded-by: server
+  # Kills that neither add to the streak nor pay. The victim still loses theirs.
+  anti-farm:
+    # After this many kills on the same player inside the window, that pair stops counting.
+    same-victim-limit: 3
+    same-victim-window-seconds: 600
+    ignore-same-ip: true
+    ignore-same-faction: true
+    # Allied factions count as the same faction (needs ignore-same-faction).
+    ignore-allies: true
+    # Kills inside a closed group (A kills B and B kills A, or A, B, C in a circle within the
+    # hour) count for the streak but pay no bounty.
+    ignore-kill-rings: true
+    # A victim alive for less than this does not count (spawn killing).
+    respawn-grace-seconds: 10
+    # A victim that has not moved for this long does not count (AFK). 0 = off.
+    idle-seconds: 60
+  # Rejoining within this keeps the streak; later, it is gone.
+  quit-grace-seconds: 60
+  # Chat notice every N kills (and when such a streak ends). 0 = never.
+  announce-every: 5
+  # Players with a price on their head glow.
+  glow: true
+  # A streak costs something: extra PvP damage taken every N kills, capped.
+  streak-cost:
+    every: 5
+    extra-damage-percent: 2
+    max-percent: 20
+  # /df streak event &lt;seconds&gt;: every head is worth at least this much.
+  event:
+    bounty: 50
+
 # ── Command rules ────────────────────────────────────────────────────
 # What a player may type, what it costs them and what it turns into: the
 # blocklist, the tab completer and the modifiers (alias, cooldown, warmup).

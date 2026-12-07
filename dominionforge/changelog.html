@@ -62,7 +62,31 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v1-33-0'>1.33.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v1-35-0'>1.35.0 <small>2026-12-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Disbanding a faction no longer deletes its TNT bank.</strong> The TNT goes to the leader with the money (what does not fit their inventory drops at their feet) and both confirm messages say so.</li>
+<li><strong>Vault:</strong> every close writes the vault, not only the last one, and a shutdown or <code>/reload</code> closes it for everyone before saving, so a crash or reload cannot bring back items a member took out.</li>
+<li><strong>War capture:</strong> if the new owner's claim cannot be written, the chunk goes back to its previous owner instead of being left without one.</li>
+<li><strong>Faction bank</strong> keeps money to the cent (an old ledger of a thousand 0.1 movements now withdraws the exact total).</li>
+<li><strong>Streaks:</strong> allies count as faction mates (<code>streaks.anti-farm.ignore-allies</code>), kills inside a closed ring pay no bounty (<code>ignore-kill-rings</code>), and the book is thread-safe for Folia.</li>
+<li><strong>Streaks:</strong> the hourly bounty cap is kept in the database (<code>df_streaks.cap_since/cap_paid</code>), so a restart no longer resets it.</li>
+<li><strong>Streaks:</strong> <code>streaks.bounty.funded-by: victim</code> takes the bounty from the victim's balance (up to what they have) instead of creating it; <code>server</code> stays the default.</li>
+<li><strong>Vault on Folia:</strong> one member at a time may have the shared vault open (<code>vault-busy</code>), so two regions never move items in it at once.</li>
+<li><code>%df_faction_top_rank%</code> reads a table rebuilt at most every 30 s instead of valuing and sorting every faction on each call.</li>
+<li><strong><code>/df top</code> base value:</strong> a chunk that is not loaded at the next recalculation keeps its last known value instead of counting 0, and an empty spawner is worth nothing unless the config names <code>EMPTY</code>.</li>
+</ul><h2 id='v1-34-0'>1.34.0 <small>2026-11-29</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Kill streaks</strong> (<code>streaks.enabled</code>, off by default). Every valid kill adds one to the killer's streak and dying ends it. From <code>streaks.bounty.from-streak</code> kills the player has a price on their head, paid through Vault to whoever kills them, with an hourly cap per player. Kills on the same victim, on the same IP or faction, on a victim who just respawned or is AFK count for nothing.</li>
+<li><strong><code>/df streak</code></strong> and the placeholders <code>%df_streak%</code>, <code>%df_streak_best%</code>, <code>%df_streak_kills%</code>, <code>%df_streak_earned%</code> and <code>%df_streak_bounty%</code>.</li>
+<li><strong>Record, kills and bounty money are kept in the database</strong>, so a restart no longer wipes them. Only the streak in progress starts again at zero.</li>
+<li><strong><code>StreakChangeEvent</code> and <code>BountyClaimEvent</code></strong> in the API, so other plugins can react to a streak or a claimed price.</li>
+</ul><h2 id='v1-33-1'>1.33.1 <small>2026-11-29</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Campfires, flower pots, composters, cauldrons, shelves, cakes, bells and signs</strong> are no longer used or rewritten by outsiders on faction land.</li>
+<li><strong>Citizens NPCs</strong> (sparring bots, Sentinel guards) no longer count for faction <code>KILL_PLAYER</code> missions, no longer lock a victim's loot for themselves, and dying to one is not a PvP death for <code>pvp-deaths-only</code> DTR.</li>
+<li><strong>Deprecated knockback warning.</strong> The legacy knockback listeners are registered only when a world emulates combat.</li>
+<li><strong>Paper's <code>HorriblePlayerLoginEventHack</code> warning.</strong> The login hook is only used without Paper's connection-close event.</li>
+</ul><h2 id='v1-33-0'>1.33.0 <small>2026-11-05</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>Import from Lands</strong> (<code>/df import lands</code>). Lands keeps its data in its own database, so it is read
 through Lands' API while it runs. Each land becomes a faction: the owner leads, members promoted above
@@ -489,8 +513,7 @@ folder back, start. Starting an older version on newer data is reported in the c
 <li><strong>Runs on Paper and Spigot, from 1.20.4 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 17 is enough on 1.20.4.</li>
 <li>The floor is 1.20.4. Paper-only details are looked up by name and simply absent on Spigot: the kick cause in the gate filter, the arrow push tweak, stackable buckets before 1.20.5, and the crafter guard before 1.21. Vault items are stored in Paper's own format on Paper and in Bukkit's object format on Spigot.</li>
 </ul>
-<h2 id="unreleased">[Unreleased]</h2>
-<p>Nothing yet.</p>
+<h2 id="unreleased">[Unreleased]</h2><h2 id='v1-35-0'>1.35.0 <small>2026-12-05</small></h2><p>Nothing yet.</p>
 <hr /><h2 id='v1-17-8'>1.17.8 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>Console messages in English.</strong> About forty warnings and notices (KOTH recovery, escrows,
