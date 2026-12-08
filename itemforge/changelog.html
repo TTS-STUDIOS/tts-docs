@@ -62,7 +62,19 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v2-2-1'>2.2.1 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v2-2-2'>2.2.2 <small>2026-12-08</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Aiming a <code>target</code> ability is forgiving.</strong> Anything within <code>aim-angle</code> degrees of the crosshair counts (8 by
+default), plus <code>aim-down</code> more (8) when you look at the ground in front of it, so a bite 8 blocks away lands
+while you look a little down. The best aimed target wins.</li>
+<li><strong>Someone you may not hit no longer blocks the ability.</strong> An ally, a clan mate or a player in a safe claim in the
+line of sight is skipped for the mob or enemy behind or beside them. Before, the ability just failed.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A <code>leap</code> started while gliding with an elytra stops where it should.</strong> The glide kept its momentum and
+carried you past the stop distance, into the target. The leap now ends the glide when it starts.</li>
+</ul><h2 id='v2-2-1'>2.2.1 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>Bites now hurt players on servers with EssentialsX.</strong> The <code>leap</code> turns you to face the target with a teleport,
 and Essentials (its <code>teleport-invulnerability</code>, 4 s by default) took it for a real one: for those seconds you
