@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnchantsForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Build the Altar, then earn the enchantment">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class=' activo' href='../enchantsforge/index.html'>EnchantsForge</a>
+<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='../enchantsforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Changelog</h1><h2 id='v1-9-3'>1.9.3 <small>2026-12-07</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Legacy conversion keeps Soulbound.</strong> Soulbound is now kept on every converted item, does not count towards the cap and wins any
+clash, like boss enchants, so nobody loses an item on their next death because of the conversion. The list is
+<code>legacy.always-keep</code> (factory: <code>[soulbound]</code>).</li>
+<li><strong><code>legacy.clamp-vanilla</code> is off by default.</strong> Forges and kits that hand out vanilla levels above the natural max on purpose
+(Sharpness 6, Protection 5, dragon sets) are no longer lowered by the conversion. Turn it on only if those levels were never legal.</li>
+</ul><h2 id='v1-9-2'>1.9.2 <small>2026-12-07</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Legacy conversion no longer touches display items in plugin menus.</strong> Opening or clicking inside an auction house GUI converted the
+listed items (shown, not owned) and paid the compensation key to whoever was just looking. Plugin menus are now skipped; an item is
+converted when the player actually receives or holds it.</li>
+</ul><h2 id='v1-9-1'>1.9.1 <small>2026-12-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Legacy item conversion</strong> (<code>legacy:</code> in config.yml, off by default): items made before the per-item limit and incompatibility rules
+are brought into line when a player joins, opens a chest or ender chest, clicks, picks up, holds or uses them. The best custom enchants
+that fit are kept (highest level first), boss/ItemForge enchants are never touched, over-max vanilla levels drop to their max, and name,
+lore and repair cost stay. One-time compensation commands per player (<code>legacy.compensation-commands</code>).</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-12-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Limit of custom enchants per item</strong> (<code>limits:</code> in config.yml), so players build different items instead of everything on one sword.
+Factory: 3 per sword, axe, bow, trident, pickaxe, helmet, chestplate, leggings and boots; 2 per shovel and hoe. Vanilla and exclusive
+(boss/ItemForge) enchants do not count. Applies the same to the altar, anvil books, orbs, fusion, <code>/enchant apply</code> and the API.
+Whatever an item already carries is kept; the cap only stops a NEW enchant, and raising the level of one it has is always allowed.</li>
+<li><strong>More incompatibilities</strong> (<code>limits.incompatible-groups</code>): heal-on-hit (Lifesteal, Vampiric, Vampire Lord), damage over time (Venom, Wither,
+Withering), slow/crowd control (Frostbite, Crippling, Blinding), area mining (Excavator family, Vein Miner, Tree Feller), item pickup
+(Telekinesis, Magnetic), reflection (Reflective, Thor's Plus), liquid walking, arrow modifiers (Homing, Explosive Shot). Editable; each
+enchant's own conflicts stay.</li>
+<li>The player is told why: red altar cells say "Item full" or what they clash with (and a click repeats the reason in chat), the anvil
+shows it in the action bar, and <code>/enchant apply</code> no longer says "not applicable" for a full item.</li>
+<li><code>EnchantApplier.check()</code> / <code>EnchantLimits</code> for addons.</li>
+</ul><h2 id='v1-8-6'>1.8.6 <small>2026-12-04</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Soulbound survives a restart.</strong> Kept items are written to <code>soulbound/&lt;uuid&gt;.yml</code> at the moment of death (not held in memory), go
+back in their own slot (worn armor stays worn) on respawn or on join, and are dropped from the store if another plugin turns on
+keepInventory afterwards, so nothing is duplicated.</li>
+<li><strong>Combat enchants no longer fire on hits a protection cancelled.</strong> Lifesteal, Wither, Web and the rest now run in MONITOR (only for
+damage that landed); the ones that change damage (Executioner, Dodge, Featherweight, Lava Walk) run in HIGHEST, after claims and
+WorldGuard. Arrow effects (Toxic) wait for the arrow's damage event instead of the raw hit.</li>
+<li><strong>Explosive no longer hurts the wielder, their pets or players in no-PvP zones.</strong> It is a visual blast now; its damage is dealt
+entity by entity as the attacker, so claims, WorldGuard and combat plugins can veto it and it counts as the player's damage.</li>
+<li><code>altar.xp-cost-multiplier</code> and <code>anvil.xp-cost-multiplier</code> outside 0.01-10 (0, negative, NaN) log a warning and use 1.0.</li>
+<li><strong>Explosive no longer launches bosses out of reach.</strong> Each hit's blast pushed the victim up, and hits while it was still airborne stacked until
+a MythicMobs dragon ended hundreds of blocks high. Bosses (tag <code>tiamat_jefe</code> or any MythicMobs entity) now keep their velocity through the blast.</li>
+</ul><h2 id='v1-8-5'>1.8.5 <small>2026-11-28</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Experience from Telekinesis, Auto-Smelt, mob loot sent to the killer and the grindstone now repairs gear with Mending.</strong> It used to
+be handed over as plain points, which skips Mending, so armor and tools never mended while mining with those enchants. It now arrives as
+an experience orb at the player's feet, like vanilla.</li>
+</ul><h2 id='v1-8-4'>1.8.4 <small>2026-11-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Telekinesis now works on mob kills, MythicMobs bosses included.</strong> It only looked at broken blocks before; the loot of a killed mob
+now goes to the inventory and what does not fit falls at the killer's feet, without duplicates. New option <code>boss-loot-to-killer</code> (off by default)
+sends boss loot to whoever lands the kill even without the enchant.</li>
+<li><strong>Frost Walker+ only freezes still water, respects protections and melts its own ice.</strong> Flowing water is left alone (it used to
+leave stray source blocks that pushed water out of channels), WorldGuard and other plugins can veto each block through the
+block-form event, and the ice turns back into water after <code>ice-duration</code> ticks (the setting did nothing before) even inside regions.</li>
+<li><strong>The Explosive blast no longer destroys dropped loot.</strong> Items on the ground, experience orbs, item frames and armor stands
+next to the victim are spared; mobs and players take the same damage as before.</li>
+</ul><h2 id='v1-8-3'>1.8.3 <small>2026-11-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Wings can no longer leave a player with creative-style flight.</strong> The flight it grants for the double jump is now taken back
+within a quarter of a second of landing, taking the chestplate off, a teleport, or a game mode change; it is also cleared when the
+player joins after a restart or crash and when the plugin is disabled.</li>
+<li><strong>The anvil no longer eats the whole stack of books.</strong> Two or more equal books in the sacrifice slot used to be spent together
+for one enchant (the old <code>setRepairCostAmount</code> call does nothing on 1.21). It now spends exactly one book and the rest return to you.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Enchanting is paid in experience points, not fixed levels.</strong> The altar and the anvil (with an EnchantsForge book) take the points
+those levels are worth counted from zero: with 45 levels and a cost of 30 you lose 30 levels' worth of points and keep about level 40,
+not level 15. The cost text in the menu and the message after enchanting say so.</li>
+<li><strong>Auto-Smelt pays the furnace experience.</strong> Each smelted ore gives the experience its furnace recipe gives (iron, gold, copper, scrap,
+glass, stone, nether brick), with vanilla's fractional rounding; it no longer depends on the ore's own drop.</li>
+<li><strong>The grindstone strips EnchantsForge enchants</strong> (altar, orbs, books and fusion ones) like the vanilla ones, shows the clean item in the
+result slot before you take it, and pays experience for them (vanilla split: half of the enchant cost plus a random share). Exclusive
+enchants (command/API only) stay. <code>grindstone.remove-enchants: false</code> turns it off.</li>
+<li><strong>The anvil tells you why a book does nothing</strong>, in the action bar: the item already has that enchant at that level or better,
+the book does not go on that item, or it clashes with an enchant already on it (texts in <code>anvil.*</code> of <code>lang/en.yml</code> and <code>es.yml</code>).</li>
+</ul><h2 id='v1-8-2'>1.8.2 <small>2026-11-19</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Telekinesis and Auto-Smelt no longer copy blocks in protected areas.</strong> In someone else's claim (ClaimsForge, or any protection
+that refuses the break at HIGH or HIGHEST), every hit put the block's drops in the inventory while the block stayed: a free copy per hit.
+The block-break enchants now run at MONITOR, after every protection, and only when the break goes ahead.</li>
+<li><strong>Soulbound showed up twice in the altar</strong> when the EFV2Addon is installed, and charged more than the shown price.
+One enchant per id now: an addon that replaces a base enchant (the addon's any-item Soulbound) takes its place, so the altar lists it once.</li>
+<li><strong>The altar charges exactly the price on the cell you click</strong> (it resolves the cell's own enchant, not just its id).</li>
+<li><strong>No more paying for nothing.</strong> Applying an enchant the item already has at that level (or higher) is refused and costs no levels.</li>
+</ul><h2 id='v1-8-1'>1.8.1 <small>2026-11-09</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Thunderstrike no longer chains.</strong> Its extra damage counted as a new hit, so it could strike again and again in one swing
+(up to 7 bolts seen with level II) and run the other enchants of the weapon once more. Now one swing runs the weapon's enchants once.
+The same goes for Cleave's splash damage from the v2 pack.</li>
+<li><strong>Works with an old ParticleForge installed.</strong> With ParticleForge 1.2.0 or older on the server, lifesteal, wings, thunderstrike and iridescent crits could throw an error mid-hit.
+Now the particle effects just turn off, the console says once to update ParticleForge to 1.2.1 or newer,
+and everything else works as usual.</li>
+<li><strong>Citizens NPCs no longer trigger kill enchants or soulbound.</strong> Killing a sparring bot or Sentinel guard (or being killed by one)
+no longer drops a Beheading head, heals with Vampiric or boosts XP and loot; a dying NPC no longer stores its soulbound gear.
+Citizens 2.0.42 removes the NPC tag before the death event, so NPCs are now also told apart by not being online.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-10-25</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Exclusive enchantments.</strong> A new <code>exclusive</code> flag keeps an enchant out of the altar, the browser, books and fusion; it is only applied with <code>/ef apply &lt;id&gt; &lt;level&gt; [player]</code> or the API. <code>/enchant give</code> and <code>/enchantbook</code> refuse them.</li>
+<li><strong>Ten exclusive enchants:</strong> <code>bite</code> (bleeding for 3 s), <code>tide</code> (swim boost and water breathing), <code>whirlpool</code> (pulls nearby mobs in), <code>web</code> (roots the target for 1 s), <code>mend_aura</code> (right click heals the area), <code>shed</code> (strips harmful effects), <code>watcher_sight</code> (invisible things glow, blindness immunity), <code>lava_walk</code> (no fire damage, short walk on lava) <code>plunder</code> (extra Nether loot) and <code>storm_stride</code> (leggings: speed when sprinting in rain). Cooldowns and caps are in <code>exclusive.*</code> in config.yml.</li>
+<li><strong><code>EnchantsForgeApi</code></strong> for other plugins: <code>apply</code>, <code>remove</code>, <code>getLevel</code>, <code>getAll</code>, <code>exists</code>.</li>
+<li><strong>Cracked items.</strong> An item carrying the PDC key <code>itemforge:cracked</code> triggers no enchant until the key is removed. The enchants stay on the item.</li>
+<li>New <code>onInteract</code> hook for right-click enchants.</li>
+</ul><h2 id='v1-7-2'>1.7.2 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Menus, commands and books follow the server language.</strong> The Altar and Browse menus (titles, lore, "Place item here", "How to enchant", navigation), the enchant book's name and lore, <code>/enchant</code> help, list, info and usage lines, rarity names and the Soulbound death notice were English on every server; they now come from the lang file (<code>gui.*</code>, <code>command.*</code>, <code>rarity.*</code>, <code>soulbound.*</code>), with Spanish. Navigation buttons read <code>sdk.*</code>.</li>
+<li>Menu titles use <code>sdk.title</code> (TTS-SDK 0.13.2), so a network can drop the studio brand from them.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+<li><code>/enchant give &lt;player&gt;</code> and Soulbound returns now reach the player's inventory on their own region.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Fifteen more enchantments, 32 in all.</strong> Combat: Venom, Frostbite, Blinding, Crippling,
+Executioner. Bows: Toxic, Volley (extra arrows that cannot be picked up). Armour: Dodge,
+Swiftness, Night Owl, Aquatic, Featherweight. Tools: Vein Miner (connected ores; sneak for one
+block), Harvester (ripe crops around, 3×3 or 5×5) and Wisdom (more experience). Area breaks go
+through the player, so claims and WorldGuard can refuse them. Each one has its description in
+English and Spanish and can be switched off with <code>disabled-enchants</code>.</li>
+<li>For addons: <code>EnchantRegistry.setDisabled(source, ids)</code>, so an addon can switch enchantments off
+next to <code>disabled-enchants</code> without overwriting it (EFV2Addon 1.6 uses it for its packs).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>/enchant list [page]</code> shows 12 per page: with the addon there are 49 and the list flooded the chat.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The Enchantments wiki page listed 8 enchantments, two of which do not exist</strong> (Sapper,
+Thunderstruck), with wrong levels. It now lists all 32 from the plugin itself, and the README table
+has the real rarities, levels and items.</li>
+<li><strong>Lifesteal's description promised half a heart per level</strong>; it heals a quarter of a heart
+(0.5 health) per level, and now says so.</li>
+<li>EFV2Addon's Explosive Shot had no description in <code>/enchant browse</code>.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Switch enchants off one by one.</strong> List their ids under <code>disabled-enchants:</code> in <code>config.yml</code>, or
+click them in <code>/enchant browse</code> as an admin (it writes the list for you). A switched-off enchant
+has no effect, is not offered at the altar, cannot be applied with a book and is not given by
+commands — but items that carry it keep it, and switching it back on brings it back as it was.
+It works for the EFV2Addon's enchantments too.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Enchantments of a plugin that is not loaded are no longer erased.</strong> Adding or removing an
+enchant rewrote the item with only the enchants registered at that moment, so with the addon
+missing for a restart, the next book applied to a sword wiped its addon enchants for good. The
+item now keeps every enchant it carries.</li>
+<li><code>config.yml</code> no longer has a <code>license-key</code> setting: EnchantsForge is free and never read it.</li>
+</ul><h2 id='v1-4-2'>1.4.2 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Wings no longer gives real flight.</strong> After the double jump, a second double tap of the jump key started flying, for as long as the player stayed off the ground. The double tap is now always the jump and nothing else, flight given by another plugin (<code>/fly</code>) is left alone, and the permission is taken back when the chestplate comes off.</li>
+<li><strong>An enchant book of any level goes on a clean item.</strong> The anvil only accepted the very next level, so the Lifesteal II book from the quick start could not be applied to a new sword. A higher book now sets its level, two of the same level add up, and a lower one does nothing.</li>
+<li><strong>The anvil takes one book.</strong> With a stack of identical books in the second slot it took the whole stack for one use.</li>
+<li><strong>Auto-Smelt follows the tool.</strong> Ancient debris or ore mined with a pickaxe too weak for it gave the smelted item anyway. It now gives what the block would have dropped, Fortune included.</li>
+<li><strong>Auto-Smelt and Telekinesis on the same pickaxe give one drop,</strong> not the raw item and the smelted one.</li>
+<li><strong>Soulbound items are not duplicated</strong> when another plugin keeps the inventory on death.</li>
+<li><strong>Armour enchants only work while worn.</strong> A chestplate with Wings or Magnetic held in the hand was active.</li>
+<li>Magnetic no longer logs an error when an item lies exactly where the player stands.</li>
+<li>A double click in the altar can no longer pull the menu's own panes into the cursor.</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The altar works on 1.21 and newer.</strong> Two calls on the open-inventory view were compiled against the old class and failed on servers where it became an interface (the cursor item and the open menu).</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Developer API without Adventure types.</strong> <code>CustomEnchant#getDisplayName()</code> now returns a plain
+<code>String</code> and <code>Rarity#rgb()</code> replaces <code>Rarity#color()</code>, so addons never share the plugin's
+relocated text library. Addons built for 1.3 must be rebuilt (EFV2Addon 1.3.0 is).</li>
+<li>Critical hits (Iridescent, Thunderstrike) are detected on Spigot too, with the vanilla rule.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Language files no longer define the enchant names twice (the later definition always won).</li>
+</ul><h2 id='v1-3-12'>1.3.12 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>No more red "e" in front of custom enchants.</strong> Enchant lines read «eTelekinesis I»: the
+hidden marker that tags them showed one of its letters. The marker is now made only of
+formatting codes, and items enchanted with an older version are re-tagged the next time
+they are enchanted.</li>
+<li><strong>Stopping the server with the altar open no longer eats the item.</strong> The server disables
+plugins before it kicks players, so the item in the altar was never handed back. It now
+goes back to the player's inventory (or drops at their feet) before the plugin shuts down.</li>
+</ul>
+<hr /><h2 id='v1-3-11'>1.3.11 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Vanilla <code>/enchant</code> still works.</strong> <code>/enchant &lt;player&gt; &lt;enchantment&gt; [level]</code> is handed to
+Minecraft; only EnchantsForge's own subcommands (<code>give</code>, <code>list</code>, <code>info</code>, <code>browse</code>,
+<code>reload</code>) are handled by the plugin.</li>
+</ul>
+<hr /><h2 id='v1-3-10'>1.3.10 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The enchanting altar can be used.</strong> Every click in your own inventory was blocked while
+the altar was open, so no item could be placed in it. Items can now be picked up as usual,
+and shift-click puts one in the item slot.</li>
+<li><strong>Altar messages show their numbers.</strong> Enchanting said "Cost <cost> levels" and the XP
+and conflict messages were just as empty; the conflict message now names the enchant
+already on the item.</li>
+<li><strong>Excavator respects protected regions.</strong> Each block is broken as the player, so claims
+and WorldGuard can cancel it.</li>
+</ul>
+<hr /><h2 id='v1-3-8'>1.3.8 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-3-6'>1.3.6 <small>2026-08-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Magnetic now honours <code>enchants.magnetic.pull-speed</code></strong> — the enchant was ignoring the documented config value and using a hardcoded <code>0.15</code>. The configured value is now read on every tick.</li>
+<li><strong>TickTask is crash-safe</strong> — each passive enchant's <code>onTick</code> is now wrapped in a per-enchant try/catch. A throwing enchant is logged and skipped instead of propagating to the scheduler and risking a server crash.</li>
+<li><strong>Wings memory leak on logout</strong> — the <code>airJumps</code> entry for a player is now cleared on <code>PlayerQuitEvent</code> (previously only cleared on ground/death, leaking one entry per player on a long-running server).</li>
+</ul>
+<h3 id="docs">Docs</h3>
+<ul>
+<li>README (en/es): corrected enchant count to <strong>17</strong> and documented the previously-undocumented <strong>Iridescent</strong> enchant; fixed Thunderstrike max level (2) and applicability, and Magnetic rarity/applicability.</li>
+<li>README (en/es): the unimplemented <strong>Book of Removal</strong> is no longer presented as a near-term feature; moved to a new <strong>Roadmap</strong> section alongside other planned (not-yet-built) features.</li>
+<li>README: corrected the passive tick loop description (runs per-second, not per-tick).</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-05-16</small></h2><h3 id="changed-breaking">Changed (breaking)</h3>
+<ul>
+<li><strong>Admin alias renamed: <code>/ce</code> <code>/ef</code>.</strong> Previously the base plugin and the EFV2Addon both registered <code>/ce</code>, and the addon ran a runtime hack that hijacked the base's executor — meaning typing <code>/ce reload</code> while the addon was installed silently routed to the addon's command. The base now owns <code>/ef</code> and the addon keeps <code>/ce</code>, so the two products are command-separated and tab-completion is unambiguous.</li>
+<li><strong>Permission nodes renamed: <code>customenchants.use</code> <code>enchantsforge.use</code>, <code>customenchants.admin</code> <code>enchantsforge.admin</code>.</strong> LuckPerms / GroupManager configs referencing the old nodes must be updated. The old nodes are NOT kept as aliases — clean cutover. Plugin display name has been <code>EnchantsForge</code> since v1.0.0 so the perms now match.</li>
+<li>Reload-success message now reads "EnchantsForge reloaded" (was "CustomEnchants reloaded").</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-05-16</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>GuiListener registry-wipe on chained opens</strong> — <code>onInventoryClose</code> was unconditionally clearing the player's <code>GuiHandle</code> from <code>GuiRegistry</code> on every close event. When a click chained a new GUI (e.g. <code>EnchantBookGui</code> detail view), Bukkit fires the previous view's <code>InventoryCloseEvent</code> synchronously inside <code>player.openInventory(newInv)</code> AFTER the new handle is already in the registry — so the close listener wiped the just-installed registration and every click on the new GUI silently no-op'd. The handler now only clears the registry when the closing inventory matches the registered one. Same root cause as the ShopForge <code>ed0ee82</code> fix.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>8 new enchantments</strong> — Beheading (head drop on kill, 10%/level), Spring Boots (jump boost), Soulbound (keep item on death), Explosive (cosmetic blast on hit), Wither (wither effect on hit), Thunderstrike (lightning on crit, 25%/level), Nether Step (fire resistance), Replenish (auto-replant fully-grown crops). Library grows from 8 to 16 enchants.</li>
+<li><strong><code>/ce give &lt;player&gt; &lt;enchant&gt; [level]</code></strong> — admin alias for <code>/enchant give</code>.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/enchant browse</code></strong> — paginated, read-only GUI listing every registered custom enchant with rarity, max level, and applicable item types. Permission <code>customenchants.use</code>.</li>
+<li><strong><code>gui/GuiRegistry</code></strong> helper + <strong><code>gui/GuiListener</code></strong> for routing <code>InventoryClickEvent</code> to the right TTS-SDK <code>GuiHandle</code> (mirrors the pattern in mc-shopforge / mc-crateforge).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>AltarGui refactor</strong> — migrated to TTS-SDK visual primitives: <code>Filler.PERIMETER</code>, MiniMessage title (<code>&lt;#9A9A9A&gt; &lt;#D24DC9&gt;EnchantsForge › Altar</code>), and the standard navigation slot conventions (close 45 / prev 48 / page 49 / next 50 / info 51). The center slot 22 remains writable so the player can drop the target item.</li>
+<li><strong>Altar layout expanded</strong> from 14 enchant cells to a full 27-cell content band (10-16, 19-25, 28-34, 37-43, minus the item slot), with automatic pagination when more enchants apply than fit on a page.</li>
+<li><strong><code>AltarListener</code></strong> trimmed and reorganized around three action types (<code>close</code>, <code>prev</code>, <code>next</code>) plus enchant icons — no PersistentDataContainer ID-walks beyond the action key.</li>
+<li><strong><code>config.yml</code> and <code>messages.yml</code></strong> annotated with section dividers and per-key inline comments. Values are unchanged.</li>
+<li>README expanded with features grid, Quick Start, Your First Enchant walkthrough, Altar Guide, full commands and permissions tables, integrations table, and a rename notice.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>plugin.yml</code> now uses <code>version: '${project.version}'</code> and is resource-filtered by Maven. The in-jar <code>plugin.yml</code> shows the real version (was hardcoded <code>1.0.0</code> and could drift from the pom).</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>TTS-Studio brand banner on enable / disable via <code>ConsoleBanner</code>.</li>
+<li>Suite-wide chat prefix via <code>ChatPrefix</code> (purple <code>[CE]</code>).</li>
+<li>TTS-SDK shaded under <code>com.ttsstudio.customenchants.libs.ttssdk</code> — no separate install needed.</li>
+<li>BuiltByBit license validation with graceful degradation when the key is empty.</li>
+<li>bStats metrics under plugin ID 24000.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Renamed</strong> from <code>CustomEnchants</code> to <strong>EnchantsForge</strong> (display name in <code>plugin.yml</code>). The Maven artifact id (<code>customenchants</code>), Java packages (<code>com.ttsstudio.customenchants.*</code>), and every permission node (<code>customenchants.use</code>, <code>customenchants.admin</code>) are unchanged so v0.x v1.0.0 is a drop-in jar replacement.</li>
+</ul>
+<h3 id="initial-feature-set-carried-over-from-customenchants-0x">Initial feature set (carried over from CustomEnchants 0.x)</h3>
+<ul>
+<li>Enchanting Altar (Beacon + Obsidian + EnchantingTable structure).</li>
+<li>Enchant books — <code>/enchant give</code>-able, applied at a vanilla anvil.</li>
+<li>PDC-backed enchant storage (no lore parsing).</li>
+<li>Conflict system enforced at altar + anvil.</li>
+<li>Per-player tick loop for passive enchants (Wings, FrostWalker+).</li>
+<li>PlaceholderAPI hooks (<code>%customenchants_count_in_hand%</code>, <code>%customenchants_total_levels_in_hand%</code>).</li>
+<li>Developer API: extend <code>CustomEnchant</code>, implement any of 7 event hooks, register via <code>EnchantRegistry</code>.</li>
+<li>Eight ready-to-use enchants: Lifesteal, Vampiric, Wings, Excavator, Telekinesis, Auto-Smelt, Magnetic, FrostWalker+.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
