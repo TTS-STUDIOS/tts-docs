@@ -33,7 +33,7 @@
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
 <li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
-<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li></ul>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul>
 <p class='nav-grupo'>Free</p><ul class='nav-lista'>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ItemForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>limits</code>, <code>protected-materials</code>, <code>costs</code>, <code>cooldowns</code>, <code>log</code>, <code>debug</code>, <code>catalog</code>.</p><pre class='config'><code># ItemForge — the item in your hand, edited from one command.
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ItemForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>limits</code>, <code>protected-materials</code>, <code>costs</code>, <code>cooldowns</code>, <code>log</code>, <code>recipes</code>, <code>abilities</code>, <code>debug</code>, <code>catalog</code>, <code>sets</code>.</p><pre class='config'><code># ItemForge — the item in your hand, edited from one command.
 #
 # Every message lives in lang/&lt;language&gt;.yml. Everything that decides what is
 # allowed lives here, which is the point: the plugins this replaces keep their
@@ -91,6 +91,8 @@ limits:
   enchant-level: 10
 
   # Largest stack /item amount will set. 0 = the item&#x27;s own maximum.
+  # Minecraft&#x27;s own ceilings hold even with itemforge.limits.bypass:
+  # 99 per stack, enchant level 255, 256 lore lines.
   amount: 0
 
 # Materials nobody edits without itemforge.protected. These are the ones worth
@@ -123,6 +125,59 @@ log:
   # Write each edit to the server log: who, what item, what changed.
   to-console: true
 
+recipes:
+  # Keep custom items (this catalog, MythicMobs, other item plugins) out of vanilla recipes.
+  # Without it the vanilla template copy recipe turns a custom smithing template into two
+  # plain ones, a custom nether star crafts a beacon, and a custom diamond piece can be
+  # upgraded to netherite at a smithing table without its own recipe. Recipes from other
+  # plugins are not touched.
+  protect-custom-items: true
+
+# Abilities of catalog items (abilities: in catalog/*.yml, see docs/ABILITIES.md).
+abilities:
+  # Off = no catalog item does anything special; everything else keeps working.
+  enabled: true
+  # Write to the console why each gesture did or did not run an ability. For setting items up; leave off after.
+  debug: false
+  # Every trigger, condition and action is a piece of its own. Turn one off here and items that use it
+  # skip that ability and say why in the console. Other plugins can add pieces of their own.
+  pieces:
+    # triggers
+    right_click: true
+    sneak_right_click: true
+    hit: true
+    sneak: true
+    damaged: true
+    damaged_by_entity: true
+    break_block: true
+    kill: true
+    # conditions
+    target: true
+    owner: true
+    permission: true
+    world: true
+    health: true
+    sneaking: true
+    block: true
+    entity: true
+    # actions
+    leap: true
+    damage: true
+    fangs: true
+    jaws: true
+    particle: true
+    sound: true
+    message: true
+    heal: true
+    push: true
+    launch: true
+    effect: true
+    break_area: true
+    place_temp: true
+    explosion: true
+    bossbar: true
+    glow: true
+
 debug:
   # Anonymous usage stats at bstats.org. Turn it off on an offline network.
   bstats: true
@@ -141,19 +196,20 @@ catalog:
     - &quot;{warnings}&quot;
     - &quot;{death}&quot;
     - &quot;{cracked}&quot;
-  # A rarity written on an item can be a key here or any MiniMessage text.
-  rarities:
-    common: &quot;&lt;white&gt;Common&quot;
-    rare: &quot;&lt;aqua&gt;Rare&quot;
-    epic: &quot;&lt;light_purple&gt;Epic&quot;
-    legendary: &quot;&lt;gold&gt;Legendary&quot;
+  # A rarity written on an item can be a key (common, rare, epic, legendary or one added here)
+  # or any MiniMessage text. Their names follow `language` (lore.rarity.* in lang/&lt;language&gt;.yml);
+  # a key here overrides that name or adds a new rarity, e.g.  mythic: &quot;&lt;red&gt;Mythic&quot;
+  rarities: {}
+  # The lore phrases (origin, piece, cracks when you die, cracked) live in lang/&lt;language&gt;.yml
+  # under lore.*; write one here (origin, piece, on-death-crack, cracked) only to override it.
   text:
-    origin: &quot;&lt;gray&gt;Origin: &lt;white&gt;{origin}&lt;/white&gt;&lt;/gray&gt;&quot;
-    piece: &quot;&lt;gray&gt;Piece {n} of {m}&lt;/gray&gt;&quot;
     enchant: &quot;&lt;gray&gt;{name} {level}&lt;/gray&gt;&quot;
-    on-death-crack: &quot;&lt;red&gt;Cracks when you die&lt;/red&gt;&quot;
-    cracked: &quot;&lt;red&gt;Cracked: no ability and half its attributes. Repair it at an anvil.&lt;/red&gt;&quot;
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li></ul></main>
+
+sets:
+  # Worlds where set bonuses (effects, extra hearts, triggers) stay off, e.g. a lobby
+  # or a creative plot world. Case-insensitive. Items still show their set lore.
+  disabled-worlds: []
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
