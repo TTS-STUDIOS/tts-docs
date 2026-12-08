@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="The item in your hand, edited from one command">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v2-2-1'>2.2.1 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Bites now hurt players on servers with EssentialsX.</strong> The <code>leap</code> turns you to face the target with a teleport,
+and Essentials (its <code>teleport-invulnerability</code>, 4 s by default) took it for a real one: for those seconds you
+could not hurt anyone, so the bite that follows never landed on a player (mobs were fine). The turn now uses a
+teleport cause that Essentials and combat plugins ignore.</li>
+</ul><h2 id='v2-2-0'>2.2.0 <small>2026-12-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Abilities for catalog items.</strong> An item can now leap at an enemy, bite it, play sounds and show particles when you
+crouch and right-click (or right-click, or hit). Built from pieces (trigger, conditions, actions), each one can be
+turned off in <code>config.yml</code>, and other plugins can add their own through <code>ItemForgeApi.abilities()</code>. Per-item cooldown
+with the grey shadow on that item only, items bound to their owner, and <code>/item give ... bound</code>. See <code>docs/ABILITIES.md</code>
+and the <code>fang_blade</code> example.</li>
+<li><strong>Bites you can see.</strong> New <code>jaws</code> action: a jaw of teeth snaps shut on the target at chest height, in front of your
+eyes, in the colour of any block (bone, iron, diamond, magma…), and runs the hit when it closes. Clients that cannot
+show it (Bedrock, old servers) get block-crack particles. <code>leap</code> now stops <code>stop-distance</code> blocks short of the target,
+facing it, with an optional <code>brake</code> (short hit-stop) and <code>trail</code>. <code>ready-sound</code> on an ability plays when its
+cooldown is over. <code>ItemForgeApi.clearCooldown(player, group)</code> ends a cooldown from another plugin.</li>
+<li><strong>More pieces for abilities.</strong> Triggers <code>sneak</code> (start crouching), <code>damaged</code> (any damage) and <code>damaged_by_entity</code>
+(hit by a mob or player, who becomes the target); these fire for the item in either hand and for worn armor, so a
+chestplate can heal its wearer. Conditions <code>health</code> (below/above, in points or percent, of you or the target) and
+<code>sneaking</code>. Actions <code>heal</code>, <code>push</code> (knock the target away or pull it in), <code>launch</code> (dash or jump where you look,
+no fall damage) and <code>effect</code> (any potion effect on you or the target). An item can carry several abilities on the
+same trigger, and a sword and a chestplate both fire on the same hit.</li>
+<li><strong>Blocks and creatures.</strong> Triggers <code>break_block</code> and <code>kill</code>; conditions <code>block</code> and <code>entity</code> (with <code>*_ore</code>-style
+wildcards). Actions <code>break_area</code> (3x3 hammers, cubes and vein mining that respect claims, drop normally and wear the
+tool), <code>place_temp</code> (walls, cages and floors that vanish, drop nothing and are put back even after a crash),
+<code>explosion</code> (no block damage, never hurts its owner), <code>bossbar</code> (a countdown bar) and <code>glow</code>.</li>
+<li><strong>Ability editor in game.</strong> <code>/item abilities &lt;id&gt;</code> (or with the item in hand) opens a chest menu: the item's
+abilities, then trigger, conditions and actions, then each option with what it does, its value and its default.
+Numbers move with clicks (shift = x10) or are typed in chat; choices cycle; lists and text are typed. Actions can be
+reordered, nested ones (what a leap does on arrival) open in their own list, and anything that would not load is
+marked in red before you save. Save writes the catalog file and reloads; unsaved changes wait for you if you close
+the menu. Permission <code>itemforge.abilities.edit</code> (op). In English and Spanish. Pieces from other plugins appear too:
+<code>ActionType</code>/<code>ConditionType</code> can list their options with <code>params()</code> (new <code>Param</code> class in the API).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>No more stale grey enchantment lines on forge pieces.</strong> With EnchantsForge 1.9.7 or newer installed, ItemForge no longer
+writes its own grey list of EnchantsForge enchantments by raw id ("vampire_lord I") next to the one EnchantsForge draws; it
+leaves those lines to EnchantsForge, so they follow the piece when an enchantment is added or taken off. Pieces players
+already own are cleaned on join and whenever a window closes (inventory and ender chest). Older EnchantsForge: unchanged.</li>
+<li>The warning "EnchantsForge is not available: skipped ef:..." no longer shows on every join for catalog entries above the
+enchantment's top level (watcher_sight:2 when its top is 1): the piece already has all it can get. When EnchantsForge is
+running but turns an enchantment down, the warning now says why (unknown id, or refused) instead of "not available".</li>
+</ul>
+<h3 id="added_1">Added</h3>
+<ul>
+<li>With EnchantsForge 1.9.7 or newer, ItemForge tells it which EnchantsForge enchantments each piece comes with from the catalog
+(<code>ef:</code> entries). EnchantsForge then keeps them on the piece, out of the per-item cap, and gives back any that an older conversion
+took (a forge dagger's venom).</li>
+</ul><h2 id='v2-1-3'>2.1.3 <small>2026-12-05</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A dead CombatLogger ghost drops everything, cracking pieces included.</strong> They land on the ground already cracked and
+no longer wait in the owner's queue: whoever picks them up keeps them. Normal deaths are unchanged (the dead player
+gets their cracking pieces back cracked at respawn; nothing goes into a killer's inventory).</li>
+</ul><h2 id='v2-1-2'>2.1.2 <small>2026-12-04</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The smithing table charges before it hands over.</strong> Recipes with money, an extra cost or more than one addition
+cancel the click and do everything in the same tick (like the anvil): charge, take template, base, additions and
+extra cost, give the piece. If the charge fails nothing is given. Before, the piece came first and the charge a tick
+later, so a <code>/pay</code> or closing the table in that tick got a 250,000 piece free or for 1 ink instead of 24.</li>
+<li><strong>Cracking pieces survive a dead CombatLogger ghost.</strong> With CombatLogger 1.14.1+ they leave the ghost's loot and
+queue cracked for the owner, as in a normal death (before, they dropped whole). Without CombatLogger nothing changes.</li>
+<li><code>pending-cracked.yml</code> is written to a temporary and renamed, with the last good copy as <code>.bak</code> that is read if the
+file is cut. If another plugin turns on keep-inventory after us, the queued copies are undone (no double piece).</li>
+<li>Upgrading a piece keeps the name the player gave it, the armor trim and other plugins' data.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>forge.log</code>: one line per smithing and anvil repair (time, player, recipe, input, output, money, charged), written off-thread.</li>
+</ul><h2 id='v2-1-1'>2.1.1 <small>2026-11-28</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Anvil repair with two materials.</strong> A piece that repairs with two different materials (e.g. ink + a heart) now accepts either one in the anvil slot, with the other taken from the inventory. When it does not repair, the player is told why in chat: wrong item, not enough of it, or what is still missing (<code>anvil-materials</code>, <code>anvil-amount</code>, <code>anvil-missing</code> in the language files).</li>
+</ul><h2 id='v2-1-0'>2.1.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Smithing recipes can charge money</strong> (<code>money: 50000</code> on a recipe, Vault). The result cannot be taken without the money, and it is charged when the piece is really handed over. Lets a server offer a paid tier next to the material one.</li>
+</ul><h2 id='v2-0-5'>2.0.5 <small>2026-11-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Crafting a tier no longer wipes the enchantments of the piece you put in.</strong> <code>carry</code> (on by default) only worked in the smithing table; in a crafting grid the result was a brand-new item, so a diamond chestplate with Mending or a custom enchant lost them. Shaped and shapeless recipes now give the result the vanilla and EnchantsForge enchantments of the gear piece in the grid (the highest level wins when the result has the same one), on preview, click and shift-click. Durability and name are not copied. <code>carry: false</code> still gives the plain item.</li>
+</ul><h2 id='v2-0-4'>2.0.4 <small>2026-11-12</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Smithing recipes work again on Paper 1.21.11.</strong> The smithing table now reports 3 slots instead of 4 and ItemForge skipped every smithing rule: any netherite template, a single addition and no extra cost gave the next tier of a forge piece. The exact items, the addition amount and the extra cost are checked again.</li>
+<li><strong><code>/item amount</code>, <code>/item enchant</code> and lore stop at what Minecraft accepts, even with <code>itemforge.limits.bypass</code>.</strong> A stack of 100 was accepted but could not be saved with the player (the item was lost on the next save), and <code>/item enchant sharpness 1000</code> said 1000 while the item got 255. Now: 99 per stack, level 255, 256 lore lines; a higher value in <code>limits</code> is lowered with a warning in the log. <code>/item give</code> with an amount of 0 or less shows the usage instead of giving 1.</li>
+<li>A recipe with <code>amount</code> above 99 made a stack that was lost on the next save. The result now stops at 99.</li>
+<li><strong>Item descriptions follow the server language.</strong> Rarity names (Common, Rare, Epic, Legendary) and the lore lines (Origin, Piece n of m, Cracks when you die, Cracked) now come from <code>lang/&lt;language&gt;.yml</code> under <code>lore.*</code>, so a server on <code>language: es</code> shows «Raro», «Pieza 1 de 4»… <code>catalog.rarities</code> and <code>catalog.text</code> in config.yml still override them; a config that still has the old English defaults counts as untouched. Custom rarities added in config keep working.</li>
+<li><strong>No more "result is not in the catalog" warning on every start after deleting the example catalog.</strong> If <code>catalog/example.yml</code> is gone, <code>recipes/example.yml</code> is skipped quietly.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Custom items stay out of vanilla recipes</strong> (<code>recipes.protect-custom-items</code>, on by default). A forge template no longer copies into two plain templates with diamonds, a custom nether star no longer crafts a beacon, and a catalog diamond piece is not upgraded to netherite outside its own recipe. Trims still work; other plugins' recipes are untouched.</li>
+<li><strong><code>sets.disabled-worlds</code>.</strong> Worlds where set bonuses stay off (effects, extra hearts, triggers), for lobbies and creative plot worlds. Extra hearts already given are taken back within a second.</li>
+</ul><h2 id='v2-0-3'>2.0.3 <small>2026-11-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Licence code is now obfuscated in the sold jar.</strong> The ProGuard keep rule for the shaded libs also kept the SDK licence classes under their real names; they are renamed now (gate 72).</li>
+</ul><h2 id='v2-0-2'>2.0.2 <small>2026-11-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Armor and weapons with an extra attribute keep their own stats.</strong> Since Minecraft 1.20.5 an item's attribute modifiers replace the material's, so a chestplate with a little extra knockback resistance had 0 armor and 0 toughness, and a sword with +1 damage lost its base damage. The material's own modifiers are now put back before the catalog's.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Items players already own follow the catalog.</strong> On join, and for everyone online after <code>/item reload</code>, every catalog item in the inventory is redrawn: name, lore and attributes as the catalog says now, and catalog enchantments raised to their level (never lowered; enchantments added by the player stay).</li>
+</ul><h2 id='v2-0-1'>2.0.1 <small>2026-11-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Look-alike recipes craft again.</strong> Two crafting recipes with the same vanilla materials (for example two axes whose custom ingredients are all paper) no longer block each other: the server picks one of them, and when the items in the grid belong to the other one, that one now crafts instead of showing an empty result. The startup log says how many recipes share a layout.</li>
+</ul><h2 id='v2-0-0'>2.0.0 <small>2026-10-25</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Item catalog.</strong> Define items in <code>catalog/*.yml</code>: material, custom model data, MiniMessage name with gradients, automatic description (rarity, origin, "Piece n of m", warnings), vanilla and EnchantsForge (<code>ef:</code>) enchantments, attribute modifiers, own durability, and the id stored on the item. <code>/item give &lt;id&gt; [player] [amount]</code>, <code>/item list</code> and a public API (<code>ItemForgeApi.create(id)</code>, <code>idOf(stack)</code>).</li>
+<li><strong>Recipes and tiers.</strong> Shaped and shapeless crafting, smithing table (template + base + material, with amounts), and anvil repair with a chosen material. Smithing recipes need Minecraft 1.20 or newer; older servers skip them. Ingredients match exactly: a catalog id, a plain vanilla material or <code>mythic:&lt;id&gt;</code> (optional MythicMobs link). A tier upgrade keeps the base id, the enchantments and the durability.</li>
+<li><strong>Sets.</strong> Bonuses by pieces worn: potion effects with duration and wait, extra hearts, and a "health below X percent" trigger with a cooldown.</li>
+<li><strong>Cracked items.</strong> <code>on-death: crack</code>: the item never drops, comes back at respawn cracked, loses its ability (<code>itemforge:cracked</code>) and half its attributes, and is repaired at an anvil.</li>
+</ul><h2 id='v1-4-2'>1.4.2 <small>2026-10-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Custom heads show their own texture.</strong> Heads built from a texture hash, URL or base64 blob no longer fall back to the default skin (tts-sdk 0.13.6).</li>
+</ul><h2 id='v1-4-1'>1.4.1 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The store moved.</strong> Licence keys are now checked against <code>studio.tiamatmc.net</code> and the documentation lives at <code>docs.tiamatmc.net</code> (tts-sdk 0.13.3). Keys bought before keep working; configs and data are not touched.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>A /rename for players.</strong> <code>/rename &lt;text&gt;</code> does what <code>/item name</code> does, and the new
+<code>itemforge.player</code> permission is the safe kit to give a default group: rename and lore with
+colours, without styles, magic text or protected materials.</li>
+<li><strong>Price and cooldown per use.</strong> <code>costs:</code> (Vault money) and <code>cooldowns:</code> (seconds) per verb in
+<code>config.yml</code>. The price is checked before the edit and taken after it; a payment that fails puts
+the item back untouched. A price with no economy installed refuses the edit instead of giving it
+away. <code>itemforge.bypass.cost</code> and <code>itemforge.bypass.cooldown</code> (op by default) skip them.</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-10-06</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>A licence key is now required.</strong> Without one ItemForge switches itself off and says why in the console. Copies downloaded from BuiltByBit carry their key inside the download, so there is nothing to paste; copies from the TTS-STUDIO store use the key from the account. If the licence server cannot be reached, the plugin keeps running. The licence is checked again every six hours.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li>The voxel.shop build and its download-signature check.</li>
+</ul><h2 id='v1-1-2'>1.1.2 <small>2026-10-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Licence keys bought on studio.journalbytts.xyz are accepted, next to BuiltByBit keys.</li>
+</ul><h2 id='v1-1-1'>1.1.1 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The length limit counts what ends up on the item.</strong> Mixing <code>&amp;</code> codes with a tag made the codes print as text without counting them, so a name could go far past <code>limits.name-length</code>. Same for lore lines.</li>
+<li><strong>A mistyped enchantment is "unknown", not an internal error.</strong> <code>/item enchant sharpness!</code> used to throw.</li>
+<li><strong><code>/item head</code> on a name that does not exist says so.</strong> On an online-mode server it used to set a default skin and report success.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 16 is enough on old servers.</li>
+<li><code>/item head &lt;player&gt;</code> now sets the head by owner name (Spigot has no profile lookup): a name nobody has used shows the default skin instead of an error.</li>
+</ul><h2 id='v1-0-4'>1.0.4 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Vanilla <code>/item</code> still works.</strong> <code>/item replace …</code> and <code>/item modify …</code> are handed to
+Minecraft instead of showing ItemForge's usage.</li>
+</ul>
+<hr /><h2 id='v1-0-3'>1.0.3 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+</ul>
+<hr /><h2 id='v1-0-2'>1.0.2 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-0-1'>1.0.1 <small>2026-09-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>bStats, registered at last.</strong> The metrics id was <code>0</code>, which meant the plugin
+sent nothing at all — and <code>debug.bstats</code> was a switch that turned off something
+that was already off. Both are real now: id <code>34015</code>, and the switch is back in
+<code>config.yml</code> because it finally governs something.</li>
+</ul>
+<hr /><h2 id='v1-0-0'>1.0.0 <small>2026-09-11</small></h2><p>First release.</p>
+<ul>
+<li><code>/item</code> edits the item in hand: name, lore, enchantments, flags, unbreakable, amount, custom model data, player heads, and a full strip.</li>
+<li>Name and lore accept <code>&amp;</code> codes and MiniMessage tags; italic is explicitly turned off.</li>
+<li>Length limits on names and lore lines, counted as the player sees them.</li>
+<li>Colour, style and obfuscated formatting are three separate permissions; obfuscated defaults to nobody.</li>
+<li>Configurable protected-material list with its own permission.</li>
+<li>Configurable enchantment level ceiling and stack-size ceiling, with a bypass permission that defaults to nobody.</li>
+<li>Console log of every edit.</li>
+<li>English and Spanish language files, English as fallback.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
