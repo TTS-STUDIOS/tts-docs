@@ -62,7 +62,64 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v1-10-0'>1.10.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v1-12-4'>1.12.4 <small>2026-12-10</small></h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Collect objectives count villager trades.</strong> Emeralds (or anything) bought from a villager now count, with a plain click or a shift-click batch. Before, only items picked up from the ground counted, so a "collect 1000 emeralds" quest stalled while the player kept trading.</li>
+<li><strong>Collect objectives count crafted, smithed, cut and loomed items.</strong> Whatever comes out of a result slot counts once, by what actually reached the inventory. Packing or unpacking storage blocks (emerald block into emeralds and back) never counts, and neither does renaming an item at an anvil.</li>
+<li><strong>Wheat and other crops the player planted count when harvested.</strong> Grown crops were treated as "a block the player placed coming back" and their drops were ignored. A seed broken right after planting still counts for nothing.</li>
+<li><strong>Drops that Telekinesis or an auto-pickup plugin puts straight into the inventory count</strong>, capped by what really arrived.</li>
+<li><strong>A nearly full inventory counts only what fit</strong>, not the whole stack on the ground.</li>
+<li><strong><code>mode: have</code> collects are no longer ticked by pickups or furnaces.</strong> Those count what the player carries; the extra ticks could finish the step without taking the items.</li>
+</ul>
+<h2 id='v1-12-3'>1.12.3 <small>2026-12-06</small></h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Size and colour of the NPC marks.</strong> <code>npc-indicator.scale</code> makes the <code>!</code>, <code>?</code> and check mark bigger or smaller, and <code>npc-indicator.colors.&lt;state&gt;</code> recolours each one (for example to match a resource pack). The default look is unchanged.</li>
+</ul>
+<h2 id='v1-12-2'>1.12.2 <small>2026-12-06</small></h2>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/quest admin start</code> on a quest the player already has running is silent.</strong> Scripts that re-issue start (a creature respawning after a reload) no longer flash the red "You already have this quest active" at the player.</li>
+</ul>
+<h2 id='v1-12-1'>1.12.1 <small>2026-12-06</small></h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Kill objectives show a MythicMobs name from the lang file.</strong> <code>names.&lt;mobid&gt;</code> (lowercase id) renames the mob in the quest text ("Derrota a la Cría del Lomo" instead of "CriaPrimerPaso"); without it the id shows as before.</li>
+<li><strong><code>auto-start: true</code> on a quest.</strong> The quest begins by itself when the player logs in (one-time quests only, prerequisites respected), with no chat line and without taking the boss bar. For achievement-style lists that should count from the first minute.</li>
+<li><strong>PlaceholderAPI <code>completed_prefix_&lt;p&gt;</code> and <code>total_prefix_&lt;p&gt;</code>.</strong> Count quests whose id starts with <code>&lt;p&gt;</code>, for per-list progress on a scoreboard.</li>
+</ul>
+<h2 id='v1-12-0'>1.12.0 <small>2026-12-06</small></h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>NPC dialogues.</strong> Conversations in <code>dialogues/&lt;id&gt;.yml</code> with choices, conditions (<code>quest_active</code>, <code>quest_done</code>, <code>quest_available</code>, <code>perm</code>, <code>flag</code>) and actions (<code>start</code>, <code>flag</code>, <code>unflag</code>, <code>cmd</code>). One definition shows as a native window (Java 1.21.6+), a Bedrock form or clickable chat lines. A Citizens questgiver opens one with <code>/quest admin npc dialogue &lt;id&gt;</code>; <code>/quest talk &lt;id&gt;</code> opens it by hand.</li>
+<li><strong>Flags.</strong> Per-player marks a dialogue sets and tests, kept across restarts. <code>/quest admin flag add|remove|has &lt;player&gt; &lt;flag&gt;</code> works from the console too, so a quest reward can set one.</li>
+<li><strong>Marks over quest givers.</strong> <code>!</code> available, <code>?</code> in progress, check mark ready, each seen only by the player it concerns (<code>npc-indicator</code> in <code>config.yml</code>).</li>
+<li><strong>Bedrock quest log as forms</strong> with tabs: story, repeatable, completed.</li>
+</ul>
+<h2 id='v1-11-0'>1.11.0 <small>2026-12-04</small></h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>mode: have</code> on collect objectives.</strong> Counts what the player carries (on opening <code>/quest</code>, on talking to an NPC and every 5 s) and takes it on completion. For things that cannot be picked up: made, filled by hand or taken from a frame (elytra, netherite, honey bottles). A warning at load names collect objectives that ask for such items.</li>
+<li><strong>Netherite upgrades count as crafting.</strong> Taking the result from a smithing table advances a craft objective.</li>
+<li><strong>Prizes that cannot be handed over are kept.</strong> Money Vault refuses, a currency that is down, or items that do not fit go to <code>pending-rewards.yml</code> (written before anything else) instead of the floor; players claim them with <code>/quest rewards</code> and are reminded at login. Money is announced only when Vault confirms the payment.</li>
+<li><strong><code>rewards.log</code>.</strong> One line per prize: date, player, quest, what (and <code>PENDING</code> / <code>FAILED</code>).</li>
+<li><strong><code>/quest admin complete|reset|abandon &lt;player&gt; &lt;quest&gt; [--no-reward]</code></strong>, also for offline players (offline completion needs <code>--no-reward</code>).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>One failing prize no longer cancels the ones after it.</strong> Each prize runs on its own and the error names player and quest.</li>
+<li><strong><code>/quest admin start</code> needs the exact player name</strong> (it used to match a part of a name).</li>
+<li><strong>Deliveries only take plain items.</strong> Named, lore, enchanted or plugin-tagged items, and shulker boxes or bundles with contents, are never taken by an NPC delivery.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Abandoning a daily or weekly no longer skips its wait.</strong> The time of the last completion is kept when you abandon, so the quest says how long is left instead of starting again at once.</li>
+<li><strong>Blocks placed by players are remembered across restarts</strong> (stored in the chunk, no 200,000 cap). What drops from a placed block no longer counts for collect objectives, and placing and breaking the same block no longer advances a break objective.</li>
+<li><strong>Bundled quests that could never be finished now can.</strong> 23 collect objectives for things you make or fill by hand (honey bottles, elytra, beacons, netherite, paper, dragon's breath…) use <code>mode: have</code>.</li>
+<li><strong>Saving on shutdown waits for the queue</strong> (up to 10 s) before the database closes, and a failed save is logged with player and quest, so a completed quest is not lost or paid twice at the restart.</li>
+</ul>
+<h2 id='v1-10-0'>1.10.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>Timed quests (contracts).</strong> <code>time-limit: 5m</code> on a quest: if it is not finished in that time it ends without a reward and can be taken again. The boss bar counts down and the quest menu shows the time left.</li>
 <li><strong>Kill objectives can ask how.</strong> <code>weapon: projectile</code>, <code>weapon: melee</code> or an item such as <code>weapon: BOW</code>, and <code>no-armor: true</code>, on <code>KILL</code> and <code>KILL_PLAYER</code>. "2 kills with a bow in 5 minutes" or "1 kill without armor" are now one quest file.</li>
