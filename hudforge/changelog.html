@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HudForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Sidebar, TAB, name tags and boss bars from one file">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Changelog</h1><h2 id='v1-10-4'>1.10.4 <small>2026-12-11</small></h2><h3>Fixed</h3>
+<ul>
+<li>Another plugin's action-bar message no longer knocks the HUD line out of place when it is joined with it (<code>actionbar-merge</code>). The spacers now use the same font as your HUD line, so a resource pack that only ships that font (for example <code>minecraft:hud2</code>) no longer shows little boxes and moves the icons to the middle.</li>
+<li>The joined line is measured after translation plugins have rewritten the message, so translated notices stay centred.</li>
+<li><code>/hud reload</code> no longer adds a second action-bar listener each time (the message was joined twice after a reload).</li>
+<li>Bitmap icons reached by translation key are measured with the new <code>actionbar-merge-glyph-widths</code> list (<code>prefix=px</code>); defaults match the 61 px orbs.</li>
+</ul><h2 id='v1-10-3'>1.10.3 <small>2026-12-08</small></h2><h3>Added</h3>
+<ul>
+<li>PlaceholderAPI expansion <code>%hudforge_sidebar%</code>, <code>%hudforge_tablist%</code>, <code>%hudforge_bossbar%</code>, <code>%hudforge_actionbar%</code> (true when that element is shown to the player), so menus can show on/off state.</li>
+</ul><h2 id='v1-10-2'>1.10.2 <small>2026-12-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/hud toggle all [on|off]</code> forces every element hidden or shown instead of only flipping it (for a "clean mode" menu).</li>
+<li><code>/hud</code> with no arguments now shows players only their own commands (hide, toggle), in their client language; the admin list stays for <code>hudforge.admin</code>.</li>
+</ul><h2 id='v1-10-1'>1.10.1 <small>2026-12-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The replies of <code>/hud toggle</code>, <code>/hud hide</code> and the permission message now follow the player's client language: Spanish for <code>es_*</code> clients, English for the rest. They used to come out in English for everyone.</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-12-05</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Cheaper on the main thread: PlaceholderAPI answers are cached per player and placeholder (<code>placeholder-intervals</code>: <code>default</code> 500 ms, exact names or <code>prefix*</code>; <code>default: 0</code> turns it off). Own <code>%hud_*%</code> are never cached. With 40 bots and 15 slow placeholders on a flat test world the average tick went from 23.1 ms to 12.8 ms and the 1-minute worst tick from 230 ms to 35 ms, with 57 % fewer placeholder calls.</li>
+<li><code>spread-refresh</code> (on by default): each tick repaints only the players of its slot, so every player is still repainted every <code>refresh-ticks</code> but the work no longer piles into one tick out of ten.</li>
+<li>A sidebar line that appears or disappears (<code>when:</code>) no longer rebuilds the board: each configured line keeps its slot, and a hidden one only loses its score, so nothing blinks. Teams are rebuilt only when the profile changes.</li>
+<li>The TAB header and footer are sent only when their text changes; before, every refresh sent them to every player.</li>
+<li>A scoreboard dropped on the main one by another plugin is taken back at the next refresh; one that belongs to another plugin is left alone and logged once per player and hour with the player's name and world.</li>
+<li>Name-tag teams left empty by a profile change are unregistered.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>/hud cpu</code> (admin): calls and time per placeholder and per repaint over the last minute.</li>
+<li><code>%if:cond?'yes: 20:00':'no'%</code>: quotes keep <code>:</code> and <code>%</code> inside both branches. The unquoted form works as before.</li>
+<li><code>conditions:</code> with names, used as <code>%cond:name%</code> (<code>if</code>, <code>true</code>, <code>false</code>); the condition is resolved on its own.</li>
+<li><code>escape-placeholder-values</code> and <code>trusted-placeholders</code>: the answer of a placeholder is text, so a <code>&lt;red&gt;</code>, <code>&lt;math:</code> or <code>%if:</code> in it (a quest objective, a clan name) stays literal. Rank prefixes (<code>%luckperms_*</code>, <code>%vault_prefix%</code>, <code>%vault_suffix%</code>, <code>%tts*</code>, <code>%hud_*</code>) keep their formatting; add any other placeholder whose colours you set yourself.</li>
+<li>Warnings in the console at start and on <code>/hud reload</code>: more than 15 sidebar lines, a world that does not exist, an unknown boss bar colour or style, an unquoted <code>%if%</code> with a <code>:</code> in a branch, <code>refresh-ticks</code> under 10.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-12-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>%hud_mana_level%</code> (0-16) reads SkillsRPG mana against base 50 + total level (cap 500) for the pack mana orb.</li>
+<li>Reactive orb placeholders: <code>%hud_heart_level%</code> (0-16), <code>%hud_heart_ghost%</code>, <code>%hud_heart_flash%</code> (<code>normal</code>/<code>flash</code>/<code>heal</code>), <code>%hud_armor_level%</code> and <code>%hud_food_level%</code> (0-10) for pack-drawn health, armor and food bars. The line repaints at once on damage and healing (<code>instant-repaint</code>).</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Floating name tags: <code>nametag.above</code> and <code>nametag.below</code> per profile put lines over and under the player's name (clan or title above; health, level or kills below), with placeholders, pack glyphs and <code>when:</code> like the sidebar. They are text displays that ride the player, sent as packets to Java players only (needs PacketEvents; Bedrock keeps prefix + name + suffix), hidden while sneaking, invisible, in spectator or lying down, with <code>floating-nametags:</code> for distance, scale, heights, background and shadow. See <code>wiki/floating-nametags.md</code>.</li>
+</ul><h2 id='v1-7-2'>1.7.2 <small>2026-11-28</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>%hud_pack%</code> said <code>none</code> for every player when the pack comes from the server's own <code>resource-pack</code> setting: that pack is answered before the join, where Paper fires no status event, so a profile with <code>condition: '%hud_pack%!=loaded'</code> hid the line from everyone. The answer is now read from the player (Paper), and later pack events still win.</li>
+<li>A setup that only draws the action-bar line (no sidebar and no name tags in any profile) no longer gives players a scoreboard of its own, so another plugin's board stays: on join and after <code>/hud reload</code>, which used to replace it until the player came back.</li>
+<li>A profile that leaves out its sidebar or TAB lines no longer inherits the example lines of the shipped config.yml when it has the same name (<code>default</code>).</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>%hud_bedrock%</code> (true when the player joined through Floodgate, false otherwise; Floodgate is a soft dependency) and <code>%hud_pack%</code> (loaded, declined, failed, loading, or none when no pack reported), so a profile can drop the action-bar line for Bedrock players or anyone who refused the pack: <code>condition: '%hud_pack%!=loaded'</code>. With several packs, the last status wins.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Other plugins' action-bar notices (combat timer, quests, skills) are now joined with the HUD line instead of the line stepping aside: the notice stays in the usual row and the line stays low, over the vanilla hearts. Needs PacketEvents and a line drawn in the pack's hud font (<code>&lt;font:minecraft:hud&gt;</code>); the notice stays <code>actionbar-merge-ms</code> (3 s) after its plugin last wrote it. Without PacketEvents, or with a plain line, nothing changes (the line still yields). Turn it off with <code>actionbar-merge: false</code>.</li>
+<li>Pack "hide vanilla" mode: spacer glyphs in the <code>hud</code> fonts (<code>U+E780</code>-<code>U+E798</code>, ±1 to ±256 px) so the merged notice and the line each stay centred; and a mana icon next to the food, e.g. <code>&lt;font:minecraft:hud_up&gt;&lt;lang_or:tiamat.hud.mana:M&gt;&lt;#4a90ff&gt;%skillsrpg_mana%&lt;/font&gt;</code>.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>%hud_heart_state%</code> (normal, poison, wither, frozen, absorb) and <code>%hud_food_state%</code> (normal, hunger): pick the pack's tinted heart and food glyphs, e.g. <code>&lt;lang_or:tiamat.hud.heart.%hud_heart_state%:&gt;</code>.</li>
+<li><code>actionbar-yield-notice-ms</code> and <code>actionbar-yield-item-ms</code> in config.yml: how long the line steps aside for another plugin's notice or the item name (0 = never).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The action-bar line no longer wipes other plugins' notices (combat, quests, skills): it waits 3.5 s after one, and 2 s after the player changes hotbar slot so the item name shows. Needs the notice to come through the TTS SDK 0.17 (other plugins pick it up as they update).</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>RPG hotbar icons: <code>/hud icons</code> writes four small pixel-art icons (<code>hud_heart</code>, <code>hud_armor</code>, <code>hud_food</code>, <code>hud_mana</code>, 9 px) into <code>images/</code>, ready for <code>&lt;img:hud_heart&gt;</code> in the action bar. They draw at 9 px on the text baseline without any <code>images:</code> settings, and an icon you already put in the folder is never overwritten.</li>
+<li><code>%hud_armor%</code> (armor points, 0-20) without PlaceholderAPI.</li>
+<li><code>%hud_maxhealth%</code> (the player's health cap) and <code>%hud_item%</code> (name of the item in the main hand, empty when bare-handed), both without PlaceholderAPI.</li>
+<li><code>%hud_xp%</code> (0-100, progress to the next level) and <code>%hud_air%</code> (breath as 0-10 bubbles), so a line can show an XP percent or a drowning warning without PlaceholderAPI.</li>
+<li><code>%hud_saturation%</code> (food saturation, whole number) and <code>%hud_totalxp%</code> (total experience points).</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-11-13</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Five more built-in values that need no PlaceholderAPI: <code>%hud_food%</code>, <code>%hud_level%</code>,
+<code>%hud_gamemode%</code>, <code>%hud_direction%</code> (compass point from where the player looks) and <code>%hud_time%</code>
+(the world's clock as HH:MM).</li>
+<li><code>%hud_playtime%</code>: time the player has spent on the server, short form (<code>2d 3h</code>, <code>3h 12m</code>, <code>45m</code>).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>resource-pack.port</code> outside 1-65535 (0, negative, too big) no longer binds a random port or throws; it falls back to 8140.</li>
+</ul><h2 id='v1-3-4'>1.3.4 <small>2026-10-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Lag spikes when many players are online: each join rewrote every player's name tag on every
+player's scoreboard (with 150 players, 45,000 writes per join). A join now writes only the new
+player's tag on everyone's board and the others' tags on the new board (about 600 writes), a
+world change only touches the tag of the player who moved, and a prefix or suffix that is already
+set is not sent again. What each player sees is unchanged.</li>
+</ul><h2 id='v1-3-3'>1.3.3 <small>2026-10-19</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Sidebar lines cut at 16 characters on 1.8 to 1.12 clients (behind ViaVersion): "Lobby" showed as
+"Lobb" and indented lines came out empty. Those clients only take 16 characters in a team prefix, so
+their line is now shared between prefix and suffix (32 in all), keeping its colour across the split
+and using the 16 classic colours instead of hex.</li>
+<li>Clients older than 1.19.4 (1.8 to 1.19.3 behind ViaVersion) saw the bare key of a <code>&lt;lang_or:key:'text'&gt;</code>
+in the sidebar and TAB: they ignore the fallback text. The text is now sent in place of the translation
+to those clients; newer ones still get the pack's glyph.</li>
+</ul><h2 id='v1-3-1'>1.3.1 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>A warning in the log, once per start, when another plugin moves a player to its own scoreboard.
+That takes away the sidebar, the TAB order and the name tags without any error, and was hard to
+trace. The usual cause, BetterTeams with <code>useTeams: true</code>, is named in the warning and in the wiki.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>TAB list sorted by rank.</strong> New <code>tablist-sort</code> section: <code>by: weight</code> puts the heaviest
+LuckPerms group first (owner above admin above vip), <code>by: groups</code> follows a list you write
+(the first group the player is in decides; use it when the ranks of several game modes share
+one LuckPerms database), <code>by: profile</code> keeps the per-profile <code>weight:</code> of earlier versions and
+<code>by: off</code> leaves the list alphabetical. Players with the same place are listed A-Z, ignoring
+capitals. A config without the section keeps working as before.</li>
+<li><strong><code>&lt;sprite_or:...:'text'&gt;</code> and <code>&lt;head_or:...:'text'&gt;</code></strong>: the 1.21.9 item sprites and player
+faces, with a text for the clients that cannot draw them. Behind ViaVersion an older client got
+an empty gap; now it gets the text. Decided per viewer, nametags included.</li>
+<li>Wiki page "TAB order and small icons", with what each client version receives.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>resource-pack.mode: off</code> was read as <code>false</code> and logged "resource-pack.false is on".</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-10-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Resource-pack glyphs in the TAB name and the nametag.</strong> <code>tablist.name</code>, <code>nametag.prefix</code> and <code>nametag.suffix</code> now reach Paper as components, like the sidebar and the TAB header already did. A rank prefix written as <code>&lt;lang_or:key:'fallback'&gt;</code> draws the pack's badge for players with the pack and the fallback text for the rest; before, both saw the text (legacy flattened the translatable). Spigot keeps the legacy path.</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-10-11</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Documentation links point to <code>docs.tiamatmc.net</code> (the old <code>docs.journalbytts.xyz</code> goes away). Nothing else changes.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-10-10</small></h2><p>Features brought over from the display-entity HUD plugins, in HudForge's own terms: no cursor,
+no packets, everything still written in one file.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>when:</code> on sidebar lines, TAB header and footer lines and boss bars.</strong> A line is written as
+<code>{text: "...", when: "%df_faction_name%!=none"}</code> and is left out while the condition fails; the
+lines below move up. Same operators as <code>%if%</code>, or a bare <code>true</code>/<code>false</code> placeholder.</li>
+<li><strong><code>&lt;math:expr&gt;</code></strong>: arithmetic over placeholder values (<code>+ - * / %</code>, parentheses, <code>min max round
+floor ceil abs</code>), with an optional number of decimals (<code>&lt;math:...:1&gt;</code>). A formula that does not
+compute prints <code>?</code>. Boss bar <code>progress:</code> accepts formulas too (<code>"%hud_health%/20"</code>).</li>
+<li><strong><code>&lt;bar:value:max:width&gt;</code></strong>: a progress bar drawn with characters whose filled part follows the
+value; optional filled/empty characters and colours (<code>&lt;bar:%hud_health%:20:10:::#6BFF9E:#5B3A6E&gt;</code>).</li>
+<li><strong>Components</strong>: reusable pieces with parameters, <code>components: {stat: "... {label} ..."}</code> and
+<code>&lt;use:stat:label=Kills&gt;</code>; <code>{name=default}</code> for a default.</li>
+<li><strong>Pictures with <code>&lt;img:name&gt;</code>.</strong> Every <code>.png</code> in <code>plugins/HudForge/images</code> becomes a glyph of a
+resource pack the plugin builds at start. <code>resource-pack.mode: self-host</code> serves it from the
+plugin and adds it on join (on top of the server's own pack, 1.20.3+); <code>export</code> writes the files
+into the folder of ItemsAdder, Nexo or Oraxen for them to merge. <code>images:</code> sets height and
+ascent per picture; <code>/hud images</code> lists what was found.</li>
+<li><strong>Sidebar intro</strong>: <code>sidebar.intro: {effect: reveal, duration-ms: 900, delay-ticks: 10}</code> shows the
+lines one after another when a player joins.</li>
+<li><strong><code>/hud toggle &lt;sidebar|tablist|bossbar|actionbar|all&gt;</code></strong>: each player hides the parts they do
+not want, saved in <code>players.yml</code> across reconnections. <code>/hud hide</code> now hides everything and
+is saved too.</li>
+<li><strong><code>/hud open &lt;profile&gt; [player|*] [seconds]</code> and <code>/hud close</code></strong>: force a profile onto a player
+for a while (an event screen, a countdown) from a command or the console.</li>
+<li><strong><code>/hud bar &lt;player|*&gt; &lt;seconds&gt; [color=RED] &lt;text&gt;</code></strong> and <strong><code>/hud actionbar &lt;player|*&gt; &lt;seconds&gt;
+&lt;text&gt;</code></strong>: a boss bar whose fill runs down with the time left, or an action bar line, without
+touching the config. Meant for other plugins and scripts.</li>
+<li><strong><code>%hud_economy%</code>, <code>%hud_ranks%</code>, <code>%hud_papi%</code></strong>: true/false, so a line that needs a plugin can
+hide when it is not there (<code>when: "%hud_economy%"</code>) instead of printing the raw placeholder.</li>
+<li>Tab completion for <code>/hud</code>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Hiding the sidebar keeps the player's scoreboard, so the name tags and the TAB order of the
+others stay in place; before, <code>/hud hide</code> dropped the whole board.</li>
+<li>The default profile shows a health bar and uses components; the money line only shows with a
+Vault economy.</li>
+</ul><h2 id='v1-1-8'>1.1.8 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>PlaceholderAPI placeholders inside a <code>%if:...%</code> condition resolve.</strong> PlaceholderAPI took the
+condition's opening <code>%if:</code> for a placeholder of its own and swallowed the <code>%</code> of the first real
+placeholder inside, so <code>%if:x==x%df_faction_tag%?none:%df_faction_tag%%</code> printed raw.
+HudForge's own <code>%hud_*%</code> were never affected.</li>
+</ul><h2 id='v1-1-7'>1.1.7 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>%hud_prefix%</code> and <code>%hud_suffix%</code> honour the player's context</strong> (server, world). They were read
+with no context at all, so a prefix given with <code>server=&lt;name&gt;</code> in LuckPerms — the usual way to
+have one rank per game mode on a network — came out empty in the sidebar, the TAB list and the
+nametags. Global prefixes were never affected.</li>
+</ul><h2 id='v1-1-6'>1.1.6 <small>2026-10-10</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The TAB header and footer are real components on Paper</strong> too, so a resource-pack logo sent
+with <code>&lt;lang_or&gt;</code> shows as its glyph to players with the pack. Spigot keeps the legacy text.</li>
+</ul><h2 id='v1-1-5'>1.1.5 <small>2026-10-10</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Sidebar lines are real components on Paper</strong>, like the title since 1.1.4. A <code>&lt;lang_or&gt;</code> icon
+from a server resource pack now shows as its glyph to players with the pack and as the fallback
+text to the rest; before, every line was flattened to legacy text and everyone got the fallback.
+Spigot keeps the legacy lines.</li>
+<li>Unchanged sidebar lines no longer resend their team on every refresh.</li>
+</ul><h2 id='v1-1-4'>1.1.4 <small>2026-10-09</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>%hud_protocol%</code></strong>: the player's client protocol through ViaVersion (47 = 1.8), so a config
+can hide glyphs and keys an old client cannot draw.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The sidebar title is a real component on Paper</strong>, so a <code>&lt;lang_or&gt;</code> logo from a server
+resource pack shows as its glyph to players with the pack and as the fallback text to the rest.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The red score numbers are really hidden</strong> on Paper 1.20.3+. The setting was looked up on the
+wrong class and failed silently.</li>
+</ul><h2 id='v1-1-3'>1.1.3 <small>2026-10-07</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Every player can use <code>/hud hide</code> out of the box.</strong> <code>hudforge.hide</code> now defaults to <code>true</code>;
+it used to need a permissions plugin before anyone could hide their sidebar. Deny it to keep
+the sidebar forced on.</li>
+<li>The sample welcome bar says "20 plugins" (new installs).</li>
+</ul><h2 id='v1-1-1'>1.1.1 <small>2026-10-05</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/hud reload</code> no longer stacks boss bars.</strong> Each reload drew a second copy on top of the first, and open sidebars kept the old animations until relog.</li>
+<li><strong><code>/hud hide</code> gives everything back.</strong> The sidebar did not return after a relog, and showing it again lost the name tags of other players until somebody joined.</li>
+<li><strong><code>&amp;</code> colours work everywhere.</strong> The sidebar title, TAB header, footer and name, the action bar and boss bars printed them raw; only sidebar lines and name tags accepted them. A rank prefix from LuckPerms written with <code>&amp;</code> now shows in colour on all of them.</li>
+<li><strong>Changing profile clears the previous one.</strong> A world whose profile has no sidebar, TAB header, list name or name tag left the old ones frozen on screen.</li>
+<li><strong>A profile with only <code>weight</code> now orders the TAB.</strong></li>
+<li>Boss bar <code>color</code> and <code>style</code> are read the same on every system language.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The name in the TAB list is sent only when it changes, not on every refresh.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-10-01</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.20.4 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 17 is enough on old servers. The floor is 1.20.4: the sidebar lines need the long team prefixes that came with that version.</li>
+<li>On Spigot the red numbers on the sidebar stay (hiding them needs Paper) and <code>%hud_tps%</code> reads 20.</li>
+</ul><h2 id='v1-0-4'>1.0.4 <small>2026-09-26</small></h2><p>First release.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
