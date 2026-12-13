@@ -62,7 +62,16 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-11-0'>1.11.0 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-11-2'>1.11.2 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The advertising filter let <code>play.name . net</code> through when the address had a subdomain and a spaced dot; it now catches it.</li>
+<li><code>/mute &lt;player&gt; 10m</code> confirmed "9m" because the confirmation re-measured the time left; it now shows the time you typed.</li>
+</ul><h2 id='v1-11-1'>1.11.1 <small>2026-12-11</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The anvil emptied its result for items whose name has hex colours (crate rewards with a gradient name): the advertising
+filter read the colour codes as a server IP. Filters now check the plain text, and the anvil only checks a name the
+player typed, so repairing or adding a book to a named item always works.</li>
+</ul><h2 id='v1-11-0'>1.11.0 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>Chat translation for the reader</strong> (<code>translate.enabled</code>, off by default). <code>/translate</code> (alias <code>/traducir</code>) turns it on per player,
 in their own language or in one they pick (<code>/translate en</code>); <code>/original</code> lists the last five lines as written. The word filter
