@@ -62,7 +62,33 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v1-21-0'>1.21.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v1-21-3'>1.21.3 <small>2026-12-09</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Mass open could hand out a prize behind <code>requires-permission</code> many times in one batch: the permission only changes after the batch (a rank given by a command is applied later by the permissions plugin), so a player without the rank got it 18 times out of 40 and 17 were wasted. Such a prize now comes out at most once per mass open.</li>
+</ul><h2 id='v1-21-2'>1.21.2 <small>2026-12-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Animation API for addons: <code>CrateForgeApi#registerAnimation(plugin, animation)</code> / <code>unregisterAnimations(plugin)</code>. An addon animation is used with <code>animation: ID</code> in the crate file, shows up in <code>/cf demo</code>, tab-complete and the editor, and cannot replace a built-in one. <code>CrateForgeApi#animationHost()</code> gives addons what <code>WorldAnimation</code> needs (<code>new WorldAnimation(host)</code>), with an <code>apiVersion()</code> to check.</li>
+<li><code>/cf claim</code> (also <code>/cf reclamar</code>): takes the items that did not fit your inventory. They are also handed over when you log in and there is room; the text is in es/en (<code>crate.items-owed</code>, <code>crate.items-claimed</code>).</li>
+<li><code>/cf purchases &lt;player&gt;</code> (admin): the keys a player bought in the shop, with price, currency and date. Every purchase is now recorded.</li>
+<li>Crates refuse to open, without spending the key, when a prize needs something that is not there: a currency that is not installed, Vault with no economy, or a TTS Studio plugin that is not running (SkillsRPG, EnchantsForge, QuestForge, EFV2Addon). The console says which prize once; the player reads a short message.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Animations are looked up by id, not by a fixed list. A crate that names an animation that is not there (addon removed) opens with CSGO and logs one warning, instead of failing to open.</li>
+<li>Virtual key balances of connected players are kept in memory (loaded at login) and written off the main thread: opening a crate no longer queries the database on the tick.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Prizes and keys no longer land on the floor of the spawn when the inventory is full: a crate that gives items does not open (and does not spend the key) when there is not one free slot, a mass open stops when it runs out of room, and what still does not fit (a prize of two stacks, keys given by <code>/cf givekey</code>, a vote, the daily bonus or the shop) is kept for <code>/cf claim</code>. Before, anybody walking past could pick it up.</li>
+<li>A reward that fails when it is given (a command that does not run, a payment that is refused, a plugin that went off) was lost with the key already spent. It is now owed to the player, tried again once at the next login, and logged with player, crate, prize and reward.</li>
+<li>Mass open with virtual keys took the keys after handing out the prizes and did not check that they were taken: a locked database gave free openings. The keys are now taken first, all or nothing, and the unused ones go back.</li>
+<li>Virtual key opening, server killed in the middle of the animation: key and prize were lost. The key and the row that owes the prize are now written in one transaction and the row is removed when the prize is handed over, so the prize arrives at login exactly once.</li>
+<li>A key can no longer be used as a crafting ingredient (workbench, crafter), as furnace fuel, or in an anvil or smithing table.</li>
+<li>Pistons no longer push or pull a crate block and explosions leave it standing, so its hologram is never left floating.</li>
+</ul><h2 id='v1-21-1'>1.21.1 <small>2026-12-01</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Opening a crate no longer throws the prize preview over the animation. Newer clients (26.x through ViaVersion) send a left click together with the right click that opens a crate: the preview covered the opening menu of CSGO-style crates and sat over world animations. A left click on the crate you are opening, or in the half second after your right click on it, is now ignored, and a preview that went up just before the opening click is closed. A normal left click still shows the prizes.</li>
+</ul><h2 id='v1-21-0'>1.21.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
 <ul>
 <li>Nexo support. A prize or key <code>material</code>, and a crate body's <code>item</code> / <code>open-item</code>, take <code>nexo:&lt;id&gt;</code>, <code>oraxen:&lt;id&gt;</code> or <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code>, and the item comes out exactly as that plugin builds it, model included. Crates are read again by themselves once the plugin has loaded its items, so nothing breaks on startup.</li>
 <li>Crate body <code>custom-model-data</code> / <code>open-custom-model-data</code>: for packs that dress the item by number (Nexo's <code>Pack: custom_model_data</code>), with <code>item: PAPER</code> or whatever material the pack uses.</li>
