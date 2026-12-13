@@ -57,12 +57,12 @@
 <li><a class='' href='../afkguard/index.html'>AfkGuard</a>
 </li>
 <li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
-<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li></ul>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> HudForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>refresh-ticks</code>, <code>nametag-refresh-ticks</code>, <code>tablist-sort</code>, <code>default-profile</code>, <code>metrics-id</code>, <code>resource-pack</code>, <code>images</code>, <code>components</code>, <code>animations</code>, <code>profiles</code>.</p><pre class='config'><code># HudForge — sidebar, tablist, nametags and bars, all in one file.
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> HudForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>refresh-ticks</code>, <code>escape-placeholder-values</code>, <code>trusted-placeholders</code>, <code>spread-refresh</code>, <code>placeholder-intervals</code>, <code>actionbar-yield-notice-ms</code>, <code>actionbar-yield-item-ms</code>, <code>actionbar-merge</code>, <code>actionbar-merge-ms</code>, <code>actionbar-merge-glyph-widths</code>, <code>nametag-refresh-ticks</code>, <code>floating-nametags</code>, <code>tablist-sort</code>, <code>default-profile</code>.</p><pre class='config'><code># HudForge — sidebar, tablist, nametags and bars, all in one file.
 #
 # Everything you write here accepts:
 #   · Gradients         &lt;gradient:#C879FF:#7A4DFF&gt;TEXT&lt;/gradient&gt;
@@ -70,6 +70,11 @@
 #   · Legacy colours    &amp;b&amp;lTEXT
 #   · Built-in values   %hud_player% %hud_ping% %hud_tps% %hud_online% %hud_max%
 #                       %hud_world% %hud_x% %hud_y% %hud_z% %hud_health%
+#                       %hud_food% %hud_level% %hud_gamemode% %hud_direction% (N, NE...) %hud_time% (world clock)
+#                       %hud_playtime% (time on the server: 2d 3h)
+#                       %hud_maxhealth% (health cap, 20 by default) · %hud_item% (item in main hand, empty if none)
+#                       %hud_xp% (0-100, progress to the next level) · %hud_air% (breath in bubbles, 10 = full)
+#                       %hud_saturation% (food saturation) · %hud_totalxp% (total experience points)
 #                       %hud_protocol%   (the CLIENT&#x27;s protocol through ViaVersion: 47 = 1.8)
 #   · Resource-pack logo &lt;lang_or:my.pack.key:TEXT&gt;   (pack players see the key&#x27;s glyph, the
 #                       rest see TEXT; old clients get the key: gate it on %hud_protocol%)
@@ -101,12 +106,72 @@
 # rewritten — the scoreboard itself is never rebuilt, which is what makes other plugins flicker.
 refresh-ticks: 4
 
+# A placeholder&#x27;s answer is text: &quot;&lt;red&gt;&quot; in it stays literal and it cannot open a %if%. Only
+# these answers may carry formatting (exact, or a prefix ending in *), such as rank prefixes.
+escape-placeholder-values: true
+trusted-placeholders: [&quot;%hud_*&quot;, &quot;%luckperms_*&quot;, &quot;%vault_prefix%&quot;, &quot;%vault_suffix%&quot;, &quot;%tts*&quot;]
+
+# Named conditions, used as %cond:name% in any line. The condition is resolved on its own, so the
+# text it picks can hold &#x27;:&#x27; and &#x27;%&#x27; freely:
+# conditions:
+#   event:
+#     if: &quot;%hud_world%==events&quot;
+#     true: &quot;Event: 20:00&quot;
+#     false: &quot;no event&quot;
+
+# Each tick repaints only the players whose slot it is (refresh-ticks slots), instead of all of
+# them in the same tick. Every player is still repainted every refresh-ticks.
+spread-refresh: true
+
+# How long (ms) an answer from PlaceholderAPI is reused before asking again, per placeholder.
+# Exact name or a prefix ending in *. default 0 = ask every time. Own %hud_*% are never cached.
+# `/hud cpu` shows what each one costs.
+placeholder-intervals:
+  default: 500
+  &quot;%vault_eco_balance*&quot;: 1000
+  &quot;%coinsforge_balance*&quot;: 2000
+  &quot;%bungee_total%&quot;: 5000
+  &quot;%luckperms_meta_*&quot;: 2000
+
+# The action-bar line steps aside for a while when another plugin writes to the bar (needs that
+# plugin on TTS SDK 0.17+) and right after a hotbar slot change, when vanilla shows the item
+# name. Milliseconds; 0 = never step aside. Keep the item-name one at 0 if the line is drawn
+# low, over the vanilla hearts row (resource-pack &quot;hide vanilla&quot; mode): the name no longer collides.
+actionbar-yield-notice-ms: 3500
+actionbar-yield-item-ms: 2000
+
+# With PacketEvents installed and a line drawn in the pack&#x27;s hud font (&lt;font:minecraft:hud&gt;),
+# other plugins&#x27; action-bar notices are not stepped aside from: they are joined with the line,
+# the notice in the usual row and the line low, over the hearts. The notice stays for this many
+# ms after the last time its plugin wrote it (vanilla shows a message for 3 s).
+actionbar-merge: true
+actionbar-merge-ms: 3000
+# To keep both centred the line is measured. Glyphs reached by translation key are measured by
+# key prefix: &quot;prefix=width in px&quot; (a bitmap glyph is its scaled width + 1). Left out: these two.
+actionbar-merge-glyph-widths:
+  - &quot;tiamat.hud2.=61&quot;
+  - &quot;tiamat.hud.=10&quot;
+
 # How often the name above the head and the TAB order are rewritten. It is separate from
 # refresh-ticks and much slower on purpose: that team has to be written into EVERY player&#x27;s
 # scoreboard, so it is the one thing here that costs more the fuller the server is. It is also
 # rewritten immediately when someone joins, leaves or changes world, so 40 ticks (2 seconds) is
 # only the safety net for a prefix that changed on its own (a rank-up, a timed permission).
 nametag-refresh-ticks: 40
+
+# Floating lines over and under the name (profile nametag.above / nametag.below).
+floating-nametags:
+  enabled: true
+  distance: 24          # blocks, up to 64
+  refresh-ticks: 10     # how often the text is re-read; it is only sent when it changed
+  hide-sneaking: true   # also hidden when invisible, in spectator, swimming, gliding or sleeping
+  show-self: false      # your own tag over your own head (third person only)
+  scale: 1.0
+  height-above: 0.6     # blocks over the head, for the bottom line of `above`
+  height-below: 0.05    # same for the top line of `below`, which hangs down from there
+  background: &quot;#00000000&quot;   # #RRGGBB or #AARRGGBB; transparent by default
+  shadow: true
+  see-through: false    # visible through blocks
 
 # The order of the TAB list. Players with the same place are listed A-Z.
 #   by: weight   → LuckPerms group weight, highest first (owner 300 above vip 10). The player&#x27;s
@@ -255,10 +320,20 @@ profiles:
     nametag:
       prefix: &quot;&lt;#C879FF&gt;◈ &lt;white&gt;&quot;
       suffix: &quot;&quot;
+      # Lines floating over (above) and under (below) the name, one text display per block,
+      # drawn only for Java players (needs PacketEvents; Bedrock keeps prefix + name + suffix).
+      # Same placeholders, &lt;font&gt;/&lt;lang_or&gt; glyphs and `when:` as the sidebar lines. The name
+      # line in between is the game&#x27;s own: put rank, icons and level in prefix and suffix.
+      #   above: [&quot;&lt;#C879FF&gt;%luckperms_primary_group_name%&quot;]
+      below:
+        - &quot;&lt;#ff5566&gt;%hud_health% &lt;red&gt;\u2764&quot;
 
     # The action bar sits over the hotbar, where the game also writes item names: for a second
     # after you switch an item, the item name wins and this readout is hidden. Set it to &quot;&quot; to
     # turn it off, or add %hud_balance% if you run a Vault economy.
+    # An RPG readout of small icons: run /hud icons, turn the resource-pack on, then use
+    #   actionbar: &quot;&lt;white&gt;&lt;img:hud_heart&gt; &lt;#ff5566&gt;%hud_health%   &lt;white&gt;&lt;img:hud_armor&gt; &lt;#c6d2e0&gt;%hud_armor%   &lt;white&gt;&lt;img:hud_food&gt; &lt;#e8934a&gt;%hud_food%   &lt;white&gt;&lt;img:hud_mana&gt; &lt;#5aa0ff&gt;%skillsrpg_mana%&quot;
+    # The &lt;white&gt; before each icon matters: a picture takes the colour that is active where it sits.
     actionbar: &quot;&lt;#5B3A6E&gt;♥ &lt;white&gt;%hud_health%&lt;#5B3A6E&gt;   ·   tps &lt;white&gt;%hud_tps%&lt;#5B3A6E&gt;   ·   &lt;white&gt;%hud_online%&lt;#5B3A6E&gt; online&quot;
 
     # Boss bars. One entry per bar; the key is its id, and reusing the id updates that same bar
@@ -279,7 +354,29 @@ profiles:
         style: NOTCHED_10
         progress: &quot;%hud_health%/20&quot;
         when: &quot;%hud_health%&lt;=6&quot;
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li></ul></main>
+
+# Repaint a player&#x27;s HUD the tick after they are hit or healed (reactive health orb), on top of refresh-ticks
+instant-repaint: true
+
+# Notifications: corner popups, a permanent indicator and the /notifications tray.
+# What each notice says and who gets it lives in notifications.yml.
+notifications:
+  enabled: true
+  # popup = the game&#x27;s own toast in the top-right corner (Java, needs PacketEvents);
+  # Bedrock and servers without PacketEvents get a title and a chat line instead.
+  popups: true
+  max-popups-per-join: 2      # the most important first; the rest wait in the tray
+  popup-gap-ticks: 80         # time between two popups for the same player
+  join-delay-ticks: 60        # wait after joining so the pack and the HUD are up
+  check-seconds: 30           # how often conditions (when:) are looked at again
+  # With the pack on, the toast&#x27;s heading says &quot;Notice&quot; instead of &quot;Challenge complete!&quot;
+  toast-headers: true
+  max-per-player: 50
+  keep-seen-days: 30
+  # The permanent indicator: put it in any line (action bar, sidebar, boss bar):
+  #   &quot;%if:%hud_notif%&gt;0?&lt;white&gt;&lt;img:hud_bell&gt; &lt;yellow&gt;%hud_notif%:%&quot;
+  # %hud_notif% is how many notices the player has not seen. Needs /hud icons and the pack.
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

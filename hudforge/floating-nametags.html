@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HudForge — Floating name tags · TTS-Studio docs</title>
+<meta name="description" content="Sidebar, TAB, name tags and boss bars from one file">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Floating name tags</h1><p>Lines over and under a player's name, drawn per profile like the sidebar: a title or clan above, the
+name line in the middle (the game's own, written by <code>nametag.prefix</code> / <code>nametag.suffix</code>: rank, icons,
+level), and data under it (health, kills, level).</p>
+<pre><code class="language-yaml">profiles:
+  default:
+    nametag:
+      prefix: &quot;&lt;gold&gt;[OWNER] &lt;white&gt;&quot;
+      suffix: &quot; &lt;gray&gt;[%hud_level%]&quot;
+      above:
+        - &quot;&lt;#7a4dff&gt;%luckperms_primary_group_name%&quot;
+      below:
+        - text: &quot;&lt;#ff5566&gt;%hud_health% &lt;red&gt;❤&quot;
+          when: &quot;%hud_health%&gt;0&quot;
+</code></pre>
+<p>Each line takes everything a sidebar line does: placeholders, <code>&lt;font&gt;</code> and <code>&lt;lang_or&gt;</code> glyphs from the
+resource pack, <code>when:</code>. Up to a few lines per block; <code>below</code> hangs down from <code>height-below</code>, so
+one or two lines is the sweet spot (a third one starts to sink into the head).</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li>
+<p>The lines are text displays that ride the player on the client, sent as packets: nothing is spawned on
+the server, so other plugins, TAB lists and the world save never see them, and they move with the
+player without flicker.</p>
+</li>
+<li>
+<p>Needs PacketEvents. Without it the lines are off and the rest of HudForge works as before.</p>
+</li>
+<li>
+<p>Only Java players see them. Bedrock players keep prefix + name + suffix (Geyser draws no displays), so put
+what matters in the prefix and suffix too.</p>
+</li>
+<li>
+<p>Hidden while the player is sneaking, invisible, in spectator mode, swimming, gliding or sleeping.</p>
+</li>
+<li>The text is re-read every <code>floating-nametags.refresh-ticks</code> and only sent when it changed.</li>
+<li>A player's own tag is not drawn over their own head unless <code>show-self: true</code>.</li>
+</ul>
+<h2 id="settings-floating-nametags">Settings (<code>floating-nametags:</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>default</th>
+<th>what</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enabled</code></td>
+<td>true</td>
+<td>master switch (also off when no profile has <code>above</code>/<code>below</code>)</td>
+</tr>
+<tr>
+<td><code>distance</code></td>
+<td>24</td>
+<td>blocks, up to 64</td>
+</tr>
+<tr>
+<td><code>refresh-ticks</code></td>
+<td>10</td>
+<td>how often the text is re-read</td>
+</tr>
+<tr>
+<td><code>hide-sneaking</code></td>
+<td>true</td>
+<td>hide the tag when the player sneaks</td>
+</tr>
+<tr>
+<td><code>show-self</code></td>
+<td>false</td>
+<td>draw your own tag over you (third person only)</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>1.0</td>
+<td>text size</td>
+</tr>
+<tr>
+<td><code>height-above</code> / <code>height-below</code></td>
+<td>0.6 / 0.05</td>
+<td>blocks over the head for the bottom of <code>above</code> and the top of <code>below</code></td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>#00000000</code></td>
+<td><code>#RRGGBB</code> or <code>#AARRGGBB</code></td>
+</tr>
+<tr>
+<td><code>shadow</code> / <code>see-through</code></td>
+<td>true / false</td>
+<td>text shadow, visible through blocks</td>
+</tr>
+</tbody>
+</table>
+<p>Other plugins that draw tags with teams (clans from BetterTeams, hcf-core on KitMap) are untouched: they
+keep writing the name line, and these lines sit over and under it.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
