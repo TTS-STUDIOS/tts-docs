@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>BetterDeathMessages</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> BetterDeathMessages writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>config-version</code>, <code>language</code>, <code>chat-prefix</code>, <code>last-words</code>, <code>global-broadcast</code>, <code>first-death-of-day</code>, <code>kill-streaks</code>, <code>first-blood</code>, <code>disabled-worlds</code>, <code>broadcast</code>, <code>inventory-value</code>, <code>death-sound</code>.</p><pre class='config'><code># BetterDeathMessages Configuration
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>BetterDeathMessages</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> BetterDeathMessages writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>config-version</code>, <code>language</code>, <code>chat-prefix</code>, <code>timezone</code>, <code>last-words</code>, <code>global-broadcast</code>, <code>first-death-of-day</code>, <code>kill-streaks</code>, <code>first-blood</code>, <code>disabled-worlds</code>, <code>broadcast</code>, <code>inventory-value</code>, <code>death-sound</code>.</p><pre class='config'><code># BetterDeathMessages Configuration
 # Death message templates and UI strings are in lang/es.yml (or the active locale).
 config-version: 3
 
@@ -75,6 +75,10 @@ language: en
 # Chat prefix in front of command replies (MiniMessage). Empty keeps the built-in
 # &quot;◈ Deaths:&quot;. Example for a network style: &quot;&lt;dark_red&gt;☠ Muertes &lt;dark_gray&gt;»&quot;
 chat-prefix: &quot;&quot;
+
+# Zone that decides when &quot;today&quot; ends for the first-blood and first-death-of-the-day
+# lines (a tz database id, e.g. America/Mexico_City). Empty uses the server&#x27;s own zone.
+timezone: &quot;&quot;
 
 # ============================================================
 # LAST WORDS  (v1.1.0)

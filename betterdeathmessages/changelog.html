@@ -62,7 +62,15 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>BetterDeathMessages</a></p><h1>Changelog</h1><h2 id='v1-4-6'>1.4.6 <small>2026-11-15</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>BetterDeathMessages</a></p><h1>Changelog</h1><h2 id='v1-4-7'>1.4.7 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>timezone</code> in <code>config.yml</code> (a zone id such as <code>America/Mexico_City</code>) sets when "today" ends for the first-blood and first-death-of-the-day lines. Empty keeps the server's own zone.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A crash in the middle of a death can no longer wipe your stats: <code>deaths.json</code> is written to a temporary file and moved into place, and goes to disk at most once a minute (and on shutdown) instead of on every death.</li>
+<li>A kill with an arrow names the bow that shot it, not the item the shooter holds by the time the victim dies.</li>
+</ul><h2 id='v1-4-6'>1.4.6 <small>2026-11-15</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong><code>chat-prefix</code></strong> in config.yml replaces the " Deaths:" prefix of command replies with your network's own
 (MiniMessage). Empty keeps the default. Built on tts-sdk 0.16.0.</li>
