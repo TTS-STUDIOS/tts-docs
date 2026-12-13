@@ -62,7 +62,17 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v2-2-2'>2.2.2 <small>2026-12-08</small></h2><h3 id="changed">Changed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Same content as 3.0.0, rebuilt from the final merge: includes the 2.2.1 and 2.2.2 fixes (bites on servers with EssentialsX, forgiving aim, elytra leap).</li>
+</ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Gems and sockets.</strong> A catalog item with <code>sockets: N</code> (up to 6) shows its empty sockets in the description; a catalog item
+with <code>gem: true</code> is a gem, and its <code>attributes</code> are added to the item it is set in. Click the gem on the item in an
+inventory to set it (permission <code>itemforge.gems</code>, on by default). Gems survive tier upgrades and catalog refreshes.</li>
+<li>Ability piece <code>command</code> (console or player, with <code>&lt;player&gt;</code>, <code>&lt;target&gt;</code>, <code>&lt;x&gt;</code> <code>&lt;y&gt;</code> <code>&lt;z&gt;</code>), condition <code>chance</code> and
+action <code>consume</code> (one-use items).</li>
+</ul><h2 id='v2-2-2'>2.2.2 <small>2026-12-08</small></h2><h3 id="changed">Changed</h3>
 <ul>
 <li><strong>Aiming a <code>target</code> ability is forgiving.</strong> Anything within <code>aim-angle</code> degrees of the crosshair counts (8 by
 default), plus <code>aim-down</code> more (8) when you look at the ground in front of it, so a bite 8 blocks away lands
