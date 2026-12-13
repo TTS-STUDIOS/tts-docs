@@ -89,6 +89,13 @@ afk:
     &quot;afkguard.timeout.vip&quot;: 600
     &quot;afkguard.timeout.premium&quot;: 1200
 
+  # Seconds a player must wait between two /afk toggles by hand (on or off). Stops /afk spam.
+  # Automatic AFK and coming back by moving are never limited. 0 turns it off.
+  # Permission afkguard.bypass.cooldown skips it.
+  manual-cooldown-seconds: 30
+  # The public &quot;X is now / no longer AFK&quot; line goes out at most once per this many seconds per player.
+  public-notice-cooldown-seconds: 60
+
   # Worlds where nobody is auto-marked AFK (lobby, minigame or event worlds).
   # Players can still use /afk by hand. Example: [lobby, spawn]
   disabled-worlds: []
@@ -110,6 +117,24 @@ afk:
     # Seconds the same loop must keep going before the player is marked AFK.
     # Jumping in place or pacing between two blocks is short; a macro pool is not.
     cyclic-min-seconds: 120
+    # Looking around counts as activity only while something else (a step, a click, chat, a menu)
+    # happened within this many seconds. A mouse macro turning the camera for ever stops counting.
+    # 0 turns it off. Keep it at the AFK timeout or above.
+    rotation-only-seconds: 300
+    # Autoclickers and a stuck mouse button. A hand always moves something between clicks;
+    # a macro clicks with the same camera and no step. Such clicks stop counting as activity,
+    # so the player goes AFK as normal. Nobody is punished: staff see it in sospechosos.log.
+    autoclick:
+      enabled: true
+      window-ms: 5000
+      # This many clicks inside the window with the camera exactly still = a macro.
+      clicks: 20
+      # Or clicks that keep coming for this long with no step and the camera still.
+      still-minutes: 3
+      # AFK = the clicks stop counting; LOG = only write the line, clicks keep counting.
+      action: AFK
+      # Message to players with afkguard.notify when someone is flagged.
+      notify: true
 
   visual:
     # Line floating above an AFK player&#x27;s name (MiniMessage). Works alongside
@@ -118,8 +143,9 @@ afk:
     show-name-tag: true
 
   zone:
-    # When enabled, AFK players are teleported to a safe spot,
-    # fed, and made invulnerable until they return.
+    # When enabled, AFK players are teleported to a safe spot, fed, and protected
+    # from damage until they return. The protection starts once the trip worked (never when
+    # CombatLogger or another plugin refuses it) and is kept in memory, not in the player&#x27;s file.
     enabled: false
     location:
       world: &quot;world&quot;
@@ -200,6 +226,13 @@ rewards:
   daily-limit: 12
   require-zone: false
   worlds: []
+  # Minutes of real activity (steps, clicks, chat) before going AFK that a player needs to be paid.
+  # /afk right after joining, or clicks of a macro, pay nothing. 0 turns it off.
+  require-active-minutes: 30
+  # One paid account per connection at a time (the address is hashed in memory, never stored).
+  one-per-connection: true
+  # Time zone of the daily limit. Empty = the server&#x27;s. Example: Europe/Madrid
+  timezone: &quot;&quot;
   commands:
     - &quot;eco give {player} 50&quot;
   tiers:

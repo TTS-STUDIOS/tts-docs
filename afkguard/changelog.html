@@ -62,7 +62,28 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Changelog</h1><h2 id='v1-7-0'>1.7.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Changelog</h1><h2 id='v1-8-1'>1.8.1 <small>2026-12-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>afk.manual-cooldown-seconds</code></strong> (30). Wait between two <code>/afk</code> toggles by hand (on or off); the player is told how many seconds are left (<code>afk-cooldown</code>, es/en). Automatic AFK, coming back by moving and the AFK kick are not limited. 0 turns it off; permission <code>afkguard.bypass.cooldown</code> (op) skips it.</li>
+<li><strong><code>afk.public-notice-cooldown-seconds</code></strong> (60). The public "X is now / no longer AFK" line goes out at most once per player per that time, so a spammer no longer floods the chat.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-12-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Autoclick guard</strong> (<code>afk.detection.autoclick</code>). A hand always moves something between clicks; a macro or a stuck button clicks with the same camera and no step. 20 clicks in 5 s, or clicks that keep coming for 3 minutes, with the camera exactly still and no step, stop counting as activity: the player goes AFK as normal (and the auto-kick reaches them) and the mob-cap exclusion no longer protects their farm. Nobody is punished: every flagged player gets a line in <code>plugins/AfkGuard/sospechosos.log</code> and a message to <code>afkguard.notify</code> (new permission, <code>op</code>). <code>action: LOG</code> only writes the line. Air clicks, arm swings and hits on mobs now count as activity too (until flagged), so someone fighting mobs by hand no longer drifts into AFK.</li>
+<li><strong><code>afk.detection.rotation-only-seconds</code></strong> (300). Turning the camera counts as activity only while a step, click, chat, command or menu click happened within that time. A mouse macro turning the camera for ever no longer keeps a player active. 0 turns it off.</li>
+<li><strong><code>rewards.require-active-minutes</code></strong> (30), <strong><code>rewards.one-per-connection</code></strong> (true) and <strong><code>rewards.timezone</code></strong>. A reward needs that much real activity before going AFK (<code>/afk</code> right after joining pays nothing), only one account per connection is paid at a time (address hashed with a salt made at start-up, in memory only), a fight puts the reward clock back to zero, and the daily limit resets at midnight of the zone, not of the server clock.</li>
+<li><code>sospechosos.log</code> and the <code>autoclick-suspect</code> message (es/en).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Riders were always active.</strong> A boat in a current or a minecart on a loop moved its rider for ever, so they were never AFK or kicked. A rider now counts as active only with a movement key down (<code>Player#getCurrentInput</code>, Paper 1.21.3+) or the camera turned by the minimum; the vehicle's positions go to the loop detector. Servers older than 1.21.3 can't tell the keys and keep the old behaviour for riders.</li>
+<li><strong>AFK zone: no more <code>setInvulnerable</code>.</strong> The flag is saved in the player's file: after a crash (kill -9) a player came back invulnerable for good. The zone now cancels damage from its own in-memory list, filled only after the trip to the zone worked and emptied on return, quit and shutdown. If CombatLogger (or another plugin) refuses the trip, the player is not protected and stays where they are. Combat is also asked of CombatLogger (placeholder <code>%combatlogger_in_combat%</code>) besides our own 15 s of player hits. Whoever joins inside the zone with the flag left by an older version has it removed.</li>
+<li>The mob-cap exclusion walks only the players of the spawn's world.</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li>Coming back from AFK by moving only the mouse now works only within <code>rotation-only-seconds</code> of a real action; a player who was AFK by timer returns with a step, a click, chat or a command. A manual <code>/afk</code> still ends with the mouse for that time.</li>
+<li>EssentialsX runs its own AFK (<code>auto-afk: 300</code>) next to this one. They don't talk to each other: decide whether to set <code>auto-afk: 0</code> in Essentials so there is one source for <code>/list</code> and sleeping.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong><code>auto-kick.min-online</code>.</strong> Kick AFK players only while at least this many are online, so slots are freed when the server is busy and nobody is kicked on a quiet one. 0 (default) keeps the old behaviour.</li>
 <li><strong><code>auto-kick.kick-when-full</code>.</strong> When someone can't join because the server is full, the player who has been AFK the longest is kicked and the newcomer gets in. Players with <code>afkguard.bypass.kick</code> or a <code>-1</code> threshold are never picked. Works even with auto-kick off. Off by default.</li>
