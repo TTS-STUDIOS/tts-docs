@@ -90,6 +90,20 @@ trade:
   # Slots each side may fill. 12 is three rows of four on each half.
   slots-per-side: 12
 
+  # Seconds between the second confirmation and the hand-over. The button shows the
+  # count and any change (or a withdrawn confirmation) stops it, so a last-second
+  # swap cannot slip through. 0 = hand over at once.
+  countdown-seconds: 3
+
+  # Two chat lines to each trader after a settled trade: what they gave and what they got.
+  summary: true
+
+  # Sneak + right click on a player sends the request, so nobody has to type a name.
+  click-to-trade: true
+
+  # Cancel the trade when either trader is hit by a player.
+  cancel-on-damage: true
+
   # Both sides must confirm, and any change to either offer clears BOTH
   # confirmations. That is what stops the swap-at-the-last-moment scam, and it
   # is not optional: there is no setting here to weaken it.
@@ -118,6 +132,9 @@ money:
   currency: vault
   # Largest amount a single trade may carry. 0 = no limit.
   max-amount: 0
+  # What one click on the money button adds (left) or takes off (right).
+  # Shift-click moves 100 steps at once; Q empties it.
+  step: 100
 
 # Up to two more currencies on the table, each with its own button next to the
 # experience one. Same names as money.currency. Players click the button

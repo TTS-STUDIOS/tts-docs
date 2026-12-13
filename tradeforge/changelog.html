@@ -62,7 +62,29 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Changelog</h1><h2 id='v1-6-1'>1.6.1 <small>2026-11-21</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/trade toggle</code></strong>: stop receiving trade requests (and turn them back on). Saved per player.</li>
+<li><strong><code>/trade ignore &lt;player&gt;</code></strong>: refuse requests from one player; run it again to undo.</li>
+<li><strong>Sneak + right-click a player</strong> to send a request, no command needed (<code>trade.click-to-trade</code>).</li>
+<li><strong>Summary after every settled trade</strong>: each side sees what was given and what was received.</li>
+<li><strong><code>/trade history</code></strong>: your own last trades with who and when, no permission needed beyond <code>tradeforge.use</code>.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-12-04</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A server crash right after a trade no longer duplicates.</strong> Both players are written to disk the moment a trade closes (and whoever receives goods from <code>pending-returns.yml</code>). Before, a crash within the 5-minute autosave window gave the seller the item back after the buyer had paid for it.</li>
+<li><strong><code>pending-returns.yml</code> is written in order and in one piece.</strong> An older write can no longer overwrite a newer one, and the file is replaced atomically, so a crash mid-write leaves the previous file instead of a broken one.</li>
+<li><strong>Goods that do not fit are never dropped on the floor.</strong> If a cancelled trade cannot give an offer back because the inventory is full, it is kept and handed over with <code>/trade claim</code> (also on join and respawn).</li>
+<li><strong>No pickups while trading.</strong> Items on the floor are not picked up while the trade window is open, so they cannot take the room the returned goods need.</li>
+<li><strong><code>trade.blocked-materials</code> also looks inside shulker boxes and bundles.</strong></li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Money buttons that work.</strong> Click the money button: left = +<code>money.step</code> (default 100), right = −step, shift = ×100, Q = clear; at the ceiling a tap wraps to zero, so Bedrock (left click only) can lower it. No chat needed, the window stays open.</li>
+<li><strong>Countdown before the hand-over.</strong> <code>trade.countdown-seconds</code> (default 3, 0 = as before): after both confirm, the button counts down and any change or withdrawn confirmation stops it.</li>
+<li><strong><code>trades.log</code> names every stack</strong> (material, amount, visible name, ItemForge/MythicMobs ids), written before anything is handed over. <code>/trade log &lt;player&gt;</code> shows them. Old lines still read.</li>
+<li><strong>Cancel on hit.</strong> <code>trade.cancel-on-damage</code> (default true): a hit from another player ends the trade for the one hit and the one who hit.</li>
+<li><strong><code>/trade lock</code> / <code>/trade unlock</code></strong> (<code>tradeforge.admin</code>): cancels every open trade, refuses new ones and survives a restart. An emergency switch for a duplication bug.</li>
+</ul><h2 id='v1-6-1'>1.6.1 <small>2026-11-21</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>The "you cannot trade" message names the blocked item in the server's language ("Tronco de roble" with <code>language: es</code>) instead of its id (<code>oak_log</code>).</li>
 </ul><h2 id='v1-6-0'>1.6.0 <small>2026-11-07</small></h2><h3 id="added">Added</h3>
