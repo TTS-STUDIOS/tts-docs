@@ -150,6 +150,14 @@ claims:
   # counted against the claim limit for as long as it stays an outpost. Without
   # this, a faction sprinkles single chunks across the map to block everyone.
   outpost_cost_extra: 5.0
+  # Overclaim: land a faction holds beyond what its power allows (members left, idle
+  # decay, deaths) can be claimed by another faction, one chunk at a time, with
+  # /df claim. Never against allies, truces, peaceful factions, factions under a
+  # shield or the safezone and warzone. The taker pays the usual power cost.
+  overclaim:
+    enabled: false
+    # The chunk must touch land the taker already owns.
+    require_adjacent: true
   # Cap for /df claimradius. Hard cap in code: 10 (441 chunks).
   radius_max: 5
 
@@ -327,6 +335,13 @@ base_value:
   blocks:
     BEACON: 100000.0
     ENCHANTING_TABLE: 5000.0
+  # Items stored in chests, barrels, shulkers... (value per item, so a stack of 64
+  # counts 64 times). Empty = containers are not read. Counted under &quot;blocks&quot;.
+  items:
+    DIAMOND: 500.0
+    NETHERITE_INGOT: 3000.0
+    EMERALD: 200.0
+    GOLD_INGOT: 50.0
 
 # ── Spawner chunks ───────────────────────────────────────────────────
 # Spawners go down only in chunks a faction marked with /df spawnerchunk.
@@ -336,6 +351,12 @@ spawnerchunks:
   max: 4
   # Spawners may also be placed in unclaimed land.
   allow_wilderness: false
+
+# /df wild cooldown by permission: a player holding dominionforge.wild.cooldown.&lt;name&gt;
+# waits that many seconds instead of wilderness.cooldown-seconds (the shortest wins).
+wild_cooldowns: {}
+  # vip: 120
+  # mvp: 30
 
 # ── Strikes ──────────────────────────────────────────────────────────
 # /df strike add &lt;tag&gt; &lt;reason&gt;: staff penalise a faction that broke the rules.
