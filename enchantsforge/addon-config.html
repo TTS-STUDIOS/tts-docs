@@ -43,7 +43,7 @@
 <li><a class='' href='../crateforge/index.html'>CrateForge</a>
 </li>
 <li><a class=' activo' href='../enchantsforge/index.html'>EnchantsForge</a>
-<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul>
+<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='../enchantsforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
 </li>
@@ -62,10 +62,10 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Configuration reference (V2 addon)</h1><p>This is the <code>config.yml</code> EnchantsForge (V2 addon) writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>license-key</code>, <code>packs</code>, <code>fusion-altar</code>, <code>orbs</code>, <code>messages</code>, <code>exclusive</code>.</p><pre class='config'><code># =============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Configuration reference (V2 addon)</h1><p>This is the <code>config.yml</code> EnchantsForge (V2 addon) writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>license-key</code>, <code>language</code>, <code>packs</code>, <code>fusion-altar</code>, <code>orbs</code>, <code>messages</code>, <code>exclusive</code>, <code>tree-feller</code>, <code>enchants</code>.</p><pre class='config'><code># =============================================================================
 # EFV2Addon — Configuration
 # =============================================================================
-# This is the addon for EnchantsForge that ships 15 new enchants, the Fusion
+# This is the addon for EnchantsForge that ships 23 new enchants, the Fusion
 # Altar, and the Enchant Orb drop system. Edit values below and run
 # /ce reload to apply (no restart needed).
 # -----------------------------------------------------------------------------
@@ -76,6 +76,14 @@
 # licence server cannot be reached, EFV2Addon keeps running.
 license-key: &quot;&quot;
 
+# Language of the Fusion Altar window: en or es.
+language: en
+
+# Optional: your own wording for any Fusion Altar window text. Keys are the ones in the built-in tables
+# (title, confirm.ok, confirm.prot, list.where ...); {0} and {1} are filled in. Applies in every language.
+# fusion-text:
+#   title: &quot;Fusion Crucible&quot;
+
 # =============================================================================
 # Packs
 # =============================================================================
@@ -83,7 +91,8 @@ license-key: &quot;&quot;
 # enchantments work like EnchantsForge&#x27;s disabled-enchants: they stay on items
 # but do nothing and cannot be obtained, until the pack is on again.
 # Also from the game: /ce packs &lt;pack&gt; on|off. Needs EnchantsForge 1.6+.
-#   warrior   melee      berserker, cleave, withering, headhunter, vampire_lord
+#   warrior   melee      berserker, cleave, withering, headhunter, vampire_lord,
+#             wyrmfall, hoardbreaker (mace), drakepierce, wyrmhook (spear)
 #   guardian  defence    reflective, reinforced, death_cry, soulbound
 #   hunter    ranged     homing, thors_plus, explosive_shot, bait
 #   gatherer  tools      tree_feller, haste_aura, pocket_anvil, excavator_master
@@ -102,6 +111,9 @@ fusion-altar:
   # If true, all 4 candles in the structure must be lit. If false, unlit
   # candles also count. Visual purists usually keep this true.
   require-candles-lit: true
+  # Money charged per fusion attempt through Vault, on top of the XP levels (0 = off).
+  # Nothing is charged when the fusion cannot be done or the player cannot pay.
+  cost-money: 0
 
 # =============================================================================
 # Enchant Orbs
@@ -112,6 +124,8 @@ orbs:
   # When true, orbs only drop from hostile mobs (zombies, skeletons, etc.).
   # When false, every living entity may drop them.
   hostile-only: true
+  # Mobs from a spawner or a spawn egg drop orbs at this fraction of the normal chance (0 = never, 1 = same).
+  from-spawners-factor: 0.2
 
 # =============================================================================
 # Messages
@@ -128,6 +142,8 @@ messages:
   fusion-no-recipe: &quot;&lt;gray&gt;No valid fusion recipe for these enchants.&lt;/gray&gt;&quot;
   # Player has less XP than the recipe requires. &lt;required&gt; = level cost.
   fusion-not-enough-xp: &quot;&lt;red&gt;You need &lt;required&gt; XP levels for this fusion.&lt;/red&gt;&quot;
+  # Player cannot pay the money cost. &lt;cost&gt; = amount.
+  fusion-not-enough-money: &quot;&lt;red&gt;You need &lt;cost&gt; to try this fusion.&lt;/red&gt;&quot;
   # Fusion succeeded — &lt;enchant&gt; is the output enchant id.
   fusion-success: &quot;&lt;green&gt;Fusion successful! Applied &lt;enchant&gt; to your item.&lt;/green&gt;&quot;
   # Roll failed and no protection item was present — inputs destroyed.
@@ -143,12 +159,102 @@ messages:
   orb-max-level: &quot;&lt;yellow&gt;That enchant is already at max level on this item.&lt;/yellow&gt;&quot;
   # The orb&#x27;s rarity pool has no enchants compatible with the held item type.
   orb-incompatible: &quot;&lt;red&gt;This orb has no compatible enchants for that item.&lt;/red&gt;&quot;
+  # The item is at its custom-enchant cap, or every enchant the orb could give clashes with one it has
+  # (limits in EnchantsForge config.yml). The orb is not spent.
+  orb-item-full: &quot;&lt;red&gt;This item can&#x27;t take another custom enchant (it is full or everything this orb gives clashes). The orb is not used.&lt;/red&gt;&quot;
+  # The held target is a stack: an orb enchants one item.
+  orb-one-item: &quot;&lt;red&gt;An orb enchants one item at a time. Split the stack first.&lt;/red&gt;&quot;
+
+  # Death Cry kept the player alive at 1 HP. Leave empty (&quot;&quot;) to send nothing.
+  death-cry-saved: &quot;&lt;gold&gt;Death Cry saved your life!&lt;/gold&gt;&quot;
 
 # Exclusive enchantments (1.8): command/API only, never from orbs, fusion or the altar.
 exclusive:
   vein:
+    # Most ore blocks one break can take (an ore and its deepslate form count as one vein).
     max-blocks: 32
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul></main>
+
+# Tree Feller: most extra logs one chop fells. Only logs of the same tree kind are taken,
+# so two different trees side by side are not felled together. Sneak to chop one log.
+tree-feller:
+  max-logs: 100
+
+# =============================================================================
+# Per-enchantment settings
+# =============================================================================
+# enabled: false keeps the enchant on items but inert and not obtainable (like a pack switched off).
+# max-level can only lower the built-in cap; /ce reload applies both.
+enchants:
+  berserker:
+    enabled: true
+    max-level: 3
+  cleave:
+    enabled: true
+    max-level: 3
+  withering:
+    enabled: true
+    max-level: 2
+  headhunter:
+    enabled: true
+    max-level: 1
+  vampire_lord:
+    enabled: true
+    max-level: 1
+  wyrmfall:
+    enabled: true
+    max-level: 3
+  hoardbreaker:
+    enabled: true
+    max-level: 3
+  drakepierce:
+    enabled: true
+    max-level: 3
+  wyrmhook:
+    enabled: true
+    max-level: 3
+  reflective:
+    enabled: true
+    max-level: 3
+  reinforced:
+    enabled: true
+    max-level: 2
+  death_cry:
+    enabled: true
+    max-level: 1
+  soulbound:
+    enabled: true
+    max-level: 1
+  homing:
+    enabled: true
+    max-level: 1
+  thors_plus:
+    enabled: true
+    max-level: 2
+  explosive_shot:
+    enabled: true
+    max-level: 1
+  bait:
+    enabled: true
+    max-level: 3
+  tree_feller:
+    enabled: true
+    max-level: 1
+  haste_aura:
+    enabled: true
+    max-level: 3
+  pocket_anvil:
+    enabled: true
+    max-level: 1
+  excavator_master:
+    enabled: true
+    max-level: 1
+  vein:
+    enabled: true
+    max-level: 1
+  excavator_pick:
+    enabled: true
+    max-level: 1
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

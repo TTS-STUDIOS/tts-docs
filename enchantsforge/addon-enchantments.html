@@ -43,7 +43,7 @@
 <li><a class='' href='../crateforge/index.html'>CrateForge</a>
 </li>
 <li><a class=' activo' href='../enchantsforge/index.html'>EnchantsForge</a>
-<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul>
+<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='../enchantsforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
 </li>
@@ -62,840 +62,267 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchantments (V2 addon)</h1><p>EFV2Addon (formerly CustomEnchantsV2) adds <strong>15 new enchantments</strong> across four categories, plus <strong>2 exclusive fusion-only outputs</strong> that can only be obtained through the Fusion Altar. EFV2Addon is the official addon for the <strong>EnchantsForge</strong> base plugin.</p>
-<h2 id="full-enchantment-overview">Full enchantment overview</h2>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchantments (V2 addon)</h1><p>EFV2Addon adds <strong>19 enchantments</strong> to <strong>EnchantsForge</strong>: 15 you can get the usual ways (EnchantsForge altar, books, <a href="addon-enchant-orbs.html">orbs</a>), <strong>2 made only at the <a href="addon-fusion-altar.html">Fusion Altar</a></strong> and <strong>2 exclusive</strong> ones that only an admin can give.</p>
+<p>All but Vein and Excavator belong to one of four packs you can switch on and off with <code>/ce packs</code> (see <a href="addon-commands.html">Commands</a>).</p>
+<h2 id="overview">Overview</h2>
 <table>
 <thead>
 <tr>
 <th>Enchantment</th>
-<th>Category</th>
-<th>Max Level</th>
-<th>Applies To</th>
+<th>ID</th>
+<th>Pack</th>
+<th>Max</th>
+<th>Applies to</th>
+<th>Rarity</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Berserker</td>
-<td>Combat</td>
-<td>II</td>
+<td><code>berserker</code></td>
+<td>warrior</td>
+<td>III</td>
 <td>Sword, Axe</td>
+<td>Legendary</td>
 </tr>
 <tr>
 <td>Cleave</td>
-<td>Combat</td>
-<td>II</td>
+<td><code>cleave</code></td>
+<td>warrior</td>
+<td>III</td>
 <td>Sword, Axe</td>
+<td>Rare</td>
 </tr>
 <tr>
 <td>Withering</td>
-<td>Combat</td>
+<td><code>withering</code></td>
+<td>warrior</td>
 <td>II</td>
-<td>Sword, Axe</td>
+<td>Sword</td>
+<td>Epic</td>
 </tr>
 <tr>
 <td>Headhunter</td>
-<td>Combat</td>
+<td><code>headhunter</code></td>
+<td>warrior</td>
 <td>I</td>
 <td>Sword, Axe</td>
+<td>Legendary</td>
+</tr>
+<tr>
+<td>Wyrmfall</td>
+<td><code>wyrmfall</code></td>
+<td>warrior</td>
+<td>III</td>
+<td>Mace</td>
+<td>Rare</td>
+</tr>
+<tr>
+<td>Hoardbreaker</td>
+<td><code>hoardbreaker</code></td>
+<td>warrior</td>
+<td>III</td>
+<td>Mace</td>
+<td>Rare</td>
+</tr>
+<tr>
+<td>Drakepierce</td>
+<td><code>drakepierce</code></td>
+<td>warrior</td>
+<td>III</td>
+<td>Spear</td>
+<td>Epic</td>
+</tr>
+<tr>
+<td>Wyrmhook</td>
+<td><code>wyrmhook</code></td>
+<td>warrior</td>
+<td>III</td>
+<td>Spear</td>
+<td>Rare</td>
 </tr>
 <tr>
 <td>Reflective</td>
-<td>Combat</td>
+<td><code>reflective</code></td>
+<td>guardian</td>
 <td>III</td>
-<td>Chestplate</td>
-</tr>
-<tr>
-<td>Explosive</td>
-<td>Ranged</td>
-<td>I</td>
-<td>Bow, Crossbow</td>
-</tr>
-<tr>
-<td>Homing</td>
-<td>Ranged</td>
-<td>II</td>
-<td>Bow, Crossbow</td>
-</tr>
-<tr>
-<td>Thor's Plus</td>
-<td>Ranged</td>
-<td>II</td>
-<td>Bow, Crossbow</td>
-</tr>
-<tr>
-<td>Tree Feller</td>
-<td>Mining &amp; Farming</td>
-<td>II</td>
-<td>Axe</td>
-</tr>
-<tr>
-<td>Haste Aura</td>
-<td>Mining &amp; Farming</td>
-<td>II</td>
-<td>Pickaxe</td>
-</tr>
-<tr>
-<td>Pocket Anvil</td>
-<td>Mining &amp; Farming</td>
-<td>I</td>
-<td>Any tool/weapon</td>
-</tr>
-<tr>
-<td>Bait</td>
-<td>Mining &amp; Farming</td>
-<td>II</td>
-<td>Fishing Rod</td>
+<td>Any armour piece</td>
+<td>Rare</td>
 </tr>
 <tr>
 <td>Reinforced</td>
-<td>Defensive</td>
-<td>III</td>
-<td>Any armor</td>
-</tr>
-<tr>
-<td>Soulbound</td>
-<td>Defensive</td>
-<td>I</td>
-<td>Any item</td>
+<td><code>reinforced</code></td>
+<td>guardian</td>
+<td>II</td>
+<td>Any armour piece</td>
+<td>Epic</td>
 </tr>
 <tr>
 <td>Death Cry</td>
-<td>Defensive</td>
+<td><code>death_cry</code></td>
+<td>guardian</td>
 <td>I</td>
-<td>Any armor</td>
+<td>Any armour piece</td>
+<td>Uncommon</td>
 </tr>
 <tr>
-<td><strong>Vampire Lord</strong> <em>(Fusion)</em></td>
-<td>Combat</td>
+<td>Soulbound</td>
+<td><code>soulbound</code></td>
+<td>guardian</td>
 <td>I</td>
-<td>Sword, Axe</td>
+<td>Any item</td>
+<td>Legendary</td>
 </tr>
 <tr>
-<td><strong>Excavator Master</strong> <em>(Fusion)</em></td>
-<td>Utility</td>
+<td>Homing</td>
+<td><code>homing</code></td>
+<td>hunter</td>
 <td>I</td>
-<td>Pickaxe, Shovel, Axe</td>
+<td>Bow</td>
+<td>Legendary</td>
+</tr>
+<tr>
+<td>Thor's Plus</td>
+<td><code>thors_plus</code></td>
+<td>hunter</td>
+<td>II</td>
+<td>Bow</td>
+<td>Rare</td>
+</tr>
+<tr>
+<td>Explosive Shot</td>
+<td><code>explosive_shot</code></td>
+<td>hunter</td>
+<td>I</td>
+<td>Bow, Crossbow</td>
+<td>Epic</td>
+</tr>
+<tr>
+<td>Bait</td>
+<td><code>bait</code></td>
+<td>hunter</td>
+<td>III</td>
+<td>Fishing rod</td>
+<td>Uncommon</td>
+</tr>
+<tr>
+<td>Tree Feller</td>
+<td><code>tree_feller</code></td>
+<td>gatherer</td>
+<td>I</td>
+<td>Axe</td>
+<td>Rare</td>
+</tr>
+<tr>
+<td>Haste Aura</td>
+<td><code>haste_aura</code></td>
+<td>gatherer</td>
+<td>III</td>
+<td>Pickaxe</td>
+<td>Uncommon</td>
+</tr>
+<tr>
+<td>Pocket Anvil</td>
+<td><code>pocket_anvil</code></td>
+<td>gatherer</td>
+<td>I</td>
+<td>Pickaxe, Axe, Shovel</td>
+<td>Rare</td>
+</tr>
+<tr>
+<td><strong>Vampire Lord</strong> <em>(fusion)</em></td>
+<td><code>vampire_lord</code></td>
+<td>warrior</td>
+<td>I</td>
+<td>Sword</td>
+<td>Legendary</td>
+</tr>
+<tr>
+<td><strong>Excavator Master</strong> <em>(fusion)</em></td>
+<td><code>excavator_master</code></td>
+<td>gatherer</td>
+<td>I</td>
+<td>Shovel</td>
+<td>Legendary</td>
+</tr>
+<tr>
+<td><strong>Vein</strong> <em>(exclusive)</em></td>
+<td><code>vein</code></td>
+<td>—</td>
+<td>I</td>
+<td>Pickaxe</td>
+<td>Epic</td>
+</tr>
+<tr>
+<td><strong>Excavator</strong> <em>(exclusive)</em></td>
+<td><code>excavator_pick</code></td>
+<td>—</td>
+<td>I</td>
+<td>Pickaxe</td>
+<td>Epic</td>
 </tr>
 </tbody>
 </table>
-<h2 id="combat-enchantments">Combat enchantments</h2>
+<h2 id="warrior-pack">Warrior pack</h2>
 <h3 id="berserker">Berserker</h3>
+<p>Melee hits while you are below <strong>30 % of your max health</strong> deal more damage: <strong>+20 % per level</strong> (I +20 %, II +40 %, III +60 %).</p>
 <blockquote>
-<p><em>"The lower your health, the more dangerous you become."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>berserker</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Sword, Axe</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Melee hit</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Damage Bonus (below 30% HP)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>+20% damage</td>
-</tr>
-<tr>
-<td>II</td>
-<td>+35% damage</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Tip:</strong> Pairs extremely well with Lifesteal from the EnchantsForge base plugin — you get more damage when low and heal back up.</p>
+<p><strong>Tip:</strong> pairs well with Lifesteal from EnchantsForge: more damage when low, and you heal back up.</p>
 </blockquote>
 <h3 id="cleave">Cleave</h3>
-<blockquote>
-<p><em>"Your strikes send shockwaves through groups of enemies."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>cleave</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Sword, Axe</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Melee hit</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>AoE Damage Splash</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>40% splash damage to nearby enemies</td>
-</tr>
-<tr>
-<td>II</td>
-<td>60% splash damage to nearby enemies</td>
-</tr>
-</tbody>
-</table>
+<p>Each melee hit splashes <strong>40 % of its damage</strong> to the other mobs around the target. The radius grows with the level: <strong>1.5 blocks per level</strong> (I 1.5, II 3, III 4.5). Only mobs take the splash, never players.</p>
 <h3 id="withering">Withering</h3>
-<blockquote>
-<p><em>"Leave your enemies to wither and decay."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>withering</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Sword, Axe</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Melee hit</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>Apply WITHER II for 3 seconds</td>
-</tr>
-<tr>
-<td>II</td>
-<td>Apply WITHER II for 5 seconds</td>
-</tr>
-</tbody>
-</table>
+<p>Each melee hit gives the target <strong>Wither I</strong> for <strong>2 seconds per level</strong> (I 2 s, II 4 s).</p>
 <h3 id="headhunter">Headhunter</h3>
-<blockquote>
-<p><em>"One chance. One head."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>headhunter</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Sword, Axe</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Kill</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> 5% chance to drop the player's or mob's head on kill.</p>
-<blockquote>
-<p><strong>Note:</strong> Similar to the EnchantsForge Beheading enchant, but this is an EFV2Addon variant with a flat 5% rate at level I.</p>
-</blockquote>
+<p>Every kill has a <strong>5 % chance</strong> to drop a head: the player's own head, or the mob's (skeleton, wither skeleton, zombie, creeper, piglin, dragon; other mobs drop a zombie head).</p>
+<h3 id="wyrmfall">Wyrmfall</h3>
+<p>A smash attack from at least 1.5 blocks up sends a shockwave through the other mobs around the target: <strong>25 % of the hit per level</strong> (at most 12 HP), radius 2.5 / 3.5 / 4.5 blocks, and they are thrown up a little. Only mobs, never players. Mace, 1.21+.</p>
+<h3 id="hoardbreaker">Hoardbreaker</h3>
+<p>The mace hits <strong>+5 % per level for every armor piece</strong> the target wears: up to +60 % at III against a full set. Mace, 1.21+.</p>
+<h3 id="drakepierce">Drakepierce</h3>
+<p>A spear hit while you are <strong>sprinting</strong> deals <strong>+12 % damage per level</strong>. Spear, 1.21.11+.</p>
+<h3 id="wyrmhook">Wyrmhook</h3>
+<p>A spear hit drags the target towards you: <strong>0.25 per level</strong>, only when it is more than 1.5 blocks away. Spear, 1.21.11+.</p>
+<h2 id="guardian-pack">Guardian pack</h2>
 <h3 id="reflective">Reflective</h3>
-<blockquote>
-<p><em>"Pain is a mirror — what you send returns to you."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>reflective</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>III</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Chestplate</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Taking damage</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Damage Reflected (capped at 50%)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>15% reflected</td>
-</tr>
-<tr>
-<td>II</td>
-<td>30% reflected</td>
-</tr>
-<tr>
-<td>III</td>
-<td>45% reflected</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Warning:</strong> Reflected damage is capped at 50% of incoming damage regardless of level to prevent feedback loops.</p>
-</blockquote>
-<h2 id="ranged-enchantments">Ranged enchantments</h2>
-<h3 id="explosive">Explosive</h3>
-<blockquote>
-<p><em>"Every arrow is a small grenade."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>explosive</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Bow, Crossbow</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Arrow hit</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> Arrows create a cosmetic explosion on impact with 3-block AoE damage to nearby entities.</p>
-<blockquote>
-<p><strong>Note:</strong> The explosion is cosmetic — it does not destroy blocks or ignite terrain.</p>
-</blockquote>
-<h3 id="homing">Homing</h3>
-<blockquote>
-<p><em>"Aim in the general direction. Let the arrow handle the rest."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>homing</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Bow, Crossbow</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Arrow in flight</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Tracking Duration</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>Arrow steers toward nearest enemy every 2 ticks for 3 seconds</td>
-</tr>
-<tr>
-<td>II</td>
-<td>Arrow steers toward nearest enemy every 2 ticks for 5 seconds</td>
-</tr>
-</tbody>
-</table>
-<h3 id="thors-plus">Thor's Plus</h3>
-<blockquote>
-<p><em>"The god of thunder, in ranged form."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>thors_plus</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Bow, Crossbow</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Arrow hit on entity</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> Arrow hit strikes lightning at the target's location. 5-second cooldown per arrow.</p>
-<h2 id="mining-farming-enchantments">Mining &amp; farming enchantments</h2>
-<h3 id="tree-feller">Tree Feller</h3>
-<blockquote>
-<p><em>"One swing brings down the whole forest."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>tree_feller</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Axe</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Log break</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Logs Broken (BFS chain)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>Up to 50 connected logs</td>
-</tr>
-<tr>
-<td>II</td>
-<td>Up to 100 connected logs</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Tip:</strong> Sneak while chopping to disable Tree Feller and break single logs.</p>
-</blockquote>
-<h3 id="haste-aura">Haste Aura</h3>
-<blockquote>
-<p><em>"Speed up yourself and those around you."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>haste_aura</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Pickaxe</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Passive (while held)</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Effect</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>Grant HASTE I to all players within 10 blocks</td>
-</tr>
-<tr>
-<td>II</td>
-<td>Grant HASTE II to all players within 10 blocks</td>
-</tr>
-</tbody>
-</table>
-<h3 id="pocket-anvil">Pocket Anvil</h3>
-<blockquote>
-<p><em>"Your gear repairs itself, slowly but surely."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>pocket_anvil</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Any tool or weapon</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Passive tick</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> Repairs 1 durability point every 60 seconds passively while the item is in the player's hand.</p>
-<h3 id="bait">Bait</h3>
-<blockquote>
-<p><em>"The fish practically jump into your boat."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>bait</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>II</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Fishing Rod</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Fishing catch</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Rare Fish Chance</th>
-<th>Junk Chance</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>+15% rare fish</td>
-<td>−15% junk</td>
-</tr>
-<tr>
-<td>II</td>
-<td>+30% rare fish</td>
-<td>−30% junk</td>
-</tr>
-</tbody>
-</table>
-<h2 id="defensive-enchantments">Defensive enchantments</h2>
+<p>When something hits you, it takes back <strong>15 % per level</strong> of the damage (I 15 %, II 30 %, III 45 %), never more than 50 %.</p>
 <h3 id="reinforced">Reinforced</h3>
-<blockquote>
-<p><em>"Forged in the deepest fires, your armor becomes unbreakable."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>reinforced</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>III</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Any armor piece</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Taking damage</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect by Level:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Damage Reduction</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>I</td>
-<td>−4% all incoming damage</td>
-</tr>
-<tr>
-<td>II</td>
-<td>−8% all incoming damage</td>
-</tr>
-<tr>
-<td>III</td>
-<td>−12% all incoming damage</td>
-</tr>
-</tbody>
-</table>
-<h3 id="soulbound">Soulbound</h3>
-<blockquote>
-<p><em>"This item refuses to leave your side — even in death."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>soulbound</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Any item</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Player death</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> The item is kept in inventory on death instead of dropping. 60-second anti-dupe protection after death.</p>
-<blockquote>
-<p><strong>Warning:</strong> The 60-second anti-dupe protection prevents players from giving the item to another player and dying again to duplicate it.</p>
-</blockquote>
+<p>All damage you take is <strong>4 % lower per level</strong> (I −4 %, II −8 %).</p>
 <h3 id="death-cry">Death Cry</h3>
-<blockquote>
-<p><em>"Not today."</em></p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>death_cry</code></td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Any armor piece</td>
-</tr>
-<tr>
-<td><strong>Trigger</strong></td>
-<td>Taking a killing blow</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> 30% chance to negate a killing blow entirely, leaving the player at 1 HP. 60-second cooldown.</p>
-<h2 id="fusion-only-enchantments">Fusion-only enchantments</h2>
-<p>These enchantments <strong>cannot be obtained from the Enchanting Altar or /enchant give</strong> — they can only be created at the <a href="addon-fusion-altar.html">Fusion Altar</a>.</p>
+<p>When a hit would kill you, there is a <strong>30 % chance</strong> you survive at 1 HP instead, with a totem effect and sound. Once every <strong>60 seconds</strong> at most. The chat line is <code>messages.death-cry-saved</code> in <code>config.yml</code> (empty = no message).</p>
+<h3 id="soulbound">Soulbound</h3>
+<p>The item stays with you when you die and comes back when you respawn (handled by EnchantsForge). If the server already keeps inventory, nothing changes.</p>
+<h2 id="hunter-pack">Hunter pack</h2>
+<h3 id="homing">Homing</h3>
+<p>Arrows steer towards the nearest living creature within 30 blocks for <strong>3 seconds</strong> after the shot.</p>
+<h3 id="thors-plus">Thor's Plus</h3>
+<p>An arrow that lands (on a block or a creature) calls down lightning where it hits. Once every <strong>5 seconds</strong> per player at level I, every <strong>3 seconds</strong> at level II.</p>
+<h3 id="explosive-shot">Explosive Shot</h3>
+<p>An arrow that lands makes a harmless explosion (no blocks broken, no fire) and deals <strong>6 damage</strong> to every creature within 3 blocks, except you. Its id is <code>explosive_shot</code> so it does not clash with EnchantsForge's melee <code>explosive</code>.</p>
+<h3 id="bait">Bait</h3>
+<p>Each fish you catch has a <strong>5 % per level</strong> chance (I 5 %, II 10 %, III 15 %) to come out better: a cod turns into a salmon, and any other fish comes out doubled. Junk and treasure are not touched.</p>
+<h2 id="gatherer-pack">Gatherer pack</h2>
+<h3 id="tree-feller">Tree Feller</h3>
+<p>Chopping a log fells the connected logs of <strong>the same tree kind</strong>, up to <strong>100 logs</strong> (<code>tree-feller.max-logs</code> in <code>config.yml</code>). Two different trees side by side are not felled together. Works with every log, wood, stem and hyphae, stripped or not, nether trees and bamboo blocks included.</p>
+<p><strong>Sneak while chopping</strong> to break a single log.</p>
+<p>Every extra log breaks as the player: ClaimsForge, WorldGuard and similar can refuse it, and the axe wears for each one. Felling stops if the axe breaks.</p>
+<h3 id="haste-aura">Haste Aura</h3>
+<p>While you hold the pickaxe you have <strong>Haste</strong> of the same level (I, II or III).</p>
+<h3 id="pocket-anvil">Pocket Anvil</h3>
+<p>The tool you hold repairs <strong>1 point of durability every 60 seconds</strong>.</p>
+<h2 id="fusion-only">Fusion only</h2>
+<p>These two are made <strong>only at the <a href="addon-fusion-altar.html">Fusion Altar</a></strong> (see <a href="addon-fusion-recipes.html">Fusion Recipes</a>). They never show up in the EnchantsForge altar, as books or from orbs.</p>
 <h3 id="vampire-lord">Vampire Lord</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>vampire_lord</code></td>
-</tr>
-<tr>
-<td><strong>Fusion Recipe</strong></td>
-<td>Lifesteal III + Vampiric II</td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Sword, Axe</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> Combines Lifesteal (heal on hit) AND Vampiric (heal on kill) into a single enchant slot. The strongest healing enchantment in the plugin.</p>
+<p>Recipe: Lifesteal III + Vampiric II. Each hit heals you <strong>half of the damage dealt</strong>, and each kill heals <strong>2 hearts</strong> more. Cannot share an item with Lifesteal or Vampiric.</p>
 <h3 id="excavator-master">Excavator Master</h3>
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td><code>excavator_master</code></td>
-</tr>
-<tr>
-<td><strong>Fusion Recipe</strong></td>
-<td>Excavator I + Telekinesis I</td>
-</tr>
-<tr>
-<td><strong>Max Level</strong></td>
-<td>I</td>
-</tr>
-<tr>
-<td><strong>Applies To</strong></td>
-<td>Pickaxe, Shovel, Axe</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Effect:</strong> Combines Excavator (3×3 mining) AND Telekinesis (drops to inventory) into a single enchant slot. Mine massive areas with automatic item collection.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul></main>
+<p>Recipe: Excavator I + Telekinesis I. Mining dirt, sand, gravel, snow, clay, soul sand and similar soft blocks breaks a <strong>3×3</strong> on the face you hit, and the drops go straight to your inventory. Cannot share an item with Excavator or Telekinesis.</p>
+<h2 id="exclusive">Exclusive</h2>
+<p>Only an admin can give these (EnchantsForge command or API). They never come from the altar, books, orbs or fusion.</p>
+<h3 id="vein">Vein</h3>
+<p>Mining an ore mines the whole connected vein of that ore, <strong>its deepslate form included</strong>, up to <strong>32 blocks</strong> (<code>exclusive.vein.max-blocks</code>). Sneak to mine one block.</p>
+<h3 id="excavator">Excavator</h3>
+<p><strong>Sneak and mine</strong> stone-like blocks or ores to break a <strong>3×3</strong> on the plane you face (looking steeply up or down breaks a flat 3×3).</p>
+<p>Vein and Excavator break each extra block as the player, like Tree Feller: claims can refuse it and the pickaxe wears.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

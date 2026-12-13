@@ -43,7 +43,7 @@
 <li><a class='' href='../crateforge/index.html'>CrateForge</a>
 </li>
 <li><a class=' activo' href='../enchantsforge/index.html'>EnchantsForge</a>
-<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul>
+<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='../enchantsforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> EnchantsForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>disabled-enchants</code>, <code>altar</code>, <code>anvil</code>, <code>enchants</code>, <code>exclusive</code>.</p><pre class='config'><code># =============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> EnchantsForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>disabled-enchants</code>, <code>limits</code>, <code>legacy</code>, <code>altar</code>, <code>soulbound</code>, <code>anvil</code>, <code>grindstone</code>, <code>enchants</code>, <code>exclusive</code>, <code>boss-loot-to-killer</code>.</p><pre class='config'><code># =============================================================================
 #  EnchantsForge — main config
 # =============================================================================
 #  Custom enchantments suite by TTS-Studio.
@@ -90,6 +90,57 @@ language: en
 disabled-enchants: []
 
 # -----------------------------------------------------------------------------
+# Limits per item (1.9.0)
+# -----------------------------------------------------------------------------
+# So players build different items instead of stacking everything on one sword.
+# Only custom enchants count (vanilla ones and exclusive/boss enchants do not).
+# Items that already carry more keep everything: the limit only blocks adding a NEW
+# enchant (upgrading one they have is always allowed). Applies to altar, anvil books,
+# orbs, fusion and the API alike.
+limits:
+  enabled: true
+  # Custom enchants one item may carry, by family. Missing family = &quot;default&quot;.
+  max-per-item:
+    sword: 3
+    axe: 3
+    bow: 3         # bow and crossbow
+    trident: 3
+    pickaxe: 3
+    shovel: 2
+    hoe: 2
+    helmet: 3
+    chestplate: 3
+    leggings: 3
+    boots: 3
+    default: 3
+  # Enchants of one group never share an item (ids from /enchant list). Delete the list to
+  # drop them; ids that do not exist are ignored. Each enchant&#x27;s own built-in conflicts stay.
+  incompatible-groups:
+    - [lifesteal, vampiric, vampire_lord]          # heal on hit
+    - [venom, wither, withering]                   # damage over time
+    - [frostbite, crippling, blinding]             # slow / crowd control
+    - [excavator, excavator_master, excavator_pick, vein, vein_miner, tree_feller]   # area mining
+    - [telekinesis, magnetic]                      # item pickup
+    - [reflective, thors_plus]                     # damage reflection
+    - [lava_walk, frostwalkerplus]                 # liquid walking
+    - [homing, explosive_shot]                     # arrow modifiers
+
+# Items made before the limits (T482). OFF until the announcement has had its 24 h.
+# When on, an item with more custom enchants than the cap (or clashing ones) is converted
+# the moment a player joins, opens a container, clicks, picks up, holds or uses it:
+# the best enchants that fit stay (highest level first); name, lore and repair stay.
+legacy:
+  enabled: false
+  # true = vanilla levels above their natural max are lowered to it. Off: forges and kits may hand out
+  # higher levels on purpose (e.g. Sharpness 6), and those must not be touched.
+  clamp-vanilla: false
+  # Custom enchants that are always kept, never count towards the cap and win any clash (like boss ones).
+  always-keep: [soulbound]
+  # Run once per player, the first time one of their items is converted. {player} = name.
+  compensation-commands: []
+  # e.g. - &quot;cf givekey {player} comun_key 1&quot;
+
+# -----------------------------------------------------------------------------
 # Altar
 # -----------------------------------------------------------------------------
 # The Enchanting Altar lets players open a 6-row GUI by right-clicking a
@@ -101,12 +152,29 @@ altar:
   xp-cost-multiplier: 1.0
 
 # -----------------------------------------------------------------------------
+# Soulbound
+# -----------------------------------------------------------------------------
+soulbound:
+  # Items of these materials (or ending in them: SHULKER_BOX matches every colour)
+  # are dropped on death even with Soulbound, so a loaded shulker cannot be kept.
+  blacklist: [SHULKER_BOX, BUNDLE]
+  # true = the death that keeps the item spends the enchant. false = permanent.
+  single-use: false
+
+# -----------------------------------------------------------------------------
 # Anvil
 # -----------------------------------------------------------------------------
 # Cost adjustments when combining an enchant book with an item in an anvil.
 anvil:
   # Multiplier on the XP cost of every anvil combine. 1.0 = vanilla cost.
   xp-cost-multiplier: 1.0
+
+# -----------------------------------------------------------------------------
+# Grindstone
+# -----------------------------------------------------------------------------
+grindstone:
+  # The grindstone also strips EnchantsForge enchants (not the exclusive ones) and pays experience for them.
+  remove-enchants: true
 
 # -----------------------------------------------------------------------------
 # Per-enchant tuning
@@ -143,7 +211,17 @@ exclusive:
   watcher_sight: {radius: 16}
   lava_walk: {seconds: 4}
   plunder: {chance-per-level: 30, max-extra-stacks: 8}
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul></main>
+
+# -----------------------------------------------------------------------------
+# Boss loot straight to the killer (MythicMobs)
+# -----------------------------------------------------------------------------
+# Off by default. When on, everything a Mythic mob drops goes to the inventory of the player who lands the
+# killing blow (what does not fit falls at their feet), with or without Telekinesis.
+# mobs: Mythic internal names that count as bosses; empty = every Mythic mob.
+boss-loot-to-killer:
+  enabled: false
+  mobs: []
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

@@ -43,7 +43,7 @@
 <li><a class='' href='../crateforge/index.html'>CrateForge</a>
 </li>
 <li><a class=' activo' href='../enchantsforge/index.html'>EnchantsForge</a>
-<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul>
+<ul class='nav-sub'><li><a href='../enchantsforge/commands.html'>Commands and permissions</a></li><li><a href='../enchantsforge/config.html'>Configuration reference</a></li><li><a href='../enchantsforge/applying-enchants.html'>Applying enchants</a></li><li><a href='../enchantsforge/developer-api.html'>Developer API</a></li><li><a href='../enchantsforge/enchanting-altar.html'>Enchanting altar</a></li><li><a href='../enchantsforge/enchantments.html'>Enchantments</a></li><li><a href='../enchantsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../enchantsforge/addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='../enchantsforge/addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='../enchantsforge/addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='../enchantsforge/addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='../enchantsforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
 </li>
@@ -69,26 +69,22 @@
 <h2 id="build-structure">Build structure</h2>
 <p>The Fusion Altar uses a different structure than the EnchantsForge Enchanting Altar. It is built on a <strong>single Y level</strong> with a Lodestone at the center.</p>
 <h3 id="top-down-layout">Top-Down Layout</h3>
-<pre><code>        [CryingObsidian]
-               ↑
-[CryingObsidian] [🕯Candle][Lodestone][🕯Candle] [CryingObsidian]
-               ↓
-        [CryingObsidian]
+<p>!Fusion Altar seen from above</p>
+<pre><code>Footprint 5×5, everything on the same Y level:
 
-Full layout (5×5 footprint, same Y level):
-
-  [ ]   [ ]  [CObs]  [ ]   [ ]
-  [ ]  [Cnd] [ ]   [Cnd]  [ ]
-[CObs] [ ]  [LODE] [ ]  [CObs]
-  [ ]  [Cnd] [ ]   [Cnd]  [ ]
-  [ ]   [ ]  [CObs]  [ ]   [ ]
+  [ ]    [ ]    [CObs]  [ ]    [ ]
+  [ ]    [ ]    [Cnd]   [ ]    [ ]
+ [CObs] [Cnd]   [LODE] [Cnd]  [CObs]
+  [ ]    [ ]    [Cnd]   [ ]    [ ]
+  [ ]    [ ]    [CObs]  [ ]    [ ]
 </code></pre>
 <p><strong>Legend:</strong></p>
 <ul>
-<li><code>[LODE]</code> = Lodestone (center)</li>
-<li><code>[CObs]</code> = Crying Obsidian (±2 blocks N/S/E/W)</li>
-<li><code>[Cnd]</code> = Lit Candle (±1 block diagonals)</li>
+<li><code>[LODE]</code> = Lodestone, in the centre</li>
+<li><code>[Cnd]</code> = Lit Candle, 1 block from the centre on the 4 sides (N/S/E/W). <strong>Not</strong> on the diagonals.</li>
+<li><code>[CObs]</code> = Crying Obsidian, 2 blocks from the centre on those same 4 sides, right behind each candle</li>
 </ul>
+<p>!Finished Fusion Altar</p>
 <h3 id="required-blocks">Required Blocks</h3>
 <table>
 <thead>
@@ -112,13 +108,13 @@ Full layout (5×5 footprint, same Y level):
 <tr>
 <td><strong>Candles (Lit)</strong></td>
 <td>4</td>
-<td>NE/NW/SE/SW at ±1 block diagonal, same Y</td>
+<td>N/S/E/W at ±1 block, next to the Lodestone, same Y</td>
 </tr>
 </tbody>
 </table>
 <h3 id="lighting-the-candles">Lighting the Candles</h3>
 <p>The candles <strong>must be lit</strong> for the altar to be recognized. Place the candles, then use Flint &amp; Steel to light each one:</p>
-<pre><code>1. Place all 4 candles at diagonal positions
+<pre><code>1. Place the 4 candles right next to the Lodestone (N/S/E/W)
 2. Right-click each candle with Flint &amp; Steel to ignite it
 3. All 4 must be lit simultaneously
 </code></pre>
@@ -208,7 +204,7 @@ Full layout (5×5 footprint, same Y level):
 <td>Ensure <strong>Crying Obsidian</strong> is used (not regular Obsidian)</td>
 </tr>
 </tbody>
-</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li></ul></main>
+</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
