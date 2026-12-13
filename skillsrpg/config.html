@@ -161,7 +161,7 @@ leaderboards:
 # keyed by a level (&quot;25&quot;) or a step (&quot;every-10&quot; = 10, 20, 30...). Placeholders in commands:
 # {player} {uuid} {skill} {level}; in the message: &lt;skill&gt; &lt;level&gt;. Each level pays once per
 # player and skill, also after /skills admin reset or setlevel.
-# Nivel del Lomo (1-50): points (PL) come only from named sources. The console grants them with
+# Player level (1-50): points (PL) come only from named sources. The console grants them with
 #   skills admin nivel dar &lt;player&gt; &lt;PL&gt; &lt;source[:id]&gt;
 # once: the full source:id pays one time · daily: grants per day per source · weekly-per-id: per source:id and
 # week (Monday) · rest: the Descanso bonus doubles it · max-pl: bigger amounts are refused (typo guard).
@@ -299,14 +299,9 @@ companions:
   # Owned but not sealed yet: the menu says &quot;it&#x27;s yours, its tree opens like this&quot;. Empty = off.
   owned-permission: &quot;&quot;
   # seal id -&gt; permissions that count as having won it (checked live, then the seal is stored).
-  # Tiamat gives tiamat.jefes.v.&lt;boss&gt; on every victory, so old victories count too.
-  seal-permissions:
-    uridimmu: [tiamat.jefes.v.uridimmu]
-    kulullu: [tiamat.jefes.v.kulullu]
-    mushussu: [tiamat.jefes.v.mushussu]
-    ugallu: [tiamat.jefes.v.ugallu]
-    girtablullu: [tiamat.jefes.v.girtablulu, tiamat.jefes.v.girtablullu]
-    kusarikku: [tiamat.jefes.v.kusarikku]
+  # Every seal can also be given with the permission skillsrpg.bond.seal.&lt;id&gt; or &quot;skills admin bond seal &lt;id&gt;&quot;.
+  # Example: wolf: [myserver.boss.wolf.defeated]
+  seal-permissions: {}
 
 respec:
   base-cost: 1000

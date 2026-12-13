@@ -62,7 +62,17 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-1'>2.0.1 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The bundled pets and mounts (companions.yml) are now generic and in English: wolf, otter, salamander, lion, scorpion, bull, kraken, snake, raven, bird, sprout, eagle and six mounts. Give a seal with the permission <code>skillsrpg.bond.seal.&lt;seal&gt;</code>, <code>skills admin bond seal &lt;seal&gt;</code> or by listing permissions under <code>companions.seal-permissions</code> in config.yml.</li>
+<li>companions.yml is now saved in the plugin folder on first start and read from there, so you can edit it or replace the species. If you edit it, your copy is never overwritten.</li>
+<li>Player level texts and the brewing recipes (<code>alchemy.brewing</code> in passives.yml; the old <code>alchemy.siduri</code> key still works) are neutral. The level command is <code>/nivel</code> with the alias <code>/playerlevel</code>.</li>
+<li>The language files no longer carry the <code>lang_or</code> wrappers of a custom language plugin: plain texts only.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Lite edition: milestones.yml no longer lists rewards that are abilities of the full version, and the start-up log says 15 skills.</li>
+</ul><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
 <ul>
 <li>Parties with shared XP: <code>/skills party invite|accept|leave|kick|list</code>. Members near each other share a part of the XP they earn; size, range and share are set under <code>party:</code> in config.yml.</li>
 <li><code>/skills perf</code> (admin): shows how many milliseconds per second each ability costs. Prospector and Diamond Sense stop scanning for the rest of the second when they pass <code>perf.cap-ms-per-second</code>.</li>
