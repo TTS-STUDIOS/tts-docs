@@ -62,7 +62,21 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-8-0'>1.8.0 <small>2026-11-16</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-9-0'>1.9.0 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/pf ocultar [on|off]</code> (alias <code>/pf hide</code>): stop seeing other players' particles; your own still show.
+Saved in the player's data across relogs and restarts.</li>
+<li><code>lod.send-range</code> (default 32): nobody is sent a broadcast particle farther than this.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Level of detail never applied.</strong> The <code>lod:</code> and <code>lod-multipliers:</code> blocks did nothing: every effect went out at
+100 % to everyone. Each viewer now gets their share by their own distance (and nothing beyond <code>far</code> with
+<code>cull-beyond-far</code>). Note the 32-block cap: clients do not draw ordinary particles farther, so <code>mid</code>/<code>far</code>
+above 32 only matter if you raise <code>send-range</code>.</li>
+<li>Worn auras are outside the global and per-player caps, so with the cap full they no longer evict each other
+and relaunch every tick.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-11-16</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><code>aura-disabled-worlds</code> in <code>config.yml</code>: worlds where worn auras are not shown.</li>
 <li><code>/pf aura [on|off]</code>: players hide or show their own worn aura. Kept across relogs and restarts.</li>

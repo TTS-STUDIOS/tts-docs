@@ -74,6 +74,8 @@ lod:
   mid: 48
   far: 96
   cull-beyond-far: true
+  # Nobody is sent a broadcast particle past this many blocks (clients do not draw them past 32).
+  send-range: 32
 
 lod-multipliers:
   near: 1.0
