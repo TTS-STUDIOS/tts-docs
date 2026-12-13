@@ -62,7 +62,23 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Changelog</h1><h2 id='v1-21-0'>1.21.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Changelog</h1><h2 id='v1-22-0'>1.22.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Command items: an entry with <code>commands</code> (run from the console, <code>%player%</code> replaced) runs them on purchase and hands over no item unless <code>give-item: true</code>.</li>
+<li><code>/shop search &lt;text&gt;</code>: finds items across every shop; the results are clickable and open the shop.</li>
+<li><code>/sell gui</code>: a sell window; drop items in, close it or press Sell, and what no shop buys comes back.</li>
+<li>Rank sell bonus: <code>shopforge.sell-bonus.N</code> pays N% more on every sale (the biggest counts), capped by <code>sell.max-bonus-percent</code> (default 100); the audit counts it.</li>
+<li><code>discount.max-percent</code> (default 90): a <code>shopforge.discount.N</code> above it is cut and logged, so a rank discount of 100 or more can no longer hand items out for free. A negated node (<code>false</code> in LuckPerms) is no longer counted as a discount, and a purchase whose total comes to zero or less is refused.</li>
+<li>The price audit (<code>/shop audit</code>, the start-up and reload warning) now assumes the worst case: sales times <code>audit.max-sell-multiplier</code> (boosters) and purchases minus the biggest <code>shopforge.discount.N</code> the server declares or <code>audit.max-discount-percent</code>.</li>
+<li><code>sell.damaged: full | proportional | refuse</code> (default <code>proportional</code>): a worn tool or armor pays price x durability left. Shulker boxes and bundles with contents are never bought.</li>
+<li>Optional sell caps, off by default: <code>sell-limits.enabled</code> plus per item <code>per-player</code>, <code>global</code> and <code>refill-hours</code>, with the same counters as the buy caps. New lang key <code>sell-limit-reached</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Stopping the server could lose writes still queued for the database (last sale log, key limits, price demand): the plugin now waits up to 10 s for the queue before closing.</li>
+<li><code>/sell hand</code> (with or without the confirmation window) sold the first matching stack in the backpack instead of the one in the hand; it now takes the held slot only, and only while it still matches what was shown.</li>
+<li>A booster that set the payout to NaN or infinity was paid as-is by <code>/sell</code>; it is now ignored and the listening plugins are logged.</li>
+</ul><h2 id='v1-21-0'>1.21.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><code>stock-refill-hours: daily</code> resets a per-player limit at midnight of the zone set in <code>stock-daily-timezone</code> (default <code>America/Mexico_City</code>), instead of 24 hours after the first purchase.</li>
 </ul>

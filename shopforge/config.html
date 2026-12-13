@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ShopForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>license-key</code>, <code>shop</code>, <code>dynamic-pricing</code>, <code>stock-refill-task-interval-minutes</code>, <code>stock-daily-timezone</code>, <code>confirm-gui-threshold</code>, <code>sell-hand-confirm</code>.</p><pre class='config'><code># =============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ShopForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>license-key</code>, <code>shop</code>, <code>dynamic-pricing</code>, <code>stock-refill-task-interval-minutes</code>, <code>stock-daily-timezone</code>, <code>confirm-gui-threshold</code>, <code>sell-hand-confirm</code>, <code>discount</code>, <code>audit</code>, <code>sell</code>, <code>sell-limits</code>.</p><pre class='config'><code># =============================================================================
 #                        ShopForge — main configuration
 # =============================================================================
 # Edit this file then run /shop reload (or restart the server) to apply.
@@ -196,6 +196,39 @@ confirm-gui-threshold: 64
 # /sell hand gets the same screen). false = sell straight away, as before 1.12.0.
 # Default: true
 sell-hand-confirm: true
+
+# Biggest rank discount (shopforge.discount.N) honoured, in percent. A higher node is
+# cut to this and logged, so a typo can never make shops hand things out for free.
+# Default: 90
+discount:
+  max-percent: 90
+
+# What the price audit assumes at worst (/shop audit and the start-up warning):
+# max-sell-multiplier = the biggest sell booster any player can have (1 = none),
+# max-discount-percent = the biggest rank discount, on top of the shopforge.discount.N
+# nodes the server declares. Set them to what your boosters really reach.
+audit:
+  max-sell-multiplier: 1.0
+  max-discount-percent: 0
+
+# Damaged tools and armor: full = pay as new, proportional = price x durability left,
+# refuse = do not buy them. Shulker boxes and bundles with contents are never bought.
+# Default: proportional
+sell:
+  damaged: proportional
+  # Rank sell bonus: shopforge.sell-bonus.N pays N% more on every sale (the biggest one
+  # counts). Nodes above this cap are cut to it. Default: 100
+  max-bonus-percent: 100
+
+# Optional sell caps, off by default. per-player / global are items per refill window;
+# refill-hours is a number or daily. Keys are shop id then item id.
+# sell-limits:
+#   enabled: true
+#   items:
+#     survival:
+#       beacon: { per-player: 4, global: 0, refill-hours: daily }
+sell-limits:
+  enabled: false
 </code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>

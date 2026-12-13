@@ -385,6 +385,15 @@ player's own limit.</p>
         buy-price: 10000.0
         stock: 50              # only 50 for the whole server
         stock-per-player: 1    # each player can get 1
+</code></pre>
+<h2 id="command-items">Command items</h2>
+<p>An entry with <code>commands</code> runs them from the console on purchase (<code>%player%</code> is replaced) and hands over no item unless <code>give-item: true</code>. It cannot be sold back.</p>
+<pre><code class="language-yaml">      - id: vip
+        material: NETHER_STAR
+        display-name: &quot;VIP rank&quot;
+        buy-price: 5000
+        commands:
+          - &quot;lp user %player% parent add vip&quot;
 </code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
