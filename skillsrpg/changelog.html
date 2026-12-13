@@ -62,7 +62,125 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v1-8-0'>1.8.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Parties with shared XP: <code>/skills party invite|accept|leave|kick|list</code>. Members near each other share a part of the XP they earn; size, range and share are set under <code>party:</code> in config.yml.</li>
+<li><code>/skills perf</code> (admin): shows how many milliseconds per second each ability costs. Prospector and Diamond Sense stop scanning for the rest of the second when they pass <code>perf.cap-ms-per-second</code>.</li>
+<li>XP from custom blocks and tools of ItemsAdder, Oraxen and MMOItems: list their ids under <code>custom:</code> in xp-sources.yml. Nothing changes if none of those plugins is installed.</li>
+<li>The importer can resume: <code>/skills admin import &lt;mcmmo|auraskills&gt; resume</code> continues after the last imported player, with a progress bar every 100 players.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Existing configs keep working: the new sections are optional and have defaults.</li>
+</ul><h2 id='v1-13-0'>1.13.0 <small>2026-12-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Lite edition (free): the 8 skills level 1-100 with their XP and level-up notices; no abilities, mana, ability bar or synergies, and storage is always the local SQLite file. Built from the same code with <code>-Plite</code>; the edition is fixed in the jar, so editing the config does not unlock anything. The web (studio) jar now starts in Lite when no licence key is set instead of disabling itself; with a valid key it runs the full plugin. Using a full-version feature shows one short note per session. The Lite jar is built without the paid code (abilities, mana, ability bar, synergies and their data files are not in it) and is not obfuscated.</li>
+</ul><h2 id='v1-12-9'>1.12.9 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Prospector and Diamond Sense: an ore's glow stayed up to 3 s after the ore was mined. It now goes out the tick the ore is gone, whoever or whatever broke it (player, explosion, piston); same for the particle fallback on old servers. The block being mined is no longer marked.</li>
+</ul><h2 id='v1-12-8'>1.12.8 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Points spent on Aguante raise max health again: on 1.21+ only the first one counted and the log said "Modifier is already applied". Players get the missing health when they join. (This fix went out as a separate 1.12.7 build; 1.12.8 joins it with the 1.12.7 below.)</li>
+<li>Lumberjack and Veinminer said they take "an entire tree" or "a vein" but stop at a cap per rank (12 to 32 logs). The rank lines in the menus now say how many blocks: "up to 12 blocks". New lang key <code>lore.max-blocks</code>.</li>
+<li>Prospector and Diamond Sense fired but showed nothing: their particles were drawn inside the ore, behind the stone. On 1.19.4+ the ores in range now glow through the stone for 3 s, only for the miner (others see nothing); older servers keep the particles. A burst at the mined block shows it fired. Their particle timer now runs on Folia too.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>/level menu: the three LP explanation lines are shorter and light gray (dark gray was hard to read).</li>
+</ul><h2 id='v1-12-7'>1.12.7 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The nine PASSIVE_TICK abilities (prospector, diamond sense, lucky strike, bountiful harvest, bountiful, ancient grove, luck of the sea, master angler, thorns) now act; a test fails if a catalog ability has no effect (T424).</li>
+</ul><h2 id='v1-12-6'>1.12.6 <small>2026-12-07</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Chain companions that do not exist yet show "Próximamente" in grey with no how-to text, instead of a way to earn them that cannot be done (T425).</li>
+</ul><h2 id='v1-12-5'>1.12.5 <small>2026-12-07</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>The /level menu now explains what PL are, where they come from and that the first time gives more (T447).</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Companion seals now follow boss victories: <code>companions.seal-permissions</code> maps a seal to the permissions that count as winning it (default <code>tiamat.jefes.v.&lt;boss&gt;</code>); the seal is stored on first sight, so old victories count and the menu no longer says "no seal yet" to someone who already beat the boss (T425).</li>
+</ul><h2 id='v1-12-4'>1.12.4 <small>2026-12-07</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The roll no longer triggers Essentials' teleport protection or overwrites /back (UNKNOWN teleport cause), and it stops before lava and fire (already in 1.12.3).</li>
+<li>Top menu heads show the real skin of non-premium and offline players (SDK PlayerHeads, no Mojang lookup per opening).</li>
+</ul><h2 id='v1-12-2'>1.12.2 <small>2026-12-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Roll no longer carries you off a ledge: it stops when there is no ground within 1.5 blocks ahead.</li>
+</ul><h2 id='v1-12-1'>1.12.1 <small>2026-12-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Companions screen: the main menu card showed its description as a raw list ("[line, line]"). Lang lines are plain strings now, and a test stops lists from coming back.</li>
+<li>Companions not unlocked yet show their own icon (grey name, red line) instead of the same grey dye for all of them.</li>
+<li>Companions the player has unlocked now shine, so they read apart from the locked ones.</li>
+<li>A companion whose look the player already owns (new <code>companions.owned-permission</code> in config.yml, <code>{id}</code> = species, or <code>owned-permission</code> per species) now says "Already yours, its tree opens like this" instead of "no bond seal yet".</li>
+<li>Hub menu title is "Your progress" / «Tu progreso» instead of a bare "Menu"; the synergies card counts the combos really loaded instead of a fixed 8.</li>
+<li>Skills without perks no longer tell players that "the owner" turned them off.</li>
+</ul><h2 id='v1-12-0'>1.12.0 <small>2026-12-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Level-up notice.</strong> Every skill level now shows a chat line, an action bar, a sound and a few sparks; levels 10/25/50/75/100 also get a title. Toggle with <code>notifications.level-up</code>.</li>
+<li><strong>Perk cards for skills without abilities</strong> (Puños, Agilidad, Lanzas): the skill screen shows what each perk gives at your level and the level it opens at, instead of an empty tree.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Companion trees (/skills bond) redrawn.</strong> Pets and mounts on separate rows with their own icons; each node has an effect icon, a link that turns green/yellow/grey, a glint once bought, and its cost against your points. Nodes that do nothing yet are hidden (no more "coming soon"). Sound and particles on purchase.</li>
+<li>Skill menus: back arrow bottom-left and close bottom-right, no empty holes, Vínculo opens the companions screen directly.</li>
+</ul><h2 id='v1-11-1'>1.11.1 <small>2026-12-06</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Spanish language file: the Unarmed skill is now «Puños» and the ability menu titles and lores are fully in Spanish (no more mixed English in the skill tree menu).</li>
+</ul><h2 id='v1-11-0'>1.11.0 <small>2026-12-06</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Nivel del Lomo (player level, off by default).</strong> Points curve with once/daily/weekly caps, rest bonus and audit log; four attributes (Fuerza, Aguante, Destreza, Saber) with <code>/skills nivel atributo</code> and reassign; <code>/nivel</code> as a chest menu (progress bar, attribute buttons, next 7 rewards) or a native Bedrock form; Esquirla de la Tabla and Fragmento account-bound items with a weekly cap and anti-trade rules; chat prefix and decimals follow the player's language; admin <code>nivel dar</code>; placeholders.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>DASH abilities (Tunneler, Miner Step, Charge, Spear Throw) no longer launch the caster sky-high when aimed upward: upward velocity is capped at <code>max-lift</code> (default 0.6, per-rank param).</li>
+<li>The land hook never found ClaimsForge (it looked for "ChunkClaim" and a <code>getApi()</code> that does not exist). It now finds ClaimsForge (or the old name) and reads the registered <code>ChunkClaimApi</code> service, so <code>integrations.chunkclaim.respect-pvp-flag</code> works again.</li>
+</ul>
+<h3 id="added_1">Added</h3>
+<ul>
+<li><strong>Nivel del Lomo: skill goals pay PL.</strong> Finishing a skill goal (milestone quest) at trigger level 25 / 50 / 75 / 100 pays 500 / 1000 / 1500 / 2500 PL, once per goal (source <code>skill-goal</code>).</li>
+<li><strong>Companion trees: Girtablullu Clavada nodes 1-2</strong> (≈116 of 207): the mob you aim at (24 blocks) shows in the action bar with its name and LevelledMobs level, plus its health at node 2.</li>
+<li><strong>Companion trees, 6 more nodes</strong> (≈97 of 207): Kulullu Red (+2 % / +5 % chance of an extra vanilla fishing-treasure roll per fish) and Caballito de la Marea Bruma (Water Breathing and Night Vision while mounted underwater, +10 % Fishing XP for 60 s after dismounting).</li>
+<li><strong>Companion trees: 27 more nodes built</strong> (52 of 207 now). Pets: Kulullu Abisal (damage to drowned and guardians), Mušḫuššu Aliento (chance to set a mob on fire) and Botín del Nether (chance to repeat the drops in the Nether), Ugallu Melena (Speed after a kill), Girtablullu Aguijón (poison on arrow hits, never over an existing poison), Leviatán Púa (damage with trident or spear) and Corriente fría (slowness while you swim), Cuervo Vigía (whoever hits you glows) and Tinta (blindness), Anzu Robo (chance to repeat a mob's drops). Same PvP rules as before (halved, «solo PvE» off); bosses never repeat drops.</li>
+</ul>
+<h3 id="fixed_1">Fixed</h3>
+<ul>
+<li>Cuervo Quebrado «Carroña» (+2/4/6 % combat XP) was shown but never active (wrong branch id in the generator).</li>
+<li>Agility roll moves the player in per-tick teleport steps with block collision (no more clipping through walls).</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>New skill: Smithing (Forja).</strong> XP from furnace output (<code>smithing.smelted</code> in <code>xp-sources.yml</code>, default 1 per item) and from anvil jobs (3 per level really spent, never in creative); jobs <code>smithing</code> 0.4. Passives (<code>passives.yml</code>, with <code>enabled: true</code>): Fuelle (fuel burns +25/50/100 % longer at levels 10/50/75 in furnaces the player last opened; owner kept in the furnace PDC) and Mano de herrera (anvil cost -0.5 % per level, -50 % at 100; never lifts the "too expensive" cap). Doble colada not yet built.</li>
+<li><strong>Smithing: Desguace and Memoria del metal.</strong> Sneak + right-click a smithing table with a plain tool or armor (stack of 1, vanilla material, no name/lore/model/plugin data) to salvage it: returns 1 material (+1 every 25 levels, max 4), never more than the recipe cost and scaled down by wear (netherite returns diamonds). Memoria del metal: 5 % (level 1) to 30 % (level 100) to also get one of its vanilla non-curse enchants as a book. Needs <code>smithing.salvage</code> in <code>passives.yml</code>.</li>
+<li><strong>New skill: Alchemy (Alquimia).</strong> 3 XP per potion bottle of a finished brew (<code>alchemy.xp-per-potion</code>), paid to the player who last opened the stand; jobs <code>alchemy</code> 0.4. Passive Fuego de alambique (<code>passives.yml</code>, with <code>enabled: true</code>): brewing speed from x1 at level 1 to x3 at 100 (<code>max-speed</code>, <code>max-at-level</code>); needs the 1.21 BrewingStartEvent, wired by reflection so older servers just skip it. Recetas de Siduri not yet built.</li>
+<li><strong>New skill: Excavation (Excavación).</strong> Digging dirt, sand, gravel, clay and similar with a shovel pays Excavation XP (<code>excavation.blocks</code> in <code>xp-sources.yml</code>, jobs <code>excavation</code> 0.4; not on placed blocks). Passive Restos de la Rotura (<code>passives.yml</code>, <code>excavation.relics</code>): 1 in 400 per dug block at level 1 up to 1 in 120 at 100 to drop a weighted table item (bones, discs, fragments...), no money. Shows in <code>/skills</code> and the tops. Ability Zarpa de la Rotura (<code>excavation.rift_claw</code>, unlocks at level 5, pattern <code>RIFT_CLAW</code>): 6 to 14 s of instant shovel digging and relics x2, cooldown 120 to 60 s.</li>
+<li><strong>New skill: Spears (Lanzas).</strong> Melee hits with a spear or trident pay Spears XP (same rules as Swords; <code>combat.spears</code> in <code>xp-sources.yml</code>, <code>spears</code> in <code>combat-xp.yml</code>, jobs <code>spears</code> 0.4). Passives (<code>passives.yml</code>, with <code>enabled: true</code>): Asta firme (+0.4 damage per rank at 5/15/30/45/60/75/90/100, spear in hand), Púa del abismo (+0.5 per 10 levels, max +5, trident held or thrown) and Carga de Marduk (up to 30 % to get Speed I for 3 s on a hit, 15 % against players). Shows in <code>/skills</code> and the tops.</li>
+<li><strong>Blade passives (<code>passives.yml</code>, with <code>enabled: true</code>).</strong> Estocada (swords, +1.5 damage at level 75 and +3 at 100 on the first hit after 2 s without hitting), Respuesta del filo (swords in hand, from level 20: 0.2 % per level, 20 % at 100, to hand back 25 % of the hit you took; with the Riposte synergy blocking, the two never stack: Riposte only tops up to its 30 %) and Rompecorazas (axes: ignores 2 % of the target's armor per 10 levels, 20 % at 100; computed from the vanilla armor formula).</li>
+<li><strong>New skill: Bond (Vínculo) and companion trees (<code>/skills bond</code>, hub button).</strong> 13 pets and 6 mounts (<code>companions.yml</code>, inside the jar) with 4 branches x 3 nodes (pets, cost 1/3/5) or 3 x 3 (mounts, 1/2/4). A tree opens with a <strong>bond seal</strong> (<code>skillsrpg.bond.seal.&lt;id&gt;</code> permission, or <code>/skills admin bond seal &lt;player&gt; &lt;id&gt;</code>); the pet plugin tells SkillsRPG which pet or mount is out through the <code>CompanionService.setActive(uuid, kind, id)</code> Bukkit service (admin: <code>/skills admin bond out|away</code>). The pet out earns 100 % of the XP of its two affine skills and 25 % of the rest (level n costs 40 x n^2 XP, cap 10 + Bond/5, 1 point per level); Bond earns a fifth of that. A mount earns 1 XP per 10 blocks on the ground and its affine skill's XP while out and 30 s after. Respec per companion: free the first time, then the normal respec price. After any player-vs-player hit, all nodes are halved for 10 s and «solo PvE» nodes switch off; bosses take half of damage bonuses. Built effects so far (22 nodes): damage taken from mobs, projectiles and fire down, damage to mobs up (also at night with a bow), fall damage free up to N blocks, extra XP in a skill; the rest show «próximamente» and cannot be bought. Active abilities, Bedrock form and mount speed are not built. Schema v3 (seals, companions, respec count).</li>
+<li><strong>New skill: Agility (Agilidad).</strong> XP comes from damage you really avoid (53 per point halved by Paso ligero or ignored by a roll, 40 per point of fall damage taken off), never from a hit another plugin cancels afterwards; repeated saves in the same 4x4 spot stop paying fall XP after 3. Numbers in the new <code>agility:</code> section of config.yml.</li>
+<li><strong>Roll (Rodar), off by default (<code>agility.roll.enabled</code>; <code>worlds: []</code> = every world).</strong> Sprint, then sneak: a 3.5-block dash in 6 ticks. Melee, sweep and projectile hits are ignored for 8 ticks (5 against players); fall, fire, lava, poison, drowning, explosions and potions are not. 2 charges that come back one by one every 7 s; +1 charge at level 50, 5 s recharge at 100. Not while gliding, riding, swimming, blocking, flying, in a cobweb, with Slowness III+, or 10 ticks after you hit something. Fires <code>PlayerRollEvent</code> (cancellable) and can run <code>agility.roll.grace-command</code> from the console (<code>{player}</code>), for an anti-cheat grace.</li>
+<li><strong>Agility passives (<code>passives.yml</code>, with <code>enabled: true</code>).</strong> Caída de gato (50 % at level 100: takes 7 off a fall, 14 sneaking), Paso ligero (15 % at level 100: a mob's hit does half) and Desvío (15 % at level 100: arrows, also from players, bounce off).</li>
+<li><strong>mcMMO-style combat XP (<code>combat-xp.yml</code>, off by default: <code>enabled: false</code>).</strong> When on, Swords, Axes, Archery and Unarmed hits pay the health the victim really lost (at most 100 per hit) x a per-mob multiplier x 0.667. Each mob counts at most 2x its normal health (recorded at spawn, so LevelledMobs scaling does not pay more), spawner, egg and nether-portal mobs pay nothing, there is no kill bonus, players pay double unless they respawned in the last 5 s, and arrows pay +2.5% per block of distance (cap 50). Bosses and the passive/defense/fishing parts are still to come.</li>
+<li><strong>MythicMobs bosses pay a pot, not per hit.</strong> List boss internal names in <code>combat-xp.yml</code> <code>bosses.mobs</code> (name: tier); a marked boss pays no XP per hit, and when it dies its pot (<code>mythic-tier-1/2/3</code>) is split between everyone who hit it by share of real damage, into the skills they used. Only with <code>combat-xp.yml</code> enabled.</li>
+<li><strong>Passives by level (<code>passives.yml</code>, off by default: <code>enabled: false</code>).</strong> mcMMO-style, no point, bar or mana: double drops (mining 0.5 %/level up to 50 %, woodcutting and farming 1 %/level; never on placed blocks, ripe crops only), Pescador paciente (shorter fishing wait by ranks), Corte (sword bleed by ranks), axe critical strikes, Recuperar flechas and Buen ojo (bow damage bonus, capped). The old Defense dodge moved to Agility as Paso ligero (see below; an old <code>defense.dodge</code> entry in passives.yml still works). Vein/Tree Feller blocks do not roll double drops yet. The skill page in <code>/skills</code> shows the current % and the next level's (mining, woodcutting, farming, axes, archery, agility).</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-12-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>New skill: Unarmed (Desarmado).</strong> Fight with an empty hand. Bare-handed hits on mobs and players earn Unarmed XP (a block or any item in hand does not count; spawner and egg mobs pay the reduced rate like the other combat skills). The skill hits harder as it levels: extra damage per rank (rank 1 at level 1, then a rank every 5 levels from 10 to 100, +1 up to +13.5; <code>unarmed.steel-arm.bonus</code>).</li>
+<li><strong>Disarm (from level 25, players only).</strong> A bare-handed hit that was not cancelled (safe zones and no-PvP claims stay safe) can knock the weapon out of the victim's hand. Chance per hit = 0.33% per level (33% at level 100) times (1 - protection/100); protection is the victim's level in the skill of the weapon they hold (Swords, Axes, Archery) or their own Unarmed level from 60 up, whichever is higher. After a disarm the victim is immune to another one for 10 s.</li>
+<li><strong>Anti-theft always on.</strong> The weapon falls at the victim's feet and only they can pick it up (after a short pickup delay); it cannot burn, despawn, merge, be taken by hoppers or fall out of the world. After 5 s it returns to their inventory (a full inventory keeps it protected on the ground). If the victim dies it joins the normal death drops; if they log out it goes back to their inventory first. All numbers are in the new <code>unarmed:</code> section of config.yml.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Spawner and spawn-egg mobs now pay the reduced combat XP.</strong> <code>anti-abuse.spawner-mob-xp-multiplier</code> (default 0.2) was read but never applied: mob-farm kills paid full XP. Mobs born from a spawner or a spawn egg are now marked in their persistent data (it survives chunk unloads and restarts) and every combat XP source (Swords, Axes, Archery hits and kill bonuses, Defense from their hits) is scaled by it. Trial-spawner mobs and every other spawn reason stay at full XP.</li>
+</ul><h2 id='v1-8-3'>1.8.3 <small>2026-12-03</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A huge hit no longer maxes out Defense or pays milestone rewards.</strong> <code>/kill</code>, <code>/damage</code> with giant numbers or any other absurd damage was counted as XP taken (Defense jumped from 0 to level 100 in one hit) and as "damage blocked" for the Defense milestones, which paid several rewards at once. Damage now counts only up to what the player could actually lose (health plus absorption), <code>/kill</code>, suicide, void, world border and custom damage count for nothing, and damage blocked is capped at the player's max health per hit. The same clamp applies to Swords, Axes and Archery hit XP and to the damage-dealt milestones. Normal fights give the same XP as before.</li>
+</ul><h2 id='v1-8-2'>1.8.2 <small>2026-12-03</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Ores and obsidian a player placed never pay XP again, even after a restart.</strong> Before, a placed block was only remembered for 60 minutes and forgotten on restart, so with Silk Touch you could place an ore, wait and mine it again for full XP. Now blocks of the materials in <code>anti-abuse.permanent-placed-materials</code> (every ore, ancient debris, obsidian, crying obsidian, gilded blackstone, amethyst clusters by default) stay marked for good, also when a lava and water generator forms them. The marks are kept in <code>plugins/SkillsRPG/placed-permanent.txt</code> and removed when the block is broken. Other placed blocks (stone, logs) keep the 60-minute memory. Natural blocks pay as before.</li>
+</ul><h2 id='v1-8-1'>1.8.1 <small>2026-12-03</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The ability equip menu now has pages.</strong> It only showed the first 14 unlocked abilities, so once you had more than that, newer ones (like the milestone rewards Duelist, Berserker's Rage…) never appeared and could not be equipped. Milestone rewards are listed first and the menu gets previous/next page buttons.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong><code>anti-abuse.disabled-worlds</code>: no skill XP in chosen worlds.</strong> List your lobby, plot or event worlds and players earn no XP there (so jobs pay nothing there either). Empty by default: nothing changes until you fill it.</li>
 <li><strong><code>jobs.disabled-worlds</code>: no jobs money in chosen worlds, XP still counts.</strong> Handy for a resource world you reset often: players level up there but cannot farm money. Empty by default.</li>

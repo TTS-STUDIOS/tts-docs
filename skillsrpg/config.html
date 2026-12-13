@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SkillsRPG writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>storage</code>, <code>mana</code>, <code>hud</code>, <code>autosave-minutes</code>, <code>audit-log</code>, <code>anti-abuse</code>, <code>integrations</code>, <code>leaderboards</code>, <code>level-rewards</code>, <code>jobs</code>, <code>respec</code>.</p><pre class='config'><code># SkillsRPG configuration — TTS-Studio
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SkillsRPG writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>storage</code>, <code>mana</code>, <code>perf</code>, <code>party</code>, <code>hud</code>, <code>notifications</code>, <code>autosave-minutes</code>, <code>audit-log</code>, <code>anti-abuse</code>, <code>integrations</code>, <code>leaderboards</code>, <code>player-level</code>.</p><pre class='config'><code># SkillsRPG configuration — TTS-Studio
 # Documentation: https://docs.tiamatmc.net/skillsrpg/
 
 # Active language. ISO-639-1 two-letter code (lowercase).
@@ -97,16 +97,34 @@ mana:
   regen-per-second: 5            # mana/s when not in combat
   combat-pauses-regen: true
 
+perf:
+  enabled: true
+  cap-ms-per-second: 25
+
+party:
+  enabled: true
+  share-percent: 50
+  radius: 40
+  max-size: 5
+  invite-seconds: 60
+
 hud:
   mana-bossbar: true
   ability-actionbar: true
   actionbar-duration-ticks: 60
+
+# Level-up notice: chat line, action bar, sound and sparks; a title at levels 10/25/50/75/100.
+notifications:
+  level-up: true
 
 autosave-minutes: 5
 audit-log: false
 
 anti-abuse:
   placed-block-tracker-ttl-minutes: 60
+  # Blocks of these materials that a player placed (or a generator formed) NEVER pay XP, not even after
+  # a restart. Stops silk-touch place-and-break loops on ores. &quot;*_ORE&quot; matches by suffix.
+  permanent-placed-materials: [&quot;*_ORE&quot;, ANCIENT_DEBRIS, OBSIDIAN, CRYING_OBSIDIAN, GILDED_BLACKSTONE, AMETHYST_CLUSTER]
   spawner-mob-xp-multiplier: 0.2
   adventure-mode-gives-xp: false
   # Worlds where players earn no XP (lobby, plots...). Names are case-insensitive.
@@ -139,10 +157,47 @@ leaderboards:
   size: 100
 
 # Console commands (and an optional message) when a player reaches a level. Group them under a
-# skill id (swords, axes, archery, defense, mining, woodcutting, farming, fishing) or &quot;any&quot;,
+# skill id (swords, axes, archery, defense, unarmed, mining, woodcutting, farming, fishing) or &quot;any&quot;,
 # keyed by a level (&quot;25&quot;) or a step (&quot;every-10&quot; = 10, 20, 30...). Placeholders in commands:
 # {player} {uuid} {skill} {level}; in the message: &lt;skill&gt; &lt;level&gt;. Each level pays once per
 # player and skill, also after /skills admin reset or setlevel.
+# Nivel del Lomo (1-50): points (PL) come only from named sources. The console grants them with
+#   skills admin nivel dar &lt;player&gt; &lt;PL&gt; &lt;source[:id]&gt;
+# once: the full source:id pays one time · daily: grants per day per source · weekly-per-id: per source:id and
+# week (Monday) · rest: the Descanso bonus doubles it · max-pl: bigger amounts are refused (typo guard).
+# Off by default: it launches with the first season, everyone starting at level 1.
+player-level:
+  enabled: false
+  # Attributes (Fuerza, Aguante, Destreza, Saber; 1 point per level, cap 15): 1 = full, 0.5 = Survival PvP,
+  # 0 = off (PvP modes with equal kits). Fuerza only hits creatures and bosses; 0 turns it off too.
+  attributes-scale: 1.0
+  sources:
+    skill:        { max-pl: 110 }
+    skill-goal:   { max-pl: 2500, once: true }
+    quest-daily:  { max-pl: 150, daily: 3, rest: false }
+    boss-first:   { max-pl: 4500, once: true }
+    boss-repeat:  { max-pl: 675, weekly-per-id: 1, rest: true }
+    dungeon-first: { max-pl: 7500, once: true }
+    dungeon-repeat: { max-pl: 300, daily: 2, rest: true }
+    chapter:      { max-pl: 3000, once: true }
+    profession:   { max-pl: 400, once: true }
+    capstone:     { max-pl: 2500, once: true }
+    rank:         { max-pl: 4000, once: true }
+    codex:        { max-pl: 200, once: true }
+    achievement:  { max-pl: 300, once: true }
+    final-battle: { max-pl: 10000, once: true }
+    # Esquirla de la Tabla: pays what is missing for the next level, at most once a day (never from level 45).
+    shard:        { max-pl: 8000, daily: 1 }
+  # Esquirla (4 Fragmentos = 1) and Fragmento: bound to the account, no dropping, containers, frames or hoppers,
+  # kept on death. Only the console gives them: skills admin esquirla dar &lt;player&gt; &lt;esquirla|fragmento&gt; &lt;first-time id&gt;
+  # (each id pays once per player; ids starting with &quot;weekly&quot; share 2 fragments a week).
+  shard:
+    min-played-hours: 5
+    # commands refused while one is in hand (sell/auction/trade plugins use these)
+    blocked-commands: [sell, sellhand, sellall, ah, auction, ahsell, trade, tradeforge, market, shop, pay]
+  # level: console commands, once per player ({player} {uuid})
+  rewards: {}
+
 level-rewards:
   enabled: false
   any:
@@ -173,12 +228,85 @@ jobs:
     woodcutting: 0.4
     farming: 0.4
     fishing: 1.5
+    unarmed: 0.4
+    spears: 0.4
+    excavation: 0.4
+    smithing: 0.4
+    alchemy: 0.4
   max-per-hour: 2000
   pay-every-seconds: 5
   actionbar: true
   # Worlds where jobs pay nothing but skills still level up (e.g. a resource world you
   # reset, so mining there is not a money farm). To stop XP too, use anti-abuse.disabled-worlds.
   disabled-worlds: []
+
+# Unarmed: fighting with an empty hand. Bare-handed hits earn Unarmed XP and hit harder by level
+# (steel-arm.bonus: extra damage by rank; rank 1 at level 1, then one rank every 5 levels from level 10).
+# Disarm works only against players and only on hits that were not cancelled (safe zones, no-PvP claims).
+# Chance per hit = min(chance-max, chance-per-level * level) percent, times (1 - protection/100).
+# Protection = the defender&#x27;s level in the skill of the weapon they hold (sword: Swords, axe: Axes,
+# bow/crossbow: Archery), or their own Unarmed level from iron-grip-level up, whichever is higher.
+# The disarmed weapon falls at the victim&#x27;s feet and only they can pick it up; it cannot burn, despawn
+# or fall into the void, and goes back to their inventory after return-seconds. Right after the
+# drop they cannot pick it up for pickup-delay-seconds, so the disarm costs them a moment.
+unarmed:
+  steel-arm:
+    bonus: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 10.5, 12.0, 13.5]
+  disarm:
+    min-level: 25
+    chance-per-level: 0.33
+    chance-max: 33.0
+    iron-grip-level: 60
+    return-seconds: 5
+    pickup-delay-seconds: 1.5   # the victim cannot grab the weapon back at once
+    immunity-seconds: 10
+
+# Agility: the roll (sprint, then sneak), plus XP for damage you really avoid (light step, cat fall, roll).
+# The roll is off by default: turn it on only where it belongs (Survival). worlds: [] = every world.
+# invulnerable-ticks: melee and projectile hits are ignored this long (shorter against players).
+# Not stopped: fall, fire, lava, poison, drowning, explosions, potions, boss «ground» attacks that use
+# other damage causes. Charges: 2, one back every recharge-seconds; +1 charge at bonus-charge-level,
+# faster recharge at fast-recharge-level. grace-command runs from the console after each roll
+# ({player}), for an anti-cheat grace; other plugins can also listen to PlayerRollEvent.
+agility:
+  roll:
+    enabled: false
+    worlds: []
+    distance-blocks: 3.5
+    duration-ticks: 6
+    invulnerable-ticks: 8
+    invulnerable-pvp-ticks: 5
+    charges: 2
+    bonus-charge-level: 50
+    bonus-charges: 1
+    recharge-seconds: 7
+    fast-recharge-level: 100
+    fast-recharge-seconds: 5
+    after-hit-lock-ticks: 10     # no roll right after you hit something
+    blocked-by-slowness: 3       # Slowness III or more
+    grace-command: &quot;&quot;
+  xp:
+    per-damage-dodged: 53        # per point of damage you did not take (mcMMO Dodge 800 / 15)
+    per-fall-damage-saved: 40    # per point of fall damage Cat fall took off (Roll 600 / 15)
+    fall-same-spot-limit: 3      # no fall XP after this many saves in the same 4x4 spot in a row
+
+# Pets and mounts (Bond skill, /skills bond). The trees only act while a companion is out, which the
+# pet plugin reports; where nobody reports one (Lifesteal, Box...) nothing happens. Worlds listed here
+# switch the effects off too. The trees themselves ship inside the jar (companions.yml).
+companions:
+  disabled-worlds: []
+  # Permission that means &quot;this player already owns the look&quot; ({id} = species id, e.g. &quot;pets.{id}&quot;).
+  # Owned but not sealed yet: the menu says &quot;it&#x27;s yours, its tree opens like this&quot;. Empty = off.
+  owned-permission: &quot;&quot;
+  # seal id -&gt; permissions that count as having won it (checked live, then the seal is stored).
+  # Tiamat gives tiamat.jefes.v.&lt;boss&gt; on every victory, so old victories count too.
+  seal-permissions:
+    uridimmu: [tiamat.jefes.v.uridimmu]
+    kulullu: [tiamat.jefes.v.kulullu]
+    mushussu: [tiamat.jefes.v.mushussu]
+    ugallu: [tiamat.jefes.v.ugallu]
+    girtablullu: [tiamat.jefes.v.girtablulu, tiamat.jefes.v.girtablullu]
+    kusarikku: [tiamat.jefes.v.kusarikku]
 
 respec:
   base-cost: 1000
