@@ -63,13 +63,14 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>SmartHomes</h1><p class='linea'>Named homes with a menu instead of a command list</p><p class='version'>Current version <strong>1.7.2</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>SmartHomes is a free homes plugin for Paper and Spigot, from 1.17 to 26.x. Players name their homes, give each one an icon and manage them from a menu instead of a list of commands. Overwriting an existing home or deleting one always asks for confirmation first.</p>
-<h2>How it works in play</h2><ul>
+<figure class='clip'><img src='../media/smarthomes/gif-homes-menu.gif' alt='Homes menu' loading='lazy' width='960' height='540'><figcaption>Homes menu</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-icon-rename.gif' alt='Icon and name' loading='lazy' width='960' height='540'><figcaption>Icon and name</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-safe-delete.gif' alt='Delete asks first' loading='lazy' width='960' height='540'><figcaption>Delete asks first</figcaption></figure><h2>How it works in play</h2><ul>
 <li><strong>Setting homes:</strong> <code>/sethome &lt;name&gt;</code>. If the name is already taken, a confirmation window asks before moving it.</li>
 <li><strong>The menu:</strong> <code>/homes</code> shows every home with its icon, world and coordinates. Clicking one opens its options: teleport, set as default, rename, change the icon (hold an item and click), make it public or private, and delete.</li>
 <li><strong>Travelling:</strong> <code>/home &lt;name&gt;</code>, or just <code>/home</code> for your default home. A three-second warmup runs first, and moving or taking damage cancels it.</li>
 <li><strong>Public homes:</strong> once a home is public, other players reach it with <code>/home visit &lt;player&gt; [home]</code>.</li>
 <li><strong>Going back:</strong> <code>/back</code> returns you to where you last teleported from.</li>
-</ul><h2>How to use it</h2><ol>
+</ul>
+<figure class='clip'><img src='../media/smarthomes/gif-warmup-cancel.gif' alt='Warm-up' loading='lazy' width='960' height='540'><figcaption>Warm-up</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-back.gif' alt='Back where you were' loading='lazy' width='960' height='540'><figcaption>Back where you were</figcaption></figure><h2>How to use it</h2><ol>
 <li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. Homes are stored in SQLite with nothing to set up. English is the default; set <code>language: es</code> for Spanish.</li>
 <li><strong>Set the limits:</strong> every player gets 3 homes. Give ranks <code>smarthomes.limit.5</code>, <code>smarthomes.limit.10</code> or any other number; the highest one applies.</li>
 <li><strong>Tune the rules</strong> in <code>config.yml</code>: warmup length, a five-minute cooldown by default, an optional Vault cost per teleport, and whether <code>/back</code> is cleared on death.</li>

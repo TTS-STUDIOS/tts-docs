@@ -63,7 +63,7 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>ClaimsForge</h1><p class='linea'>One command claims the chunk you are standing on</p><p class='version'>Current version <strong>1.10.1</strong> (2026-12-08) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ClaimsForge is free chunk-based land protection for Paper and Spigot, from 1.17 to 26.x. A player stands where they built, runs <code>/claim</code>, and that chunk is theirs. They can trust friends at four levels, switch PvP, mob spawning and explosions per claim, and manage everything from a menu.</p>
-<h2>How it works in play</h2><ul>
+<figure class='clip'><img src='../media/claimsforge/gif-claim.gif' alt='Claim a chunk' loading='lazy' width='960' height='540'><figcaption>Claim a chunk</figcaption></figure><figure class='clip'><img src='../media/claimsforge/gif-protect.gif' alt='Strangers can&#x27;t build' loading='lazy' width='960' height='540'><figcaption>Strangers can&#x27;t build</figcaption></figure><h2>How it works in play</h2><ul>
 <li><strong>Claiming:</strong> <code>/claim</code> takes the chunk you're standing in and <code>/unclaim</code> gives it back. A title confirms it.</li>
 <li><strong>What's protected:</strong> breaking and placing blocks, doors, levers, buttons and containers, fire spread and burning, creeper, TNT and bed explosions, and pistons pushing or pulling across the border. PvP inside claims is off by default.</li>
 <li><strong>Trust:</strong> <code>/claim trust &lt;player&gt; &lt;level&gt;</code> with interact, container, build or all. Build lets a friend place and break blocks without opening your chests. <code>/claim untrust</code> takes it back.</li>
@@ -73,7 +73,8 @@
 <li><strong>Your claims</strong> (<code>/claim list</code>): every claim you own, with its world, chunk, centre and number of trusted players. Click one to manage it.</li>
 <li><strong>Manage claim</strong> (<code>/claim manage</code>): claim info, trust and untrust, borders, flags and unclaim. Unclaiming asks for confirmation.</li>
 <li><strong>Flags:</strong> PvP, mob spawning and explosions, switched on or off for that claim. Claims without their own setting use the server defaults in <code>config.yml</code>.</li>
-</ul><h2>How to use it</h2><ol>
+</ul>
+<figure class='clip'><img src='../media/claimsforge/gif-list.gif' alt='Your claims' loading='lazy' width='960' height='540'><figcaption>Your claims</figcaption></figure><figure class='clip'><img src='../media/claimsforge/gif-manage.gif' alt='One menu per claim' loading='lazy' width='960' height='540'><figcaption>One menu per claim</figcaption></figure><figure class='clip'><img src='../media/claimsforge/gif-trust.gif' alt='Trust and permissions' loading='lazy' width='960' height='540'><figcaption>Trust and permissions</figcaption></figure><h2>How to use it</h2><ol>
 <li><strong>Install:</strong> drop the jar into <code>/plugins</code>, restart once and it's ready. English is the default; set <code>language: es</code> for Spanish.</li>
 <li><strong>Set the limits:</strong> 10 claims per player by default, 25 with <code>claimsforge.limit.vip</code> and 50 with <code>claimsforge.limit.premium</code>. A numeric node such as <code>claimsforge.limit.40</code> sets an exact number.</li>
 <li><strong>Optional cost:</strong> turn on <code>cost.enabled</code> to charge Vault money for each claim (100 by default).</li>
