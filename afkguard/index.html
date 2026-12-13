@@ -63,12 +63,13 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>AfkGuard</h1><p class='linea'>Knows the difference between AFK and a macro</p><p class='version'>Current version <strong>1.8.2</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>AfkGuard is a free AFK plugin for Paper and Spigot, from 1.17 to 26.x. It marks players as AFK after five minutes without real movement, catches movement macros that try to fake activity, and stops natural mob spawns in areas where only AFK players are standing.</p>
-<h2>How it works in play</h2><ul>
+<figure class='clip'><img src='../media/afkguard/gif-auto-afk.gif' alt='AFK on its own' loading='lazy' width='960' height='540'><figcaption>AFK on its own</figcaption></figure><figure class='clip'><img src='../media/afkguard/gif-afk-reasons.gif' alt='AFK with a reason' loading='lazy' width='960' height='540'><figcaption>AFK with a reason</figcaption></figure><h2>How it works in play</h2><ul>
 <li><strong>Going AFK:</strong> <code>/afk</code> marks you away, and <code>/afk dinner</code> tells the server why. Reasons come from a list you set in <code>config.yml</code>; free text is off unless you turn it on.</li>
 <li><strong>Automatic detection:</strong> a player who hasn't changed block or turned at least 5 degrees for five minutes is marked AFK. Mouse jitter and small packet noise don't reset the timer.</li>
 <li><strong>Macros:</strong> when a player's position repeats in a short loop, like in a piston AFK pool, they're marked AFK straight away and told why.</li>
 <li><strong>Coming back:</strong> moving, clicking, chatting or running a command clears the AFK status.</li>
-</ul><h2>What you can turn on</h2><ul>
+</ul>
+<figure class='clip'><img src='../media/afkguard/gif-afk-rewards.gif' alt='AFK rewards' loading='lazy' width='960' height='540'><figcaption>AFK rewards</figcaption></figure><figure class='clip'><img src='../media/afkguard/gif-auto-kick.gif' alt='Warned, then kicked' loading='lazy' width='960' height='540'><figcaption>Warned, then kicked</figcaption></figure><h2>What you can turn on</h2><ul>
 <li><strong>Longer timeouts by rank:</strong> five minutes by default, ten minutes with <code>afkguard.timeout.vip</code> and twenty with <code>afkguard.timeout.premium</code>. You can add your own nodes and values; the highest match wins.</li>
 <li><strong>Auto-kick:</strong> off by default. When enabled, a player AFK for ten minutes is kicked, with warnings 60, 30 and 10 seconds before. Groups can have a longer threshold, or -1 so they're never kicked.</li>
 <li><strong>AFK zone:</strong> off by default. AFK players are moved to a spot you set with <code>/afk setspawn</code>, kept fed and invulnerable, and sent back when they move.</li>
