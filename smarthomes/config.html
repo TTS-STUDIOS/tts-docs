@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>sethome</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>sethome</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>, <code>claims</code>, <code>safety</code>, <code>arrival</code>, <code>combat</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
 #  SmartHomes — config.yml
 #  by TTS-Studio · MiniMessage formatting throughout · all values hot-reloadable
 #  via /sh reload (warmups in flight finish on their original timing).
@@ -77,10 +77,11 @@ language: en
 
 # ─── Limits ───────────────────────────────────────────────────────────────────
 # How many homes a player can have. The actual limit is the highest
-# `smarthomes.limit.&lt;n&gt;` permission they hold, falling back to `default`.
+# `smarthomes.limit.&lt;n&gt;` permission they hold (a negated one does not count), falling back to `default`.
 limits:
   default: 3                   # baseline when no smarthomes.limit.&lt;n&gt; is granted
   per-world: 0                 # max homes in any one world (0 = no cap); smarthomes.bypass.worlds skips it
+  public: 1                    # public homes per player (0 = no cap); smarthomes.limit.public.&lt;n&gt; raises it
 
 # ─── /sethome ─────────────────────────────────────────────────────────────────
 # Worlds where /sethome is refused (case-insensitive), e.g. a minigame or
@@ -103,7 +104,7 @@ warmup:
   seconds: 3                   # countdown length
 
 # ─── Cooldown ─────────────────────────────────────────────────────────────────
-# Time between successive /home uses. Cleared on disconnect.
+# Time between successive /home uses. Kept in memory: a restart clears it.
 # Players with `smarthomes.bypass.cooldown` skip it.
 cooldown:
   enabled: true
@@ -135,6 +136,30 @@ home-options-gui:
 back:
   enabled: true              # false disables the /back command entirely
   clear-on-death: false      # true removes the saved location when the player dies
+
+# ─── Claims (ClaimsForge, optional) ───────────────────────────────────────────
+# With ClaimsForge installed: no /sethome inside another player&#x27;s claim where you
+# cannot build, and every /home (own or public) is checked again at the moment of
+# the trip. Existing homes are never deleted; /homes marks the ones that no longer work.
+claims:
+  respect: true
+  allow-public-in-own-claim: true   # a public home inside its own setter&#x27;s claim stays visitable
+
+# ─── Safe arrival ─────────────────────────────────────────────────────────────
+# Before a trip the spot is checked (feet and head free, solid floor, no lava, fire,
+# cactus…). If it is not safe, the nearest safe spot within `radius` blocks is used;
+# if there is none the player stays where they are, with a message.
+safety:
+  enabled: true
+  radius: 3
+arrival:
+  shield-seconds: 3            # no damage from players after arriving; ends when you hit someone (0 = off)
+
+# ─── Combat ───────────────────────────────────────────────────────────────────
+# Seconds after hitting or being hit by a player during which /home and /back are refused
+# (0 = off; CombatLogger already does this on Tiamat). smarthomes.bypass.combat skips it.
+combat:
+  block-seconds: 0
 </code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='home-limits.html'>Home limits</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='sharing-homes.html'>Sharing homes</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>

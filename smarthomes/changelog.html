@@ -62,7 +62,28 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Changelog</h1><h2 id='v1-6-0'>1.6.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Changelog</h1><h2 id='v1-7-2'>1.7.2 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Code cleanup, no functional changes. Config and language files keep their comments.</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-12-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>smarthomes.bonus.&lt;n&gt;</code> permission: extra homes ADDED on top of the rank limit (highest bonus node counts). A rank-up no longer swallows a prize or a gift of extra homes, which <code>smarthomes.limit.&lt;n&gt;</code> (highest wins) could not guarantee. Applies in <code>/sethome</code>, the menu and the placeholder.</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-12-04</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Homes respect ClaimsForge claims</strong> (optional, <code>claims.respect: true</code>): <code>/sethome</code> is refused inside another player's claim where you cannot build, and every <code>/home</code> or <code>/home visit</code> checks the claim again at the moment of the trip. If you lost your trust (or left the clan) the trip is refused with a message and <code>/homes</code> marks the home. Nothing is deleted. <code>claims.allow-public-in-own-claim</code> keeps a public home inside its own setter's claim visitable.</li>
+<li><strong>Safe arrival</strong> (<code>safety.enabled</code>, <code>safety.radius: 3</code>): before a trip the chunk is loaded and the spot checked (feet and head free, solid floor, no lava, fire, cactus, magma). A covered or undermined home moves to the nearest safe spot; with none the player stays and is told. Also applies to <code>/back</code>.</li>
+<li><strong>Arrival shield</strong> (<code>arrival.shield-seconds: 3</code>): no damage from players right after arriving; it ends as soon as you hit someone.</li>
+<li><strong>Public home cap</strong> (<code>limits.public</code>, default 1; <code>smarthomes.limit.public.&lt;n&gt;</code>). A home in another player's claim cannot be made public.</li>
+<li><code>combat.block-seconds</code> (default 0): <code>/home</code> and <code>/back</code> refused for N seconds after a PvP hit, for servers without a combat plugin. <code>smarthomes.bypass.combat</code> skips it.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A negated limit permission (<code>-smarthomes.limit.10</code>) still raised the home limit; only granted permissions count now, in <code>/sethome</code> and in the menu.</li>
+<li>The warm-up only noticed block changes through move events, so riding a boat, horse or minecart did not cancel it; the position is now compared every second (half a block). A trip can't start while falling or riding something that moves.</li>
+<li>A trip refused by another plugin ended silently; it now says so. The money is taken just before the teleport, checked, and given back if the teleport fails.</li>
+<li><code>/sethome</code> in the first moments after joining (homes still loading) skipped the home limit; it now asks to try again.</li>
+<li>The <code>config.yml</code> comment said the cooldown is cleared on disconnect; it is kept in memory and a restart clears it.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-11-28</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong><code>teleport.blocked-from-worlds</code></strong> in <code>config.yml</code>: worlds players cannot <code>/home</code> or <code>/back</code> out of (minigames, events). <code>smarthomes.bypass.worlds</code> skips it.</li>
 </ul>
