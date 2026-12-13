@@ -59,6 +59,8 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Docs</a> / <a href='index.html'>TTSCore</a></p><h1>PvP and raid protection</h1><h2 id="hit-registration">Hit registration</h2>
 <p>On a modern server a swing counts only when the client says it hit something. On 1.8 servers built for PvP, the server checked the swing itself, and hits at the edge of reach landed. That is the difference players describe as "hits not registering".</p>
@@ -76,7 +78,7 @@
 <dd>The short invulnerability after a player is hit is counted in real time instead of ticks. When the server drops to 15 TPS during a raid, fights keep their rhythm.</dd>
 </dl>
 <h2 id="18-combat">1.8 combat</h2>
-<p>A 1.8 factions server with 1.9 combat is a different game. <code>mechanics: legacy</code> turns all eight of these on; each can be switched off on its own.</p>
+<p>A 1.8 factions server with 1.9 combat is a different game. <code>mechanics: legacy</code> turns all nine of these on; each can be switched off on its own.</p>
 <dl>
 <dt><code>raid.combat.no-attack-cooldown</code></dt>
 <dd>Every click hits for full damage. No weapon recharge scaling the hit, no veto on knockback or crits while the bar refills, and the client stops drawing the attack indicator.</dd>
@@ -94,8 +96,26 @@
 <dd>The enchanted golden apple gives Regeneration V for 30 seconds, as in 1.8, instead of Regeneration II for 20.</dd>
 <dt><code>raid.combat.legacy-regeneration</code></dt>
 <dd>Natural regeneration heals one point every 80 ticks at 18+ food, with 3 exhaustion per point. The fast saturation regen added in 1.11 is off.</dd>
+<dt><code>raid.combat.sword-blocking</code></dt>
+<dd>Right-click with a sword raises it, as in 1.8, and every hit that does not ignore armor deals (1 + damage) / 2 before armor: a diamond sword hits 4.5, or 0.9 against full diamond. Players see the 1.8 blocking pose in first and third person, with no eating sound. The item itself is never changed; only what the client is told, so nothing leaks into chests, drops or other plugins.</dd>
 </dl>
-<p>Every number is measured against Tiamat's WineSpigot with real players in the bench (<code>bench/medir-combate.sh</code>): a diamond sword, a diamond axe, three axe hits 600 ms apart, Sharpness V, Strength I, Weakness I, full diamond armor, a raised shield, a sweep onto a neighbour, six seconds of regeneration and the enchanted apple all take the same points on both servers.</p>
+<p>Every number is measured against Tiamat's WineSpigot with real players in the bench (<code>bench/medir-combate.sh</code>): a diamond sword, a diamond axe, three axe hits 600 ms apart, Sharpness V, Strength I, Weakness I, full diamond armor, a raised shield, a sweep onto a neighbour, six seconds of regeneration, the enchanted apple and a sword block, bare and in full diamond, all take the same points on both servers.</p>
+<h2 id="18-projectiles">1.8 projectiles</h2>
+<p>Rods, snowballs, pots and pearls are half of 1.8 PvP. Every 1.8 preset (<code>legacy</code>, <code>hcf</code>, <code>pvp-practice</code>) turns the first four on; <code>modern</code> puts all seven back to vanilla.</p>
+<dl>
+<dt><code>raid.projectiles.knockback-from-shooter</code></dt>
+<dd>An arrow, snowball, egg or rod hit pushes the victim straight away from the shooter, as 1.8 did, instead of along the projectile's flight.</dd>
+<dt><code>raid.projectiles.zero-damage-knockback</code></dt>
+<dd>Snowballs, eggs and rod hooks that hit a player push them and flash red without taking health. Vanilla 1.21 throws away any 0-damage hit on a player, so they do nothing.</dd>
+<dt><code>raid.projectiles.rod-hit</code></dt>
+<dd>A rod hook that lands on a player or mob deals a 0-damage hit first (knockback, red flash, combat tag), then hooks them. This is the 1.8 rod combo. Region and PvP plugins see it as a normal damage event and can cancel it.</dd>
+<dt><code>raid.projectiles.relative-velocity</code></dt>
+<dd><code>false</code> = 1.8: thrown items and arrows do not add the shooter's own movement, so a pot or a pearl flies the same running or standing.</dd>
+<dt><code>raid.projectiles.arrow-spread</code></dt>
+<dd>Random spread of player arrows. <code>1.0</code> is vanilla, <code>0</code> sends every arrow exactly where the player aims.</dd>
+<dt><code>raid.projectiles.potion-speed</code> and <code>raid.projectiles.potion-pitch-offset</code></dt>
+<dd>Throw speed (<code>0.5</code>) and upward angle (<code>-20</code>) of splash and lingering potions, the same in 1.8 and 1.21. Practice servers lower them for quicker self-pots. Presets keep what you write here, like <code>raid.knockback.*</code>.</dd>
+</dl>
 <h2 id="anti-freecam">Anti-freecam</h2>
 <p>Freecam clients let a player move the camera through walls and click what they see. Each of these settings refuses the action when a block sits between the player's eyes and the face they clicked.</p>
 <table>

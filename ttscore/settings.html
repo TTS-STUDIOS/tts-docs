@@ -59,14 +59,18 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Docs</a> / <a href='index.html'>TTSCore</a></p><h1>Settings reference</h1><p>Every setting TTSCore has, read from the server's own source: the default, the range and the description are the ones it writes into <code>ttscore.yml</code>. All of them are per world, live under <code>world-settings.&lt;world&gt;</code> and apply on <code>/ttscore reload</code>.</p><p class='atajo'>Every default below is the vanilla value: a setting changes the game only after you change it.</p>
 <h2>General and performance</h2><table class='ajustes'><thead><tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code>mechanics</code></td><td><code>"custom"</code></td><td>legacy / modern / custom</td><td>Preset for this world: &#x27;legacy&#x27; sets every raid.* setting to a 1.8 factions server&#x27;s values, &#x27;modern&#x27; leaves them all vanilla, &#x27;custom&#x27; uses what is written below.</td></tr>
+<tr><td><code>mechanics</code></td><td><code>"custom"</code></td><td>legacy / modern / custom / factions-1.8 / hcf / pvp-practice</td><td>Preset for this world: &#x27;legacy&#x27; (or &#x27;factions-1.8&#x27;) sets every raid.* setting to a 1.8 factions server&#x27;s values, &#x27;hcf&#x27; is 1.8 combat with spawners and anti-freecam but vanilla TNT, &#x27;pvp-practice&#x27; is 1.8 combat only, &#x27;modern&#x27; leaves them all vanilla, &#x27;custom&#x27; uses what is written below. Presets other than &#x27;modern&#x27; keep raid.knockback.*, raid.projectiles.arrow-spread and the potion throw as written.</td></tr>
 <tr><td><code>raid.enabled</code></td><td><code>true</code></td><td>true / false</td><td>Master switch for this world&#x27;s raid engine. With it off, every raid.* setting below behaves as vanilla, whatever it is set to.</td></tr>
 <tr><td><code>raid.legacy-precision</code></td><td><code>false</code></td><td>true / false</td><td>Apply TNT gravity and drag at 1.8&#x27;s short precision (0.04f rather than 0.04). Only for chasing exact parity.</td></tr>
 <tr><td><code>raid.legacy-collision-order</code></td><td><code>false</code></td><td>true / false</td><td>Resolve the smaller horizontal axis before the larger one when an entity collides, as TacoSpigot&#x27;s fix-east-west-cannoning does. Vanilla 1.21 does the opposite; the two differ when something grazes a corner.</td></tr>
 <tr><td><code>performance.activation-single-pass</code></td><td><code>true</code></td><td>true / false</td><td>Mark entities active in one pass per tick instead of one world query per player. Same entities end up active; with many players on one spot it is several times cheaper.</td></tr>
+<tr><td><code>performance.waypoint-index</code></td><td><code>true</code></td><td>true / false</td><td>Keep the locator bar&#x27;s player-to-waypoint links in a two-way index instead of vanilla&#x27;s table views, so a moving player does not copy and scan every link. Same links and packets, far less work with many players. Needs a restart.</td></tr>
+<tr><td><code>performance.spawn-nearest-snapshot</code></td><td><code>true</code></td><td>true / false</td><td>Natural mob spawning reads the players&#x27; positions once per spawn attempt group instead of scanning every player for every position it tries. Same distances, same mobs.</td></tr>
 </tbody></table>
 <h2>TNT</h2><table class='ajustes'><thead><tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>raid.tnt.fuse-ticks</code></td><td><code>80</code></td><td>1 to 72000</td><td>TNT fuse, in ticks. 80 = vanilla.</td></tr>
@@ -95,6 +99,7 @@
 <tr><td><code>raid.rogue-hit.enabled</code></td><td><code>false</code></td><td>true / false</td><td>The server rescues a swing the client did not register, by tracing the blow itself. This changes how PvP feels.</td></tr>
 <tr><td><code>raid.rogue-hit.max-distance</code></td><td><code>2.6</code></td><td>0 to 6</td><td>Reach of that rescue in blocks, measured FROM THE EYES to the hit. 2.6 matches 1.8 reach (2.90 between player centres).</td></tr>
 <tr><td><code>raid.rogue-hit.hitbox-leeway</code></td><td><code>0.01</code></td><td>0 to 1</td><td>How much the target&#x27;s hitbox is grown when checking that hit. 0.01 matches 1.8.</td></tr>
+<tr><td><code>raid.rogue-hit.lag-compensation-ms</code></td><td><code>0</code></td><td>0 to 500</td><td>Rewind the target by the attacker&#x27;s ping (up to this many ms) when the server rescues a swing. 0 = off.</td></tr>
 </tbody></table>
 <h2>PvP timing</h2><table class='ajustes'><thead><tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>raid.pvp.time-based-hit-cooldown</code></td><td><code>false</code></td><td>true / false</td><td>Count the invulnerability between player hits in real time rather than ticks, so combat does not turn sluggish when TPS drops.</td></tr>
@@ -108,6 +113,23 @@
 <tr><td><code>raid.combat.legacy-armor</code></td><td><code>false</code></td><td>true / false</td><td>1.8 combat: armor reduces damage by 4% per point with no toughness and no damage-size scaling. Full diamond stops 80% of any hit.</td></tr>
 <tr><td><code>raid.combat.legacy-golden-apple</code></td><td><code>false</code></td><td>true / false</td><td>1.8 combat: the enchanted golden apple gives Regeneration V for 30 s instead of Regeneration II for 20 s.</td></tr>
 <tr><td><code>raid.combat.legacy-regeneration</code></td><td><code>false</code></td><td>true / false</td><td>1.8 combat: natural regeneration heals one point every 80 ticks at 18+ food (3 exhaustion per point), without the fast saturation regen added in 1.11.</td></tr>
+<tr><td><code>raid.combat.sword-blocking</code></td><td><code>false</code></td><td>true / false</td><td>1.8 combat: right-click with a sword raises it like in 1.8 (the client shows the 1.8 blocking pose) and every hit that does not ignore armor deals (1 + damage) / 2. The real item is never changed; only what the client is told.</td></tr>
+</tbody></table>
+<h2>Knockback</h2><table class='ajustes'><thead><tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>raid.knockback.enabled</code></td><td><code>false</code></td><td>true / false</td><td>Use the knockback profile below instead of vanilla&#x27;s. Off = vanilla untouched.</td></tr>
+<tr><td><code>raid.knockback.horizontal</code></td><td><code>1</code></td><td>0 to 10</td><td>Multiplier on the horizontal push (1.0 = vanilla strength).</td></tr>
+<tr><td><code>raid.knockback.vertical</code></td><td><code>0.4</code></td><td>-1 to 2</td><td>Vertical lift on the ground, fixed. 0.4 = 1.8. -1 = use the hit&#x27;s strength like vanilla 1.21.</td></tr>
+<tr><td><code>raid.knockback.friction</code></td><td><code>2</code></td><td>1 to 20</td><td>The victim&#x27;s old velocity is divided by this before the push. 2 = vanilla; higher cuts carried-over speed (no combo drift).</td></tr>
+<tr><td><code>raid.knockback.vertical-limit</code></td><td><code>0.4</code></td><td>0 to 2</td><td>Cap for the vertical speed after the push. 0.4 = vanilla.</td></tr>
+</tbody></table>
+<h2>Projectiles</h2><table class='ajustes'><thead><tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>raid.projectiles.knockback-from-shooter</code></td><td><code>false</code></td><td>true / false</td><td>1.8: an arrow, snowball, egg or rod hit pushes the victim away from the shooter, not along the projectile&#x27;s flight.</td></tr>
+<tr><td><code>raid.projectiles.zero-damage-knockback</code></td><td><code>false</code></td><td>true / false</td><td>1.8: snowballs, eggs and rod hooks that hit a player push them and flash red, with no damage. Vanilla 1.21 ignores 0-damage hits on players.</td></tr>
+<tr><td><code>raid.projectiles.rod-hit</code></td><td><code>false</code></td><td>true / false</td><td>1.8: a fishing rod hook that hits a living entity deals a 0-damage hit (knockback, hurt flash, combat tag) before hooking it. Pair with zero-damage-knockback for players.</td></tr>
+<tr><td><code>raid.projectiles.relative-velocity</code></td><td><code>true</code></td><td>true / false</td><td>Thrown items and arrows add the shooter&#x27;s own movement (vanilla since 1.9). false = 1.8: a pot or pearl flies the same running or standing.</td></tr>
+<tr><td><code>raid.projectiles.arrow-spread</code></td><td><code>1</code></td><td>0 to 4</td><td>Random spread of arrows shot by players. 1.0 = vanilla, 0 = every arrow flies exactly where the player aims.</td></tr>
+<tr><td><code>raid.projectiles.potion-speed</code></td><td><code>0.5</code></td><td>0.1 to 2</td><td>Throw speed of splash and lingering potions. 0.5 = vanilla and 1.8. Lower lands closer (faster self-pots).</td></tr>
+<tr><td><code>raid.projectiles.potion-pitch-offset</code></td><td><code>-20</code></td><td>-90 to 90</td><td>Degrees added to the player&#x27;s pitch when throwing a potion. -20 = vanilla and 1.8 (thrown upwards). Closer to 0 = flatter, quicker pots.</td></tr>
 </tbody></table>
 <h2>Anti-freecam</h2><table class='ajustes'><thead><tr><th>Setting</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code>raid.anti-freecam.chests</code></td><td><code>false</code></td><td>true / false</td><td>Refuse to open a chest when a block sits between the player&#x27;s eyes and the face they clicked. Stops freecam looting.</td></tr>

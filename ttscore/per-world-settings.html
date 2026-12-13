@@ -59,6 +59,8 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Docs</a> / <a href='index.html'>TTSCore</a></p><h1>Per-world settings and reload</h1><h2 id="the-shape-of-the-file">The shape of the file</h2>
 <pre><code class="language-yaml">config-version: 1
@@ -84,10 +86,14 @@ world-settings:
 </ul>
 <p>The name of a world block is the folder name of the world, the one <code>/ttscore info</code> lists.</p>
 <h2 id="one-line-instead-of-thirty-the-mechanics-preset">One line instead of thirty: the <code>mechanics</code> preset</h2>
-<p>Every world block can start with a preset, and then tune whatever it wants on top:</p>
+<p>Every world block can start with a preset instead of writing thirty <code>raid.*</code> lines:</p>
 <pre><code class="language-yaml">world-settings:
   default:
     mechanics: legacy      # the whole 1.8 factions behaviour: cannons, anvils, spawners, hits, anti-freecam
+  hcf:
+    mechanics: hcf         # 1.8 hits, spawners and anti-freecam; TNT, sand and anvils stay vanilla
+  arena:
+    mechanics: pvp-practice  # 1.8 hits only
   creative:
     mechanics: modern      # plain 1.21 for this world
   survival:
@@ -100,14 +106,46 @@ the parity bench checks against WineSpigot. What you write under <code>raid.*</c
 ignored while the preset is on: switch to <code>custom</code> to tune single settings.</p>
 </li>
 <li>
+<p><code>factions-1.8</code> is another name for <code>legacy</code>; <code>/ttscore info</code> and plugins read it back as <code>legacy</code>.</p>
+</li>
+<li>
+<p><code>hcf</code> is the hardcore factions server: the nine 1.8 combat settings, rogue hits, the real-time hit
+cooldown, the 1.8 spawner rules and anti-freecam. Cannons are not part of it: TNT, sand and anvils
+behave as in 1.21.</p>
+</li>
+<li>
+<p><code>pvp-practice</code> is the duel and arena server: the nine 1.8 combat settings, rogue hits and the
+real-time hit cooldown, nothing else.</p>
+</li>
+<li>
+<p><code>raid.knockback.*</code>, <code>raid.projectiles.arrow-spread</code> and the potion throw (<code>potion-speed</code>,
+<code>potion-pitch-offset</code>) are what every preset except <code>modern</code> leaves as written, so a server picks
+a preset and still tunes its own knockback and pots.</p>
+</li>
+<li>
+<p>The 1.8 presets also turn on the 1.8 projectiles: rod hits, snowball and egg pushes, knockback from
+the shooter and no shooter speed added to thrown items.</p>
+</li>
+<li>
 <p><code>modern</code> turns the whole raid engine off for that world. A creative or lobby world next to a
 factions one, on the same server.</p>
 </li>
 <li>
 <p><code>custom</code> (the default) is what TTSCore did before presets existed: the file rules.</p>
 </li>
-<li><code>performance.*</code> settings are never part of a preset.</li>
-<li>Presets are per world: a server can mix them, a world cannot.</li>
+<li>
+<p><code>performance.*</code> settings are never part of a preset.
+<code>performance.waypoint-index</code> (default <code>true</code>, needs a restart) keeps the locator bar's links in a
+two-way index: same links and packets, far less work per moving player. With 100 players it is the
+biggest single cost of the tick in vanilla. Servers that do not use the locator bar can also set
+<code>gamerule locator_bar false</code>.
+<code>performance.spawn-nearest-snapshot</code> (default <code>true</code>) lets natural mob spawning read the players'
+positions once per chunk and category instead of scanning every player for each position it tries.
+Same distances, same mobs.</p>
+</li>
+<li>
+<p>Presets are per world: a server can mix them, a world cannot.</p>
+</li>
 </ul>
 <p><code>/ttscore info</code> prints <code>mechanics</code> first, and marks the <code>raid.*</code> lines that come from the preset
 rather than from the file.</p>
