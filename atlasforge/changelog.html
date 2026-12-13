@@ -62,7 +62,20 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Changelog</h1><h2 id='v1-4-0'>1.4.0 <small>2026-12-07</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/atlas town N --villagers</code>: each house gets a named villager with a job that fits it; <code>undo</code> removes them.</li>
+<li><code>/atlas town N --extend</code>: grows a new quarter next to the nearest built town (up to 40 blocks away), inheriting its culture, detail and state.</li>
+<li><code>/atlas judge</code>: scores the town you stand in for variety, relief and light, with a line of advice for each weak spot.</li>
+<li>Facade feature <code>band</code>: a course of stairs between storeys on free walls. The bundled cultures use it.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Culture files you never edited are updated on start; edited ones are left as they are.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-12-12</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Lite edition (<code>-Plite</code> jar, or the web jar with no licence key): <code>/atlas town</code> up to 20 houses in medieval and nordic, intact, with <code>--preview</code>, <code>confirm</code>, <code>cancel</code>, <code>reroll</code> and <code>undo</code>. Everything else shows one short pointer to the full version per session. With a licence the full plugin is unchanged.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-12-07</small></h2><h3 id="added">Added</h3>
 <ul>
 <li>A town is no longer one colour. Cultures can have <code>variants:</code>, other tones of the same people (birch walls, white daub, a spruce roof…), and each house picks one by its seed. Every bundled culture except <code>ruins</code> ships with two or three, so 24 medieval houses now come in four looks instead of one. The same seed still gives the same town, colours included. <code>/atlas culture &lt;name&gt;</code> lists the tones.</li>
 <li>A mix can add <code>patch: N</code> (2-16) to lay its blocks in irregular patches about N wide instead of block by block. The bundled cultures use it for walls, footings and roofs, so a wall reads as weathered wood or stone instead of noise.</li>
