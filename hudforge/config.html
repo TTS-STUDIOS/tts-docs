@@ -147,10 +147,9 @@ actionbar-yield-item-ms: 2000
 actionbar-merge: true
 actionbar-merge-ms: 3000
 # To keep both centred the line is measured. Glyphs reached by translation key are measured by
-# key prefix: &quot;prefix=width in px&quot; (a bitmap glyph is its scaled width + 1). Left out: these two.
-actionbar-merge-glyph-widths:
-  - &quot;tiamat.hud2.=61&quot;
-  - &quot;tiamat.hud.=10&quot;
+# key prefix: &quot;prefix=width in px&quot; (a bitmap glyph is its scaled width + 1). Empty: none.
+# Example for a pack whose 60 px orbs use keys &quot;mypack.orb.*&quot;:  - &quot;mypack.orb.=61&quot;
+actionbar-merge-glyph-widths: []
 
 # How often the name above the head and the TAB order are rewritten. It is separate from
 # refresh-ticks and much slower on purpose: that team has to be written into EVERY player&#x27;s
