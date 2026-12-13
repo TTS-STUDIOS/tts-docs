@@ -85,7 +85,19 @@ combat:
   duration-seconds: 15      # Seconds a player stays tagged after taking damage.
   pvp-enabled: true         # Tag on player-vs-player damage.
   pve-enabled: true         # Tag on player-vs-mob damage.
-  blocked-commands:         # Commands silently denied while a player is tagged.
+  command-mode: blacklist   # blacklist = only blocked-commands are denied while tagged | whitelist = only allowed-commands work (a namespaced /minecraft:msg needs its full name on the list).
+  allowed-commands:         # Used when command-mode is whitelist.
+    - msg
+    - tell
+    - w
+    - r
+    - reply
+    - helpop
+    - report
+    - discord
+    - rules
+    - help
+  blocked-commands:         # Commands silently denied while a player is tagged (command-mode: blacklist).
     - tp
     - tpa
     - home
@@ -104,9 +116,30 @@ combat:
   restrictions-pvp-only: true # Flight and elytra limits only after a hit from another player, not from mobs.
   pearl-cooldown-seconds: 0 # Ender pearl cooldown while tagged, in seconds (0 = vanilla 1 s).
   untag-on-enemy-death: true  # When a player who hit you dies and nobody else who hit you is still alive and online, your tag ends.
+  knockback-cap:            # Limit the push one player&#x27;s hit gives another (blocks per tick; a plain hit is ~0.4 sideways, 0.36 up). Other launches are not touched.
+    enabled: true
+    max-horizontal: 1.6
+    max-vertical: 0.8
   block-teleport: true      # Refuse teleports from commands and other plugins (warp/home menus) while tagged. Pearls and portals still work.
   teleport-pass-tag: &quot;&quot;     # Scoreboard tag that lets ONE teleport through while tagged, then is removed. For datapacks and console item commands: &quot;tag &lt;player&gt; add &lt;tag&gt;&quot; right before their minecraft:tp. Empty = off.
   exempt-kicks: true        # A player kicked by staff or a plugin, banned, removed by the whitelist, or a server shutting down is not a combat log. Kicks the player causes (spam, illegal characters, timeouts) still are.
+  exempt-kick-causes:       # Paper kick causes that are not a combat log (needs exempt-kicks).
+    - KICK_COMMAND
+    - PLUGIN
+    - BANNED
+    - IP_BANNED
+    - WHITELIST
+    - RESTART_COMMAND
+  exempt-plugin-kick-reasons: # A PLUGIN kick only frees the player when its reason contains one of these words (anti-cheats kick with the same cause). [] = every plugin kick frees them.
+    - ban
+    - blacklist
+    - maintenance
+    - mantenimiento
+    - whitelist
+    - restart
+    - reinicio
+    - shutdown
+    - closing
   disabled-worlds: []       # Worlds where nobody gets tagged (e.g. a lobby or event world). Names are case-insensitive.
   tag-indirect: true        # End crystals, respawn anchors, beds, TNT, lingering potions and tamed pets tag the player behind them.
 
@@ -129,6 +162,11 @@ combat-hud:
 npc:
   without-citizens: kill    # No Citizens installed: kill = the player dies where they logged out (items drop there) | none = only counted
   duration-seconds: 30      # How long the Citizens ghost lingers after disconnect.
+  max-seconds: 120          # Every hit a player lands on the ghost restarts its clock, but it never stands longer than this.
+  prevent-login: false      # true = nobody can rejoin while their ghost stands (they are told to wait).
+  return-to-ghost: true     # Rejoining with the ghost alive puts the player back where it stood (spawn-on-join cannot move them away).
+  on-crash: forgive         # Ghosts a crash or restart took away: forgive = the owner owes nothing | kill = punished as if it had died.
+  death-explosion: true     # The ghost bursts when killed: explosion effect (no block damage, no hurt) and its whole inventory is thrown out around it.
   # NPC name and the kill message are in lang/&lt;language&gt;.yml (npc-name, npc-killed).
   # hologram-text: &quot;&lt;red&gt;[Combat Logger] &lt;name&gt;&quot;   # uncomment to override npc-name
 
