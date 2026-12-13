@@ -47,7 +47,7 @@
 <li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
 </li>
 <li><a class=' activo' href='../safertp/index.html'>SafeRTP</a>
-<ul class='nav-sub'><li><a href='../safertp/commands.html'>Commands and permissions</a></li><li><a href='../safertp/config.html'>Configuration reference</a></li><li><a href='../safertp/placeholderapi.html'>PlaceholderAPI integration</a></li></ul>
+<ul class='nav-sub'><li><a href='../safertp/commands.html'>Commands and permissions</a></li><li><a href='../safertp/config.html'>Configuration reference</a></li><li><a href='../safertp/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../safertp/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../particleforge/index.html'>ParticleForge</a>
 </li>
@@ -59,8 +59,10 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SafeRTP writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>config-version</code>, <code>default-world</code>, <code>menu</code>, <code>back</code>, <code>arrival</code>, <code>cache</code>, <code>discovery</code>.</p><pre class='config'><code># SafeRTP Configuration
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SafeRTP writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>config-version</code>, <code>default-world</code>, <code>menu</code>, <code>min-playtime-hours</code>, <code>back</code>, <code>arrival</code>, <code>cache</code>, <code>respect</code>, <code>claims-margin</code>, <code>discovery</code>.</p><pre class='config'><code># SafeRTP Configuration
 # World-specific settings are in worlds.yml
 
 # Active language. ISO-639-1 two-letter code (lowercase).
@@ -108,6 +110,16 @@ menu:
   notes: {}
 
 # ============================================================
+# PLAYTIME GATE
+# ============================================================
+# Hours of played time (the player&#x27;s play-time statistic) needed to /rtp into a world.
+# A world left out has no requirement. Staff with safertp.admin or
+# safertp.bypass.playtime skip it. Applies to the command, the menu and /rtp &lt;world&gt;.
+min-playtime-hours: {}
+#  world_nether: 5
+#  world_the_end: 20
+
+# ============================================================
 # BACK COMMAND  (v1.1.0)
 # ============================================================
 # Lets players undo their last /rtp with /rtp back.
@@ -124,7 +136,8 @@ back:
 # ============================================================
 # Applied immediately after a successful RTP teleport.
 arrival:
-  # Seconds of invulnerability (no-damage ticks) on landing. 0 = disabled.
+  # Seconds of protection on landing: ALL damage is cancelled (void and /kill
+  # excepted). It ends early when the player hits a player or a mob. 0 = disabled.
   invulnerability-seconds: 5
   particles:
     enabled: true
@@ -146,6 +159,18 @@ cache:
   enabled: true
   size-per-world: 6
   refill-threshold: 2
+  # A cached spot is checked again (chunk, floor, claims) when it is used, and
+  # dropped if it waited longer than this.
+  ttl-minutes: 30
+
+# ============================================================
+# LAND TO KEEP OUT OF  (v1.10.0)
+# ============================================================
+# A landing spot is refused when it is inside land owned by one of these
+# plugins (only the ones installed count): worldguard, claimsforge.
+respect: [worldguard, claimsforge]
+# ClaimsForge: also refuse spots this many chunks (16 blocks each) around a claim.
+claims-margin: 2
 
 # ============================================================
 # BIOME DISCOVERY  (v1.2.0)
@@ -159,7 +184,7 @@ discovery:
     type: UI_TOAST_CHALLENGE_COMPLETE
     volume: 1.0
     pitch: 1.0
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
