@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimsForge — Changelog · TTS-Studio docs</title>
+<meta name="description" content="One command claims the chunk you are standing on">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class=' activo' href='../claimsforge/index.html'>ClaimsForge</a>
+<ul class='nav-sub'><li><a href='../claimsforge/commands.html'>Commands and permissions</a></li><li><a href='../claimsforge/config.html'>Configuration reference</a></li><li><a href='../claimsforge/admin-guide.html'>Admin guide</a></li><li><a href='../claimsforge/claiming-guide.html'>Claiming guide</a></li><li><a href='../claimsforge/developer-api.html'>Developer API</a></li><li><a href='../claimsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../claimsforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Changelog</h1><h2 id='v1-10-1'>1.10.1 <small>2026-12-08</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Trust menu heads show the real skin of non-premium and offline players (SDK PlayerHeads, 0.19.1).</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-12-03</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Lava and water from outside no longer flow into a claim.</strong> <code>protection.liquid-flow-in</code> now defaults to <code>false</code> (it was <code>true</code>), in the code and in the shipped <code>config.yml</code>; the comment says plainly what each value does. A bucket or dispenser outside a claim can no longer pour into it. Servers that set the key themselves keep their value.</li>
+<li><strong>Lingering potion clouds, lit TNT, creeper blasts and tamed pets no longer hurt animals in a claim you cannot use.</strong> Every damage source now resolves to the player behind it (arrow, potion cloud, TNT, pet, channeling lightning), for animals, item frames, vehicles and, with PvP off, players. A creeper or end crystal blast no longer kills the animals of a claim whose <code>explosions</code> flag is off. Burning from a flame arrow or a pet, and harmful splash potions, skip protected animals.</li>
+<li><strong>Beds can no longer be half inside a claim.</strong> Every block a multi-block item replaces is checked, not just the first.</li>
+<li><strong>Things a stranger could still do in a claim now need trust:</strong> picking sweet and glow berries, carving a pumpkin with shears, waxing or dyeing a sign, stripping logs, scraping copper, making paths, tilling, spawn eggs, armor stands, end crystals, boats and minecarts. Arrows and tridents shot by a player that break or light a block (TNT, dripstone, chorus flowers) answer for the shooter too.</li>
+<li><strong>Claims, trusts and last-seen times written just before <code>/stop</code> are no longer lost.</strong> The database waits up to 10 seconds for the queued writes before closing.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>protection.protect-pull-entities</code> (off by default): a fishing rod cannot pull animals or players out of a claim its user has no animal access in.</li>
+<li><code>protection.protect-pearl-into-claims</code> (off by default): an ender pearl cannot carry a stranger into a claim.</li>
+</ul><h2 id='v1-9-2'>1.9.2 <small>2026-11-30</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/claim</code> in the blocked spawn plaza no longer answers «Unknown command».</strong> Without <code>claimsforge.use</code> it says how to claim: leave with <code>/rtp</code>, then use <code>/claim</code> (also <code>/unclaim</code>).</li>
+<li><strong>Guest heads in the permission menu no longer print «Dynamic»</strong> under the name on 1.21.9+ (the profile line is now hidden); only «Online/Offline» and the allowed count remain.</li>
+</ul><h2 id='v1-9-1'>1.9.1 <small>2026-11-27</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Menu icons no longer show the item's damage and attack speed</strong> (the pickaxe in the permission editor listed «4 Attack Damage / 1.2 Attack Speed»). Every icon in every menu now hides vanilla attribute lines.</li>
+<li><strong><code>/claim clan</code> without a clan no longer says «Clan land on».</strong> It tells you to create one with <code>/team create</code> and changes nothing; the banner in the permission menu does the same.</li>
+<li><strong>Guest heads in the permission menu</strong> lose the red in front of the name (it looked like «denied») and show whether the player is online or offline.</li>
+<li><strong>Blocked worlds</strong> now say how to claim: leave with <code>/rtp</code>, then use <code>/claim</code>.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Permission menu per guest.</strong> <code>/claim perms [player]</code> (or the new pencil button in <code>/claim manage</code>) lists the people trusted in a claim; clicking a head opens seven switches: break blocks, place blocks, doors and gates, buttons and levers, chests and containers, animals, workstations. <code>/claim trust &lt;player&gt; CUSTOM</code> starts a guest with nothing and opens the switches. The fixed levels (BUILD, CONTAINER, INTERACT, ALL) keep working and mean exactly what they did; a guest is only converted to switches when the owner edits them. Existing claims and trusts are untouched (two columns are added to the database on first start).</li>
+<li><strong>Clan land.</strong> With BetterTeams installed, <code>/claim clan</code> (or the banner in the permission menu) shares a parcel with the owner's clan: every member gets the permissions picked in the clan switches, <code>/claim clan on</code> gives all of them and <code>/claim clan off</code> stops sharing. Off by default for every claim; without BetterTeams the option says so.</li>
+</ul><h2 id='v1-8-3'>1.8.3 <small>2026-11-27</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Bone meal no longer grows grass, flowers or trees inside a claim where the player cannot build.</strong> Using it on a stranger's claim is cancelled with the usual "protected" notice, and anything a trusted-less player's bone meal would grow across the border is dropped. Dispensers and trees keep the same-owner rule.</li>
+</ul><h2 id='v1-8-2'>1.8.2 <small>2026-11-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/claim admin expiry list</code> prints the whole list over RCON and in the console log.</strong> It used to reply asynchronously, so RCON got only the first line. From the console or RCON the scan now runs inline, lists every owner (nick, chunks, days away, hours played, total) and also logs each line.</li>
+</ul><h2 id='v1-8-1'>1.8.1 <small>2026-11-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Abandoned-claim release never frees an owner without reliable data.</strong> At startup every owner without a record is filled in from what Paper knows (last connection, play time). Owners Paper knows nothing about start their clock then, so they are not released until their own data covers the fuse. Before, such owners fell back to the claim date.</li>
+<li><strong><code>/claim admin expiry list</code> and <code>run</code> work from the console and RCON</strong> (needs <code>claimsforge.admin</code>).</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-11-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/claim untrust</code> and <code>/claim trust</code> work on offline players.</strong> Untrust matches the names already trusted on the claim, so an owner can always remove someone who is not online. Tab completion lists those names (and any player who has joined before for <code>trust</code>).</li>
+<li><strong>The manage menu's "Untrust" button</strong> now opens a list of heads, one per trusted player (online or not); one click revokes that player.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Claim entry notices</strong> now default to the action bar with the subtitle "Protected claim" (no plugin name). They only fire when the owner changes, never between chunks of the same owner. Existing servers keep their <code>entry-notification.mode</code>; set it to <code>actionbar</code> to switch.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>Abandoned claims release themselves</strong> (off by default, <code>expiry:</code> in config.yml). Owners with under 2 hours played lose their claims after 7 days without a visit; everyone else after 30. Runs at startup and every 6 hours, off the main thread, releasing at most <code>batch</code> chunks per second. A release removes the claim and its trust list and touches nothing in the world. Server-owned claims and owners with <code>claimsforge.expiry.exempt</code> are never released. Every release is logged to <code>expiry.log</code>; <code>/claim admin expiry list</code> shows what would go without touching anything, <code>/claim admin expiry run</code> forces a pass. Owners see "If you do not log in, this is released on dd/mm" in <code>/claim info</code> and the manage menu.</li>
+<li><strong><code>/claim avisos</code></strong> lets each player mute or restore the entry notices (saved in <code>notices-off.txt</code>).</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-11-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Trees and giant mushrooms</strong> grown next to a claim no longer put logs and leaves inside someone else's claim.</li>
+<li><strong>Item frames and paintings</strong> can no longer be hung inside a claim by someone without build trust.</li>
+<li><strong>Pistons</strong> no longer shove blocks into a neighbouring claim: the square a block lands on is checked too, not just where it started.</li>
+<li><strong>Flint and steel, fire charges, lava and lightning</strong> can no longer start a fire inside a claim for someone without build trust (lava and lightning honour <code>protection.fire-spread</code>).</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>protection.mob-griefing</code></strong> (default <code>false</code>): endermen, the wither, ravagers and door-breaking zombies no longer change blocks inside a claim.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-11-16</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Strangers could still grief a claim</strong> in ways that skipped the build check: pour lava or water with a bucket, scoop up a pool, trample farmland and turtle eggs, rewrite a sign, take the book from a lectern, empty a copper chest, crafter, decorated pot, chiseled bookshelf, jukebox, campfire, flower pot, composter or cauldron, open a chest or hopper minecart, break a boat or minecart, or flip repeaters and comparators. All of these now need trust in the claim; beds, cakes and respawn anchors need interact trust.</li>
+<li>An old ParticleForge on the server no longer breaks claim effects: the hook survives the missing API.</li>
+<li>A negative <code>cost.per-claim</code> paid players on every claim; costs, map opacities, limits and title times are now clamped to sane values.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>limits.blocked-worlds</code></strong> in <code>config.yml</code>: worlds where <code>/claim</code> is refused (spawn, minigames). Existing claims keep working; <code>claimsforge.bypass.worlds</code> skips the rule.</li>
+<li><strong><code>entry-notification.mode</code></strong> (<code>title</code>, <code>actionbar</code> or <code>off</code>) and <strong><code>notify-wilderness</code></strong>: pick how claim entry is shown, or stay silent when leaving a claim.</li>
+</ul><h2 id='v1-5-3'>1.5.3 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-5-2'>1.5.2 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Command replies follow the server language.</strong> "You have no claims.", the usage lines, "Player not online.", "Invalid trust level", the unknown-subcommand replies, "Players only." and the "Unknown"/"someone"/"none" fillers were English on every server; they now come from the lang file (<code>players-only</code>, <code>usage-*</code>, <code>list-empty</code>, <code>unknown-owner</code>…), with Spanish.</li>
+</ul><h2 id='v1-5-1'>1.5.1 <small>2026-10-10</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Menus follow the server language.</strong> The claim list, the claim manager and the flags close button had their texts in English on every server; they now come from the lang file (<code>gui-list-*</code>, <code>gui-manage-*</code>), with a full Spanish translation. The confirm screen and the navigation row read <code>sdk.*</code> too.</li>
+<li>Menu titles use <code>sdk.title</code> (TTS-SDK 0.13.2), so a network can drop the studio brand from them.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-09-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Doors, trapdoors, fence gates, buttons and pressure plates of every wood are protected. The
+list was written by hand and had missed cherry and bamboo trapdoors, mangrove, cherry and
+bamboo gates and buttons, and everything pale oak and copper. It is now built from the
+server's own blocks, so woods added later are covered too.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-09-26</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>ClaimsForge is now free.</strong> No licence key is needed any more: the BuiltByBit licence check has
+been removed, along with the <code>license-key</code> setting. An old <code>license-key</code> line left in your
+<code>config.yml</code> is simply ignored.</li>
+</ul><h2 id='v1-2-18'>1.2.18 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Animals and decorations are protected.</strong> Inside a claim, players without trust can no
+longer kill or hurt animals, villagers and golems, break armor stands, item frames or
+paintings, take items out of frames or stands, shear sheep or put mobs on a lead.
+Hostile mobs can still be killed by anyone.</li>
+<li><strong><code>protection.liquid-flow-in</code> works.</strong> Set it to <code>false</code> and lava or water from outside
+(flowing, or poured by a dispenser just across the border) stops at the claim edge.
+Flow between chunks of the same owner is not affected. The default stays <code>true</code>.</li>
+</ul>
+<h3 id="docs">Docs</h3>
+<ul>
+<li>The wiki still used the old name <em>ChunkClaim</em>: permissions (<code>chunkclaim.*</code>) and
+placeholders (<code>%chunkclaim_count%</code>…) did not exist. They are now <code>claimsforge.*</code> and
+<code>%claimsforge_count%</code>, <code>%claimsforge_limit%</code>, <code>%claimsforge_in_claim_of%</code>.</li>
+<li>The configuration page listed keys the plugin never read; it now describes the real
+<code>config.yml</code>. The <code>ALL</code> trust level no longer claims it lets a player manage trust.</li>
+</ul><h2 id='v1-2-17'>1.2.17 <small>2026-09-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The <em>Trust player</em> button said "…another player en este claim", and trying to unclaim
+someone else's claim answered in Spanish. Both are now in English.</li>
+</ul><h2 id='v1-2-16'>1.2.16 <small>2026-09-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>License check with unusual keys.</strong> The key is now URL-encoded before it goes into the
+BuiltByBit request, so a key containing <code>/</code>, <code>?</code>, <code>#</code> or a space is checked as typed.</li>
+<li><strong>A claim is only created when the payment goes through.</strong> If the economy refuses the
+charge, no claim is made.</li>
+<li><strong>Database errors are logged.</strong> A failed save of a claim or trust now prints an error
+with the affected chunk instead of failing silently.</li>
+</ul>
+<hr /><h2 id='v1-2-15'>1.2.15 <small>2026-09-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Numbers no longer follow the server's system language.</strong> <code>String.format</code> was used
+without a <code>Locale</code>, so the very same jar printed <code>$12.50</code> on an English machine and
+<code>$12,50</code> on a Spanish or French one, and the thousands separator flipped with it. Every
+player-facing number is written with <code>Locale.ROOT</code> now, and a test keeps it that way.</li>
+</ul><h2 id='v1-2-13'>1.2.13 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+<li><strong>The download is a third of what it was.</strong> The jar shipped SQLite binaries for
+Android, FreeBSD, ppc64, riscv64 and 32-bit platforms — systems no Minecraft
+server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
+</ul>
+<hr /><h2 id='v1-2-8'>1.2.8 <small>2026-05-17</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Adopted SDK 0.1.3 <code>ConfirmGui</code> fluent API in 2 unclaim call sites: <code>ClaimManageGui</code> (slot 15) and <code>ClaimCommand.handleUnclaim</code>. Both use <code>.opener(GuiRegistry::open).open()</code>.</li>
+<li>Removed obsolete <code>ClaimManageGui</code> comment block warning against bypassing the registry — the new API can't bypass it by construction.</li>
+</ul><h2 id='v1-2-1'>1.2.1 <small>2026-05-16</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>GuiListener registry-wipe on chained opens</strong> — <code>onInventoryClose</code> was unconditionally clearing the player's <code>GuiHandle</code> from <code>GuiRegistry</code> on every close event. When a click chained a new GUI (e.g. <code>ClaimListGui</code> <code>ClaimManageGui</code>), Bukkit fires the previous view's <code>InventoryCloseEvent</code> synchronously inside <code>player.openInventory(newInv)</code> AFTER the new handle is already in the registry — so the close listener wiped the just-installed registration and every click on the new GUI silently no-op'd. The handler now only clears the registry when the closing inventory matches the registered one. Same root cause as the ShopForge <code>ed0ee82</code> fix.</li>
+<li><strong>Trust/untrust prompt unreadable in chat</strong> — <code>promptTrust</code>/<code>promptUntrust</code> in <code>ClaimManageGui</code> escaped placeholder brackets as <code>&amp;lt;player&amp;gt;</code>, but MiniMessage does not decode HTML entities so players saw the raw escapes. Beyond the escape fix (now <code>\&lt;jugador&gt;</code>), the trust prompt was rewritten as a multi-line list because the original <code>&lt;BUILD|CONTAINER|INTERACT|ALL&gt;</code> rendered as <code>BUILDICONTAINERIINTERACTIALL</code> in Minecraft's default font — <code>|</code> and <code>I</code> are visually identical. Each level now has its own line with a short description of what it grants.</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Per-claim flags</strong> — pvp, mob-spawn, and explosions can be toggled per claim via <code>/claim manage</code> Flags GUI. Server-wide defaults from <code>config.yml</code> serve as fallback when no per-claim override is set.</li>
+<li><strong>Entry/exit notifications</strong> — title displayed when entering/leaving a claimed chunk (configurable fade-in/stay/fade-out in ticks). Suppressed when crossing between chunks owned by the same player.</li>
+<li><strong><code>CreatureSpawnEvent</code> protection</strong> — claims with <code>mob-spawn=false</code> cancel natural hostile spawns (CUSTOM and SPAWNER reasons are exempt).</li>
+<li><strong><code>ClaimFlagsGui</code></strong> — 3-row GUI (slot 11 PvP, 13 Mob Spawning, 15 Explosions) with live toggle; flag changes are persisted asynchronously via <code>ClaimDatabase.saveFlags()</code>.</li>
+<li><strong>Flags button in <code>ClaimManageGui</code></strong> slot 16 — opens <code>ClaimFlagsGui</code> (owner/admin only).</li>
+<li><code>flags</code> column in the <code>claims</code> SQLite table — JSON-serialized via Gson. Automatic migration for existing installs (ALTER TABLE with <code>DEFAULT '{}'</code>).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>ProtectionListener</code> explosion handlers now respect per-claim flags rather than a single global config toggle.</li>
+<li><code>ProtectionListener</code> PvP handler now consults per-claim <code>pvp</code> flag with global default fallback.</li>
+<li><code>config.yml</code> <code>protection:</code> block annotated as server-wide defaults; added <code>mob-spawning: true</code> key.</li>
+</ul>
+<h3 id="build">Build</h3>
+<ul>
+<li><code>pom.xml</code> bumped to <strong>1.2.0</strong>.</li>
+</ul><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/claim list</code></strong> — paginated 6-row GUI listing every claim the player owns. Each entry is a click-to-manage icon showing world, chunk coords, center block coords and trusted-player count. Falls back to chat output via <code>/claim list chat [page]</code>.</li>
+<li><strong><code>gui/GuiRegistry</code></strong> helper — routes <code>InventoryClickEvent</code> to the right TTS SDK <code>GuiHandle</code>. Mirrors the pattern used by <code>mc-shopforge</code>, <code>mc-crateforge</code>, and <code>mc-questforge</code>.</li>
+<li><strong><code>gui/GuiListener</code></strong> — single, suite-uniform inventory click listener; replaces the previous PDC-based <code>ClaimGuiListener</code>.</li>
+<li><strong><code>gui/ClaimListGui</code></strong> — new paginated GUI driving <code>/claim list</code>.</li>
+<li><code>no-permission</code> key in <code>messages.yml</code> (previously referenced by <code>ClaimCommand</code> admin guards but undefined).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong><code>ClaimManageGui</code> migrated to TTS SDK primitives</strong> (<code>GuiBuilder</code> + <code>Filler.PERIMETER</code> + <code>ConfirmGui</code>). 3-row dialog now focuses on the current chunk:</li>
+<li>slot 11 — Trust player (chat prompt)</li>
+<li>slot 12 — Untrust player (chat prompt + roster listing)</li>
+<li>slot 13 — Claim info paper (world, coords, owner, since, trusted count)</li>
+<li>slot 14 — Visualize borders (particle outline)</li>
+<li>slot 15 — Unclaim opens TTS <code>ConfirmGui</code></li>
+<li><code>/claim manage</code> now opens the new per-claim dialog for the chunk the player stands on. The old paginated list lives at <code>/claim list</code> (default GUI mode).</li>
+<li>Click dispatch relies on lambdas captured at GUI build time — no more PersistentDataContainer ghost-click edge cases.</li>
+<li><code>config.yml</code> and <code>messages.yml</code> annotated with section dividers and per-key inline comments. No value or message changes.</li>
+<li><code>README.md</code> expanded with features grid, Quick Start, Your First Claim walkthrough, trust-system table, visualize-borders feature, commands and permissions tables (verified against <code>plugin.yml</code> + <code>ClaimCommand</code>), PlaceholderAPI catalogue, integrations table, and Compatibility/License sections.</li>
+<li><code>ClaimGuiListener</code> removed, replaced by the slim <code>GuiListener</code> + <code>GuiRegistry</code> pair.</li>
+</ul>
+<h3 id="build">Build</h3>
+<ul>
+<li><code>pom.xml</code> bumped to <strong>1.1.0</strong>.</li>
+<li><code>plugin.yml</code> already uses <code>'${project.version}'</code>; the Maven <code>&lt;resources&gt;</code> block now applies <strong>selective filtering</strong> so only <code>plugin.yml</code> is token-substituted — <code>config.yml</code>, <code>messages.yml</code>, and any future binary resources pass through untouched. Prevents accidental corruption of MiniMessage placeholder syntax.</li>
+<li>README jar reference updated from <code>claimsforge-1.0.0.jar</code> to <code>claimsforge-1.1.0.jar</code>.</li>
+</ul>
+<h3 id="preserved">Preserved</h3>
+<ul>
+<li>ConfirmGui for <code>/unclaim</code> introduced in session 6.</li>
+<li>TTS-Studio brand identity: chat prefix, <code>ConsoleBanner</code>, GUI title format <code>ClaimsForge › ...</code> in lime <code>#A8E063</code>.</li>
+<li>Storage and protection logic untouched — only GUI, command dispatch, and docs.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Chunk claiming with O(1) cache lookup (<code>ConcurrentHashMap&lt;ChunkKey, Claim&gt;</code>).</li>
+<li>Granular trust levels: <code>INTERACT</code>, <code>CONTAINER</code>, <code>BUILD</code>, <code>ALL</code>.</li>
+<li>Full protection: block break/place, container access, door/button/lever interaction.</li>
+<li>Explosion protection (TNT, creepers, bed explosions).</li>
+<li>Fire spread prevention in claims.</li>
+<li>Piston cross-border prevention.</li>
+<li>PvP disable option in claimed chunks.</li>
+<li><code>/claim show [all]</code> — REDSTONE particle visualization of chunk borders.</li>
+<li><code>/claim manage</code> — paginated GUI to manage all your claims.</li>
+<li><code>/claim trust/untrust</code> — trust management.</li>
+<li>Configurable claim limits (default + per-permission overrides + <code>claimsforge.limit.&lt;n&gt;</code>).</li>
+<li>Optional Vault economy integration for claim cost.</li>
+<li>Dynmap integration — AreaMarkers per claim (reflection-based, no hard dep).</li>
+<li>BlueMap integration — shapes per claim (reflection-based, no hard dep).</li>
+<li>PlaceholderAPI: <code>%claimsforge_count/limit/in_claim_of%</code>.</li>
+<li>Public API via ServicesManager (<code>ChunkClaimApi</code>).</li>
+<li>BuiltByBit license validation with graceful degradation.</li>
+<li>bStats metrics.</li>
+</ul>
+<h3 id="brand">Brand</h3>
+<ul>
+<li><strong>TTS-Studio brand integration</strong> — <code>tts-sdk</code> 0.1.0 shaded into the jar; chat prefix unified across the suite; console enable/disable banners via <code>ConsoleBanner</code>; chat banner color <code>#A8E063</code> (lime).</li>
+<li><code>/unclaim</code> now opens a TTS <code>ConfirmGui</code> instead of executing instantly — prevents fat-finger losses of long-held claims.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='admin-guide.html'>Admin guide</a></li><li><a href='claiming-guide.html'>Claiming guide</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

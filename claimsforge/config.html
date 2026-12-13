@@ -39,7 +39,7 @@
 <li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
 </li>
 <li><a class=' activo' href='../claimsforge/index.html'>ClaimsForge</a>
-<ul class='nav-sub'><li><a href='../claimsforge/commands.html'>Commands and permissions</a></li><li><a href='../claimsforge/config.html'>Configuration reference</a></li><li><a href='../claimsforge/admin-guide.html'>Admin guide</a></li><li><a href='../claimsforge/claiming-guide.html'>Claiming guide</a></li><li><a href='../claimsforge/developer-api.html'>Developer API</a></li><li><a href='../claimsforge/placeholderapi.html'>PlaceholderAPI</a></li></ul>
+<ul class='nav-sub'><li><a href='../claimsforge/commands.html'>Commands and permissions</a></li><li><a href='../claimsforge/config.html'>Configuration reference</a></li><li><a href='../claimsforge/admin-guide.html'>Admin guide</a></li><li><a href='../claimsforge/claiming-guide.html'>Claiming guide</a></li><li><a href='../claimsforge/developer-api.html'>Developer API</a></li><li><a href='../claimsforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../claimsforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../crateforge/index.html'>CrateForge</a>
 </li>
@@ -59,8 +59,10 @@
 </li>
 <li><a class='' href='../hudforge/index.html'>HudForge</a>
 </li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ClaimsForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>cost</code>, <code>protection</code>, <code>entry-notification</code>, <code>map</code>.</p><pre class='config'><code># ============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ClaimsForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>cost</code>, <code>protection</code>, <code>expiry</code>, <code>entry-notification</code>, <code>map</code>.</p><pre class='config'><code># ============================================================================
 #  ClaimsForge — configuration
 #  Lightweight chunk protection for Paper 1.21 with trust levels, particle
 #  visualization, Vault/PAPI/Dynmap/BlueMap integration, and a public API.
@@ -87,6 +89,9 @@ limits:
   per-permission:
     &quot;claimsforge.limit.vip&quot;: 25
     &quot;claimsforge.limit.premium&quot;: 50
+  # Worlds where /claim is refused (spawn, minigames). Existing claims keep
+  # working. Players with claimsforge.bypass.worlds skip the rule.
+  blocked-worlds: []
 
 # ----------------------------------------------------------------------------
 #  Cost per claim (Vault economy)
@@ -112,12 +117,43 @@ protection:
   fire-spread: false
   # Block creeper / TNT / wither explosions damaging claim blocks.
   explosions: false
+  # Let mobs change blocks inside a claim (enderman pickups, wither, ravager,
+  # zombies breaking doors). false = they cannot.
+  mob-griefing: false
   # Pistons crossing into a neighbouring claim cancel.
   piston-cross-border: false
   # Lava/water flowing into a claim from outside, or poured in by a dispenser
-  # standing outside it (true = allow, false = block). Flow between chunks of
-  # the same owner is always allowed.
-  liquid-flow-in: true
+  # standing outside it. false = it stops at the border (recommended); true =
+  # it may enter. Flow between chunks of the same owner is always allowed.
+  liquid-flow-in: false
+  # A fishing rod cannot pull animals or players out of a claim its user has
+  # no animal access in. Off by default.
+  protect-pull-entities: false
+  # Ender pearls cannot carry a stranger into a claim (they need to be allowed
+  # to use things in it). Off by default.
+  protect-pearl-into-claims: false
+
+# ----------------------------------------------------------------------------
+#  Abandoned claims
+#  Release the claims of owners who stopped playing. OFF by default: run
+#  /claim admin expiry list first to see what would go, then turn it on.
+#  The wait depends on total playtime: casual owners (under threshold-hours)
+#  wait short-days, everyone else long-days, counted from their last visit.
+#  Releasing removes the claim and its trust list; nothing in the world changes.
+#  Owners with claimsforge.expiry.exempt (and the all-zero server UUID) are never touched.
+#  Every release is appended to plugins/ClaimsForge/expiry.log.
+# ----------------------------------------------------------------------------
+expiry:
+  enabled: false
+  short-days: 7
+  long-days: 30
+  threshold-hours: 2
+  # How often to check (also once a minute after startup).
+  check-hours: 6
+  # Claims released per second at most, so a big backlog never lags the server.
+  batch: 10
+  # Extra owners that never expire (UUIDs).
+  exempt-uuids: []
 
 # ----------------------------------------------------------------------------
 #  Entry/exit notifications
@@ -126,6 +162,12 @@ protection:
 # ----------------------------------------------------------------------------
 entry-notification:
   enabled: true
+  # actionbar | title | off. Actionbar shows only the title line, no big text on screen.
+  # Notices only fire when the OWNER changes (never between chunks of the same owner);
+  # each player can mute them with /claim avisos.
+  mode: actionbar
+  # false = say nothing when leaving a claim into unclaimed land.
+  notify-wilderness: true
   title-fade-in: 10
   title-stay: 40
   title-fade-out: 10
@@ -141,7 +183,7 @@ map:
   # BlueMap shape color and fill opacity.
   bluemap-color: &quot;#3399ff&quot;
   bluemap-opacity: 0.3
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='admin-guide.html'>Admin guide</a></li><li><a href='claiming-guide.html'>Claiming guide</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='admin-guide.html'>Admin guide</a></li><li><a href='claiming-guide.html'>Claiming guide</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
