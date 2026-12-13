@@ -69,7 +69,8 @@
 <li><strong>Tracking:</strong> the tracked quest shows its current objective in a boss bar and in the action bar. <code>/quest track &lt;id&gt;</code> switches to another quest.</li>
 <li><strong>Objectives in order:</strong> a quest's objectives run one after another, in the order you wrote them. Progress is saved, so a restart doesn't lose it.</li>
 <li><strong>Quest givers:</strong> assign quests to a Citizens NPC with <code>/quest admin npc</code> and right-clicking it shows only the quests it offers.</li>
-</ul><h2>The eighteen objective types</h2><ul>
+</ul>
+<figure class='clip'><img src='../media/questforge/gif-quest-log.gif' alt='Quest log' loading='lazy' width='960' height='540'><figcaption>Quest log</figcaption></figure><figure class='clip'><img src='../media/questforge/gif-requirements.gif' alt='Locked quests' loading='lazy' width='960' height='540'><figcaption>Locked quests</figcaption></figure><figure class='clip'><img src='../media/questforge/gif-bossbar-kill.gif' alt='Progress on screen' loading='lazy' width='960' height='540'><figcaption>Progress on screen</figcaption></figure><h2>The eighteen objective types</h2><ul>
 <li><strong>KILL:</strong> a number of a vanilla mob, or a MythicMobs mob with <code>mythic_mob</code>.</li>
 <li><strong>COLLECT:</strong> pick up a number of an item.</li>
 <li><strong>CRAFT:</strong> craft a number of an item.</li>
@@ -82,7 +83,8 @@
 <li><strong>KILL_PLAYER:</strong> defeat other players. The same victim counts once every ten minutes.</li>
 <li><strong>WALK and PLAYTIME:</strong> walk a number of blocks or stay online a number of minutes.</li>
 </ul>
-<p>Any item in an objective or a reward can be an ItemsAdder, Nexo, Oraxen or MMOItems item (<code>item: nexo:ruby</code>), and rewards can pay PlayerPoints, experience points, TokenManager tokens or an ExcellentEconomy / CoinsEngine currency next to the money.</p><h2>Writing a quest</h2><p>This is a complete quest file. Put it in <code>plugins/QuestForge/quests/</code> and run <code>/quest reload</code>:</p>
+<p>Any item in an objective or a reward can be an ItemsAdder, Nexo, Oraxen or MMOItems item (<code>item: nexo:ruby</code>), and rewards can pay PlayerPoints, experience points, TokenManager tokens or an ExcellentEconomy / CoinsEngine currency next to the money.</p>
+<figure class='clip'><img src='../media/questforge/gif-npc-dialogue.gif' alt='Talk to an NPC' loading='lazy' width='960' height='540'><figcaption>Talk to an NPC</figcaption></figure><h2>Writing a quest</h2><p>This is a complete quest file. Put it in <code>plugins/QuestForge/quests/</code> and run <code>/quest reload</code>:</p>
 <pre><code>id: welcome
 name: "&lt;yellow&gt;Welcome to the Server"
 description: "Gather wood, craft a pickaxe, slay a zombie."

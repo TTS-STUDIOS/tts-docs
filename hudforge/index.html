@@ -63,13 +63,14 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>HudForge</h1><p class='linea'>Sidebar, TAB, name tags and boss bars from one file</p><p class='version'>Current version <strong>1.10.4</strong> (2026-12-11) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>HudForge writes the sidebar, the TAB list, the name above a player's head, the boss bar and the action bar from a single file. It is free, runs on Paper and Spigot from 1.20.4 to 26.x, and comes configured: drop it in and the scoreboard is already there.</p>
-<p>Animated gradients from one tag, frame animations, colours that change when a number crosses a line, and a scoreboard that doesn't flicker because it is never rebuilt.</p><h2>How it works in play</h2><ul>
+<p>Animated gradients from one tag, frame animations, colours that change when a number crosses a line, and a scoreboard that doesn't flicker because it is never rebuilt.</p><figure class='clip'><img src='../media/hudforge/gif-sidebar.gif' alt='Live sidebar' loading='lazy' width='960' height='540'><figcaption>Live sidebar</figcaption></figure><h2>How it works in play</h2><ul>
 <li><strong>No flicker, at any refresh rate:</strong> the scoreboard is built once and only the line text is rewritten after that. The default is four ticks, five repaints a second.</li>
 <li><strong>A moving gradient is one tag:</strong> <code>&lt;shine:#C879FF:#FFFFFF:1600&gt;TEXT&lt;/shine&gt;</code> and the light travels across the text. The last number is the cycle in milliseconds.</li>
 <li><strong>Everyone sees the same frame:</strong> animation frames come from the clock, not from a counter per player, so two players standing together see the same thing.</li>
 <li><strong>One file for five displays:</strong> sidebar, TAB header and footer, name tags, boss bars and the action bar are written in the same place, in the same syntax.</li>
 <li><strong>Profiles instead of a tree:</strong> the first profile that matches wins. Match by world, by permission, by a condition, or by nothing at all.</li>
-</ul><h2>What you get</h2><ul>
+</ul>
+<figure class='clip'><img src='../media/hudforge/gif-health.gif' alt='Health at a glance' loading='lazy' width='960' height='540'><figcaption>Health at a glance</figcaption></figure><figure class='clip'><img src='../media/hudforge/gif-tab.gif' alt='Styled TAB list' loading='lazy' width='960' height='540'><figcaption>Styled TAB list</figcaption></figure><h2>What you get</h2><ul>
 <li><strong>Sidebar:</strong> a title and lines of any length. A line past the scoreboard's limit is split where it doesn't break a colour tag.</li>
 <li><strong>TAB list:</strong> header and footer, plus the order players are listed in, set per profile by a weight.</li>
 <li><strong>Name tags:</strong> a prefix and suffix above the head, per profile.</li>
@@ -106,7 +107,8 @@
         text: "&lt;white&gt;Double XP weekend"
         color: PURPLE
         style: PROGRESS
-        progress: "1.0"</code></pre><h2>Configuration</h2><ul>
+        progress: "1.0"</code></pre>
+<figure class='clip'><img src='../media/hudforge/gif-event.gif' alt='Event HUD' loading='lazy' width='960' height='540'><figcaption>Event HUD</figcaption></figure><h2>Configuration</h2><ul>
 <li><code>config.yml</code> holds the refresh rate, the frame animations and every profile, with a comment next to each key.</li>
 <li>Profiles are read in the order you write them and the first match wins, so put the specific ones first.</li>
 <li><code>metrics-id</code> turns anonymous usage statistics off when it's set to 0.</li>

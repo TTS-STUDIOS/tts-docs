@@ -63,7 +63,7 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>ItemForge</h1><p class='linea'>The item in your hand, edited from one command</p><p class='version'>Current version <strong>2.2.2</strong> (2026-12-08) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ItemForge edits the item in your hand from one command, on Paper and Spigot from 1.17 to 26.x: name, lore, enchantments, flags, unbreakable, stack size, custom model data and player heads. No other plugin is needed.</p>
-<p>Since 2.0 it also keeps a catalog: the custom items of your server written once in a file, with their own recipes, sets and what happens to them when a player dies.</p><p>What sets it apart from the rename command your server probably has is not the list of verbs. It is that the three things those commands get wrong are the three things a staff member gets blamed for later.</p><h2>The three decisions</h2><ul>
+<p>Since 2.0 it also keeps a catalog: the custom items of your server written once in a file, with their own recipes, sets and what happens to them when a player dies.</p><p>What sets it apart from the rename command your server probably has is not the list of verbs. It is that the three things those commands get wrong are the three things a staff member gets blamed for later.</p><figure class='clip'><img src='../media/itemforge/gif-rename.gif' alt='Name and lore' loading='lazy' width='960' height='540'><figcaption>Name and lore</figcaption></figure><h2>The three decisions</h2><ul>
 <li><strong>Length is a limit, and it counts what the player sees:</strong> formatting codes take no room on screen, so they don't count against it. A name past the limit breaks anvils, holograms and hover text, which is why the ceiling exists.</li>
 <li><strong>Colour, style and obfuscated text are three permissions:</strong> colour is decoration, bold is how a dropped item passes for a staff one, and obfuscated text scrambles what the item is. <code>itemforge.format.magic</code> defaults to false, not to operators.</li>
 <li><strong>It lives in your config:</strong> to protect another material you don't recompile anything, and a material name that doesn't exist is reported on startup instead of silently doing nothing.</li>
@@ -73,14 +73,16 @@
 <li><strong>Sets:</strong> wearing two or more pieces gives potion effects, extra hearts, or a bonus that fires when health drops below a percentage, with its own cooldown.</li>
 <li><strong>Cracked items:</strong> with <code>on-death: crack</code> the item is never dropped. It comes back at respawn cracked, without its ability and with half its attributes, until someone repairs it at an anvil.</li>
 <li><strong>Owned items follow the catalog:</strong> change a value in the file and the copies players already carry are updated when they join or after <code>/item reload</code>.</li>
-</ul><h2>Details that only show up in use</h2><ul>
+</ul>
+<figure class='clip'><img src='../media/itemforge/gif-bite.gif' alt='Abilities on items' loading='lazy' width='960' height='540'><figcaption>Abilities on items</figcaption></figure><figure class='clip'><img src='../media/itemforge/gif-sockets.gif' alt='Gem sockets' loading='lazy' width='960' height='540'><figcaption>Gem sockets</figcaption></figure><h2>Details that only show up in use</h2><ul>
 <li><strong>Italic is turned off</strong> on every name and lore line. Minecraft italicises any custom name by itself, so a name typed with no formatting would otherwise come out formatted.</li>
 <li><strong>A tag nobody granted has no meaning:</strong> the parser is built from the player's permissions, so a tag that isn't colour, style or obfuscated is left on the item as plain text.</li>
 <li><strong><code>/item head &lt;player&gt;</code> never freezes the server.</strong> The head is set by owner name, and a name nobody has used shows the default skin instead of an error.</li>
 <li><strong><code>/item strip</code> asks for every permission it uses.</strong> It removes the name, lore, enchantments, flags, unbreakable and the model, so it needs all six, not just the two for name and lore.</li>
 <li><strong>Both <code>&amp;</code> codes and modern tags</strong> are accepted, so your staff don't have to relearn anything.</li>
 <li><strong>Vanilla <code>/item replace</code> and <code>/item modify</code> still work.</strong> They are handed to Minecraft instead of showing ItemForge's usage.</li>
-</ul><h2>Commands</h2><ul>
+</ul>
+<figure class='clip'><img src='../media/itemforge/gif-editor.gif' alt='Edit abilities in game' loading='lazy' width='960' height='540'><figcaption>Edit abilities in game</figcaption></figure><h2>Commands</h2><ul>
 <li><code>/item name &lt;text&gt;</code>, or with no text to clear it. <code>/rename &lt;text&gt;</code> does the same.</li>
 <li><code>/item lore add|set|remove|clear</code></li>
 <li><code>/item enchant &lt;name&gt; &lt;level&gt;</code>, <code>/item unenchant &lt;name&gt;</code> and <code>/item clearenchants</code>. Names resolve the way a player would type them, with tab completion.</li>
