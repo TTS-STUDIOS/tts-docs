@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChattyChannels — Changelog · TTS-Studio docs</title>
+<meta name="description" content="Channels, private messages, ignore and friends in one">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class=' activo' href='../chattychannels/index.html'>ChattyChannels</a>
+<ul class='nav-sub'><li><a href='../chattychannels/commands.html'>Commands and permissions</a></li><li><a href='../chattychannels/config.html'>Configuration reference</a></li><li><a href='../chattychannels/channel-formats.html'>Channel formats</a></li><li><a href='../chattychannels/moderation-filters.html'>Moderation filters</a></li><li><a href='../chattychannels/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../chattychannels/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-11-0'>1.11.0 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Chat translation for the reader</strong> (<code>translate.enabled</code>, off by default). <code>/translate</code> (alias <code>/traducir</code>) turns it on per player,
+in their own language or in one they pick (<code>/translate en</code>); <code>/original</code> lists the last five lines as written. The word filter
+runs before the engine; links, player names, numbers and game terms are never translated; a reader gets the original line when the
+engine is slow (<code>translate.timeout-ms</code>), fails, or the line is already in their language. Hovering a translated line shows the
+original, and every translated line starts with a language tag (<code>[EN]</code>) so Bedrock players see it too.</li>
+<li>Engines: Claude Haiku through the Anthropic API and DeepL, chosen in <code>translate.engine</code>; the API key lives in its own file
+(<code>translate.*.key-file</code>). Repeated phrases come from a cache, and each writer is capped per minute, plus a server-wide cap.</li>
+<li>Players whose language is not <code>translate.source-language</code> are offered <code>/translate</code> once when they join.</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-12-05</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Similar-line spam.</strong> A line 80 % like one of the player's last 3 (ignoring case, signs and repeated letters) is blocked for
+60 s (<code>filters.spam.similar-window-seconds</code>); repeating an ad with a dot or alternating two phrases no longer works. Lines
+under 4 letters never count. Spam blocks now add strikes toward the automatic mute, and the flood count covers all channels.</li>
+<li><strong><code>filters.commands</code></strong>: <code>/emsg</code>, <code>/etell</code>, <code>/epm</code>, <code>/ewhisper</code>, <code>/mail</code> and <code>/me</code> go through the same filters, mute and <code>/ignore</code>.
+A warning at startup says when Essentials still has <code>/msg</code> active.</li>
+<li><strong><code>filters.surfaces</code></strong>: signs, signed books and anvil names are checked for blocked words and advertising.</li>
+<li><strong><code>filters.exceptions</code></strong> for everyday words that contain a blocked word.</li>
+<li>Vanished players are hidden from <code>/msg</code>, <code>/r</code> and mentions (permission <code>chatchannels.see-vanished</code> to see them).</li>
+<li><code>@Name</code> with a connected player, written by someone without access to the <code>@</code> channel, is a normal mention.</li>
+<li><code>filters.spam.caps-action</code> (<code>LOWER</code> by default): shouting is delivered in lower case with a short notice. Online player
+names and <code>caps-whitelist</code> words don't count.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Word filter: spaces, dashes, invisible characters, Cyrillic or full-width look-alikes and plurals no longer get past it;
+blocked words are also found inside longer words (4+ letters).</li>
+<li>Advertising: addresses split by spaces, commas or <code>dot</code>/<code>punto</code>, full-width dots, any 2-10 letter ending and <code>discord gg</code> are caught.</li>
+<li>The channel wait only counts for a line that is delivered.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>mutes.yml</code> is written to a temporary file and renamed, so two mutes at once can't leave it half written.</li>
+<li>Mention patterns are cached instead of compiled per player on every line.</li>
+<li>A line dropped by the word or ad filter no longer counts as «already said» for the spam check.</li>
+</ul><h2 id='v1-9-0'>1.9.0 <small>2026-11-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Discord bridge</strong> (off by default, <code>discord-bridge.enabled</code>). Channel chat is copied to a Discord webhook (player name and
+head, mentions disabled, per-channel rate cap). Messages from Discord come back through a local endpoint (<code>127.0.0.1</code>, token
+protected) and go through the same word, ad/IP and flood filters as players, without colour codes or mentions. They are never
+sent back to Discord. If Discord is down the in-game chat is unaffected.</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-11-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Mentions.</strong> Writing a player's name in chat (<code>Steve</code> or <code>@Steve</code>) plays a sound for them, shows who mentioned them
+in the action bar and highlights the name in the line. Only players who receive the line are pinged. Settings under
+<code>mentions:</code> in config.yml; each player can turn it off with <code>/avisos menciones off</code>.</li>
+<li><strong><code>chat-prefix</code></strong> in config.yml replaces the prefix of command replies with your network's own (MiniMessage).
+Empty keeps the default. Built on tts-sdk 0.16.0.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>/ignore</code> now hides the ignored player's lines in the channels too, not only their private messages. Players with
+<code>chatchannels.pm.bypass-ignore</code> (staff) are still seen.</li>
+<li><code>caps-threshold-pct: 0</code> and <code>flood-max-messages: 0</code> in channels.yml no longer flag every message as caps/flood; 0 now turns that check off.</li>
+<li><code>mysql.pool-size</code> below 1 no longer stops the database from connecting (uses 1).</li>
+</ul><h2 id='v1-7-2'>1.7.2 <small>2026-10-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Channel cooldowns are now per channel.</strong> <code>cooldown-seconds</code> in channels.yml counts only messages sent in that channel.
+Before, every channel shared one timer, so a message in Global (with a 1s cooldown) made Trade (300s) wait the full
+5 minutes after switching. No config change needed.</li>
+</ul><h2 id='v1-7-1'>1.7.1 <small>2026-10-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Rank prefix colours.</strong> A LuckPerms prefix written with <code>&amp;</code> or <code>§</code> codes (hex too) now shows in colour in chat. Before,
+the codes printed as text, and a <code>§</code> broke the line so it skipped the channels. You no longer need LPC for prefix colours.</li>
+<li><strong>Channel tags with other chat plugins.</strong> LPC, EssentialsX Chat and similar plugins redraw the chat line after ChattyChannels and
+dropped the <code>[G]</code>/<code>[L]</code>/<code>[$]</code> tags. ChattyChannels now draws its line again at the end (<code>chat.draw-line-last</code> in config.yml,
+on by default); who receives the line is not touched.</li>
+<li>A placeholder that returns text MiniMessage can't read is left out of the line (one warning in the console) instead of
+stopping the message.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The local and trade channels show <code>%luckperms_prefix%</code> too in the default channels.yml (new installs).</li>
+</ul><h2 id='v1-7-0'>1.7.0 <small>2026-10-20</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Rank preview.</strong> Now and then a player gets a private chat line with their own name and the prefix of the next rank
+of the server (<code>rank-preview</code> in config.yml): price in the server's currency with an optional real-money equivalent, click opens your shop link. Every
+30 minutes per player, never in the first 10 minutes, never in combat, never for staff, paused 7 days after a purchase.
+Players turn it off with <code>/avisos rangos off</code> (saved). Off by default; the rank table is meant to be generated from the
+economy script.</li>
+</ul><h2 id='v1-6-1'>1.6.1 <small>2026-10-19</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The plugin's author now shows as TTS-Studio (plugin list and PlaceholderAPI). Nothing else changes.</li>
+</ul><h2 id='v1-6-0'>1.6.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Reserved characters.</strong> <code>reserved-characters</code> in channels.yml lists characters your resource pack
+draws as menu frames or icons. They are removed from everything players write: chat, <code>/msg</code> and
+<code>/r</code>, signs, anvil names and book pages and titles, so nobody can paste a frame into the chat.
+Write the character or its code (<code>"U+200C"</code>). Empty by default.</li>
+</ul><h2 id='v1-5-0'>1.5.0 <small>2026-10-11</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>The word filter sees through the usual dodges.</strong> Accents, <code>0 4 3 1 5 7 @ $</code> for letters, repeated letters (<code>puuuto</code>) and letters split by spaces or dots (<code>p u t o</code>) no longer slip past the list. A word written that way can't be masked in place, so the message is blocked.</li>
+<li><strong>Blocked words and watch words.</strong> <code>filters.blocked-words</code> are always blocked, whatever the word-filter mode. <code>filters.watch-words</code> go through but are logged for staff, for things you want to see but not stop.</li>
+<li><strong>Advertising filter.</strong> Server IPs and web addresses in chat are blocked, also when written as <code>server (dot) net</code>. Your own domain and the sites you allow (<code>advertising.allowed-domains</code>) pass. Coordinates, version numbers and sentences like <code>eso.es</code> are not mistaken for an address.</li>
+<li><strong>Automatic mute.</strong> Three blocked messages within 10 minutes mute the player in every channel for 15 minutes (<code>filters.auto-mute</code>).</li>
+<li><strong>Flag log.</strong> Every blocked or watched message is written as one JSON line to <code>logs/flagged.jsonl</code>, ready for staff tools or a moderation bot.</li>
+<li>Private messages (<code>/msg</code>, <code>/r</code>) now go through the same filters as channel chat.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A player muted in every channel (<code>/mute &lt;player&gt; *</code> or the automatic mute) can't send private messages either until the mute ends.</li>
+</ul><h2 id='v1-4-0'>1.4.0 <small>2026-10-08</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Folia.</strong> Every task now goes through the TTS-Studio scheduler: on Paper and Spigot nothing changes, and on Folia (<code>folia-supported: true</code>) each piece of work runs on the region that owns what it touches. Tested on Folia 1.21.11.</li>
+</ul><h2 id='v1-3-2'>1.3.2 <small>2026-10-05</small></h2><h3 id="security">Security</h3>
+<ul>
+<li><strong>Cross-server messages are signed.</strong> A modified client could send a private message that claimed to come from any player. Servers sharing the MySQL database now sign what they send with a secret kept in it, and anything unsigned is ignored. Update every server of the network together: a server on an older version is no longer listened to.</li>
+</ul><h2 id='v1-3-1'>1.3.1 <small>2026-10-05</small></h2><h3 id="security">Security</h3>
+<ul>
+<li><strong>Text typed by a player can no longer become a clickable tag.</strong> A private message (<code>/msg</code>, <code>/r</code>) was shown with its MiniMessage tags interpreted, and in channel chat a leading backslash got a tag past the filter. A player could send text that ran a command for whoever clicked it, or that looked like a server message. Everything a player types is now shown exactly as typed, also to chat spies and across servers.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A muted player still reads the channel.</strong> <code>/mute</code> is send-side, as documented; muted players had stopped receiving the channel as well.</li>
+<li><strong>With the quick prefixes <code>!</code> and <code>!!</code>, the longer one wins.</strong> Which channel got the message depended on the order the server happened to read them in.</li>
+<li><strong>A prefix with nothing after it sends nothing</strong> instead of an empty line.</li>
+<li><strong>A channel id written with capitals in <code>channels.yml</code> can be joined.</strong></li>
+<li><strong>A cross-server private message with a quote in it arrives whole.</strong></li>
+<li><strong>A word-filter replacement containing <code>$</code></strong> no longer breaks every filtered message.</li>
+<li>A <code>channels.yml</code> with no channels leaves the chat to the server instead of throwing an error on each message.</li>
+</ul><h2 id='v1-3-0'>1.3.0 <small>2026-09-27</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Runs on Paper and Spigot, from 1.17 to 26.x.</strong> It used to need Paper 1.21 and Java 21.
+On Spigot the channel line keeps its colours (hex too); hover and click text need Paper.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Channel messages show in the server console again on Paper. Narrowing the audience to the
+channel's players had left the console out.</li>
+</ul><h2 id='v1-2-6'>1.2.6 <small>2026-09-26</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/unmute &lt;player&gt; [channel]</code>.</strong> A mute without a duration was permanent, and the only way
+to lift it was editing <code>mutes.yml</code> with the server off. Without a channel it lifts every mute
+the player has. Same permission as <code>/mute</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Other plugins read the filtered message.</strong> The chat went out censored and without the
+channel prefix, but death-message, logging or Discord plugins still got what the player
+typed, blocked words included.</li>
+<li><strong><code>/mute</code> works on players who are offline</strong>, as long as they have joined before.</li>
+<li><strong><code>/mute Steve 10m</code> mutes for 10 minutes in every channel.</strong> The duration was being read as a
+channel called "10m", so the mute went nowhere. A mistyped channel now says so instead of
+creating a mute in a channel that doesn't exist.</li>
+<li><strong>No more Spanish in an English server.</strong> "Chat cleared by Consola", the muted-in-all-channels
+text, the private-message hover and eight fallback messages were written in Spanish in the
+code. They now come from <code>lang/en.yml</code> / <code>lang/es.yml</code> (new keys <code>console-name</code>,
+<code>mute-all-channels</code>, <code>friend-pm-hover</code>, filled in automatically on existing files).</li>
+<li><strong>Timed mutes said "for" twice</strong> ("muted in global for for 10m").</li>
+</ul><h2 id='v1-2-5'>1.2.5 <small>2026-09-20</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Menu titles no longer repeat the plugin name.</strong> <code>Plugin › Section</code> is now
+<code>Section</code>: measured with the game's own font, the name alone ate more than half
+of the 160 px a chest title has, so any real section came out cut off with an
+ellipsis. The diamond keeps the plugin's colour, and anything still too wide is
+trimmed to fit.</li>
+</ul>
+<hr /><h2 id='v1-2-3'>1.2.3 <small>2026-08-26</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Default interface language is English</strong> (<code>language: en</code>). The build published on BuiltByBit
+was still shipping the Spanish default; the store download now matches the listing.</li>
+</ul><h2 id='v1-2-2'>1.2.2 <small>2026-05-18</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/clearchat</code></strong> — clears the visible chat for every online player. New permission <code>chatchannels.clearchat</code> (default <code>op</code>) gates the command; <code>chatchannels.clearchat.bypass</code> (default <code>false</code>) lets a player keep chat history visible across the broadcast. Aliases <code>/cclear</code> and <code>/cc-clear</code>. New message keys <code>clearchat-broadcast</code> and <code>clearchat-confirm</code> (es + en).</li>
+</ul><h2 id='v1-2-0'>1.2.0 <small>2026-05-15</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Private messaging system</strong> — <code>/msg</code> (aliases: <code>/tell</code>, <code>/whisper</code>, <code>/w</code>), <code>/reply</code> (alias: <code>/r</code>), and <code>/ignore</code> with persistent YAML ignore list</li>
+<li><strong>Social spy extended</strong> — <code>/chatspy</code> now intercepts private messages in addition to channel messages</li>
+<li><strong>Chat log</strong> — daily-rotating log at <code>plugins/ChattyChannels/logs/chat-YYYY-MM-DD.log</code> covering both channel messages and PMs; toggled via <code>logging.enabled</code> in <code>config.yml</code></li>
+<li><strong>Friends system</strong> — <code>/friend add/accept/deny/remove/list/requests/notify</code> with clickable Accept/Reject buttons in chat; friend online/offline notifications with per-player toggle</li>
+<li><strong>Cross-server support (optional)</strong> — configure MySQL in <code>config.yml</code> to enable: PM routing to players on other servers via BungeeCord plugin messaging channel <code>chatchannels:pm</code>, shared friend list and session tracking across instances</li>
+<li>New permissions: <code>chatchannels.pm.send</code>, <code>chatchannels.pm.receive</code>, <code>chatchannels.pm.bypass-ignore</code>, <code>chatchannels.ignore</code>, <code>chatchannels.friends</code></li>
+<li>New config keys: <code>server-name</code>, <code>mysql.*</code>, <code>logging.enabled</code>, <code>friends.max-friends</code>, <code>friends.request-ttl-days</code>, <code>friends.notify-on-join</code></li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li>MySQL is <strong>optional</strong>. Without it, all features work in single-server mode with YAML persistence.</li>
+<li>All servers in a BungeeCord network must have the same jar installed for cross-server messaging to work.</li>
+<li>The <code>bStats</code> plugin ID is still a placeholder (<code>12345</code>) — replace before publishing.</li>
+</ul>
+<hr /><h2 id='v1-1-0'>1.1.0 <small>2026-05-14</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Per-channel hide (self-mute receive-side).</strong> Players can now hide a channel from their own view without affecting other players:</li>
+<li><code>/cc hide &lt;#channel&gt;</code> — stop receiving messages from that channel</li>
+<li><code>/cc show &lt;#channel&gt;</code> — restore the channel to your view</li>
+<li><code>/cc hidden</code> — list the channels you currently have hidden</li>
+<li>New permission <code>chatchannels.hide</code> (default <code>true</code>) gating the player-side commands above</li>
+<li>Persistent storage of hidden channels in <code>plugins/ChattyChannels/hidden_channels.yml</code>, preserved across restarts</li>
+<li>New <code>messages.yml</code> keys: <code>channel-hidden</code>, <code>channel-shown</code>, <code>channel-not-hidden</code>, <code>channel-already-hidden</code>, <code>hidden-list-empty</code>, <code>hidden-list</code></li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>/cc</code> is no longer admin-only at the command level. Subcommand-level permission checks now route reload to <code>chatchannels.admin</code> and the new hide/show/hidden to <code>chatchannels.hide</code>.</li>
+<li><code>channel-not-found</code> message now uses the <code>{channel}</code> placeholder (legacy <code>&lt;id&gt;</code> still supported in <code>/channel &lt;id&gt;</code>)</li>
+</ul>
+<h3 id="notes">Notes</h3>
+<ul>
+<li>The new feature is <strong>receive-side</strong>: a player who hides a channel still appears in every recipient list for everyone else, and other players continue to see normal traffic.</li>
+<li>This is intentionally distinct from <code>/mute &lt;player&gt; [channel]</code>, which is <strong>send-side</strong> and admin-only: it silences a specific player from sending into a channel. Both systems are now available and operate independently.</li>
+</ul><h2 id='v1-0-0'>1.0.0 <small>2026-05-10</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Multiple configurable chat channels (<code>global</code>, <code>local</code>, <code>trade</code>, <code>staff</code> out of the box)</li>
+<li>Quick-prefix system: type <code>!</code>, <code>#</code>, <code>@</code> at message start to target a channel instantly</li>
+<li>Range-based local channels (configurable block radius per channel)</li>
+<li>Per-channel message cooldowns with bypass permission</li>
+<li>Mute system: <code>/mute &lt;player&gt; [channel] [duration]</code> with channel scope and expiry time</li>
+<li>Staff spy mode: <code>/chatspy</code> to see all channels simultaneously with <code>[SPY]</code> prefix</li>
+<li>Spam filter: duplicate message detection, caps threshold (70% configurable), flood protection</li>
+<li>Word filter: REPLACE and BLOCK modes, word-boundary matching, case-insensitive</li>
+<li>PlaceholderAPI integration: <code>%chatchannels_active%</code> and <code>%chatchannels_muted%</code></li>
+<li>bStats anonymous usage metrics</li>
+<li>Commands: <code>/channel</code>, <code>/ch</code>, <code>/channels</code>, <code>/mute</code>, <code>/chatspy</code>, <code>/cc reload</code></li>
+<li>Full persistence: active channel saved across restarts, mutes saved with expiry</li>
+<li>MiniMessage formatting throughout — no legacy color codes</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='channel-formats.html'>Channel formats</a></li><li><a href='moderation-filters.html'>Moderation filters</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

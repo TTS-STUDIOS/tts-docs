@@ -51,7 +51,7 @@
 <li><a class='' href='../particleforge/index.html'>ParticleForge</a>
 </li>
 <li><a class=' activo' href='../chattychannels/index.html'>ChattyChannels</a>
-<ul class='nav-sub'><li><a href='../chattychannels/commands.html'>Commands and permissions</a></li><li><a href='../chattychannels/config.html'>Configuration reference</a></li><li><a href='../chattychannels/channel-formats.html'>Channel formats</a></li><li><a href='../chattychannels/moderation-filters.html'>Moderation filters</a></li><li><a href='../chattychannels/placeholderapi.html'>PlaceholderAPI integration</a></li></ul>
+<ul class='nav-sub'><li><a href='../chattychannels/commands.html'>Commands and permissions</a></li><li><a href='../chattychannels/config.html'>Configuration reference</a></li><li><a href='../chattychannels/channel-formats.html'>Channel formats</a></li><li><a href='../chattychannels/moderation-filters.html'>Moderation filters</a></li><li><a href='../chattychannels/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../chattychannels/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
 </li>
@@ -62,12 +62,16 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ChattyChannels writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>server-name</code>, <code>mysql</code>, <code>chat</code>, <code>logging</code>, <code>friends</code>, <code>rank-preview</code>, <code>config-version</code>.</p><pre class='config'><code>﻿# ChattyChannels configuration
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ChattyChannels writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>server-name</code>, <code>mysql</code>, <code>chat</code>, <code>mentions</code>, <code>logging</code>, <code>friends</code>, <code>rank-preview</code>, <code>discord-bridge</code>, <code>config-version</code>, <code>translate</code>.</p><pre class='config'><code>﻿# ChattyChannels configuration
 # Main plugin settings are in channels.yml
 
 # Active language. ISO-639-1 two-letter code (lowercase).
 # Bundled out of the box: es (Spanish), en (English).
 language: en
+
+# Chat prefix in front of command replies (MiniMessage). Empty keeps the built-in
+# &quot;◈ Channels:&quot;. Example for a network style: &quot;&lt;aqua&gt;✉ Chat &lt;dark_gray&gt;»&quot;
+chat-prefix: &quot;&quot;
 
 # Unique name for this server instance. Shown in /friend list when MySQL is active.
 server-name: &quot;survival&quot;
@@ -87,6 +91,16 @@ mysql:
 # %luckperms_prefix% in channels.yml, &amp; and § colour codes included, so LPC is not needed for them.
 chat:
   draw-line-last: true
+
+# Mentions: a player named in a chat line (&quot;Steve&quot; or &quot;@Steve&quot;) gets a sound and an action bar, and the name is
+# highlighted for everyone. Only players who receive the line are pinged. /avisos menciones off turns it off per player.
+mentions:
+  enabled: true
+  need-at: false                 # true = only &quot;@Steve&quot; pings, plain &quot;Steve&quot; does not
+  highlight: &quot;&lt;yellow&gt;@&lt;name&gt;&lt;/yellow&gt;&quot;
+  sound: &quot;entity.experience_orb.pickup&quot;   # empty = no sound
+  action-bar: true
+  max-per-message: 5             # naming more players than this pings only the first ones
 
 # Chat logging. Writes a daily-rotated log to plugins/ChattyChannels/logs/chat-YYYY-MM-DD.log
 logging:
@@ -117,8 +131,59 @@ rank-preview:
     - { group: box_elite, name: &quot;Elite&quot;, color: &quot;#FF8A3D&quot;, price: 3500, eur: &quot;29,98 €&quot; }
     - { group: box_immortal, name: &quot;Immortal&quot;, color: &quot;#E0533D&quot;, price: 6500, eur: &quot;49,99 €&quot; }
 
+# Discord bridge (off by default). Game chat of the listed channels goes to a Discord webhook (no pings, no links
+# unfurled, capped, rate-limited) and Discord messages come back through a local endpoint the bot posts to:
+#   POST http://127.0.0.1:&lt;port&gt;/discord/&lt;channel-id&gt;   header X-Token: &lt;token&gt;
+#   body {&quot;id&quot;: &quot;&lt;discord user id&gt;&quot;, &quot;name&quot;: &quot;&lt;display name&gt;&quot;, &quot;rank&quot;: &quot;&lt;optional&gt;&quot;, &quot;text&quot;: &quot;&lt;message&gt;&quot;}
+# Answers: 200 ok, 422 blocked (word/ad filter or strikes: the bot may delete the message), 429 rate, 401 token.
+# Lines from Discord pass the same filters as players, never go back to Discord, and ping nobody.
+discord-bridge:
+  enabled: false
+  max-length: 200
+  out-per-minute: 60             # lines to Discord per channel; more are dropped, not queued
+  in-per-minute: 30              # lines from Discord per channel
+  in-per-user-per-minute: 6
+  format-in: &quot;&lt;gray&gt;[&lt;blue&gt;Discord&lt;/blue&gt;]&lt;/gray&gt; &lt;name&gt;: &lt;message&gt;&quot;
+  avatar-url: &quot;https://mc-heads.net/avatar/&lt;uuid&gt;/64&quot;
+  listen:
+    enabled: false
+    host: &quot;127.0.0.1&quot;
+    port: 25590
+    token: &quot;&quot;                    # 16+ characters
+  channels:                      # channel id from channels.yml; one webhook per channel
+    # global:
+    #   webhook: &quot;https://discord.com/api/webhooks/...&quot;
+
 config-version: 3
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='channel-formats.html'>Channel formats</a></li><li><a href='moderation-filters.html'>Moderation filters</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+
+# Chat translation for the player who READS (/translate). Off by default. The word filter always runs first; a reader
+# gets the original line when the engine is slow, fails, or the line is already in their language. The text of the
+# chat leaves the server for the engine you choose, so say so in your rules.
+translate:
+  enabled: false
+  engine: anthropic              # anthropic (Claude Haiku) | deepl
+  channels: [global]             # channel ids that are translated
+  timeout-ms: 2000               # after this the reader gets the original
+  cache-size: 5000               # repeated phrases are not asked twice
+  min-letters: 4                 # lines with fewer letters (xd, ok, gg) are left alone
+  source-language: es            # the language the chat is mostly written in: players with another one are offered /translate once
+  offer-on-join: true
+  limits:
+    per-player-per-minute: 12    # translated lines a single writer can trigger
+    global-per-minute: 150
+  skip-words: [xd, xdd, jaja, jajaja, jsjs, lol, lmao, gg, ok, okk, oki, hola, hi, hello]
+  keep-terms: [spawn, kit, kits, tp, tpa, rtp, home, warp, pvp, op, vip, Escamas, Tiamat]
+  anthropic:
+    model: claude-haiku-5-5
+    url: https://api.anthropic.com/v1/messages
+    key-file: translate-anthropic.key   # a file with only the API key; outside any repo or backup you publish
+  deepl:
+    url: https://api-free.deepl.com/v2/translate
+    key-file: translate-deepl.key
+  fake:                          # for tests only: engine: fake
+    source: es
+    delay-ms: 0
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='channel-formats.html'>Channel formats</a></li><li><a href='moderation-filters.html'>Moderation filters</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

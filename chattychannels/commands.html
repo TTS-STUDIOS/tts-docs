@@ -51,7 +51,7 @@
 <li><a class='' href='../particleforge/index.html'>ParticleForge</a>
 </li>
 <li><a class=' activo' href='../chattychannels/index.html'>ChattyChannels</a>
-<ul class='nav-sub'><li><a href='../chattychannels/commands.html'>Commands and permissions</a></li><li><a href='../chattychannels/config.html'>Configuration reference</a></li><li><a href='../chattychannels/channel-formats.html'>Channel formats</a></li><li><a href='../chattychannels/moderation-filters.html'>Moderation filters</a></li><li><a href='../chattychannels/placeholderapi.html'>PlaceholderAPI integration</a></li></ul>
+<ul class='nav-sub'><li><a href='../chattychannels/commands.html'>Commands and permissions</a></li><li><a href='../chattychannels/config.html'>Configuration reference</a></li><li><a href='../chattychannels/channel-formats.html'>Channel formats</a></li><li><a href='../chattychannels/moderation-filters.html'>Moderation filters</a></li><li><a href='../chattychannels/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../chattychannels/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
 </li>
@@ -74,7 +74,9 @@
 <tr><td><code>/reply</code></td><td>Reply to the last private message<br><span class='uso'>/reply &lt;message&gt;</span></td><td>/r</td></tr>
 <tr><td><code>/ignore</code></td><td>Ignore or un-ignore a player<br><span class='uso'>/ignore &lt;player|list&gt;</span></td><td>—</td></tr>
 <tr><td><code>/friend</code></td><td>Friends system<br><span class='uso'>/friend &lt;add|accept|deny|remove|list|requests|notify&gt;</span></td><td>—</td></tr>
-<tr><td><code>/avisos</code></td><td>Turn the rank preview line on or off<br><span class='uso'>/avisos rangos &lt;on|off&gt;</span></td><td>—</td></tr>
+<tr><td><code>/avisos</code></td><td>Turn the rank preview line or the mention sound on or off<br><span class='uso'>/avisos &lt;rangos|menciones&gt; &lt;on|off&gt;</span></td><td>—</td></tr>
+<tr><td><code>/translate</code></td><td>Read the chat translated into your language<br><span class='uso'>/translate [on|off|&lt;lang&gt;]</span></td><td>/traducir</td></tr>
+<tr><td><code>/original</code></td><td>Show the last chat lines you read translated, as they were written<br><span class='uso'>/original</span></td><td>/original-chat</td></tr>
 </tbody></table>
 <h2>Permissions</h2><p>Every node below is declared in the plugin itself, so your permissions plugin lists them without you typing them by hand.</p><table><thead><tr><th>Node</th><th>Grants</th><th>Default</th></tr></thead><tbody>
 <tr><td><code>chatchannels.use</code></td><td>Basic access to ChattyChannels</td><td>everyone</td></tr>
@@ -92,12 +94,13 @@
 <tr><td><code>chatchannels.admin</code></td><td>Admin commands (reload)</td><td>operators</td></tr>
 <tr><td><code>chatchannels.pm.send</code></td><td>Send private messages with /msg and /reply</td><td>everyone</td></tr>
 <tr><td><code>chatchannels.pm.receive</code></td><td>Receive private messages</td><td>everyone</td></tr>
-<tr><td><code>chatchannels.pm.bypass-ignore</code></td><td>Send PMs even if the recipient has you ignored</td><td>operators</td></tr>
+<tr><td><code>chatchannels.pm.bypass-ignore</code></td><td>Send PMs and chat lines even if the recipient has you ignored</td><td>operators</td></tr>
 <tr><td><code>chatchannels.pm.spy</code></td><td>See all private messages (social spy)</td><td>operators</td></tr>
+<tr><td><code>chatchannels.see-vanished</code></td><td>Message and mention vanished players</td><td>operators</td></tr>
 <tr><td><code>chatchannels.ignore</code></td><td>Use /ignore to block players</td><td>everyone</td></tr>
 <tr><td><code>chatchannels.friends</code></td><td>Use the friends system (/friend)</td><td>everyone</td></tr>
 <tr><td><code>chatchannels.rankpreview.exempt</code></td><td>Never receives the rank preview line (staff)</td><td>operators</td></tr>
-</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='channel-formats.html'>Channel formats</a></li><li><a href='moderation-filters.html'>Moderation filters</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li></ul></main>
+</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='channel-formats.html'>Channel formats</a></li><li><a href='moderation-filters.html'>Moderation filters</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
