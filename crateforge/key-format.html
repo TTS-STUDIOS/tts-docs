@@ -75,12 +75,19 @@ display-name: &quot;&lt;gold&gt;&lt;bold&gt;Legendary Key&lt;/bold&gt;&lt;/gold&
 # The item material for the physical key
 material: TRIPWIRE_HOOK
 
+# Lines under the name — supports MiniMessage
+lore:
+  - &quot;&lt;gray&gt;Use this key to open the&quot;
+  - &quot;&lt;gold&gt;Legendary Crate&lt;/gold&gt;&quot;
+
 # Apply a glowing enchantment effect to the key item
 glow: true
 
 # Resource pack look (1.8.3, both optional)
 custom-model-data: 7804                  # number your pack maps on the material
 # item-model: &quot;mypack:legendary_key&quot;     # 1.21.4+; clients without the pack see a missing model
+
+# virtual: true    # 1.17.0: no item, a balance per player (see below)
 
 # ─────────────────────────────────────────────────
 # OBTAIN METHODS — how players can get this key
@@ -96,9 +103,9 @@ obtain-methods:
   - type: COMMAND
     # No additional fields — this is just a flag that the key is giveable
 
-  # Method 3: Vote reward (via NuVotifier / VotingPlugin integration)
+  # Method 3: Vote reward (your vote plugin runs /cf givekey)
   - type: VOTE
-    # No additional fields — keys are given automatically on vote
+    # No additional fields — a label, CrateForge does not listen to votes
 </code></pre>
 <h2 id="field-reference">Field reference</h2>
 <h3 id="top-level-fields">Top-Level Fields</h3>
@@ -121,14 +128,20 @@ obtain-methods:
 <tr>
 <td><code>display-name</code></td>
 <td>String</td>
-<td>Yes</td>
-<td>MiniMessage formatted name shown on the item</td>
+<td>No</td>
+<td>MiniMessage formatted name shown on the item (default: the <code>id</code>)</td>
 </tr>
 <tr>
 <td><code>material</code></td>
 <td>String</td>
-<td>Yes</td>
-<td>Bukkit material name for the key item</td>
+<td>No</td>
+<td>Bukkit material name for the key item (default <code>TRIPWIRE_HOOK</code>), or <code>nexo:&lt;id&gt;</code>, <code>oraxen:&lt;id&gt;</code>, <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code> (1.21.0)</td>
+</tr>
+<tr>
+<td><code>lore</code></td>
+<td>List</td>
+<td>No</td>
+<td>MiniMessage lines under the name</td>
 </tr>
 <tr>
 <td><code>glow</code></td>
@@ -149,10 +162,16 @@ obtain-methods:
 <td>1.21.4+ item model id (<code>namespace:path</code>, 1.8.3). Ignored on older servers. Prefer <code>custom-model-data</code> if some players may not have the pack</td>
 </tr>
 <tr>
+<td><code>virtual</code></td>
+<td>Boolean</td>
+<td>No</td>
+<td><code>true</code> = the key is a balance, not an item (default: <code>false</code>, 1.17.0)</td>
+</tr>
+<tr>
 <td><code>obtain-methods</code></td>
 <td>List</td>
 <td>No</td>
-<td>Ways players can obtain this key</td>
+<td>Ways players can obtain this key. Only <code>SHOP</code> changes anything (it puts the key in <code>/cf shop</code>); <code>COMMAND</code>, <code>VOTE</code>, <code>DROP</code> and <code>MOB_DROP</code> are labels</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +181,7 @@ obtain-methods:
 <pre><code class="language-yaml">obtain-methods:
   - type: SHOP
     shop-price: 500       # Price
-    token-type: premium   # Token type to use (must be defined in config.yml)
+    token-type: premium   # Token type to use (any name, see Token Economy)
 
   # or, paid in something else:
   - type: SHOP
@@ -195,6 +214,9 @@ obtain-methods:
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>Note:</strong> Without <code>shop-price</code> the price is 100. A key with an unknown <code>shop-currency</code> or an invalid price is left out of the shop with a warning in the console.</p>
+</blockquote>
 <h3 id="command-admin-give"><code>COMMAND</code> — Admin Give</h3>
 <p>Marks that this key can be given by admins via <code>/cf givekey</code>. No additional fields needed.</p>
 <pre><code class="language-yaml">obtain-methods:
@@ -204,13 +226,35 @@ obtain-methods:
 <p><strong>Note:</strong> All keys can be given via <code>/cf givekey</code> regardless of whether <code>COMMAND</code> is listed. This method type is mainly declarative/documentation.</p>
 </blockquote>
 <h3 id="vote-vote-reward"><code>VOTE</code> — Vote Reward</h3>
-<p>Keys of this type are automatically distributed when players vote (via NuVotifier / VotingPlugin integration).</p>
+<p>Marks a key you hand out for votes. CrateForge has no vote listener of its own: the key reaches the voter when your vote plugin (VotingPlugin, NuVotifier rewards…) runs <code>/cf givekey {player} &lt;keyId&gt; 1</code>, or when another plugin calls <code>CrateForgeApi#giveKey</code> (see <a href="public-api.html">Public API</a>).</p>
 <pre><code class="language-yaml">obtain-methods:
   - type: VOTE
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> Requires a vote plugin (NuVotifier + VotingPlugin) to be installed for automatic distribution.</p>
+<p><strong>Note:</strong> <code>/cf givekey</code> does not roll the lucky key upgrade unless you add <code>--upgrade</code> (or <code>--subir</code>, <code>-u</code>); <code>CrateForgeApi#giveKey</code> always rolls it. A player who is offline gets keys from <code>/cf givekey</code> at the next login.</p>
 </blockquote>
+<h3 id="drop-mob_drop-mob-drops"><code>DROP</code> / <code>MOB_DROP</code> — Mob Drops</h3>
+<p>Labels for keys that mobs drop. The drops themselves are set in the <code>mob-drops</code> section of <code>config.yml</code> (see <a href="mob-key-drops.html">Mob Key Drops</a>).</p>
+<h2 id="virtual-keys-1170">Virtual keys (1.17.0)</h2>
+<p>With <code>virtual: true</code> the key stops being an item. <code>/cf givekey</code>, mob drops, the daily bonus, the key shop and the API add to a balance per player, and opening the crate spends from it (shift + right-click still opens many). Players see their balances with <code>/cf keys</code>; <code>%crateforge_keys_&lt;keyId&gt;%</code> gives the number. Keys owed to offline players wait for the next login.</p>
+<pre><code class="language-yaml">id: vote_key
+display-name: &quot;&lt;aqua&gt;Vote Key&quot;
+virtual: true
+</code></pre>
+<h2 id="lucky-key-upgrade-1190">Lucky key upgrade (1.19.0)</h2>
+<p>A key a player earns (through the API, a mob drop or the daily bonus) can turn into the next key up, and that one into the next. Off by default; set it in <code>config.yml</code>:</p>
+<pre><code class="language-yaml">key-upgrade:
+  enabled: true
+  chain:
+    vote_key:
+      to: rare_key
+      chance: 1          # percent
+    rare_key:
+      to: legendary_key
+      chance: 0.2
+      broadcast: true    # tell the whole server when the roll reaches legendary_key
+</code></pre>
+<p>The player gets a title and a sound. Keys from <code>/cf givekey</code> (unless <code>--upgrade</code>), the key shop and offline deliveries are never rolled.</p>
 <h2 id="common-key-materials">Common key materials</h2>
 <table>
 <thead>

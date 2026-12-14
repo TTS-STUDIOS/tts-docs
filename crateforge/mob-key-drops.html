@@ -62,56 +62,29 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Mob key drops</h1><p>CrateForge allows hostile mobs to drop crate keys when killed. Drop chances are configured per mob type in <code>config.yml</code>.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Mob key drops</h1><p>CrateForge lets mobs drop crate keys when a player kills them. Drop chances are configured per key and per mob type in <code>config.yml</code>.</p>
 <h2 id="configuration">Configuration</h2>
-<p>Mob key drops are configured in the <code>mob-drops</code> section of <code>plugins/CrateForge/config.yml</code>:</p>
+<p>Mob key drops are configured in the <code>mob-drops</code> section of <code>plugins/CrateForge/config.yml</code>. The section is not in the default file: add it yourself. Each key id holds a list of mob types with their chance:</p>
 <pre><code class="language-yaml"># config.yml — Mob Key Drop Configuration
 
 mob-drops:
-  enabled: true   # Master switch — set to false to disable all mob drops
+  common_key:               # Key to drop (must exist in keys/)
+    ZOMBIE: 0.01            # 1% drop chance (0.0 to 1.0)
+    SKELETON: 0.01
+    CREEPER: 0.02           # 2% — slightly more common from creepers
+    SPIDER: 0.005           # 0.5%
 
-  drops:
-    # Each entry: mob type → key to drop → chance
-    - mob: ZOMBIE
-      key-id: common_key
-      chance: 0.01          # 1% drop chance (0.0 to 1.0)
+  rare_key:
+    ENDERMAN: 0.005         # 0.5% for a rarer key
+    BLAZE: 0.01
+    WITHER_SKELETON: 0.02
 
-    - mob: SKELETON
-      key-id: common_key
-      chance: 0.01
-
-    - mob: CREEPER
-      key-id: common_key
-      chance: 0.02          # 2% — slightly more common from creepers
-
-    - mob: SPIDER
-      key-id: common_key
-      chance: 0.005         # 0.5%
-
-    - mob: ENDERMAN
-      key-id: rare_key
-      chance: 0.005         # 0.5% for a rarer key
-
-    - mob: BLAZE
-      key-id: rare_key
-      chance: 0.01
-
-    - mob: WITHER_SKELETON
-      key-id: rare_key
-      chance: 0.02
-
-    - mob: ELDER_GUARDIAN
-      key-id: legendary_key
-      chance: 0.05          # 5% from rare boss mob
-
-    - mob: WITHER
-      key-id: legendary_key
-      chance: 1.0           # 100% — always drops a legendary key
-
-    - mob: ENDER_DRAGON
-      key-id: legendary_key
-      chance: 1.0
+  legendary_key:
+    ELDER_GUARDIAN: 0.05    # 5% from rare boss mob
+    WITHER: 1.0             # 100% — always drops a legendary key
+    ENDER_DRAGON: 1.0
 </code></pre>
+<p>To turn mob drops off, remove the section (or leave it empty) and run <code>/cf reload</code>.</p>
 <h2 id="field-reference">Field reference</h2>
 <table>
 <thead>
@@ -124,31 +97,27 @@ mob-drops:
 </thead>
 <tbody>
 <tr>
-<td><code>mob-drops.enabled</code></td>
-<td>Boolean</td>
-<td>Yes</td>
-<td>Master toggle for all mob drops</td>
-</tr>
-<tr>
-<td><code>drops[].mob</code></td>
-<td>String</td>
-<td>Yes</td>
-<td>Bukkit EntityType name (uppercase)</td>
-</tr>
-<tr>
-<td><code>drops[].key-id</code></td>
-<td>String</td>
+<td><code>mob-drops.&lt;keyId&gt;</code></td>
+<td>Section</td>
 <td>Yes</td>
 <td>Key ID to drop (must exist in <code>keys/</code>)</td>
 </tr>
 <tr>
-<td><code>drops[].chance</code></td>
+<td><code>mob-drops.&lt;keyId&gt;.&lt;MOB&gt;</code></td>
 <td>Double</td>
 <td>Yes</td>
-<td>Drop probability: <code>0.0</code> = never, <code>1.0</code> = always</td>
+<td>Drop probability for that Bukkit EntityType: <code>0.0</code> = never, <code>1.0</code> = always</td>
 </tr>
 </tbody>
 </table>
+<h3 id="how-a-drop-works">How a drop works</h3>
+<ul>
+<li>Only kills by a player count. Citizens NPCs (Sentinel guards, bots) neither drop keys nor earn them.</li>
+<li>The key falls with the mob's other drops. A virtual key (<code>virtual: true</code>) goes straight to the killer's balance.</li>
+<li>Each key in the section rolls on its own, so one mob can drop several keys.</li>
+<li>The key can turn into a better one with the lucky key upgrade (<code>key-upgrade</code> in <code>config.yml</code>).</li>
+<li><code>/cf reload</code> re-reads the section.</li>
+</ul>
 <h2 id="chance-value-reference">Chance value reference</h2>
 <table>
 <thead>
@@ -197,7 +166,7 @@ mob-drops:
 </tbody>
 </table>
 <h2 id="all-supported-mob-types">All supported mob types</h2>
-<p>Any valid Bukkit <code>EntityType</code> can be used. Common hostile mobs:</p>
+<p>Any valid Bukkit <code>EntityType</code> can be used (also <code>PLAYER</code>). Common hostile mobs:</p>
 <pre><code>ZOMBIE          SKELETON        CREEPER         SPIDER
 CAVE_SPIDER     ENDERMAN        BLAZE           GHAST
 WITCH           WITHER_SKELETON ZOMBIE_PIGLIN   HOGLIN
@@ -207,28 +176,17 @@ PHANTOM         GUARDIAN        ELDER_GUARDIAN  WARDEN
 WITHER          ENDER_DRAGON    SHULKER         SILVERFISH
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> Use the exact EntityType name from the Bukkit API — always uppercase, underscores for spaces.</p>
+<p><strong>Note:</strong> Use the exact EntityType name from the Bukkit API, with underscores for spaces (<code>zombie</code> is read as <code>ZOMBIE</code>).</p>
 </blockquote>
 <h2 id="boss-drop-setup">Boss drop setup</h2>
 <p>Configure guaranteed key drops from bosses:</p>
 <pre><code class="language-yaml">mob-drops:
-  enabled: true
-  drops:
-    - mob: WITHER
-      key-id: legendary_key
-      chance: 1.0             # Wither always drops a legendary key
-
-    - mob: ENDER_DRAGON
-      key-id: legendary_key
-      chance: 1.0             # Dragon always drops a legendary key
-
-    - mob: ELDER_GUARDIAN
-      key-id: rare_key
-      chance: 0.5             # 50% chance from Elder Guardian
-
-    - mob: WARDEN
-      key-id: legendary_key
-      chance: 0.25            # 25% chance from Warden
+  legendary_key:
+    WITHER: 1.0             # Wither always drops a legendary key
+    ENDER_DRAGON: 1.0       # Dragon always drops a legendary key
+    WARDEN: 0.25            # 25% chance from Warden
+  rare_key:
+    ELDER_GUARDIAN: 0.5     # 50% chance from Elder Guardian
 </code></pre>
 <h2 id="tips">Tips</h2>
 <blockquote>

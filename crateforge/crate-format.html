@@ -131,7 +131,7 @@ prizes:
     rarity: RARE
     rewards:
       - type: TOKEN
-        token-type: premium        # Must match a token type defined in config.yml
+        token-type: premium        # Any token type name; balances are created on first use
         amount: 50
 
   # Prize entry — Command only (no item)
@@ -174,8 +174,8 @@ pity:
 <tr>
 <td><code>display-name</code></td>
 <td>String</td>
-<td>Yes</td>
-<td>MiniMessage formatted name</td>
+<td>No</td>
+<td>MiniMessage formatted name (default: the <code>id</code>)</td>
 </tr>
 <tr>
 <td><code>key-id</code></td>
@@ -186,20 +186,56 @@ pity:
 <tr>
 <td><code>animation</code></td>
 <td>String</td>
-<td>Yes</td>
-<td>Animation type (see <a href="animations.html">Animations</a>)</td>
+<td>No</td>
+<td>Animation type (see <a href="animations.html">Animations</a>); default <code>CSGO</code></td>
 </tr>
 <tr>
 <td><code>prizes</code></td>
 <td>List</td>
 <td>Yes</td>
-<td>List of prize entries</td>
+<td>List of prize entries; a crate none of whose prizes can be read is not loaded</td>
 </tr>
 <tr>
 <td><code>pity</code></td>
 <td>Object</td>
 <td>No</td>
 <td>Pity system configuration</td>
+</tr>
+<tr>
+<td><code>hologram-lines</code></td>
+<td>List</td>
+<td>No</td>
+<td>Text above the placed crate; <code>%crate%</code> = the crate id. Default: the display name</td>
+</tr>
+<tr>
+<td><code>menu-title</code> / <code>preview-title</code></td>
+<td>String</td>
+<td>No</td>
+<td>Titles of the opening menu and of the prize preview (<code>&lt;crate&gt;</code> = the name)</td>
+</tr>
+<tr>
+<td><code>sold-out-message</code></td>
+<td>String</td>
+<td>No</td>
+<td>What the player reads when nothing in the crate can go to them (1.20.0)</td>
+</tr>
+<tr>
+<td><code>ambient</code></td>
+<td>Object</td>
+<td>No</td>
+<td><code>enabled</code>, <code>item</code>, <code>particle</code>, <code>color</code> of the floating item and aura; omitted keys come from <code>config.yml</code></td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Object</td>
+<td>No</td>
+<td>The crate's own resource-pack model over the block: <code>model</code>, <code>open-model</code>, <code>item</code>, <code>open-item</code>, <code>scale</code>, <code>custom-model-data</code>, <code>open-custom-model-data</code> (1.10.0)</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>Object</td>
+<td>No</td>
+<td>Layout of the prize preview (see below)</td>
 </tr>
 </tbody>
 </table>
@@ -230,25 +266,61 @@ pity:
 <td><code>material</code></td>
 <td>String</td>
 <td>Yes</td>
-<td>Bukkit material — shown in GUI and given for ITEM type</td>
+<td>Bukkit material — shown in GUI and given for ITEM type. Also <code>nexo:&lt;id&gt;</code>, <code>oraxen:&lt;id&gt;</code>, <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code> (1.21.0). Not needed with <code>skull-texture</code> (a head) or <code>item</code></td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>Integer</td>
+<td>No</td>
+<td>Stack size of the item (default 1)</td>
 </tr>
 <tr>
 <td><code>weight</code></td>
-<td>Integer</td>
-<td>Yes</td>
-<td>Relative weight (higher = more common)</td>
+<td>Number</td>
+<td>No</td>
+<td>Relative weight (higher = more common), above 0; default 10</td>
 </tr>
 <tr>
 <td><code>rarity</code></td>
 <td>String</td>
-<td>Yes</td>
-<td><code>COMMON</code>, <code>UNCOMMON</code>, <code>RARE</code>, <code>EPIC</code>, or <code>LEGENDARY</code></td>
+<td>No</td>
+<td><code>COMMON</code> (default), <code>UNCOMMON</code>, <code>RARE</code>, <code>EPIC</code>, or <code>LEGENDARY</code></td>
 </tr>
 <tr>
 <td><code>rewards</code></td>
 <td>List</td>
-<td>Yes</td>
-<td>List of reward actions</td>
+<td>No</td>
+<td>List of reward actions; without it the prize gives nothing</td>
+</tr>
+<tr>
+<td><code>enchantments</code></td>
+<td>Map</td>
+<td>No</td>
+<td><code>SHARPNESS: 5</code> … applied to the item</td>
+</tr>
+<tr>
+<td><code>lore</code></td>
+<td>List</td>
+<td>No</td>
+<td>Extra lines under the name in the preview; can use <code>{chance}</code>, <code>{rarity}</code>, <code>{weight}</code> (1.18.0)</td>
+</tr>
+<tr>
+<td><code>skull-texture</code></td>
+<td>String</td>
+<td>No</td>
+<td>Texture hash, textures.minecraft.net URL or base64 for a <code>PLAYER_HEAD</code> (1.9.0)</td>
+</tr>
+<tr>
+<td><code>custom-model-data</code></td>
+<td>Integer</td>
+<td>No</td>
+<td>Number your resource pack maps on the material (1.9.0)</td>
+</tr>
+<tr>
+<td><code>item</code></td>
+<td>Item</td>
+<td>No</td>
+<td>A full saved item; <code>/cf editor</code> writes it</td>
 </tr>
 <tr>
 <td><code>limit</code></td>
@@ -297,12 +369,12 @@ pity:
 <tr>
 <td><code>CURRENCY</code></td>
 <td><code>currency: &lt;name&gt;</code>, <code>amount: &lt;number&gt;</code></td>
-<td>Give any other currency: <code>playerpoints</code>, <code>xp-points</code>, <code>tokenmanager</code>, <code>coinsengine:&lt;id&gt;</code>, <code>crate-tokens:&lt;type&gt;</code></td>
+<td>Give any other currency: <code>vault</code>, <code>playerpoints</code>, <code>xp-levels</code>, <code>xp-points</code>, <code>tokenmanager</code>, <code>coinsengine:&lt;id&gt;</code>, <code>crate-tokens:&lt;type&gt;</code></td>
 </tr>
 <tr>
 <td><code>COMMAND</code></td>
 <td><code>command: &lt;str&gt;</code>, <code>run-as-console: &lt;bool&gt;</code></td>
-<td>Run a command; <code>{player}</code> replaced with player name</td>
+<td>Run a command; <code>{player}</code> replaced with player name. Without <code>run-as-console: true</code> it runs as the player</td>
 </tr>
 <tr>
 <td><code>ENCHANT_BOOK</code></td>
@@ -326,12 +398,22 @@ pity:
 </tr>
 </tbody>
 </table>
-<p>The last four need their plugin installed; a crate that uses one without it says so once when it loads.</p>
+<p>The last four need their plugin installed. A crate that uses one without it says so in the console when it loads and refuses to open, without spending the key, until the plugin is running (1.21.2). The same goes for <code>MONEY</code> without a Vault economy and for a <code>CURRENCY</code> that is not installed.</p>
 <h3 id="opening-many-at-once">Opening many at once</h3>
 <p>Shift + right-click a crate with at least <code>mass-open.min-keys</code> keys opens up to <code>mass-open.max</code> (64)
 in one go: no animation, one chat line with everything won, the best prize revealed. Pity, prize limits
 and the open events apply to each crate exactly as when opened one by one. Permission
 <code>crateforge.massopen</code> (everyone by default).</p>
+<h3 id="when-a-crate-does-not-open">When a crate does not open</h3>
+<p>The key is never spent when the crate does not open:</p>
+<ul>
+<li>The world is in <code>disabled-worlds</code> (<code>config.yml</code>, 1.15.0). Previews and key commands still work there.</li>
+<li>A prize needs a plugin, currency or economy that is not there (see above).</li>
+<li>The crate gives items and the player has no free slot.</li>
+<li>Nothing is left that the player can win (<code>limit</code>, <code>requires-permission</code>); the crate's <code>sold-out-message</code> is shown.</li>
+</ul>
+<h3 id="owed-prizes">Owed prizes</h3>
+<p>What does not fit the inventory (a prize of two stacks, keys) is kept for <code>/cf claim</code> and handed over at login when there is room. A reward that fails when given (a command that does not run, a refused payment) is owed and tried again at the next login. A player who leaves during the animation gets the prize at the next login.</p>
 <h3 id="pity-fields">Pity Fields</h3>
 <table>
 <thead>
@@ -352,13 +434,13 @@ and the open events apply to each crate exactly as when opened one by one. Permi
 <tr>
 <td><code>threshold</code></td>
 <td>Integer</td>
-<td>—</td>
+<td><code>50</code></td>
 <td>Number of opens before guaranteed prize</td>
 </tr>
 <tr>
 <td><code>guaranteed-min-rarity</code></td>
 <td>String</td>
-<td>—</td>
+<td><code>RARE</code></td>
 <td>Minimum rarity of the pity prize</td>
 </tr>
 </tbody>
@@ -411,10 +493,11 @@ display-name: &quot;&lt;aqua&gt;Normal Prize&lt;/aqua&gt;&quot;
 </code></pre>
 <p>Placed prizes show on every page; the rest fill <code>prize-slots</code> (minus placed prizes and buttons) and get pages when they do not fit. Page buttons only show when there is more than one page. Wrong slots or names are skipped with a warning in the console, so one typo never breaks the crate. Button names are in <code>lang/</code> (<code>gui.preview.close</code>, <code>prev</code>, <code>next</code>, <code>page</code>).</p>
 <h2 id="placeholder-substitution-v100-fix">Placeholder substitution (v1.0.0 fix)</h2>
-<p>CrateForge interpolates <code>{name}</code> style placeholders inside <code>messages.yml</code> and per-prize <code>command:</code> strings. A v1.0.0 release fix corrected a regression where these brace placeholders were being passed through unreplaced (the renderer used a non-matching key syntax internally). Every templated message and command now substitutes correctly:</p>
-<pre><code class="language-yaml"># messages.yml — brace placeholders now resolve correctly
-key-given: &quot;Gave {amount}x {key} to {player}.&quot;
-key-received: &quot;You received {amount}x {key}!&quot;
+<p>CrateForge interpolates <code>{name}</code> style placeholders inside the <code>lang/&lt;language&gt;.yml</code> files and per-prize <code>command:</code> strings. A v1.0.0 release fix corrected a regression where these brace placeholders were being passed through unreplaced (the renderer used a non-matching key syntax internally). Every templated message and command now substitutes correctly:</p>
+<pre><code class="language-yaml"># lang/en.yml — brace placeholders now resolve correctly
+key:
+  given: &quot;&lt;green&gt;Given &lt;white&gt;{amount}x {key}&lt;/white&gt; to &lt;white&gt;{player}&lt;/white&gt;.&quot;
+  received: &quot;&lt;green&gt;You received &lt;white&gt;{amount}x {key}&lt;/white&gt;.&quot;
 
 # crate prize commands — {player} still resolves as before
 rewards:
@@ -422,7 +505,7 @@ rewards:
     command: &quot;lp user {player} parent set vip&quot;
     run-as-console: true
 </code></pre>
-<p>If you customized <code>messages.yml</code> and noticed literal <code>{player}</code> / <code>{crate}</code> / <code>{prize}</code> text appearing in chat on an earlier build, this fix makes them render properly without any config change on your part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>If you customized a lang file and noticed literal <code>{player}</code> / <code>{crate}</code> / <code>{prize}</code> text appearing in chat on an earlier build, this fix makes them render properly without any config change on your part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

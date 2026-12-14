@@ -101,6 +101,26 @@
 <td>Token balance of the specified type for this player</td>
 <td><code>500</code></td>
 </tr>
+<tr>
+<td><code>%crateforge_keys_&lt;keyId&gt;%</code></td>
+<td>Balance of a virtual key (<code>virtual: true</code>); <code>0</code> for keys that are items</td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%crateforge_daily_claimed%</code></td>
+<td>Whether the daily key is claimed: the texts in <code>daily-bonus.placeholders</code></td>
+<td><code>Claimed</code> / <code>Available</code></td>
+</tr>
+<tr>
+<td><code>%crateforge_daily_left%</code></td>
+<td>Time to the next daily key, or the <code>ready</code> text when it can be claimed</td>
+<td><code>5h 12m</code> / <code>Now</code></td>
+</tr>
+<tr>
+<td><code>%crateforge_daily_left_seconds%</code></td>
+<td>The same time in seconds (<code>0</code> when ready)</td>
+<td><code>18720</code></td>
+</tr>
 </tbody>
 </table>
 <h2 id="placeholder-descriptions">Placeholder descriptions</h2>
@@ -131,6 +151,19 @@ Total Opens: %crateforge_opens%
 <li><code>0</code> — No tokens of this type</li>
 <li><code>500</code> — Player has 500 premium tokens</li>
 </ul>
+<h3 id="crateforge_keys_keyid"><code>%crateforge_keys_&lt;keyId&gt;%</code></h3>
+<p>Returns how many of a virtual key the player holds (1.17.0). Keys that are items are not counted: it returns <code>0</code> for them.</p>
+<pre><code>%crateforge_keys_vote_key%
+</code></pre>
+<h3 id="crateforge_daily_claimed-crateforge_daily_left-crateforge_daily_left_seconds"><code>%crateforge_daily_claimed%</code>, <code>%crateforge_daily_left%</code>, <code>%crateforge_daily_left_seconds%</code></h3>
+<p>The daily key (<code>/cf daily</code>, 1.21.0). The texts come from <code>config.yml</code>:</p>
+<pre><code class="language-yaml">daily-bonus:
+  placeholders:
+    claimed: &quot;Claimed&quot;
+    available: &quot;Available&quot;
+    ready: &quot;Now&quot;
+</code></pre>
+<p><code>%crateforge_daily_left%</code> writes the time with the lang file's format ("5h 12m").</p>
 <h2 id="setup">Setup</h2>
 <ol>
 <li>Install PlaceholderAPI on your server</li>
@@ -157,7 +190,7 @@ Total Opens: %crateforge_opens%
 <pre><code class="language-yaml"># Show a &quot;VIP&quot; tag if player has 100+ opens
 condition: &quot;%crateforge_opens% &gt;= 100&quot;
 </code></pre>
-<h3 id="leaderboard-supervanish-leaderheads">Leaderboard (SuperVanish / LeaderHeads)</h3>
+<h3 id="leaderboard-leaderheads">Leaderboard (LeaderHeads)</h3>
 <pre><code># Configure a leaderboard for %crateforge_opens%
 # using plugins like LeaderHeads or HolographicLeaderboards
 </code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>

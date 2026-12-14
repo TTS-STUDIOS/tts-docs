@@ -66,7 +66,7 @@
 <h2>Animations in the world</h2><p>Three of the animations play over the crate itself instead of in a menu, and by default everyone within 24 blocks watches the same show. They are built only from the game's own blocks, items, particles and sounds, so no resource pack is needed.</p><h2>How it works in play</h2><ul>
 <li><strong>Placed crates:</strong> each one shows its key turning above it, a particle aura and a hologram with its name. Staff can locate any placed crate with <code>/cf find</code>.</li>
 <li><strong>Odds:</strong> <code>/cf preview &lt;crate&gt;</code> lists every prize with its rarity, weight and exact chance.</li>
-<li><strong>Opening:</strong> right-click with the matching key and the crate's animation plays. The options include a 3D reel, an enchanting ritual and a meteor over the crate, a CS:GO reel, a roulette, a slot machine and fireworks.</li>
+<li><strong>Opening:</strong> right-click the crate with its key anywhere in your inventory and the crate's animation plays. The options include a 3D reel, an enchanting ritual and a meteor over the crate, a CS:GO reel, a roulette, a slot machine and fireworks.</li>
 <li><strong>Pity counter:</strong> after 50 opens without a rare prize, the next one is guaranteed at that tier or above. Both numbers are set per crate.</li>
 <li><strong>Open many at once:</strong> shift + right-click with a stack of keys opens up to 64 in one go, with one line in chat listing everything won.</li>
 </ul>
@@ -74,26 +74,39 @@
 <figure class='clip'><img src='../media/crateforge/gif-csgo.gif' alt='Classic CS:GO roll' loading='lazy' width='960' height='540'><figcaption>Classic CS:GO roll</figcaption></figure><h2>Prizes and keys</h2><ul>
 <li><strong>Rewards:</strong> items (with enchantments), console commands, Vault money, XP levels, tokens and other currencies (PlayerPoints, TokenManager, ExcellentEconomy / CoinsEngine), several in one prize.</li>
 <li><strong>Keys:</strong> a key is recognised by data stored in the item, so renaming a tripwire hook in an anvil doesn't make one.</li>
-<li><strong>Getting keys:</strong> votes, commands, mob drops and the key shop (<code>/cf shop</code>), set per key in its own file. A key can cost CrateForge tokens, Vault money, PlayerPoints, experience levels or another currency. <code>/cf daily</code> gives one free key every 24 hours.</li>
-<li><strong>Prize limits:</strong> a prize can be capped in total or per player, so the one rare item on the server can only drop once. When nothing is left, the key is not spent.</li>
+<li><strong>Getting keys:</strong> commands (your vote plugin can run <code>/cf givekey</code>), mob drops set in <code>mob-drops</code>, and the key shop (<code>/cf shop</code>), set per key in its own file. A key can cost CrateForge tokens, Vault money, PlayerPoints, experience levels or another currency. <code>/cf daily</code> gives one free key every 24 hours, or at a fixed time each day with <code>reset-time</code>, and can hand it out on join with <code>give-on-join</code>.</li>
+<li><strong>Virtual keys:</strong> a key with <code>virtual: true</code> is a balance instead of an item: <code>/cf keys</code> shows it and opening spends it.</li>
+<li><strong>Lucky key upgrade:</strong> an earned key (vote, drop, daily) can turn into the next key up with the chance you set in <code>key-upgrade</code>, and the server can be told. Off by default; keys from <code>/cf givekey</code> and the shop are never rolled.</li>
+<li><strong>Prize limits:</strong> a prize can be capped in total or per player, so the one rare item on the server can only drop once. When nothing is left, the key is not spent. <code>/cf limits &lt;crate&gt;</code> shows what is left. A prize can also need a permission (<code>requires-permission</code>), and comes out at most once in a mass open.</li>
+<li><strong>Nothing lands on the floor:</strong> a crate that gives items does not open, and keeps the key, when the inventory has no free slot. What still does not fit, and a reward that failed to run, is kept for <code>/cf claim</code> and handed over at the next login.</li>
+<li><strong>Missing plugins:</strong> if a prize needs a currency, Vault economy or suite plugin that is not running, the crate refuses to open without spending the key, and the console names the prize.</li>
 <li><strong>Prizes from the rest of the suite:</strong> EnchantsForge books, EFV2Addon orbs, SkillsRPG experience and QuestForge quests, each made by its own plugin.</li>
 <li><strong>Broadcasts:</strong> only prizes at or above the rarity you choose are announced to the server.</li>
-<li><strong>Custom items:</strong> prizes can be ItemsAdder or Oraxen items; holograms can run on the built-in displays, DecentHolograms or CMI.</li>
+<li><strong>Custom items:</strong> prizes can be Nexo, ItemsAdder or Oraxen items; holograms can run on the built-in displays, DecentHolograms or CMI.</li>
 </ul><h2>How to use it</h2><ol>
 <li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. A sample Legendary crate and key are written to <code>crates/</code> and <code>keys/</code>; copy them to make your own.</li>
 <li><strong>Place a crate:</strong> <code>/cf set &lt;crate&gt;</code>, then click the block you want. <code>/cf remove</code> takes it away again.</li>
 <li><strong>Hand out keys:</strong> <code>/cf givekey &lt;player&gt; &lt;key&gt; [amount]</code>, votes or mob drops.</li>
 <li><strong>Try the animations:</strong> <code>/cf demo &lt;animation&gt;</code> plays any reveal on you without spending a key.</li>
-</ol><h2>Requirements</h2><ul>
-<li>Paper or Spigot from 1.19.4 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses. Storage is SQLite, created on first start.</li>
-<li>Optional: Vault (money prizes), PlayerPoints, TokenManager or ExcellentEconomy / CoinsEngine (more currencies), PlaceholderAPI (<code>%crateforge_opens%</code>, token balances), DecentHolograms or CMI, ItemsAdder or Oraxen, ParticleForge (extra reveal and auras).</li>
+<li><strong>Edit in game:</strong> <code>/cf editor</code> opens the editor for crates and prizes; <code>/cf reload</code> re-reads the files.</li>
+</ol><h2>Commands and permissions</h2><ul>
+<li><code>/cf preview &lt;crate&gt;</code>, <code>/cf shop</code>, <code>/cf daily</code>, <code>/cf claim</code>, <code>/cf keys</code>, <code>/cf balance [type]</code>, <code>/cf history</code> (your last 10 opens) and <code>/cf top</code>: for every player. The shop needs <code>crateforge.shop</code> and opening many at once <code>crateforge.massopen</code>, both given to everyone.</li>
+<li><code>/cf givekey &lt;player|*&gt; &lt;key&gt; [amount]</code>, <code>/cf takekey &lt;player&gt; &lt;key&gt; [amount] [--then &lt;command&gt;]</code> and <code>/cf givetoken &lt;player&gt; &lt;type&gt; &lt;amount&gt;</code> (<code>crateforge.admin</code>, operators).</li>
+<li><code>/cf set</code>, <code>/cf remove</code>, <code>/cf find &lt;crate&gt;</code> (click to teleport) and <code>/cf scatter &lt;crate&gt; &lt;count&gt; &lt;radius&gt;</code>, which places up to 100 crates around you for a hunt (<code>crateforge.admin</code>).</li>
+<li><code>/cf limits &lt;crate&gt; [reset [prize]]</code>, <code>/cf purchases &lt;player&gt;</code> (keys bought in the shop, with price and date), <code>/cf demo</code> and <code>/cf reload</code> (<code>crateforge.admin</code>).</li>
+<li><code>/cf editor</code> (<code>crateforge.editor</code>, operators): it can add console commands to prizes, so give it only to people you trust with the console.</li>
 </ul>
-<p>None of them are required. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Is it really free?</strong><br>Yes. The whole plugin is free and needs no license key.</p>
+<p>Aliases: <code>/crateforge</code>, <code>/crate</code>.</p><h2>Placeholders</h2><p>With PlaceholderAPI: <code>%crateforge_opens%</code>, <code>%crateforge_tokens_&lt;type&gt;%</code>, <code>%crateforge_keys_&lt;key&gt;%</code> (virtual keys), <code>%crateforge_daily_claimed%</code>, <code>%crateforge_daily_left%</code> and <code>%crateforge_daily_left_seconds%</code>.</p><h2>Requirements</h2><ul>
+<li>Paper or Spigot from 1.19.4 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses. Storage is SQLite, created on first start.</li>
+<li>Optional: Vault (money prizes), PlayerPoints, TokenManager or ExcellentEconomy / CoinsEngine (more currencies), PlaceholderAPI, DecentHolograms or CMI, Nexo, ItemsAdder or Oraxen, ParticleForge (extra reveal and auras).</li>
+</ul>
+<p>None of them are required. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Is it really free?</strong><br>Yes. The whole plugin is free, with nothing to activate.</p>
 <p><strong>Will a spawn full of animated crates lag?</strong><br>Only players within 24 blocks receive the effect, and you cap how many crates animate at once. The refresh rate is one setting.</p>
 <p><strong>What do players on old versions or Bedrock see?</strong><br>Players whose client is older than 1.19.4, or who join from Bedrock through Geyser, get a classic animation instead (CS:GO by default) and win the same prize.</p>
 <p><strong>Can players spam-open crates?</strong><br>There's a minimum gap between two opens by the same player, and clicks during an animation are ignored.</p>
-<p><strong>Can other plugins react to openings?</strong><br>Yes: <code>CrateOpenStartEvent</code>, <code>CratePrizeWonEvent</code> and <code>KeyObtainedEvent</code>.</p>
-<p><strong>Can I translate it?</strong><br>English and Spanish are included, in MiniMessage.</p>
+<p><strong>Can other plugins react to openings?</strong><br>Yes: <code>CrateOpenStartEvent</code>, <code>CratePrizeWonEvent</code> and <code>KeyObtainedEvent</code>. An addon can also register its own animation with <code>CrateForgeApi#registerAnimation</code>; crates use it with <code>animation: ID</code>.</p>
+<p><strong>Can I turn crates off in some worlds?</strong><br>Yes: list them in <code>disabled-worlds</code>. Previews and key commands still work there.</p>
+<p><strong>Can I translate it?</strong><br>English and Spanish are included, in MiniMessage. Drop another <code>lang/&lt;code&gt;.yml</code> in the plugin folder and set <code>language</code>; missing lines fall back to English.</p>
 <p></p>
 <p></p>
 <p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>

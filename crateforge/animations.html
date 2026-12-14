@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Animations</h1><p>CrateForge includes <strong>16 animations</strong> that play when a crate is opened: <strong>3 in the world</strong>, over the crate itself, and <strong>13 classic ones</strong>, most of them in a menu. Set the animation per crate in the crate's <code>.yml</code> file, and try any of them without spending a key with <code>/cf demo &lt;animation&gt; [crate]</code>.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Animations</h1><p>CrateForge includes <strong>16 animations</strong> that play when a crate is opened: <strong>3 in the world</strong>, over the crate itself, and <strong>13 classic ones</strong>, most of them in a menu. Set the animation per crate in the crate's <code>.yml</code> file (<code>animation:</code>, default <code>CSGO</code>), and try any of them without spending a key with <code>/cf demo &lt;animation&gt; [crate]</code>. Addons can register more through the <a href="public-api.html">Public API</a>; a crate whose animation is not registered opens with <code>CSGO</code>.</p>
 <h2 id="world-animations-1120">World animations (1.12.0)</h2>
 <p>These play <strong>in the world, over the crate</strong>, with display entities: no menu opens, and the players standing around watch the same show as the opener. They are built only from what the game already has (items, blocks, particles and sounds), so they still look like Minecraft.</p>
 <table>
@@ -117,23 +117,23 @@ world-animations:
 <tbody>
 <tr>
 <td><code>CSGO</code></td>
-<td>Horizontal scrolling chest</td>
+<td>Horizontal scrolling reel in a menu</td>
 <td>Classic, familiar to players</td>
 </tr>
 <tr>
 <td><code>ROULETTE</code></td>
-<td>Spinning wheel of prizes</td>
+<td>A light runs around a ring of prizes</td>
 <td>Casino feel</td>
 </tr>
 <tr>
 <td><code>WHEEL</code></td>
-<td>Large rotating prize wheel</td>
-<td>Spectacle, big moments</td>
+<td>A row of prizes rotating in a one-row menu</td>
+<td>Short openings</td>
 </tr>
 <tr>
 <td><code>QUAD</code></td>
-<td>4-panel simultaneous reveal</td>
-<td>Fast-paced, exciting</td>
+<td>4 panels cycling at once, prize in the middle</td>
+<td>Fast-paced</td>
 </tr>
 <tr>
 <td><code>SLOT</code></td>
@@ -142,42 +142,42 @@ world-animations:
 </tr>
 <tr>
 <td><code>COSMIC</code></td>
-<td>Particle burst, cosmic reveal</td>
+<td>Prizes flashing over a purple menu, dragon breath particles</td>
 <td>Prestige/legendary crates</td>
 </tr>
 <tr>
 <td><code>WAR</code></td>
-<td>Battle-style reveal</td>
+<td>The prize fights another one</td>
 <td>PvP servers</td>
 </tr>
 <tr>
 <td><code>FIREWORKS</code></td>
-<td>Fireworks + prize reveal</td>
+<td>Fireworks around the player, no menu</td>
 <td>Celebratory feel</td>
 </tr>
 <tr>
 <td><code>CASCADE</code></td>
-<td>Waterfall prize drop</td>
-<td>Unique, visually interesting</td>
+<td>Columns of prizes fill the menu left to right</td>
+<td>Something different from a scroll</td>
 </tr>
 <tr>
 <td><code>AUCTION</code></td>
-<td>Bidding-style countdown</td>
+<td>Three boxes cycle and lock one by one</td>
 <td>Economy servers</td>
 </tr>
 <tr>
 <td><code>MYSTERY</code></td>
-<td>Suspense-building hidden reveal</td>
+<td>A mystery box flashes, then the prize</td>
 <td>Mystery/Halloween events</td>
 </tr>
 <tr>
 <td><code>PORTAL</code></td>
-<td>Particle portal ring around the player</td>
+<td>Particle portal ring around the player, no menu (~2 s)</td>
 <td>Magic/fantasy crates</td>
 </tr>
 <tr>
 <td><code>PARTICLES</code></td>
-<td>A ParticleForge effect (<code>crate/&lt;crate&gt;-win</code>)</td>
+<td>A ParticleForge effect (<code>crate/&lt;crate&gt;-win</code>), no menu (~2 s)</td>
 <td>Servers using ParticleForge</td>
 </tr>
 </tbody>
@@ -190,7 +190,7 @@ world-animations:
 <p>A horizontal scrolling display of prizes, gradually decelerating until it lands on the winning prize. Familiar to most players from CS:GO/CS2 case openings.</p>
 <ul>
 <li><strong>Style:</strong> Horizontal item scroll</li>
-<li><strong>Duration:</strong> ~5-8 seconds</li>
+<li><strong>Duration:</strong> ~12 seconds</li>
 <li><strong>Player feel:</strong> Suspenseful, rising tension as items slow down</li>
 <li><strong>Best for:</strong> General use, familiar and intuitive for all players</li>
 </ul>
@@ -200,10 +200,10 @@ world-animations:
 <blockquote>
 <p><em>"Place your bets — the wheel decides."</em></p>
 </blockquote>
-<p>A classic roulette-style spinning wheel that gradually slows and lands on the winning segment. Items are arranged around the wheel.</p>
+<p>The prizes are laid out around the edge of a 3-row menu. A light runs around the ring twice, slows down and stops on the winning prize, which then shows in the middle.</p>
 <ul>
-<li><strong>Style:</strong> Circular spinning wheel</li>
-<li><strong>Duration:</strong> ~6-10 seconds</li>
+<li><strong>Style:</strong> Ring of prizes with a running light</li>
+<li><strong>Duration:</strong> ~12-17 seconds</li>
 <li><strong>Player feel:</strong> Casino atmosphere, suspenseful</li>
 <li><strong>Best for:</strong> Casino/gambling-themed servers</li>
 </ul>
@@ -211,14 +211,14 @@ world-animations:
 </code></pre>
 <h3 id="wheel">WHEEL</h3>
 <blockquote>
-<p><em>"The grand wheel spins before the crowd."</em></p>
+<p><em>"The wheel turns, the middle decides."</em></p>
 </blockquote>
-<p>A larger, more dramatic version of the roulette — a full rotating prize wheel with a visual pointer indicating the winner.</p>
+<p>The prizes rotate along a one-row menu around the middle slot, where the winning prize lands at the end.</p>
 <ul>
-<li><strong>Style:</strong> Large rotating prize wheel with pointer</li>
-<li><strong>Duration:</strong> ~8-12 seconds</li>
-<li><strong>Player feel:</strong> Grand, show-stopping</li>
-<li><strong>Best for:</strong> Special events, legendary crates, watching in groups</li>
+<li><strong>Style:</strong> Rotating row of prizes</li>
+<li><strong>Duration:</strong> ~6 seconds</li>
+<li><strong>Player feel:</strong> Quick and simple</li>
+<li><strong>Best for:</strong> Frequent crates</li>
 </ul>
 <pre><code class="language-yaml">animation: WHEEL
 </code></pre>
@@ -226,10 +226,10 @@ world-animations:
 <blockquote>
 <p><em>"Four panels flip simultaneously."</em></p>
 </blockquote>
-<p>Four item slots are revealed simultaneously in a grid layout, each cycling through prizes before stopping one by one.</p>
+<p>Four 2×2 panels cycle through random prizes at the same time; then the winning prize appears in the middle.</p>
 <ul>
 <li><strong>Style:</strong> 4-panel grid flip</li>
-<li><strong>Duration:</strong> ~4-6 seconds</li>
+<li><strong>Duration:</strong> ~6 seconds</li>
 <li><strong>Player feel:</strong> Fast-paced, multi-reward feel</li>
 <li><strong>Best for:</strong> Common/frequent crates, kit servers</li>
 </ul>
@@ -242,7 +242,7 @@ world-animations:
 <p>A 3-reel slot machine animation. Each reel spins and stops independently, left to right, until the prize is revealed.</p>
 <ul>
 <li><strong>Style:</strong> 3-reel slot machine</li>
-<li><strong>Duration:</strong> ~5-8 seconds</li>
+<li><strong>Duration:</strong> ~5 seconds</li>
 <li><strong>Player feel:</strong> Classic gambling, exciting near-misses</li>
 <li><strong>Best for:</strong> Casino servers, economy servers</li>
 </ul>
@@ -252,10 +252,10 @@ world-animations:
 <blockquote>
 <p><em>"Your prize emerges from the cosmos."</em></p>
 </blockquote>
-<p>A dramatic particle-burst animation with cosmic/space visual effects surrounding the prize reveal.</p>
+<p>Prizes flash at random over a 6-row purple menu while dragon breath particles rise around the player, until the winning prize is revealed.</p>
 <ul>
-<li><strong>Style:</strong> Particle burst + cosmic particle effects</li>
-<li><strong>Duration:</strong> ~6-10 seconds</li>
+<li><strong>Style:</strong> Flashing prizes + dragon breath particles</li>
+<li><strong>Duration:</strong> ~7 seconds</li>
 <li><strong>Player feel:</strong> Prestigious, otherworldly</li>
 <li><strong>Best for:</strong> Legendary/prestige crates, special event crates</li>
 </ul>
@@ -265,10 +265,10 @@ world-animations:
 <blockquote>
 <p><em>"Battle-hardened rewards for the victorious."</em></p>
 </blockquote>
-<p>A military/battle-themed reveal with dramatic sound effects and combat visual effects.</p>
+<p>The winning prize and another prize of the crate face each other in the menu while hit sounds play; the winner then takes the middle.</p>
 <ul>
-<li><strong>Style:</strong> Battle-themed reveal</li>
-<li><strong>Duration:</strong> ~5-8 seconds</li>
+<li><strong>Style:</strong> Two prizes face off</li>
+<li><strong>Duration:</strong> ~5 seconds</li>
 <li><strong>Player feel:</strong> Intense, aggressive</li>
 <li><strong>Best for:</strong> PvP servers, war-themed servers, Kit PvP</li>
 </ul>
@@ -278,10 +278,10 @@ world-animations:
 <blockquote>
 <p><em>"Celebrate your victory with fireworks!"</em></p>
 </blockquote>
-<p>Fireworks explode around the player as the prize is revealed, creating a celebratory atmosphere.</p>
+<p>Five fireworks go off around the player, no menu, and then the prize is given.</p>
 <ul>
 <li><strong>Style:</strong> Fireworks display + prize reveal</li>
-<li><strong>Duration:</strong> ~6-10 seconds</li>
+<li><strong>Duration:</strong> ~3 seconds</li>
 <li><strong>Player feel:</strong> Celebratory, exciting, festive</li>
 <li><strong>Best for:</strong> Event crates, holiday crates, milestone rewards</li>
 </ul>
@@ -289,12 +289,12 @@ world-animations:
 </code></pre>
 <h3 id="cascade">CASCADE</h3>
 <blockquote>
-<p><em>"Prizes waterfall down until yours remains."</em></p>
+<p><em>"Prizes pour in, column by column."</em></p>
 </blockquote>
-<p>Prizes cascade downward like a waterfall, with items disappearing one by one until only the winner remains.</p>
+<p>Columns of random prizes fill a 6-row menu from left to right; then the winning prize is shown.</p>
 <ul>
-<li><strong>Style:</strong> Waterfall/cascade of items</li>
-<li><strong>Duration:</strong> ~6-8 seconds</li>
+<li><strong>Style:</strong> Columns of items filling the menu</li>
+<li><strong>Duration:</strong> ~5 seconds</li>
 <li><strong>Player feel:</strong> Unique and satisfying, visually distinct</li>
 <li><strong>Best for:</strong> Servers wanting something different from the standard scroll</li>
 </ul>
@@ -302,12 +302,12 @@ world-animations:
 </code></pre>
 <h3 id="auction">AUCTION</h3>
 <blockquote>
-<p><em>"The bidding war decides your fate."</em></p>
+<p><em>"Going once, going twice, sold."</em></p>
 </blockquote>
-<p>A countdown/auction-style animation where prize values count down until the winning prize is revealed at the final moment.</p>
+<p>Three boxes cycle through prizes with a click sound and lock one after another; the last one locks on the winning prize.</p>
 <ul>
-<li><strong>Style:</strong> Auction countdown reveal</li>
-<li><strong>Duration:</strong> ~8-12 seconds</li>
+<li><strong>Style:</strong> Three boxes locking in turn</li>
+<li><strong>Duration:</strong> ~5 seconds</li>
 <li><strong>Player feel:</strong> Tense, economy-minded</li>
 <li><strong>Best for:</strong> Economy servers, auction-house themed servers</li>
 </ul>
@@ -317,10 +317,10 @@ world-animations:
 <blockquote>
 <p><em>"You won't know what you got until the last second."</em></p>
 </blockquote>
-<p>A suspense-building animation where the prize is hidden behind question marks or mystery icons until the final dramatic reveal.</p>
+<p>A mystery box flashes in the middle of the menu with rising notes until the prize is revealed.</p>
 <ul>
 <li><strong>Style:</strong> Hidden mystery reveal with suspense buildup</li>
-<li><strong>Duration:</strong> ~8-12 seconds</li>
+<li><strong>Duration:</strong> ~5 seconds</li>
 <li><strong>Player feel:</strong> Maximum suspense, Halloween/mystery themed</li>
 <li><strong>Best for:</strong> Mystery boxes, Halloween events, surprise crates</li>
 </ul>
@@ -353,15 +353,15 @@ world-animations:
 </tr>
 <tr>
 <td>RPG / Fantasy</td>
-<td>COSMIC, MYSTERY, WHEEL</td>
+<td>ORBIT, COSMIC, PORTAL</td>
 </tr>
 <tr>
 <td>Event / Holiday</td>
-<td>FIREWORKS, MYSTERY, WHEEL</td>
+<td>FIREWORKS, MYSTERY, METEOR</td>
 </tr>
 <tr>
 <td>Prestigious/Rare</td>
-<td>COSMIC, WHEEL, AUCTION</td>
+<td>ROLL3D, ORBIT, COSMIC</td>
 </tr>
 </tbody>
 </table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>

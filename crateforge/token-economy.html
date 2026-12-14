@@ -62,36 +62,29 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Token economy</h1><p>CrateForge has a built-in token economy system. Players earn tokens from crate prizes, mob drops, or admin commands, then spend them in the <code>/cf shop</code> to buy crate keys.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Token economy</h1><p>CrateForge has a built-in token economy system. Players earn tokens from crate prizes, admin commands or other plugins (through the API), then spend them in the <code>/cf shop</code> to buy crate keys.</p>
 <h2 id="what-are-tokens">What are tokens?</h2>
 <p>Tokens are a <strong>custom currency system</strong> built into CrateForge, stored per-player in the SQLite database. Unlike Vault money, tokens are entirely internal to CrateForge.</p>
 <p><strong>Key features:</strong></p>
 <ul>
 <li>Multiple token <strong>types</strong> (e.g., <code>premium</code>, <code>vote</code>, <code>event</code>)</li>
-<li>Players can view their balance with <code>/cf balance</code></li>
+<li>Players can view their balance of one type with <code>/cf balance [type]</code></li>
 <li>Players spend tokens in <code>/cf shop</code> to purchase keys</li>
 <li>Admins give tokens with <code>/cf givetoken</code></li>
 </ul>
 <h2 id="token-types">Token types</h2>
-<p>Token types are defined in <code>config.yml</code> and referenced by keys and crate prizes:</p>
-<pre><code class="language-yaml"># config.yml — token type definitions
-tokens:
-  types:
-    - id: premium         # Internal ID used in commands and configs
-      display-name: &quot;&lt;light_purple&gt;Premium Token&quot;
-      material: AMETHYST_SHARD  # Item representation
-    - id: vote
-      display-name: &quot;&lt;aqua&gt;Vote Token&quot;
-      material: PRISMARINE_SHARD
-    - id: event
-      display-name: &quot;&lt;gold&gt;Event Token&quot;
-      material: GOLD_NUGGET
+<p>Token types are not declared anywhere: a type is just a name (<code>premium</code>, <code>vote</code>, <code>event</code>…) used in keys, crate prizes and commands. A player's balance of a type starts at 0 and is created the first time they receive it.</p>
+<pre><code class="language-yaml"># keys/legendary_key.yml — this key costs premium tokens
+obtain-methods:
+  - type: SHOP
+    shop-price: 500
+    token-type: premium
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> You can define as many token types as you need. Each is tracked independently per player.</p>
+<p><strong>Note:</strong> You can use as many token types as you need. Each is tracked independently per player. Other plugins of the TTS-Studio suite can use them as the currency <code>crate-tokens:&lt;type&gt;</code>.</p>
 </blockquote>
 <h2 id="token-shop-cf-shop">Token shop (<code>/cf shop</code>)</h2>
-<p>The <code>/cf shop</code> command opens a GUI where players can browse and purchase keys using tokens.</p>
+<p>The <code>/cf shop</code> command opens a GUI where players can browse and purchase keys using tokens or another currency (<code>shop-currency</code>, see <a href="key-format.html">Key Format</a>).</p>
 <p>Keys appear in the shop when they have a <code>SHOP</code> obtain method defined in their <code>keys/*.yml</code>:</p>
 <pre><code class="language-yaml"># keys/legendary_key.yml
 obtain-methods:
@@ -103,10 +96,10 @@ obtain-methods:
 <p>The shop displays:</p>
 <ul>
 <li>Key name and appearance</li>
-<li>Token cost and type required</li>
-<li>Current player balance of that token type</li>
-<li>/ Whether the player can afford it (green = can buy, red = cannot)</li>
+<li>Price and currency</li>
+<li>A book with the player's balance of each currency in the shop</li>
 </ul>
+<p>Clicking a key opens a confirmation; a player who cannot afford it is told the price and their balance. Every purchase is recorded (<code>/cf purchases &lt;player&gt;</code>).</p>
 <h2 id="giving-tokens-to-players">Giving tokens to players</h2>
 <h3 id="admin-command">Admin Command</h3>
 <pre><code class="language-bash"># Give 100 premium tokens to PlayerName
@@ -133,14 +126,14 @@ obtain-methods:
         amount: 50
 </code></pre>
 <h3 id="via-vote-rewards">Via Vote Rewards</h3>
-<p>If a voting plugin (NuVotifier + VotingPlugin) is installed, you can configure it to run <code>/cf givetoken {player} vote 1</code> on each vote.</p>
+<p>CrateForge does not listen to votes itself. Set your vote plugin (VotingPlugin, NuVotifier rewards…) to run <code>/cf givetoken {player} vote 1</code> on each vote (the placeholder is the vote plugin's own).</p>
 <h2 id="checking-balances">Checking balances</h2>
 <h3 id="player-check-own-balance">Player: Check Own Balance</h3>
-<pre><code class="language-bash"># Check all token balances
+<pre><code class="language-bash"># Check your premium tokens (the default type)
 /cf balance
 
 # Check specific token type balance
-/cf balance premium
+/cf balance vote
 </code></pre>
 <h3 id="admin-check-player-balance-via-api">Admin: Check Player Balance via API</h3>
 <p>See the <a href="public-api.html">Public API</a> page for programmatic balance checking.</p>
@@ -162,19 +155,7 @@ obtain-methods:
 # vote tokens → common keys (easy to earn, frequent)
 # premium tokens → rare keys (earn from prizes or purchases)
 # event tokens → event keys (only during special events)
-
-config.yml:
-  tokens:
-    types:
-      - id: vote
-        display-name: &quot;&lt;aqua&gt;Vote Token&quot;
-        material: PRISMARINE_SHARD
-      - id: premium
-        display-name: &quot;&lt;light_purple&gt;Premium Token&quot;
-        material: AMETHYST_SHARD
-      - id: event
-        display-name: &quot;&lt;gold&gt;Event Token&quot;
-        material: GOLD_NUGGET
+# No config.yml entry is needed: the types exist once they are used.
 
 keys/common_key.yml:
   obtain-methods:

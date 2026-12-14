@@ -62,10 +62,10 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Public API</h1><p>CrateForge exposes a public developer API via the <code>CrateForgeApi</code> interface and 3 Bukkit events. Use it to integrate CrateForge with other plugins or to build custom features.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Public API</h1><p>CrateForge exposes a public developer API via the <code>CrateForgeApi</code> interface and 3 Bukkit events. Use it to integrate CrateForge with other plugins, hand out keys from your own plugin (a vote listener, a quest reward) or add your own animations.</p>
 <h2 id="getting-the-api-instance">Getting the API instance</h2>
 <p><code>CrateForgePlugin</code> implements <code>CrateForgeApi</code>. Get the instance via Bukkit's plugin manager:</p>
-<pre><code class="language-java">import com.thecuouz.crateforge.api.CrateForgeApi;
+<pre><code class="language-java">import com.ttsstudio.crateforge.api.CrateForgeApi;
 import org.bukkit.Bukkit;
 
 // In your plugin's onEnable or wherever you need it:
@@ -84,21 +84,25 @@ softdepend:
 </code></pre>
 <h2 id="crateforgeapi-interface">CrateForgeApi interface</h2>
 <h3 id="crate-access">Crate Access</h3>
+<p><code>Crate</code>, <code>Prize</code> and <code>Key</code> (package <code>com.ttsstudio.crateforge.model</code>) are Java records: read them with <code>id()</code>, <code>prizes()</code>, <code>rarity()</code> and so on.</p>
 <pre><code class="language-java">// Get a single crate by ID
 Optional&lt;Crate&gt; crate = api.getCrate(&quot;legendary&quot;);
 
 if (crate.isPresent()) {
     Crate c = crate.get();
-    System.out.println(&quot;Crate: &quot; + c.getId());
-    System.out.println(&quot;Animation: &quot; + c.getAnimation());
-    System.out.println(&quot;Prizes: &quot; + c.getPrizes().size());
+    System.out.println(&quot;Crate: &quot; + c.id());
+    System.out.println(&quot;Animation: &quot; + c.animation());
+    System.out.println(&quot;Prizes: &quot; + c.prizes().size());
 }
 
 // Get all loaded crates
 Collection&lt;Crate&gt; allCrates = api.getCrates();
 for (Crate c : allCrates) {
-    System.out.println(c.getId() + &quot; — &quot; + c.getPrizes().size() + &quot; prizes&quot;);
+    System.out.println(c.id() + &quot; — &quot; + c.prizes().size() + &quot; prizes&quot;);
 }
+
+// Get a key definition
+Optional&lt;Key&gt; key = api.getKey(&quot;legendary_key&quot;);
 </code></pre>
 <h3 id="key-management">Key Management</h3>
 <pre><code class="language-java">// Give a player 1 legendary key (also fires KeyObtainedEvent)
@@ -108,7 +112,7 @@ api.giveKey(player, &quot;legendary_key&quot;, 1);
 api.giveKey(player, &quot;common_key&quot;, 5);
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> <code>giveKey()</code> fires a <code>KeyObtainedEvent</code> which other plugins can listen to.</p>
+<p><strong>Note:</strong> <code>giveKey()</code> handles each key on its own: it rolls the lucky key upgrade (<code>key-upgrade</code> in <code>config.yml</code>) and fires one <code>KeyObtainedEvent</code> with amount 1 per key. A virtual key goes to the player's balance; an item that does not fit is kept for <code>/cf claim</code>. An unknown key id does nothing. This is the way to hand out vote keys from a vote listener: CrateForge does not listen to votes itself.</p>
 </blockquote>
 <h3 id="token-economy">Token Economy</h3>
 <pre><code class="language-java">// Get a player's token balance
@@ -117,18 +121,37 @@ System.out.println(player.getName() + &quot; has &quot; + balance + &quot; premi
 
 // Give tokens to a player
 api.giveTokens(player, &quot;premium&quot;, 100);
-
-// Take tokens from a player (returns false if insufficient balance)
-boolean success = api.takeTokens(player, &quot;premium&quot;, 50);
-if (!success) {
-    player.sendMessage(&quot;Not enough tokens!&quot;);
-}
 </code></pre>
+<p>There is no method to take tokens. Tokens are also registered as the currency <code>crate-tokens:&lt;type&gt;</code> of the TTS-Studio SDK.</p>
+<h3 id="animations-for-addons-1212">Animations for Addons (1.21.2)</h3>
+<p>An addon can add its own animation. It is used with <code>animation: &lt;ID&gt;</code> in a crate file and shows up in <code>/cf demo</code>, tab-complete and the editor.</p>
+<pre><code class="language-java">import com.ttsstudio.crateforge.animation.Animation;
+import com.ttsstudio.crateforge.animation.AnimationContext;
+
+public class MyAnimation implements Animation {
+    @Override public String id() { return &quot;MY_ANIMATION&quot;; }
+
+    @Override public void start(AnimationContext ctx) {
+        // ctx.player(), ctx.crate(), ctx.chosenPrize(), ctx.origin() (the crate block, may be null)
+        // ... play your show, then hand the prize over:
+        ctx.onComplete().accept(ctx.chosenPrize());
+    }
+
+    @Override public void cancel(AnimationContext ctx) { }
+}
+
+// onEnable: false if the id is taken (a built-in animation cannot be replaced)
+boolean ok = api.registerAnimation(this, new MyAnimation());
+
+// onDisable
+api.unregisterAnimations(this);
+</code></pre>
+<p><code>api.animationHost()</code> gives what the world animations base class needs (<code>new WorldAnimation(host)</code> from a subclass), with <code>apiVersion()</code> to check. A crate whose animation is not registered (addon removed) opens with <code>CSGO</code> and logs one warning.</p>
 <h2 id="bukkit-events">Bukkit events</h2>
 <p>CrateForge fires 3 custom events you can listen to in your plugin.</p>
 <h3 id="crateopenstartevent">CrateOpenStartEvent</h3>
-<p>Fired when a player initiates a crate open (before the animation plays). Can be <strong>cancelled</strong> or used to <strong>override the prize</strong>.</p>
-<pre><code class="language-java">import com.thecuouz.crateforge.api.event.CrateOpenStartEvent;
+<p>Fired when a player opens a crate, after the prize is rolled and before the key is spent and the animation plays. Can be <strong>cancelled</strong> (the key is kept) or used to <strong>override the prize</strong>. Fired for every crate of a mass open too.</p>
+<pre><code class="language-java">import com.ttsstudio.crateforge.api.event.CrateOpenStartEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -147,8 +170,8 @@ public class CrateListener implements Listener {
         }
 
         // Override the rolled prize with a specific prize
-        Prize mySpecificPrize = crate.getPrizes().stream()
-            .filter(p -&gt; p.getId().equals(&quot;diamond_sword&quot;))
+        Prize mySpecificPrize = crate.prizes().stream()
+            .filter(p -&gt; p.id().equals(&quot;diamond_sword&quot;))
             .findFirst()
             .orElse(null);
 
@@ -156,8 +179,7 @@ public class CrateListener implements Listener {
             e.setPrize(mySpecificPrize);  // Forces this prize to be given
         }
 
-        // e.getPrize() — the currently rolled prize (before any override)
-        // e.getKey()   — the key item used
+        // e.getPrize() — the prize that will be given (the rolled one, or the last override)
     }
 }
 </code></pre>
@@ -182,11 +204,6 @@ public class CrateListener implements Listener {
 <td>The crate being opened</td>
 </tr>
 <tr>
-<td><code>getKey()</code></td>
-<td>ItemStack</td>
-<td>The key item consumed</td>
-</tr>
-<tr>
 <td><code>getPrize()</code></td>
 <td>Prize</td>
 <td>The rolled prize</td>
@@ -209,8 +226,8 @@ public class CrateListener implements Listener {
 </tbody>
 </table>
 <h3 id="crateprizewonevent">CratePrizeWonEvent</h3>
-<p>Fired <strong>after the animation finishes</strong> and rewards are granted to the player. Cannot be cancelled (rewards already given).</p>
-<pre><code class="language-java">import com.thecuouz.crateforge.api.event.CratePrizeWonEvent;
+<p>Fired <strong>after the animation finishes</strong> and rewards are granted to the player. Cannot be cancelled (rewards already given). Not fired when the player left during the animation (the prize is then given at the next login).</p>
+<pre><code class="language-java">import com.ttsstudio.crateforge.api.event.CratePrizeWonEvent;
 
 @EventHandler
 public void onPrizeWon(CratePrizeWonEvent e) {
@@ -219,26 +236,19 @@ public void onPrizeWon(CratePrizeWonEvent e) {
     Prize prize = e.getPrize();
 
     // Log wins to a database
-    myDatabase.logWin(player.getUniqueId(), crate.getId(), prize.getId());
+    myDatabase.logWin(player.getUniqueId(), crate.id(), prize.id());
 
     // Announce legendary wins globally
-    if (prize.getRarity() == Rarity.LEGENDARY) {
+    if (prize.rarity() == Tier.LEGENDARY) {
         Bukkit.broadcastMessage(
-            player.getName() + &quot; won &quot; + prize.getDisplayName() + &quot; from &quot; + crate.getDisplayName() + &quot;!&quot;
+            player.getName() + &quot; won a legendary prize from &quot; + crate.plainName() + &quot;!&quot;
         );
     }
 }
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> CrateForge's own built-in loot broadcasts (e.g. <em>"Steve won Godly Sword from Legendary Crate"</em>) are emitted through the TTS-Studio chat pipeline, so they appear prefixed with <code>CrateForge:</code> in the configured purple. Broadcasts you emit yourself from <code>CratePrizeWonEvent</code> listeners are unprefixed by default — wrap them with the TTS-Studio <code>ChatPrefix</code> helper if you want them branded.</p>
+<p><strong>Note:</strong> CrateForge's own built-in loot broadcasts (e.g. <em>"Steve won Godly Sword from Legendary Crate"</em>) are emitted through the TTS-Studio chat pipeline, so they appear with the CrateForge chat prefix. Broadcasts you emit yourself from <code>CratePrizeWonEvent</code> listeners are unprefixed — the suite's chat helper is shaded inside CrateForge and is not part of its API.</p>
 </blockquote>
-<pre><code class="language-java">// (illustrative — only when reusing the suite chat helper)
-import com.ttsstudio.sdk.chat.ChatPrefix;
-import com.ttsstudio.sdk.PluginIdentity;
-
-ChatPrefix.broadcast(PluginIdentity.of(crateforgePlugin),
-    player.getName() + &quot; won &quot; + prize.getDisplayName() + &quot; from &quot; + crate.getDisplayName() + &quot;!&quot;);
-</code></pre>
 <p><strong>Event Properties:</strong></p>
 <table>
 <thead>
@@ -267,21 +277,17 @@ ChatPrefix.broadcast(PluginIdentity.of(crateforgePlugin),
 </tbody>
 </table>
 <h3 id="keyobtainedevent">KeyObtainedEvent</h3>
-<p>Fired when a player receives a crate key (via <code>api.giveKey()</code>, <code>/cf givekey</code>, mob drops, or the shop).</p>
-<pre><code class="language-java">import com.thecuouz.crateforge.api.event.KeyObtainedEvent;
+<p>Fired when a key is given through <code>api.giveKey()</code>, once per key. Keys from <code>/cf givekey</code>, mob drops, the daily bonus and the shop do <strong>not</strong> fire it.</p>
+<pre><code class="language-java">import com.ttsstudio.crateforge.api.event.KeyObtainedEvent;
 
 @EventHandler
 public void onKeyObtained(KeyObtainedEvent e) {
     Player player = e.getPlayer();
-    String keyId = e.getKeyId();
+    Key key = e.getKey();          // the key given, after the lucky upgrade roll
     int amount = e.getAmount();
-    KeyObtainSource source = e.getSource(); // COMMAND, SHOP, MOB_DROP, API
-
-    // Send a notification
-    player.sendMessage(&quot;You received &quot; + amount + &quot;x &quot; + keyId + &quot;!&quot;);
 
     // Track key distribution in stats
-    myStats.recordKeyGiven(player.getUniqueId(), keyId, amount, source);
+    myStats.recordKeyGiven(player.getUniqueId(), key.id(), amount);
 }
 </code></pre>
 <p><strong>Event Properties:</strong></p>
@@ -300,19 +306,14 @@ public void onKeyObtained(KeyObtainedEvent e) {
 <td>The player receiving the key</td>
 </tr>
 <tr>
-<td><code>getKeyId()</code></td>
-<td>String</td>
-<td>ID of the key</td>
+<td><code>getKey()</code></td>
+<td>Key</td>
+<td>The key given</td>
 </tr>
 <tr>
 <td><code>getAmount()</code></td>
 <td>int</td>
-<td>Number of keys given</td>
-</tr>
-<tr>
-<td><code>getSource()</code></td>
-<td>KeyObtainSource</td>
-<td>How the key was obtained</td>
+<td>Number of keys given (always 1 from <code>giveKey()</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -337,9 +338,14 @@ public void onKeyObtained(KeyObtainedEvent e) {
 <td>Get all loaded crates</td>
 </tr>
 <tr>
+<td><code>getKey(String id)</code></td>
+<td><code>Optional&lt;Key&gt;</code></td>
+<td>Get a key by ID</td>
+</tr>
+<tr>
 <td><code>giveKey(Player, String, int)</code></td>
 <td><code>void</code></td>
-<td>Give a key to a player</td>
+<td>Give keys to a player</td>
 </tr>
 <tr>
 <td><code>getTokenBalance(Player, String)</code></td>
@@ -352,9 +358,19 @@ public void onKeyObtained(KeyObtainedEvent e) {
 <td>Give tokens to a player</td>
 </tr>
 <tr>
-<td><code>takeTokens(Player, String, int)</code></td>
+<td><code>registerAnimation(Plugin, Animation)</code></td>
 <td><code>boolean</code></td>
-<td>Take tokens; returns false if insufficient</td>
+<td>Add an animation; false if the id is taken</td>
+</tr>
+<tr>
+<td><code>unregisterAnimations(Plugin)</code></td>
+<td><code>void</code></td>
+<td>Remove the animations that plugin added</td>
+</tr>
+<tr>
+<td><code>animationHost()</code></td>
+<td><code>AnimationHost</code></td>
+<td>What <code>WorldAnimation</code> subclasses need</td>
 </tr>
 </tbody>
 </table>
@@ -370,7 +386,7 @@ public void onKeyObtained(KeyObtainedEvent e) {
 <tr>
 <td><code>CrateOpenStartEvent</code></td>
 <td>Yes</td>
-<td>Player initiates a crate open</td>
+<td>Player opens a crate, before the key is spent</td>
 </tr>
 <tr>
 <td><code>CratePrizeWonEvent</code></td>
@@ -380,7 +396,7 @@ public void onKeyObtained(KeyObtainedEvent e) {
 <tr>
 <td><code>KeyObtainedEvent</code></td>
 <td>No</td>
-<td>Player receives a key</td>
+<td>A key is given through <code>giveKey()</code></td>
 </tr>
 </tbody>
 </table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>

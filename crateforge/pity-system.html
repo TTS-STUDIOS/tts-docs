@@ -62,21 +62,17 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Pity system</h1><p>The pity system guarantees that players will receive a prize of at least a certain rarity after a configurable number of opens without getting that rarity. It prevents players from going on very long losing streaks.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Pity system</h1><p>The pity system guarantees that players will receive a prize of at least a certain rarity once every configurable number of opens. It puts a ceiling on losing streaks.</p>
 <h2 id="how-it-works">How it works</h2>
 <ol>
-<li>Every time a player opens a crate, their <strong>pity counter</strong> increases by 1</li>
-<li>If the rolled prize meets or exceeds the <code>guaranteed-min-rarity</code>, the counter <strong>resets to 0</strong></li>
-<li>If the player reaches the <code>threshold</code> without receiving a qualifying prize, the <strong>next open is forced</strong> to roll from prizes of at least <code>guaranteed-min-rarity</code></li>
-<li>After the guaranteed prize is given, the counter resets to 0</li>
+<li>Every time a player opens a crate, their <strong>pity counter</strong> for that crate increases by 1, whatever the prize</li>
+<li>When the counter has reached the <code>threshold</code>, the <strong>next open is forced</strong> to roll from prizes of at least <code>guaranteed-min-rarity</code> (the player reads "Pity activated")</li>
+<li>After that guaranteed open, the counter resets to 0</li>
 </ol>
-<pre><code>Player opens 49 crates:
-  Opens 1-48: Got COMMON prizes. Counter: 1, 2, 3... 48
-  Open 49:    Got RARE prize! ✅ Counter resets to 0
-
-Player opens 50+ crates without RARE:
-  Opens 1-49: Got COMMON prizes. Counter: 1, 2... 49
-  Open 50:    Pity triggers → forced RARE+ prize! 🎰 Counter resets to 0
+<p>A prize of the guaranteed rarity won by luck does <strong>not</strong> reset the counter.</p>
+<pre><code>threshold: 50
+  Opens 1-50: normal rolls (COMMON, or RARE by luck). Counter: 1, 2... 50
+  Open 51:    Pity triggers → forced RARE+ prize! 🎰 Counter resets to 0
 </code></pre>
 <h2 id="configuration">Configuration</h2>
 <p>The pity system is configured <strong>per-crate</strong> inside the crate's <code>.yml</code> file:</p>
@@ -101,20 +97,20 @@ pity:
 <tr>
 <td><code>enabled</code></td>
 <td>Boolean</td>
-<td>Yes</td>
-<td>Enable or disable pity for this crate</td>
+<td>No</td>
+<td>Enable or disable pity for this crate (default <code>false</code>)</td>
 </tr>
 <tr>
 <td><code>threshold</code></td>
 <td>Integer</td>
-<td>Yes</td>
-<td>Number of opens before guarantee triggers</td>
+<td>No</td>
+<td>Number of opens before guarantee triggers (default <code>50</code>)</td>
 </tr>
 <tr>
 <td><code>guaranteed-min-rarity</code></td>
 <td>String</td>
-<td>Yes</td>
-<td>Minimum rarity: <code>COMMON</code>, <code>UNCOMMON</code>, <code>RARE</code>, <code>EPIC</code>, <code>LEGENDARY</code></td>
+<td>No</td>
+<td>Minimum rarity: <code>COMMON</code>, <code>UNCOMMON</code>, <code>RARE</code> (default), <code>EPIC</code>, <code>LEGENDARY</code></td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +153,7 @@ pity:
 </tbody>
 </table>
 <blockquote>
-<p><strong>Warning:</strong> If you set <code>guaranteed-min-rarity: LEGENDARY</code> but the crate has only 1 LEGENDARY prize, every pity trigger will give that exact prize. Make sure there are enough prizes at the guaranteed rarity.</p>
+<p><strong>Warning:</strong> If you set <code>guaranteed-min-rarity: LEGENDARY</code> but the crate has only 1 LEGENDARY prize, every pity trigger will give that exact prize. If no prize the player can win has that rarity, the pity open rolls from all prizes. Make sure there are enough prizes at the guaranteed rarity.</p>
 </blockquote>
 <h2 id="pity-data-persistence">Pity data persistence</h2>
 <p>Pity counters are stored <strong>per-player per-crate</strong> in the SQLite database (<code>crateforge.db</code>). They persist across:</p>
@@ -196,11 +192,11 @@ pity:
 <p>With pity, the effective rate of getting <code>guaranteed-min-rarity+</code> is higher than the raw weight suggests:</p>
 <pre><code>Without pity: purely based on weight ratios
 With pity (threshold=50, 60% natural rate):
-  → In the worst case, a player gets the prize every 50 opens
-  → Average opens per RARE+ = much lower than 50 due to natural drops
+  → In the worst case, a player gets the prize every 51 opens
+  → Average opens per RARE+ = much lower than 51 due to natural drops
 </code></pre>
 <blockquote>
-<p><strong>Tip:</strong> Be transparent with your players! Display the pity threshold in the crate's display name or use <code>/cf preview</code> to let them see it.</p>
+<p><strong>Tip:</strong> Be transparent with your players: <code>/cf preview</code> shows each player's counter for that crate (<code>Pity: 12/50</code>).</p>
 </blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>

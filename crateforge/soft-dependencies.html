@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Soft dependencies</h1><p>CrateForge integrates with several popular plugins to enhance crate appearances and functionality. All of these are <strong>optional</strong> — CrateForge works perfectly without any of them.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Soft dependencies</h1><p>CrateForge integrates with several plugins for crate appearance, currencies and rewards. All of these are <strong>optional</strong> — CrateForge works without any of them. A crate with a prize that needs a missing one (a <code>MONEY</code> prize without a Vault economy, a currency or suite plugin that is not running) refuses to open and keeps the player's key, and the console names the prize once.</p>
 <h2 id="overview">Overview</h2>
 <table>
 <thead>
@@ -73,6 +73,16 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Vault</td>
+<td>any</td>
+<td><code>MONEY</code> prizes and <code>vault</code> shop prices</td>
+</tr>
+<tr>
+<td>PlaceholderAPI</td>
+<td>2.11+</td>
+<td><code>%crateforge_…%</code> placeholders (see <a href="placeholderapi.html">PlaceholderAPI</a>)</td>
+</tr>
 <tr>
 <td>Nexo</td>
 <td>1.x</td>
@@ -89,22 +99,35 @@
 <td>Alternative custom item model system</td>
 </tr>
 <tr>
-<td>ModelEngine</td>
-<td>R4+</td>
-<td>Animated 3D models for physical crates</td>
-</tr>
-<tr>
 <td>DecentHolograms</td>
 <td>2.8+</td>
-<td>Floating text above placed crates</td>
+<td>Alternative hologram backend</td>
 </tr>
 <tr>
 <td>CMI</td>
 <td>9.x</td>
 <td>Alternative hologram backend</td>
 </tr>
+<tr>
+<td>ParticleForge</td>
+<td>1.2.1+</td>
+<td>The <code>PARTICLES</code> animation and <code>ambient.aura.particleforge-effect</code></td>
+</tr>
+<tr>
+<td>PlayerPoints, TokenManager, CoinsEngine, ExcellentEconomy</td>
+<td>any</td>
+<td>Extra currencies for <code>shop-currency</code> and <code>CURRENCY</code> prizes</td>
+</tr>
+<tr>
+<td>EnchantsForge, EFV2Addon, SkillsRPG, QuestForge</td>
+<td>any</td>
+<td><code>ENCHANT_BOOK</code>, <code>ENCHANT_ORB</code>, <code>SKILL_XP</code> and <code>QUEST</code> prizes</td>
+</tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>Note:</strong> ModelEngine is listed in <code>plugin.yml</code> and has a <code>visual-hooks.model-engine</code> switch, but CrateForge does not use it to display anything. For a crate's own model use the <code>body:</code> section of the crate file (resource pack item model, or a Nexo/Oraxen/ItemsAdder item).</p>
+</blockquote>
 <h2 id="nexo">Nexo</h2>
 <p><a href="https://nexomc.com">Nexo</a> items work anywhere CrateForge takes a material (1.21.0). Write the item id with <code>nexo:</code> in front, or use the <code>nexo-item</code> field and keep <code>material</code> as the fallback:</p>
 <pre><code class="language-yaml"># keys/legendary_key.yml
@@ -150,7 +173,7 @@ prizes:
 <ol>
 <li>Install ItemsAdder 3.6+</li>
 <li>Define your custom items in ItemsAdder's config</li>
-<li>Reference them in CrateForge configs using <code>itemsadder-item: "namespace:id"</code></li>
+<li>Reference them in CrateForge configs using <code>itemsadder-item: "namespace:id"</code> (or <code>material: "itemsadder:namespace:id"</code>)</li>
 </ol>
 <blockquote>
 <p><strong>Note:</strong> If ItemsAdder is not installed, CrateForge will fall back to the <code>material</code> field automatically.</p>
@@ -181,84 +204,55 @@ prizes:
 <li>Reference them with <code>oraxen-item: "item_id"</code></li>
 </ol>
 <blockquote>
-<p><strong>Tip:</strong> If both ItemsAdder and Oraxen are installed, <code>itemsadder-item</code> takes priority over <code>oraxen-item</code>. Use whichever system your server uses.</p>
-</blockquote>
-<h2 id="modelengine">ModelEngine</h2>
-<p><a href="https://www.spigotmc.org/resources/model-engine.79477/">ModelEngine</a> allows CrateForge to display <strong>animated 3D models</strong> on physical crates placed in the world.</p>
-<h3 id="how-it-integrates_2">How It Integrates</h3>
-<p>Instead of a static block, placed crates can display a fully animated 3D model (e.g., a spinning treasure chest with a particle halo).</p>
-<pre><code class="language-yaml"># config.yml — ModelEngine configuration
-model-engine:
-  enabled: true
-  default-model: &quot;crate_default&quot;   # ModelEngine model ID used for crates without a custom model
-</code></pre>
-<p>Per-crate model override:</p>
-<pre><code class="language-yaml"># crates/legendary.yml
-model-engine-model: &quot;legendary_crate&quot;   # Overrides the default model for this crate
-</code></pre>
-<h3 id="setup_2">Setup</h3>
-<ol>
-<li>Install ModelEngine R4+</li>
-<li>Create or import a crate model in ModelEngine</li>
-<li>Enable ModelEngine integration in <code>config.yml</code></li>
-<li>Optionally set per-crate models</li>
-</ol>
-<blockquote>
-<p><strong>Note:</strong> Without ModelEngine, crates are displayed as their configured material (e.g., CHEST). ModelEngine is purely cosmetic.</p>
+<p><strong>Tip:</strong> If an entry has more than one of these fields, <code>nexo-item</code> wins, then <code>itemsadder-item</code>, then <code>oraxen-item</code>. Use whichever system your server uses.</p>
 </blockquote>
 <h2 id="decentholograms">DecentHolograms</h2>
-<p><a href="https://www.spigotmc.org/resources/decentholograms.96927/">DecentHolograms</a> adds floating text above placed crates, displaying the crate name and optionally other information.</p>
-<h3 id="how-it-integrates_3">How It Integrates</h3>
-<p>When a crate is placed with <code>/cf set</code>, CrateForge automatically creates a hologram above it showing:</p>
-<ul>
-<li>Crate display name (with MiniMessage formatting)</li>
-<li>Required key (optional)</li>
-<li>Prize count (optional)</li>
-</ul>
+<p><a href="https://www.spigotmc.org/resources/decentholograms.96927/">DecentHolograms</a> can draw the floating text above placed crates instead of the built-in holograms (<code>adapter: vanilla</code>, text display entities, no plugin needed).</p>
+<h3 id="how-it-integrates_2">How It Integrates</h3>
+<p>When a crate is placed with <code>/cf set</code>, CrateForge creates a hologram above it with the crate's <code>hologram-lines</code> (MiniMessage or <code>&amp;</code> codes, <code>%crate%</code> = the crate id). A crate without <code>hologram-lines</code> shows its display name.</p>
 <pre><code class="language-yaml"># config.yml — Hologram configuration
 holograms:
   enabled: true
-  backend: DECENT_HOLOGRAMS   # or CMI
-  lines:
-    - &quot;{crate_name}&quot;
-    - &quot;&lt;gray&gt;Right-click with key to open&quot;
-  offset-y: 1.5               # Height above the crate block
+  height: 1.6                 # Blocks above the crate block
+  adapter: decentholograms    # vanilla (default) | decentholograms | cmiholograms
 </code></pre>
-<h3 id="setup_3">Setup</h3>
+<pre><code class="language-yaml"># crates/legendary.yml — the lines of this crate
+hologram-lines:
+  - &quot;&lt;gold&gt;&lt;bold&gt;LEGENDARY CRATE&quot;
+  - &quot;&lt;yellow&gt;Right-click to open&quot;
+</code></pre>
+<h3 id="setup_2">Setup</h3>
 <ol>
 <li>Install DecentHolograms 2.8+</li>
-<li>Set <code>holograms.backend: DECENT_HOLOGRAMS</code> in <code>config.yml</code></li>
+<li>Set <code>holograms.adapter: decentholograms</code> in <code>config.yml</code></li>
 <li>Holograms appear automatically when crates are placed</li>
 </ol>
 <h2 id="cmi">CMI</h2>
-<p><a href="https://www.spigotmc.org/resources/cmi.3742/">CMI</a> is an all-in-one server management plugin that includes its own hologram system. CrateForge can use CMI holograms as an alternative to DecentHolograms.</p>
-<h3 id="how-it-integrates_4">How It Integrates</h3>
+<p><a href="https://www.spigotmc.org/resources/cmi.3742/">CMI</a> is an all-in-one server management plugin that includes its own hologram system. CrateForge can use CMI holograms as an alternative to the built-in ones.</p>
+<h3 id="how-it-integrates_3">How It Integrates</h3>
 <pre><code class="language-yaml"># config.yml — Use CMI as hologram backend
 holograms:
   enabled: true
-  backend: CMI
-  lines:
-    - &quot;{crate_name}&quot;
-    - &quot;&lt;gray&gt;Right-click with key to open&quot;
-  offset-y: 1.5
+  height: 1.6
+  adapter: cmiholograms
 </code></pre>
-<h3 id="setup_4">Setup</h3>
+<h3 id="setup_3">Setup</h3>
 <ol>
 <li>Install CMI 9.x with hologram support enabled</li>
-<li>Set <code>holograms.backend: CMI</code> in <code>config.yml</code></li>
+<li>Set <code>holograms.adapter: cmiholograms</code> in <code>config.yml</code></li>
 </ol>
 <blockquote>
-<p><strong>Note:</strong> You can only have one hologram backend active at a time. If both DecentHolograms and CMI are installed, the <code>backend</code> setting determines which is used.</p>
+<p><strong>Note:</strong> Only one hologram backend is active at a time, the one in <code>adapter</code>. If that plugin is missing or its hook fails, CrateForge falls back to the built-in holograms.</p>
 </blockquote>
 <h2 id="dependency-detection">Dependency detection</h2>
-<p>CrateForge automatically detects which soft dependencies are installed on startup:</p>
-<pre><code>[CrateForge] ItemsAdder: FOUND ✓
-[CrateForge] Oraxen: NOT FOUND (optional)
-[CrateForge] ModelEngine: FOUND ✓
-[CrateForge] DecentHolograms: FOUND ✓
-[CrateForge] CMI: NOT FOUND (optional)
+<p>CrateForge detects which soft dependencies are installed on startup and logs the ones it hooks, for example:</p>
+<pre><code>[CrateForge] Hooked into Nexo.
+[CrateForge] Hooked into ItemsAdder.
+[CrateForge] Hooked into Vault economy.
+[CrateForge] Hologram adapter: DecentHolograms.
+[CrateForge] PlaceholderAPI hooked.
 </code></pre>
-<p>Only detected integrations will be activated.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>Only detected integrations will be activated. Nexo, ItemsAdder and Oraxen also need their <code>visual-hooks</code> switch on (all <code>true</code> by default).</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
