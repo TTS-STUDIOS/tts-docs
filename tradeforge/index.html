@@ -63,11 +63,12 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>TradeForge</h1><p class='linea'>One shared window, and nothing moves until both say yes</p><p class='version'>Current version <strong>2.0.0</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>TradeForge is player-to-player trading for Paper and Spigot, from 1.17 to 26.x. Two players, one shared window, items and money on the table, and nothing changes hands until both sides have said yes to the same offer.</p>
-<h2>The three decisions</h2><ul>
+<figure class='clip'><img src='../media/tradeforge/gif-offer.gif' alt='Ask, accept, put it on the table' loading='lazy' width='960' height='540'><figcaption>Ask, accept, put it on the table</figcaption></figure><h2>The three decisions</h2><ul>
 <li><strong>One shared window:</strong> there is exactly one place where a traded stack exists at any moment. With two copies to keep in sync on every click, any drift is an item that exists twice or not at all.</li>
 <li><strong>Any change clears both confirmations:</strong> items, money, either side. It isn't a setting you can weaken. It is the whole defence against changing the deal after somebody agreed to it.</li>
 <li><strong>All or nothing:</strong> inventory space and balance are checked for both players before anything moves, so a trade never ends with half the load on the floor.</li>
-</ul><h2>When things go wrong</h2><ul>
+</ul>
+<figure class='clip'><img src='../media/tradeforge/gif-money-xp.gif' alt='Money and levels too' loading='lazy' width='960' height='540'><figcaption>Money and levels too</figcaption></figure><figure class='clip'><img src='../media/tradeforge/gif-settle.gif' alt='Both confirm, then a countdown' loading='lazy' width='960' height='540'><figcaption>Both confirm, then a countdown</figcaption></figure><h2>When things go wrong</h2><ul>
 <li><strong>Somebody disconnects mid-trade:</strong> what they had on the table is written to disk and handed back the next time they log in.</li>
 <li><strong>Somebody dies mid-trade:</strong> the same, handed over on respawn.</li>
 <li><strong>The server stops mid-trade:</strong> the same again, written before the plugin disables.</li>
@@ -75,7 +76,8 @@
 <li><strong>One of you walks away:</strong> the distance is measured again at settlement, not only when the window opened.</li>
 <li><strong>Somebody's inventory is full:</strong> the trade stays open and says who has no room, so it can be fixed without starting over.</li>
 <li><strong>Both close the window at the same instant:</strong> the goods are returned once, not twice.</li>
-</ul><h2>How to use it</h2><ol>
+</ul>
+<figure class='clip'><img src='../media/tradeforge/gif-cancel.gif' alt='Cancel and it all comes back' loading='lazy' width='960' height='540'><figcaption>Cancel and it all comes back</figcaption></figure><h2>How to use it</h2><ol>
 <li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. English is the default.</li>
 <li><strong>Set the rules</strong> in <code>config.yml</code>: slots per side, blocked materials, the distance limit and the money ceiling.</li>
 <li><strong>Trade:</strong> <code>/trade &lt;player&gt;</code> sends a request, and the other player runs <code>/trade accept</code>. Shift-click an item to offer it, use <code>/trade money &lt;amount&gt;</code> to add money, and click the bottle on your side to put experience levels on the table (left click adds one, right click takes one off, Shift moves ten), or type <code>/trade xp &lt;levels&gt;</code>. Up to two more currencies get their own buttons, and <code>/trade offer &lt;currency&gt; &lt;amount&gt;</code> sets an exact amount.</li>
