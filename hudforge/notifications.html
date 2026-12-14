@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HudForge — Notifications · TTS-Studio docs</title>
+<meta name="description" content="Sidebar, TAB, name tags and boss bars from one file">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Notifications</h1><p>Corner popups, a permanent indicator and a tray for everything a player has not seen yet.</p>
+<h2 id="what-the-player-gets">What the player gets</h2>
+<ul>
+<li>
+<p><strong>Popup:</strong> the game's own toast in the top-right corner, with the item icon, a title and the heading «Notice» (with the pack).
+Bedrock and servers without PacketEvents get a title and a chat line instead.</p>
+</li>
+<li>
+<p><strong>Indicator:</strong> a bell with a number while something is unseen. Put it in any line:</p>
+</li>
+</ul>
+<pre><code class="language-yaml">- &quot;%if:%hud_notif%&gt;0?&lt;white&gt;&lt;img:hud_bell&gt; &lt;yellow&gt;%hud_notif%:%&quot;
+</code></pre>
+<ul>
+<li><strong>Tray:</strong> <code>/notifications</code> (aliases <code>/notificaciones</code>, <code>/avisos</code>, <code>/notifs</code>). Unseen entries carry a «», a click marks
+one as seen and runs its action; «mark all» clears the rest. Permission <code>hudforge.notifications</code>.</li>
+</ul>
+<p>Tray, messages and popup headings come in English, Spanish, French and Polish (<code>%idioma_lang%</code> when PlaceholderAPI has it, else the client locale).</p>
+<h2 id="defining-notices-in-yaml">Defining notices in YAML</h2>
+<p><code>notifications.yml</code>, one entry per id. A player is told once per id; if the text changes, they are told again.</p>
+<pre><code class="language-yaml">notices:
+  new-codex:
+    title: &quot;&lt;gold&gt;New: the Codex&quot;
+    text: &quot;You already unlocked %codex_done% entries.&quot;
+    icon: BOOK
+    priority: 5
+    permission: myserver.survival
+    when: &quot;%player_level%&gt;=10&quot;
+    first-join: false
+    action: &quot;/menu&quot;
+    expires-days: 14
+    popup: true
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>title, text</td>
+<td>MiniMessage and placeholders, resolved per player, so the <em>why</em> can be personal</td>
+</tr>
+<tr>
+<td>icon</td>
+<td>any item name</td>
+</tr>
+<tr>
+<td>priority</td>
+<td>0-3 small popup, 4-7 goal frame, 8+ challenge frame; higher goes first</td>
+</tr>
+<tr>
+<td>permission, when</td>
+<td>who gets it (permission, or a condition re-checked every <code>check-seconds</code>)</td>
+</tr>
+<tr>
+<td>first-join</td>
+<td>only the first time the player ever holds it</td>
+</tr>
+<tr>
+<td>action</td>
+<td>command run when clicked in the tray</td>
+</tr>
+<tr>
+<td>expires-days</td>
+<td>leaves the tray after this many days</td>
+</tr>
+<tr>
+<td>popup</td>
+<td><code>false</code> = tray and indicator only</td>
+</tr>
+</tbody>
+</table>
+<p><code>max-popups-per-join</code> (default 2) caps popups per login: the most important first, the rest wait in the tray.</p>
+<h2 id="from-another-plugin">From another plugin</h2>
+<pre><code class="language-java">Avisos avisos = Bukkit.getServicesManager().load(com.ttsstudio.hudforge.api.Avisos.class);
+avisos.envia(uuid, &quot;my-key&quot;, &quot;Title&quot;, &quot;Text&quot;, &quot;DIAMOND&quot;, 5, &quot;/menu&quot;, true);
+int unseen = avisos.sinVer(uuid);
+avisos.quita(uuid, &quot;my-key&quot;);
+</code></pre>
+<h2 id="command">Command</h2>
+<p><code>/hud notify &lt;player|*&gt; &lt;ITEM&gt; &lt;priority&gt; &lt;title&gt; | &lt;text&gt;</code> sends one by hand.</p>
+<h2 id="cost">Cost</h2>
+<p>20 players, 600 notices in 30 s: average tick 10.4 ms against about 9 ms idle.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
