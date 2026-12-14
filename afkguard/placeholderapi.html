@@ -62,27 +62,19 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>PlaceholderAPI integration</h1><h2 id="setup">Setup</h2>
-<h3 id="1-install-placeholderapi">1. Install PlaceholderAPI</h3>
-<pre><code class="language-bash"># Download PAPI from SpigotMC and drop it in your plugins/ folder
-# Then in-game or console:
-/papi ecloud download AfkGuard
-/papi reload
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>PlaceholderAPI integration</h1><p>AfkGuard registers its own <code>afkguard</code> expansion when PlaceholderAPI is on the server. There is nothing to download from the eCloud: install PlaceholderAPI, restart, and the placeholders work.</p>
+<h2 id="check-that-it-works">Check that it works</h2>
+<pre><code>/papi list
+/papi parse me %afkguard_status%
 </code></pre>
-<blockquote>
-<p><strong>Warning:</strong> If PlaceholderAPI is not installed, all <code>%afkguard_...%</code> placeholders will display literally as <code>%afkguard_..%</code>.</p>
-</blockquote>
-<h3 id="2-verify-installation">2. Verify Installation</h3>
-<pre><code class="language-bash">/papi test &lt;yourname&gt; %afkguard_status%
-# Should return: Active  (or AFK if you're currently AFK)
-</code></pre>
-<h2 id="placeholder-reference">Placeholder reference</h2>
+<p><code>afkguard</code> should be in the list, and the second line returns <code>Active</code> (or <code>AFK</code>). Without PlaceholderAPI the expansion is not registered and a plugin that shows <code>%afkguard_status%</code> prints it as plain text; AFK detection and everything else work the same.</p>
+<h2 id="placeholders">Placeholders</h2>
 <table>
 <thead>
 <tr>
 <th>Placeholder</th>
 <th>Returns</th>
-<th>Example Output</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
@@ -92,98 +84,37 @@
 <td><code>Active</code></td>
 </tr>
 <tr>
+<td><code>%afkguard_reason%</code></td>
+<td>The reason given with <code>/afk &lt;reason&gt;</code>; empty if the player is not AFK or gave none</td>
+<td><code>dinner</code></td>
+</tr>
+<tr>
 <td><code>%afkguard_time%</code></td>
-<td>Time in current AFK session (<code>m:ss</code>)</td>
+<td>Time in the current AFK spell as <code>m:ss</code>; <code>0:00</code> when active</td>
 <td><code>3:42</code></td>
 </tr>
 <tr>
 <td><code>%afkguard_count%</code></td>
-<td>Total AFK players currently online</td>
+<td>Players online who are AFK right now</td>
 <td><code>4</code></td>
 </tr>
-</tbody>
-</table>
-<h3 id="detailed-descriptions">Detailed Descriptions</h3>
-<h4 id="afkguard_status"><code>%afkguard_status%</code></h4>
-<p>Returns the player's current AFK status as a human-readable string.</p>
-<ul>
-<li>Returns <code>AFK</code> when the player is marked as AFK</li>
-<li>Returns <code>Active</code> when the player is active</li>
-<li>Useful for conditional formatting in TAB or chat</li>
-</ul>
-<h4 id="afkguard_time"><code>%afkguard_time%</code></h4>
-<p>Returns how long the player has been in their current AFK session, formatted as <code>m:ss</code>.</p>
-<ul>
-<li>Returns <code>0:00</code> if the player is not currently AFK</li>
-<li>Resets to <code>0:00</code> when the player becomes active again</li>
-<li>Example: <code>3:42</code> means 3 minutes and 42 seconds AFK</li>
-</ul>
-<h4 id="afkguard_count"><code>%afkguard_count%</code></h4>
-<p>Returns the total number of players currently marked as AFK on the server (integer).</p>
-<ul>
-<li>Useful for server info displays, MOTDs, or scoreboards</li>
-<li>Returns <code>0</code> when no players are AFK</li>
-</ul>
-<h2 id="usage-examples">Usage examples</h2>
-<h3 id="animated-scoreboard-eg-cmi-animatedscoreboard">Animated Scoreboard (e.g. CMI, AnimatedScoreboard)</h3>
-<pre><code class="language-yaml">lines:
-  - &quot;&amp;7Status: &amp;f%afkguard_status%&quot;
-  - &quot;&amp;7AFK Time: &amp;e%afkguard_time%&quot;
-  - &quot;&amp;7AFK Players: &amp;b%afkguard_count%&quot;
-</code></pre>
-<h3 id="tab-plugin-eg-tab-by-neznamy">TAB Plugin (e.g. TAB by NEZNAMY)</h3>
-<pre><code class="language-yaml">tablist-name: &quot;%player_name% &amp;8| &amp;7%afkguard_status%&quot;
-</code></pre>
-<h3 id="conditional-formatting-with-placeholderapi-expansion">Conditional Formatting with PlaceholderAPI Expansion</h3>
-<pre><code class="language-yaml"># Using CMI or EssentialsX conditions:
-# Show gray name if AFK, white if active
-name: &quot;{condition: %afkguard_status%=AFK}&amp;7%player_name%&amp;r&amp;7 [AFK]&amp;r|&amp;f%player_name%}&quot;
-</code></pre>
-<h3 id="featherboard-scoreboard-line">FeatherBoard / Scoreboard Line</h3>
-<pre><code class="language-yaml">- &quot;  &amp;7AFK: &amp;f%afkguard_count% &amp;7players&quot;
-</code></pre>
-<h2 id="compatible-plugins">Compatible plugins</h2>
-<table>
-<thead>
 <tr>
-<th>Plugin</th>
-<th>Works With AfkGuard Placeholders</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>TAB by NEZNAMY</td>
-<td></td>
-</tr>
-<tr>
-<td>FeatherBoard</td>
-<td></td>
-</tr>
-<tr>
-<td>CMI</td>
-<td></td>
-</tr>
-<tr>
-<td>AnimatedScoreboard</td>
-<td></td>
-</tr>
-<tr>
-<td>Essentials (chat format)</td>
-<td></td>
-</tr>
-<tr>
-<td>DeluxeChat</td>
-<td></td>
-</tr>
-<tr>
-<td>HolographicDisplays</td>
-<td>(via PAPI bridge)</td>
+<td><code>%afkguard_rewards_today%</code></td>
+<td>AFK rewards paid to the player today (see <code>rewards:</code> in <code>config.yml</code>)</td>
+<td><code>2</code></td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Tip:</strong> Combine <code>%afkguard_status%</code> with conditional placeholder plugins like <code>PlaceholderAPI-Expansion-Conditions</code> to show/hide elements based on AFK state.</p>
-</blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p><code>status</code> returns the words <code>AFK</code> and <code>Active</code> as they are, in every language: compare against them in conditions. The text players read comes from <code>lang/</code>.</p>
+<h2 id="examples">Examples</h2>
+<p>A scoreboard or HUD line:</p>
+<pre><code>&amp;7Status: &amp;f%afkguard_status% &amp;8(%afkguard_time%)
+&amp;7AFK players: &amp;b%afkguard_count%
+</code></pre>
+<p>A TAB name suffix:</p>
+<pre><code>%player_name% &amp;7%afkguard_status%
+</code></pre>
+<p>AfkGuard also floats a <code>[AFK]</code> line above the player's name (<code>afk.visual</code> in <code>config.yml</code>, no scoreboard team involved), so a TAB suffix is only needed if you want the state somewhere else.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

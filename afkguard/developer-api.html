@@ -62,190 +62,85 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Developer API</h1><h2 id="dependency-setup">Dependency setup</h2>
-<h3 id="maven">Maven</h3>
-<pre><code class="language-xml">&lt;repositories&gt;
-    &lt;repository&gt;
-        &lt;id&gt;jitpack.io&lt;/id&gt;
-        &lt;url&gt;https://jitpack.io&lt;/url&gt;
-    &lt;/repository&gt;
-&lt;/repositories&gt;
-
-&lt;dependencies&gt;
-    &lt;dependency&gt;
-        &lt;groupId&gt;com.github.TheCuouz&lt;/groupId&gt;
-        &lt;artifactId&gt;mc-afkguard&lt;/artifactId&gt;
-        &lt;version&gt;1.0.0&lt;/version&gt;
-        &lt;scope&gt;provided&lt;/scope&gt;
-    &lt;/dependency&gt;
-&lt;/dependencies&gt;
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Developer API</h1><p>AfkGuard registers <code>AfkApi</code> in Bukkit's <code>ServicesManager</code>, so another plugin can ask whether a player is AFK, mark them, and hear when they leave or come back.</p>
+<h2 id="dependency">Dependency</h2>
+<p>AfkGuard is not on a public Maven repository. Compile against the jar you run, installed in your local repository:</p>
+<pre><code class="language-bash">mvn install:install-file -Dfile=AfkGuard-1.8.2.jar \
+  -DgroupId=com.ttsstudio -DartifactId=afkguard -Dversion=1.8.2 -Dpackaging=jar
 </code></pre>
-<h3 id="gradle-kotlin-dsl">Gradle (Kotlin DSL)</h3>
-<pre><code class="language-kotlin">repositories {
-    maven(&quot;https://jitpack.io&quot;)
-}
-
-dependencies {
-    compileOnly(&quot;com.github.TheCuouz:mc-afkguard:1.0.0&quot;)
-}
+<pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;com.ttsstudio&lt;/groupId&gt;
+    &lt;artifactId&gt;afkguard&lt;/artifactId&gt;
+    &lt;version&gt;1.8.2&lt;/version&gt;
+    &lt;scope&gt;provided&lt;/scope&gt;
+&lt;/dependency&gt;
 </code></pre>
-<h3 id="pluginyml">plugin.yml</h3>
-<p>Add AfkGuard as a soft dependency so your plugin loads after it but works even when it's absent:</p>
-<pre><code class="language-yaml">name: MyPlugin
-main: com.example.MyPlugin
-version: 1.0.0
-soft-depend:
-  - AfkGuard
+<p>The API lives in <code>com.ttsstudio.afkguard.api</code>. In your <code>plugin.yml</code>, load after AfkGuard without requiring it:</p>
+<pre><code class="language-yaml">softdepend: [AfkGuard]
 </code></pre>
-<h2 id="getting-the-api-instance">Getting the API instance</h2>
-<p>AfkGuard registers <code>AfkApi</code> with Bukkit's <code>ServicesManager</code>. Always null-check — if AfkGuard is absent or not yet enabled, <code>load()</code> returns <code>null</code>.</p>
-<pre><code class="language-java">import org.bukkit.Bukkit;
-
-AfkApi api = Bukkit.getServicesManager().load(AfkApi.class);
+<h2 id="getting-the-api">Getting the API</h2>
+<p><code>load</code> returns <code>null</code> when AfkGuard is not installed or not enabled:</p>
+<pre><code class="language-java">AfkApi api = Bukkit.getServicesManager().load(AfkApi.class);
 if (api == null) {
-    getLogger().warning(&quot;AfkGuard not found — AFK features disabled.&quot;);
     return;
 }
 </code></pre>
-<h2 id="api-method-reference">API method reference</h2>
-<h3 id="querying-afk-state">Querying AFK State</h3>
-<pre><code class="language-java">// Check if a player is currently AFK
-boolean afk = api.isAfk(player);
-
-// Get duration of current AFK session in milliseconds
-// Returns 0 if the player is not AFK
-long durationMillis = api.afkDuration(player.getUniqueId());
-
-// Convert to seconds for display
-long seconds = durationMillis / 1000;
-</code></pre>
-<h3 id="forcing-state-changes">Forcing State Changes</h3>
-<pre><code class="language-java">// Force mark a player as AFK (regardless of activity)
-api.forceMarkAfk(player);
-
-// Force mark a player as active (clears AFK flag)
-api.forceMarkActive(player);
-</code></pre>
-<blockquote>
-<p><strong>Warning:</strong> Force-marking a player as active does <strong>not</strong> teleport them back from the AFK zone if they were auto-teleported. Handle zone logic in your own plugin if needed.</p>
-</blockquote>
-<h2 id="afkstatelistener-event-callbacks">AfkStateListener — event callbacks</h2>
-<p>Register a listener to be notified whenever a player's AFK state changes:</p>
-<pre><code class="language-java">api.registerListener(new AfkStateListener() {
-
-    @Override
-    public void onAfk(Player player) {
-        // Called when a player becomes AFK
-        getLogger().info(player.getName() + &quot; went AFK.&quot;);
-        // Example: remove player from arena queue
-        arenaManager.removeFromQueue(player);
-    }
-
-    @Override
-    public void onActive(Player player, long afkDurationMillis) {
-        // Called when a player returns from AFK
-        // afkDurationMillis = how long they were AFK
-        long seconds = afkDurationMillis / 1000;
-        getLogger().info(player.getName() + &quot; returned after &quot; + seconds + &quot;s AFK.&quot;);
-        // Example: re-add player to queue
-        arenaManager.addToQueue(player);
-    }
-});
-</code></pre>
-<h2 id="complete-integration-example">Complete integration example</h2>
-<p>Here is a full example of a plugin that uses the AfkGuard API to pause a game when all players are AFK:</p>
-<pre><code class="language-java">public class MyPlugin extends JavaPlugin {
-
-    private AfkApi afkApi;
-
-    @Override
-    public void onEnable() {
-        // Obtain the API
-        afkApi = Bukkit.getServicesManager().load(AfkApi.class);
-
-        if (afkApi != null) {
-            registerAfkListener();
-            getLogger().info(&quot;AfkGuard integration enabled.&quot;);
-        } else {
-            getLogger().warning(&quot;AfkGuard not found. AFK pausing disabled.&quot;);
-        }
-    }
-
-    private void registerAfkListener() {
-        afkApi.registerListener(new AfkStateListener() {
-
-            @Override
-            public void onAfk(Player player) {
-                // Check if ALL players are now AFK
-                boolean allAfk = Bukkit.getOnlinePlayers().stream()
-                        .allMatch(p -&gt; afkApi.isAfk(p));
-                if (allAfk) {
-                    GameManager.getInstance().pauseGame();
-                    Bukkit.broadcastMessage(&quot;§7All players are AFK — game paused.&quot;);
-                }
-            }
-
-            @Override
-            public void onActive(Player player, long afkDurationMillis) {
-                // Resume the game when any player comes back
-                if (GameManager.getInstance().isPaused()) {
-                    GameManager.getInstance().resumeGame();
-                    Bukkit.broadcastMessage(&quot;§a&quot; + player.getName()
-                            + &quot; is back — game resumed!&quot;);
-                }
-            }
-        });
-    }
-}
-</code></pre>
-<h2 id="thread-safety">Thread safety</h2>
-<blockquote>
-<p><strong>Warning:</strong> All AfkGuard API calls must be made from the <strong>main server thread</strong>. Calling API methods from async tasks (e.g., inside <code>Bukkit.getScheduler().runTaskAsynchronously(...)</code>) is not supported and may cause <code>ConcurrentModificationException</code>.</p>
-</blockquote>
-<p>For async contexts, schedule a sync callback:</p>
-<pre><code class="language-java">// Safe — switch back to main thread first
-Bukkit.getScheduler().runTask(myPlugin, () -&gt; {
-    boolean afk = afkApi.isAfk(player);
-    // ... handle result
-});
-</code></pre>
-<h2 id="api-quick-reference">API quick reference</h2>
+<h2 id="methods">Methods</h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Return Type</th>
-<th>Description</th>
+<th>Returns</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>isAfk(Player)</code></td>
+<td><code>isAfk(Player)</code> / <code>isAfk(UUID)</code></td>
 <td><code>boolean</code></td>
-<td>Is the player currently AFK?</td>
+<td>Whether the player is AFK now</td>
 </tr>
 <tr>
 <td><code>afkDuration(UUID)</code></td>
 <td><code>long</code></td>
-<td>Current AFK session duration in ms</td>
+<td>Milliseconds in the current AFK spell, <code>0</code> when active</td>
 </tr>
 <tr>
 <td><code>forceMarkAfk(Player)</code></td>
 <td><code>void</code></td>
-<td>Immediately mark player as AFK</td>
+<td>Marks the player AFK, same as automatic detection: name tag, <code>on-afk</code> commands and, if the AFK zone is on, the trip to the zone</td>
 </tr>
 <tr>
 <td><code>forceMarkActive(Player)</code></td>
 <td><code>void</code></td>
-<td>Immediately clear AFK state</td>
+<td>Clears the AFK state, same as moving: <code>on-return</code> commands and, with <code>teleport-back-on-activity</code>, the trip back from the zone</td>
 </tr>
 <tr>
 <td><code>registerListener(AfkStateListener)</code></td>
 <td><code>void</code></td>
-<td>Register state change callbacks</td>
+<td>Calls you on every change of state</td>
 </tr>
 </tbody>
-</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</table>
+<pre><code class="language-java">api.registerListener(new AfkStateListener() {
+    @Override
+    public void onAfk(Player player) {
+        queue.remove(player);
+    }
+
+    @Override
+    public void onActive(Player player, long afkDurationMillis) {
+        queue.add(player);
+    }
+});
+</code></pre>
+<p>Both <code>forceMark</code> methods do nothing if the player is already in that state. <code>onAfk</code> and <code>onActive</code> fire for automatic detection, <code>/afk</code>, the anti-macro checks and the two <code>forceMark</code> methods.</p>
+<h2 id="threads">Threads</h2>
+<ul>
+<li><code>isAfk</code> and <code>afkDuration</code> read a concurrent map: any thread can call them.</li>
+<li>Call <code>forceMarkAfk</code> and <code>forceMarkActive</code> from the player's thread: the main thread on Paper and Spigot, the player's entity scheduler on Folia.</li>
+<li>Listener callbacks run on that same thread, so they can touch the player directly.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

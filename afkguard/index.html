@@ -66,12 +66,15 @@
 <figure class='clip'><img src='../media/afkguard/gif-auto-afk.gif' alt='AFK on its own' loading='lazy' width='960' height='540'><figcaption>AFK on its own</figcaption></figure><figure class='clip'><img src='../media/afkguard/gif-afk-reasons.gif' alt='AFK with a reason' loading='lazy' width='960' height='540'><figcaption>AFK with a reason</figcaption></figure><h2>How it works in play</h2><ul>
 <li><strong>Going AFK:</strong> <code>/afk</code> marks you away, and <code>/afk dinner</code> tells the server why. Reasons come from a list you set in <code>config.yml</code>; free text is off unless you turn it on.</li>
 <li><strong>Automatic detection:</strong> a player who hasn't changed block or turned at least 5 degrees for five minutes is marked AFK. Mouse jitter and small packet noise don't reset the timer.</li>
-<li><strong>Macros:</strong> when a player's position repeats in a short loop, like in a piston AFK pool, they're marked AFK straight away and told why.</li>
+<li><strong>Macros:</strong> when a player's position keeps repeating the same short loop for two minutes, like in a piston AFK pool, they're marked AFK and told why. Jumping in place or pacing between two blocks doesn't last that long.</li>
+<li><strong>Autoclickers:</strong> twenty clicks in five seconds with the camera perfectly still, or three minutes of clicking without a single step or camera move, stop counting as activity, so the player goes AFK as normal. Nobody is punished: staff with <code>afkguard.notify</code> get a message and the line is written to <code>sospechosos.log</code>.</li>
 <li><strong>Coming back:</strong> moving, clicking, chatting or running a command clears the AFK status.</li>
 </ul>
 <figure class='clip'><img src='../media/afkguard/gif-afk-rewards.gif' alt='AFK rewards' loading='lazy' width='960' height='540'><figcaption>AFK rewards</figcaption></figure><figure class='clip'><img src='../media/afkguard/gif-auto-kick.gif' alt='Warned, then kicked' loading='lazy' width='960' height='540'><figcaption>Warned, then kicked</figcaption></figure><h2>What you can turn on</h2><ul>
 <li><strong>Longer timeouts by rank:</strong> five minutes by default, ten minutes with <code>afkguard.timeout.vip</code> and twenty with <code>afkguard.timeout.premium</code>. You can add your own nodes and values; the highest match wins.</li>
-<li><strong>Auto-kick:</strong> off by default. When enabled, a player AFK for ten minutes is kicked, with warnings 60, 30 and 10 seconds before. Groups can have a longer threshold, or -1 so they're never kicked.</li>
+<li><strong>Auto-kick:</strong> off by default. When enabled, a player AFK for ten minutes is kicked, with warnings 60, 30 and 10 seconds before. Groups can have a longer threshold, or -1 so they're never kicked. With <code>kick-when-full</code>, a player who can't join a full server takes the slot of whoever has been AFK the longest.</li>
+<li><strong>AFK rewards:</strong> off by default. Console commands every ten minutes of AFK, up to twelve a day, paid only to players who were really active for thirty minutes before going AFK. Ranks can get their own interval and limit, and <code>/afk rewards</code> shows how many were paid today.</li>
+<li><strong>Commands on leave and return:</strong> console commands when a player goes AFK and when they come back, for example to move them in and out of a LuckPerms group.</li>
 <li><strong>AFK zone:</strong> off by default. AFK players are moved to a spot you set with <code>/afk setspawn</code>, kept fed and invulnerable, and sent back when they move.</li>
 <li><strong>Mob cap:</strong> on by default. Natural spawns are cancelled unless an active player is within 128 blocks, so a crowd of AFK players at spawn doesn't use up the mob cap.</li>
 </ul><h2>How to use it</h2><ol>
@@ -80,11 +83,12 @@
 <li><strong>Enable the extras</strong> you want: auto-kick, the AFK zone (then stand on the spot and run <code>/afk setspawn</code>) or free-text reasons.</li>
 <li><strong>Apply changes</strong> with <code>/afk reload</code>.</li>
 </ol><h2>Commands and permissions</h2><ul>
-<li>Everyone (<code>afkguard.use</code>): <code>/afk [reason]</code> (alias <code>/away</code>) and <code>/afk list</code>.</li>
+<li>Everyone (<code>afkguard.use</code>): <code>/afk [reason]</code> (alias <code>/away</code>), <code>/afk list</code> and <code>/afk rewards</code>.</li>
 <li>Operators (<code>afkguard.admin</code>): <code>/afk info &lt;player&gt;</code>, <code>/afk setspawn</code>, <code>/afk reload</code>.</li>
-<li><code>afkguard.bypass.detection</code> is never marked AFK automatically; <code>afkguard.bypass.kick</code> is never auto-kicked.</li>
+<li><code>afkguard.bypass.detection</code> is never marked AFK automatically; <code>afkguard.bypass.kick</code> is never auto-kicked; <code>afkguard.bypass.cooldown</code> skips the 30 seconds between manual <code>/afk</code> toggles.</li>
+<li><code>afkguard.rewards</code> (everyone by default) earns the AFK rewards; <code>afkguard.notify</code> (operators) is told about autoclickers.</li>
 <li><code>afkguard.timeout.vip</code> / <code>.premium</code> and <code>afkguard.kick.vip</code> / <code>.premium</code> set longer timeouts and kick thresholds.</li>
-</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%afkguard_status%</code>, <code>%afkguard_reason%</code>, <code>%afkguard_time%</code> and <code>%afkguard_count%</code>.</p><h2>Requirements</h2><ul>
+</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%afkguard_status%</code>, <code>%afkguard_reason%</code>, <code>%afkguard_time%</code>, <code>%afkguard_count%</code> and <code>%afkguard_rewards_today%</code>. The expansion is built in: nothing to download from the eCloud.</p><h2>Requirements</h2><ul>
 <li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
 <li>Optional: PlaceholderAPI. Without it the placeholders aren't registered and everything else works the same.</li>
 </ul><h2>FAQ</h2><p><strong>Will it kick my players?</strong><br>Not unless you enable auto-kick. It ships turned off.</p>
