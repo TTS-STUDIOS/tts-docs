@@ -62,77 +62,102 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Claiming guide</h1><p>Everything a player needs to know about claiming, protecting, and sharing chunks.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Claiming guide</h1><p>Everything a player needs to know about claiming, protecting and sharing chunks.</p>
 <h2 id="what-is-a-chunk">What is a chunk?</h2>
-<p>A <strong>chunk</strong> is a 16×16 block column that extends from bedrock to sky. ClaimsForge protects the entire vertical column — not just the surface.</p>
+<p>A <strong>chunk</strong> is a 16×16 column from bedrock to the sky. ClaimsForge protects the whole column, not just the surface.</p>
 <blockquote>
-<p><strong>Tip:</strong> Use <code>F3+G</code> in vanilla Minecraft to show chunk borders in your client.</p>
+<p><strong>Tip:</strong> press <code>F3+G</code> to see chunk borders in your client.</p>
 </blockquote>
 <h2 id="claiming-your-first-chunk">Claiming your first chunk</h2>
 <ol>
-<li>Walk to the area you want to protect</li>
-<li>Run <code>/claim</code></li>
-<li>You'll see a particle border appear briefly</li>
+<li>Walk to the area you want to protect.</li>
+<li>Run <code>/claim</code>.</li>
 </ol>
-<pre><code>✅ Chunk claimed! You have 4/5 claims remaining.
+<pre><code>Chunk claimed! You now own 12, -4.
 </code></pre>
-<p>If claiming costs money:</p>
-<pre><code>✅ Chunk claimed! $100 deducted. Balance: $900.
+<p>If the server charges for claims (Vault), the price is taken first; without enough money nothing is claimed. Some worlds (spawn, minigames) may refuse claims: the message tells you to leave with <code>/rtp</code> and claim there.</p>
+<h2 id="seeing-the-borders">Seeing the borders</h2>
+<pre><code class="language-bash">/claim show        # outline the chunk you're in (particles, 10 seconds)
+/claim show all    # outline every chunk you own
 </code></pre>
-<h2 id="visualizing-chunk-borders">Visualizing chunk borders</h2>
-<pre><code class="language-bash">/claim show        # Show the current chunk's borders (temporary particles)
-/claim show all    # Show ALL your claimed chunks at once
+<h2 id="your-claims">Your claims</h2>
+<pre><code class="language-bash">/claim list          # menu with every claim you own (click one to manage it)
+/claim list 2        # open the menu on page 2
+/claim list chat     # the same list in chat, 8 per page (/claim list chat 2)
+/claim manage        # menu for the claim you're standing in
+/claim info          # owner, date, trusted players of this chunk
 </code></pre>
-<p>Particles appear at the edges of each chunk. The visualization lasts ~10 seconds.</p>
-<h2 id="managing-your-claims">Managing your claims</h2>
-<pre><code class="language-bash">/claim list          # Text list of all your claims (with coordinates)
-/claim list 2        # Page 2 if you have many claims
-/claim manage        # Opens a GUI with all claims as clickable items
-/claim info          # Info about the chunk you're standing in
-</code></pre>
-<p>The <strong>Management GUI</strong> (<code>/claim manage</code>) shows each claim as a map item. Click a claim to:</p>
-<ul>
-<li>Teleport to it</li>
-<li>Manage trust</li>
-<li>Unclaim it</li>
-</ul>
+<p>The <strong>manage menu</strong> has: permissions (pencil), trust, untrust (one head per guest, online or not), claim info, borders, unclaim and flags (PvP, mob spawning, explosions). Only the owner can trust, untrust and unclaim.</p>
+<p>If the server releases abandoned claims, <code>/claim info</code> on your own land tells you the date it would be released if you stopped logging in.</p>
 <h2 id="trusting-players">Trusting players</h2>
-<p>Grant specific permissions to friends without giving them full ownership:</p>
-<pre><code class="language-bash">/claim trust Steve INTERACT    # Steve can use doors, buttons, levers
-/claim trust Steve CONTAINER   # Steve can open chests and storage
-/claim trust Steve BUILD       # Steve can break and place blocks
-/claim trust Steve ALL         # Steve gets all permissions + can trust others
+<pre><code class="language-bash">/claim trust Steve INTERACT    # doors, gates, buttons, levers, workstations
+/claim trust Steve CONTAINER   # chests and other containers
+/claim trust Steve BUILD       # break and place blocks, animals (not your chests)
+/claim trust Steve ALL         # everything
+/claim trust Steve CUSTOM      # no permissions yet; opens the switches
 </code></pre>
-<blockquote>
-<p><strong>Warning:</strong> <code>ALL</code> trust lets the player manage trust for other players in your claim. Only grant this to people you fully trust.</p>
-</blockquote>
-<h3 id="revoking-trust">Revoking Trust</h3>
-<pre><code class="language-bash">/claim untrust Steve    # Remove all of Steve's trust in current chunk
+<p>Only the owner can trust or untrust players, whatever level a guest has. Trust works for players who are offline if they joined the server before.</p>
+<h3 id="permission-switches-per-guest">Permission switches per guest</h3>
+<p><code>/claim perms</code> (or <code>/claim perms Steve</code>) opens the list of guests. Click a head to switch each permission on or off:</p>
+<table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it allows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Break blocks</td>
+<td>Break blocks and pick up liquids</td>
+</tr>
+<tr>
+<td>Place blocks</td>
+<td>Place blocks, pour liquids, light fires</td>
+</tr>
+<tr>
+<td>Doors and gates</td>
+<td>Doors, trapdoors, fence gates</td>
+</tr>
+<tr>
+<td>Buttons and levers</td>
+<td>Buttons, plates, levers, redstone parts</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>Chests, furnaces, frames and armor stands</td>
+</tr>
+<tr>
+<td>Animals</td>
+<td>Hit, shear and leash animals and villagers</td>
+</tr>
+<tr>
+<td>Workstations</td>
+<td>Crafting tables, anvils, beds, bells</td>
+</tr>
+</tbody>
+</table>
+<h3 id="clan-land-betterteams">Clan land (BetterTeams)</h3>
+<p>With BetterTeams on the server, you can share a claim with your clan instead of trusting each member:</p>
+<pre><code class="language-bash">/claim clan on     # every member of your clan gets all permissions here
+/claim clan off    # stop sharing
+/claim clan        # open the clan switches and pick what members may do
 </code></pre>
+<p>It is off for every claim until you turn it on. Without a clan, it tells you to create one with <code>/team create</code>.</p>
+<h3 id="revoking-trust">Revoking trust</h3>
+<pre><code class="language-bash">/claim untrust Steve    # removes Steve from the claim you're standing in
+</code></pre>
+<h2 id="entry-notices">Entry notices</h2>
+<p>Walking onto someone else's land shows the owner's name (in the action bar by default). Notices only fire when the owner changes, never between chunks of the same owner. Mute or restore them for yourself with <code>/claim avisos</code>.</p>
 <h2 id="unclaiming">Unclaiming</h2>
-<pre><code class="language-bash">/unclaim    # Opens a ConfirmGui — click the green wool to confirm
-</code></pre>
-<p>Running <code>/unclaim</code> no longer destroys the claim immediately. It opens a <strong>3-row ConfirmGui</strong> (part of the TTS-Studio safety UX) with two buttons:</p>
-<ul>
-<li><strong>Green wool — CONFIRM</strong> removes the claim</li>
-<li><strong>Red wool — CANCEL</strong> closes the GUI; you'll see <code>ClaimsForge: Cancelled.</code> in chat</li>
-</ul>
-<p>Closing the GUI with <code>ESC</code> counts as cancelling. See <a href="commands.html#-confirmgui-on-unclaim">Commands &amp; Permissions</a> for the full breakdown.</p>
-<blockquote>
-<p><strong>Note:</strong> Unclaiming <strong>does not</strong> refund the purchase cost (if economy is enabled).</p>
-</blockquote>
-<h2 id="wilderness-building">Wilderness building</h2>
-<p>If the server has <code>wilderness-build: true</code> (default), players can build anywhere in unclaimed land. If set to <code>false</code>, only claimed land is buildable.</p>
-<blockquote>
-<p><strong>Tip:</strong> Check <code>/claim info</code> when in a chunk to see who owns it before you start building.</p>
-</blockquote>
+<p><code>/unclaim</code> opens a confirmation menu: confirm removes the claim, cancel (or <code>ESC</code>) keeps it. Unclaiming does not refund the claim cost.</p>
 <h2 id="faq">FAQ</h2>
-<p><strong>Q: Can I claim a chunk that's not next to my existing claims?</strong>
-Depends on the server setting <code>allow-adjacent</code>. If <code>false</code>, your claims must be connected.</p>
-<p><strong>Q: How many chunks can I claim?</strong>
-Run <code>/claim list</code> — it shows <code>X/Y claims used</code>. Y is your current limit. Ask an admin for more.</p>
-<p><strong>Q: Can I transfer a claim to another player?</strong>
-Not directly. Unclaim it and have the other player claim it.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='admin-guide.html'>Admin guide</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p><strong>Can I claim a chunk that's not next to my other claims?</strong>
+Yes. Claims don't have to touch.</p>
+<p><strong>How many chunks can I claim?</strong>
+<code>%claimsforge_count%</code> / <code>%claimsforge_limit%</code> if the server shows them; otherwise ask staff. The default is 10.</p>
+<p><strong>Can I transfer a claim?</strong>
+Not directly. Unclaim it and let the other player claim it.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='admin-guide.html'>Admin guide</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

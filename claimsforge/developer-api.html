@@ -91,6 +91,9 @@ owner.ifPresent(uuid -&gt; {
     String name = Bukkit.getOfflinePlayer(uuid).getName();
     player.sendMessage(&quot;This chunk belongs to: &quot; + name);
 });
+
+// Every chunk a player owns
+List&lt;Chunk&gt; claims = api.getClaimsOf(player.getUniqueId());
 </code></pre>
 <h3 id="checking-player-permissions">Checking Player Permissions</h3>
 <pre><code class="language-java">// Can this player place/break blocks here?
