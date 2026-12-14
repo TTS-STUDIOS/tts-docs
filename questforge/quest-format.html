@@ -124,6 +124,26 @@
 <td>no</td>
 <td><code>true</code> starts the quest by itself at login (one-time quests; no chat line, never tracked on the boss bar)</td>
 </tr>
+<tr>
+<td><code>requirements</code></td>
+<td>no</td>
+<td>What the player needs before taking it: <code>level</code>, <code>money</code>, <code>permission</code>, <code>item</code> + <code>amount</code>. See <a href="#requirements">Requirements</a></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>no</td>
+<td>Group shown by the category button of the quest log (and the Bedrock category chooser)</td>
+</tr>
+<tr>
+<td><code>npc-only</code></td>
+<td>no</td>
+<td><code>true</code> keeps the quest out of the quest log until an NPC offers it</td>
+</tr>
+<tr>
+<td><code>party</code></td>
+<td>no</td>
+<td><code>true</code> shares step progress with nearby players on the same step. See <a href="#party-quests">Party quests</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="full-example">Full example</h2>
@@ -219,7 +239,27 @@ objectives:
   - type: PLAYTIME
     amount: 30
 </code></pre>
-<p>With <code>prerequisite-delay:</code> the quest only opens that long after the player finished the last of its <code>prerequisites</code> (<code>20h</code>, <code>1d</code>, <code>30m</code>). Until then the quest menu shows "Opens in …", the NPC has no <code>!</code> over its head and taking it says how long is left. It needs <code>prerequisites</code>; without them it is ignored with a warning. The wait counts real time, also while the player is offline. Use it for login chains ("come back tomorrow") or story quests that unlock one per day.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>With <code>prerequisite-delay:</code> the quest only opens that long after the player finished the last of its <code>prerequisites</code> (<code>20h</code>, <code>1d</code>, <code>30m</code>). Until then the quest menu shows "Opens in …", the NPC has no <code>!</code> over its head and taking it says how long is left. It needs <code>prerequisites</code>; without them it is ignored with a warning. The wait counts real time, also while the player is offline. Use it for login chains ("come back tomorrow") or story quests that unlock one per day.</p>
+<h2 id="requirements">Requirements</h2>
+<pre><code class="language-yaml">id: deep_mine
+name: &quot;&lt;gold&gt;Into the Deep&quot;
+requirements:
+  level: 20             # experience levels
+  money: 500            # balance through Vault; checked, not taken
+  permission: rank.miner
+  item: IRON_PICKAXE
+  amount: 1
+</code></pre>
+<p>A quest with requirements can only be taken when the player meets all of them. They are checked, never taken: the money stays in the balance and the item stays in the inventory (charge them with a <code>DELIVER</code> objective or a command if you want to). The preview lists what is still missing and shows no accept button, taking it any other way (an NPC, a dialogue) is refused with a chat line, and the NPC has no <code>!</code> for that player. <code>money</code> needs Vault; without it a money requirement is never met.</p>
+<h2 id="categories-and-npc-only-quests">Categories and NPC-only quests</h2>
+<pre><code class="language-yaml">category: Mining
+npc-only: true
+</code></pre>
+<p><code>category:</code> puts the quest in a group. The quest log gets a category button that cycles through the groups (all quests first), and Bedrock players pick a group from a form. <code>npc-only: true</code> hides the quest from the quest log and the Bedrock journal: players only see it when a quest-giver NPC offers it (see <a href="citizens-integration.html">Citizens Integration</a>).</p>
+<h2 id="party-quests">Party quests</h2>
+<pre><code class="language-yaml">party: true
+</code></pre>
+<p>With <code>party: true</code>, every bit of progress a player makes on a step is also given to the other players within <code>party-radius</code> blocks (<code>config.yml</code>, 30 by default) in the same world who have the same quest on the same step. Each player still takes the quest and gets the rewards on their own. There is no party to create: being close enough is enough.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

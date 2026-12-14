@@ -85,7 +85,7 @@
 <tbody>
 <tr>
 <td><code>money</code></td>
-<td>Paid through Vault. Needs Vault and an economy plugin; without them it is skipped</td>
+<td>Paid through Vault. Without Vault it is skipped; if the economy refuses the payment it is kept for <code>/quest rewards</code></td>
 </tr>
 <tr>
 <td><code>xp</code></td>
@@ -93,11 +93,11 @@
 </tr>
 <tr>
 <td><code>items</code></td>
-<td>List of <code>material</code> (or <code>item</code>) + <code>amount</code>. If the inventory is full, the rest drops at the player's feet. A custom item (<code>nexo:ruby</code>, <code>itemsadder:ns:id</code>, <code>oraxen:id</code>, <code>mmoitems:TYPE:ID</code>) is made when it is paid</td>
+<td>List of <code>material</code> (or <code>item</code>) + <code>amount</code>, with optional <code>enchants</code>. What does not fit in the inventory is kept for <code>/quest rewards</code>, never dropped. A custom item (<code>nexo:ruby</code>, <code>itemsadder:ns:id</code>, <code>oraxen:id</code>, <code>mmoitems:TYPE:ID</code>) is made when it is paid</td>
 </tr>
 <tr>
 <td><code>currencies</code></td>
-<td>Any other currency: <code>playerpoints</code>, <code>xp-points</code>, <code>tokenmanager</code>, <code>coinsengine:&lt;id&gt;</code> with an amount each</td>
+<td>Any other currency: <code>playerpoints</code>, <code>xp-points</code>, <code>tokenmanager</code>, <code>coinsengine:&lt;id&gt;</code> with an amount each. If that plugin is missing or refuses, it is kept for <code>/quest rewards</code></td>
 </tr>
 <tr>
 <td><code>commands</code></td>
@@ -113,7 +113,22 @@
     playerpoints: 50
     coinsengine:gems: 3
 </code></pre>
-<p>Money and XP are confirmed in chat.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>Money and XP are confirmed in chat. Money is announced only when Vault confirms the payment.</p>
+<h2 id="enchanted-items-and-books">Enchanted items and books</h2>
+<pre><code class="language-yaml">rewards:
+  items:
+    - material: ENCHANTED_BOOK
+      amount: 1
+      enchants:
+        mending: 1
+    - material: DIAMOND_PICKAXE
+      amount: 1
+      enchants: { efficiency: 4, unbreaking: 3 }
+</code></pre>
+<p><code>enchants:</code> takes vanilla enchantment ids and levels. On a book they are stored the way an anvil reads them, so the book is usable. An <code>ENCHANTED_BOOK</code> with no <code>enchants</code> is skipped with a console warning instead of handing out an empty book. Items added with the in-game editor (<code>/quest editor</code>) keep their exact name, lore and enchantments.</p>
+<h2 id="prizes-that-cannot-be-handed-over">Prizes that cannot be handed over</h2>
+<p>Nothing is dropped or lost. Items that do not fit, money the economy refuses and currencies whose plugin is down go to <code>pending-rewards.yml</code>, which is written before anything else. The player is told in chat and reminded at every login, and <code>/quest rewards</code> hands over what fits. Each prize runs on its own: one that fails does not cancel the ones after it, and the console names player and quest.</p>
+<p>Every prize is written to <code>plugins/QuestForge/rewards.log</code>, one line each: date, player, quest and what, with <code>PENDING</code> or <code>FAILED</code> when it was not paid straight away. Use it to answer "I never got my reward".</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
