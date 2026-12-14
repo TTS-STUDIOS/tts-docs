@@ -62,16 +62,27 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>ParticleForge</h1><p class='linea'>Effects you compose in a file, not in Java</p><p class='version'>Current version <strong>1.9.0</strong> (2026-12-05) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ParticleForge is a free particle effect engine for Paper and Spigot, from 1.17 to 26.x. Fifty-six finished effects you can play straight away, and eighteen building blocks to write your own in a YAML file, with no Java and no restart.</p>
-<p>It is built for servers that want effects everywhere without paying for them in performance.</p><figure class='clip'><img src='../media/particleforge/gif-crate-wins.gif' alt='Crate wins' loading='lazy' width='960' height='540'><figcaption>Crate wins</figcaption></figure><h2>Why ParticleForge</h2><ul>
-<li><strong>You compose effects, you don't code them:</strong> rings, spirals, beams, helixes, bursts and cones are pieces you stack in a file, in sequence or at the same time. A new effect is a text edit and a reload.</li>
-<li><strong>It has a budget and keeps to it:</strong> by default 64 effects can run at once and 4 per player, so an ambitious effect can't take the server down. The policy decides which effect goes when the cap is hit.</li>
-<li><strong>Distance costs less:</strong> faraway viewers get a simpler version, and players who can't see the location aren't processed at all.</li>
-<li><strong>One broken effect doesn't break the rest:</strong> each running effect is isolated, so a mistake in one file doesn't stop the others.</li>
-<li><strong>Other plugins can use it:</strong> there is an API, and plugins that ask for it and don't find it carry on without effects instead of failing to start.</li>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>ParticleForge</h1><p class='linea'>Effects you compose in a file, not in Java</p><p class='version'>Current version <strong>1.9.0</strong> (2026-12-05) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ParticleForge is a free particle effect engine for Paper and Spigot, from 1.17 to 26.x, and Folia. Fifty-seven finished effects you can play straight away, and eighteen building blocks to write your own in a YAML file, with no Java and no restart.</p>
+<p>It is built for servers that want effects everywhere without paying for them in performance.</p><figure class='clip'><img src='../media/particleforge/gif-crate-wins.gif' alt='Crate wins' loading='lazy' width='960' height='540'><figcaption>Crate wins</figcaption></figure><h2>How it works in play</h2><p>You want a spiral of colour when somebody claims land. You copy the closest of the fifty-seven effects, change its colour and radius, run <code>/pf reload</code> and <code>/pf preview</code> it at your feet until it looks right. Then you point your own plugin at it by name. With two hundred players online, the budget keeps that effect from becoming everybody's lag.</p>
+<p>The same file can also be pinned to a spot with <code>/pf place</code> (an altar, a spawn portal) or worn by a player as an aura that follows them.</p>
+<figure class='clip'><img src='../media/particleforge/gif-quest-ascension.gif' alt='Quest complete' loading='lazy' width='960' height='540'><figcaption>Quest complete</figcaption></figure><h2>Why ParticleForge</h2><ul>
+<li><strong>You compose effects, you don't code them:</strong> rings, spirals, beams, helixes, bursts, cones, text and custom shapes are pieces you stack in a file, in sequence, repeated or at the same time. An effect can extend another and only change what differs.</li>
+<li><strong>It has a budget and keeps to it:</strong> by default 64 effects can run at once and 4 per player. When the cap is hit, <code>NEWEST_FIRST</code> stops the oldest effect and <code>FIFO</code> refuses the new one.</li>
+<li><strong>Each viewer gets their share by distance:</strong> the full effect up to 16 blocks, half of the particles beyond that, and nothing past 32 blocks, where the client would not draw them anyway. All of it is in <code>config.yml</code>.</li>
+<li><strong>Players can turn other people's particles off:</strong> <code>/pf ocultar</code> (or <code>/pf hide</code>) stops sending them anyone else's effects; their own still show. It is saved across relogs and restarts.</li>
+<li><strong>One broken effect doesn't break the rest:</strong> each running effect is isolated, so a mistake in one step doesn't stop the others.</li>
+<li><strong>Particle names work on every version:</strong> Minecraft 1.20.5 renamed about thirty particles; use the old or the new name and the right one is picked for your server.</li>
 </ul>
-<figure class='clip'><img src='../media/particleforge/gif-quest-ascension.gif' alt='Quest complete' loading='lazy' width='960' height='540'><figcaption>Quest complete</figcaption></figure><h2>How it works in play</h2><p>You want a spiral of colour when somebody claims land. You copy the closest of the fifty-six effects, change its colour and radius, reload, and preview it at your feet until it looks right. Then you point your own plugin at it by name. With two hundred players online, the budget keeps that effect from becoming everybody's lag.</p>
-<figure class='clip'><img src='../media/particleforge/gif-skill-level-up.gif' alt='Level-up and limit break' loading='lazy' width='960' height='540'><figcaption>Level-up and limit break</figcaption></figure><figure class='clip'><img src='../media/particleforge/gif-portal-arcano.gif' alt='Arcane portal' loading='lazy' width='960' height='540'><figcaption>Arcane portal</figcaption></figure><h2>Writing an effect</h2><p>A complete effect: a ring and a vortex that climbs through it at the same time, then a burst of fireworks.</p>
+<figure class='clip'><img src='../media/particleforge/gif-skill-level-up.gif' alt='Level-up and limit break' loading='lazy' width='960' height='540'><figcaption>Level-up and limit break</figcaption></figure><figure class='clip'><img src='../media/particleforge/gif-portal-arcano.gif' alt='Arcane portal' loading='lazy' width='960' height='540'><figcaption>Arcane portal</figcaption></figure><h2>Placed effects</h2><ul>
+<li><code>/pf place add &lt;name&gt; &lt;effect&gt; [pause]</code> pins an effect where you stand. It replays on its own while a player is within 96 blocks, with an optional pause in seconds between plays.</li>
+<li>Every effect is built pointing up. Turn it with <code>axis:+z</code>, <code>axis:look</code> (where you are looking) or <code>pitch:90 yaw:45</code>, shift it with <code>offset:0,1,0</code> or <code>nudge:0,0.5,0</code>, and keep it turning with <code>spin:30</code> (degrees per second).</li>
+<li><code>/pf preview &lt;effect&gt;</code> takes the same options and shows the result only to you. <code>/pf place set</code> changes a pinned effect, <code>/pf place move</code> brings it to where you stand.</li>
+<li>They are saved in <code>placed.yml</code>, which you can also write by hand and load with <code>/pf reload</code>.</li>
+</ul><h2>Worn auras</h2><ul>
+<li>List auras under <code>auras:</code> in <code>config.yml</code>: a player with the aura's permission carries its effect while online, and it restarts on its own. The first matching entry wins.</li>
+<li>Aura permissions are nobody's by default, not even operators'. One comes bundled: <code>cosmetics/dragon-aura</code>, a violet flame with gold sparks at the feet, on <code>particleforge.aura.dragon</code>.</li>
+<li>An aura hides in spectator, while the player is invisible or vanished (EssentialsX, SuperVanish, PremiumVanish, CMI and others), in the worlds of <code>aura-disabled-worlds</code>, and for players who run <code>/pf aura off</code>.</li>
+</ul><h2>How to use it</h2><p>A complete effect in <code>effects/</code>: a ring and a vortex that climbs through it at the same time, then a burst of fireworks.</p>
 <pre><code>name: claims/claim-marker
 category: claims
 steps:
@@ -101,20 +112,22 @@ steps:
     params:
       particle: FIREWORK
       count: 30
-      speed: 0.3</code></pre><h2>Configuration</h2><ul>
-<li><code>effects/</code> holds one YAML file per effect, reloadable with players online.</li>
-<li><code>config.yml</code> holds the budgets (64 effects at once, 4 per player), the distances at which effects simplify (16, 48 and 96 blocks) and the language, each with a comment.</li>
-<li>Particle names work on every version: use the old or the new name and the right one is picked for your server.</li>
+      speed: 0.3</code></pre>
+<ul>
+<li>The eighteen steps: BURST, RING, SPHERE, HELIX, VORTEX, SHOCKWAVE, CONE, RAIN, CYLINDER, CUBE, LINE, TRAIL, ORBIT, TEXT and SHAPE draw; DELAY, REPEAT and PARALLEL arrange them. A <code>pose:</code> block turns, moves or spins a single step.</li>
+<li>The 57 bundled effects come in ten folders: claims, combat, cosmetics, crate, enchants, homes, quests, shops, skills and teleport. Other TTS-Studio plugins play them by name.</li>
+<li><code>config.yml</code> holds the budget, the distances, the auras, the chat prefix and the language (English or Spanish), each with a comment.</li>
 </ul><h2>Commands and permissions</h2><ul>
-<li><code>/pf list [category]</code>, <code>/pf info &lt;effect&gt;</code> and <code>/pf stop</code> need <code>particleforge.use</code>, which everyone has. Stopping another player's effects needs the admin permission.</li>
-<li><code>/pf preview &lt;effect&gt;</code>, <code>/pf reload</code> and <code>/pf debug</code> need <code>particleforge.admin</code>, which operators have.</li>
-<li>Every node is declared in <code>plugin.yml</code>, so your permissions plugin lists them all.</li>
+<li>Everyone (<code>particleforge.use</code>): <code>/pf list [category]</code>, <code>/pf info &lt;effect&gt;</code>, <code>/pf stop</code> (your own effects), <code>/pf aura [on|off]</code> and <code>/pf ocultar [on|off]</code>, alias <code>/pf hide</code>.</li>
+<li>Operators (<code>particleforge.admin</code>): <code>/pf preview &lt;effect&gt; [options]</code>, <code>/pf place add|set|move|remove|list</code>, <code>/pf stop &lt;player&gt;</code>, <code>/pf reload</code> and <code>/pf debug</code>.</li>
+<li>Auras: the permission you write in each <code>auras:</code> entry, for example <code>particleforge.aura.dragon</code>.</li>
 </ul><h2>Requirements</h2><ul>
-<li>Paper or Spigot from 1.17 to 26.x, on the Java version your server already uses. Purpur, Folia and other forks work too.</li>
+<li>Paper or Spigot from 1.17 to 26.x, on the Java version your server already uses. Purpur and Folia work too.</li>
 <li>No dependencies.</li>
 </ul><h2>FAQ</h2><p><strong>Do I need to know Java?</strong><br>No. Effects are YAML files. The API is only for plugin developers.</p>
-<p><strong>Will it lag my server?</strong><br>Active effects are capped globally and per player, and effects far from a viewer are simplified or skipped.</p>
-<p><strong>Can I change a bundled effect?</strong><br>Yes. Edit the file in <code>effects/</code> and run <code>/pf reload</code>.</p>
+<p><strong>Will it lag my server?</strong><br>Active effects are capped globally and per player, each viewer gets fewer particles with distance, and nobody is sent particles from farther than 32 blocks.</p>
+<p><strong>Can I change a bundled effect?</strong><br>Yes. Edit the file in <code>effects/</code> and run <code>/pf reload</code>. Bundled effects are only copied into an empty folder, so an update never overwrites your edits.</p>
+<p><strong>A player finds particles distracting. Can they turn them off?</strong><br>Yes: <code>/pf ocultar</code> hides everybody else's effects for that player only.</p>
 <p></p>
 <p></p>
 <p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='auras.html'>Worn auras</a></li><li><a href='bundled-effects.html'>Bundled effects</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='placed-effects.html'>Placed effects</a></li><li><a href='writing-effects.html'>Writing effects</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
