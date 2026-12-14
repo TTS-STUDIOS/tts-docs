@@ -47,7 +47,7 @@
 <li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
 </li>
 <li><a class=' activo' href='../safertp/index.html'>SafeRTP</a>
-<ul class='nav-sub'><li><a href='../safertp/commands.html'>Commands and permissions</a></li><li><a href='../safertp/config.html'>Configuration reference</a></li><li><a href='../safertp/placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='../safertp/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../safertp/commands.html'>Commands and permissions</a></li><li><a href='../safertp/config.html'>Configuration reference</a></li><li><a href='../safertp/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../safertp/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../particleforge/index.html'>ParticleForge</a>
 </li>
@@ -62,37 +62,41 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>SafeRTP</h1><p class='linea'>Random teleport with a way back</p><p class='version'>Current version <strong>1.10.1</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>SafeRTP is a free random teleport plugin for Paper and Spigot, from 1.17 to 26.x. <code>/rtp</code> sends players somewhere between a minimum and a maximum distance from the centre, checks the spot is safe before they arrive, and <code>/rtp back</code> takes them back if they don't like where they landed.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>SafeRTP</h1><p class='linea'>Random teleport with a way back</p><p class='version'>Current version <strong>1.10.1</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>SafeRTP is a free random teleport plugin for Paper and Spigot, from 1.17 to 26.x. <code>/rtp</code> opens a menu with one button per world the player may use, with its distance, cost and wait; <code>/rtp &lt;world&gt;</code> goes straight there. The spot is checked before the player arrives, and <code>/rtp back</code> takes them back if they don't like where they landed.</p>
 <figure class='clip'><img src='../media/safertp/gif-menu.gif' alt='One button per world' loading='lazy' width='960' height='540'><figcaption>One button per world</figcaption></figure><figure class='clip'><img src='../media/safertp/gif-trip.gif' alt='Safe landing' loading='lazy' width='960' height='540'><figcaption>Safe landing</figcaption></figure><h2>How it works in play</h2><ul>
-<li><strong>Distance:</strong> in the overworld, players land between 1,000 and 10,000 blocks from 0, 0. Each world has its own centre and radius.</li>
-<li><strong>Safe landing:</strong> spots with lava, fire, magma or campfires are skipped, and ocean biomes are blacklisted by default. With WorldGuard, players never land inside a protected region.</li>
-<li><strong>Warmup:</strong> five seconds before the teleport, shown in the action bar. Moving or taking damage cancels it.</li>
-<li><strong>Arrival:</strong> five seconds of invulnerability, particles and a sound.</li>
+<li><strong>Distance:</strong> in the overworld, players land between 1,000 and 10,000 blocks from 0, 0, and a player's first trip in a world stays within 3,000 blocks. Each world has its own centre and radius.</li>
+<li><strong>Safe landing:</strong> the spot needs a solid floor and two blocks of air. Lava, fire, magma, campfires, cactus, berry bushes, wither roses and powder snow are skipped, ocean biomes are blacklisted by default, and nothing outside the world border is used.</li>
+<li><strong>Other people's land:</strong> with WorldGuard, players never land inside a protected region; with ClaimsForge, never inside a claim or within 2 chunks of one. You can also mark circles where <code>/rtp</code> never lands (<code>avoid-zones</code>).</li>
+<li><strong>Warmup:</strong> five seconds before the teleport, shown in the action bar. Moving or taking damage cancels it. <code>warmup-skip</code> removes it in a spawn world.</li>
+<li><strong>Arrival:</strong> five seconds in which all damage is cancelled (it ends early if the player attacks), particles and a sound.</li>
 <li><strong>New biomes:</strong> the first time a player lands in a biome, a title and a chat message tell them. Discoveries are saved.</li>
 <li><strong>Going back:</strong> <code>/rtp back</code> returns you to where you teleported from, for five minutes after the jump, with its own one-minute cooldown.</li>
+<li><strong>Play time:</strong> a world can ask for a number of hours played before <code>/rtp</code> sends anyone there (<code>min-playtime-hours</code>), read from the vanilla play-time statistic.</li>
+<li><strong>Portals:</strong> optionally, a Nether portal used in a world you choose sends players to a safe random spot in another world (<code>portal-rtp</code>). Off by default.</li>
 </ul>
 <figure class='clip'><img src='../media/safertp/gif-cancel.gif' alt='Move and it cancels' loading='lazy' width='960' height='540'><figcaption>Move and it cancels</figcaption></figure><figure class='clip'><img src='../media/safertp/gif-cooldown.gif' alt='Cooldown' loading='lazy' width='960' height='540'><figcaption>Cooldown</figcaption></figure>
 <figure class='clip'><img src='../media/safertp/gif-nether.gif' alt='The Nether too' loading='lazy' width='960' height='540'><figcaption>The Nether too</figcaption></figure><h2>How to use it</h2><ol>
 <li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. <code>/rtp</code> works in the overworld; the Nether and the End are off until you enable them. English is the default; set <code>language: es</code> for Spanish.</li>
-<li><strong>Set up each world</strong> in <code>worlds.yml</code>: on or off, centre, minimum and maximum radius, biome whitelist or blacklist, and an optional Vault cost.</li>
-<li><strong>Set the waits</strong> in <code>worlds.yml</code> and <code>config.yml</code>: a five-minute cooldown by default, the warmup, and how long <code>/rtp back</code> stays available.</li>
+<li><strong>Set up each world</strong> in <code>worlds.yml</code>: on or off, centre, minimum and maximum radius, the first-trip radius, biome whitelist or blacklist, zones to avoid and an optional Vault cost.</li>
+<li><strong>Set the waits</strong> in <code>worlds.yml</code> and <code>config.yml</code>: a five-minute cooldown by default (or one per world), the warmup, and how long <code>/rtp back</code> stays available.</li>
+<li><strong>Shape the menu</strong> in <code>config.yml</code>: slot, icon and an extra line per world, or <code>menu.enabled: false</code> to make <code>/rtp</code> teleport straight away.</li>
 <li><strong>Apply changes</strong> with <code>/rtp reload</code>.</li>
 </ol><h2>Commands and permissions</h2><ul>
 <li>Everyone: <code>/rtp [world]</code> (aliases <code>/wild</code>, <code>/randomtp</code>) with <code>safertp.use</code>, and <code>/rtp back</code> with <code>safertp.back</code>.</li>
-<li>Access per world with <code>safertp.world.&lt;world&gt;</code>.</li>
-<li>Operators (<code>safertp.admin</code>): <code>/rtp other &lt;player&gt;</code> and <code>/rtp reload</code>.</li>
-<li><code>safertp.cooldown.&lt;seconds&gt;</code> sets a shorter cooldown for a rank; the lowest one wins. <code>safertp.bypass.cooldown</code>, <code>safertp.bypass.cost</code> and <code>safertp.back.nocooldown</code> skip the waits and the cost.</li>
-</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%safertp_cooldown%</code> (seconds left) and <code>%safertp_can_use%</code>.</p><h2>Requirements</h2><ul>
+<li>Access per world with <code>safertp.world.&lt;world&gt;</code> (everyone has it by default).</li>
+<li>Operators (<code>safertp.admin</code>): <code>/rtp other &lt;player&gt;</code>, <code>/rtp info</code> (safe spots ready and spots refused, per world) and <code>/rtp reload</code>.</li>
+<li><code>safertp.cooldown.&lt;seconds&gt;</code> sets a shorter cooldown for a rank; the lowest one wins. <code>safertp.bypass.cooldown</code>, <code>safertp.bypass.cost</code>, <code>safertp.bypass.playtime</code> and <code>safertp.back.nocooldown</code> skip the waits, the cost and the play-time requirement.</li>
+</ul><h2>Placeholders</h2><p>With PlaceholderAPI installed, for online players: <code>%safertp_cooldown%</code> (seconds left before <code>/rtp</code> works again, 0 when ready) and <code>%safertp_can_use%</code> (<code>true</code> or <code>false</code>). Both are empty for an offline player.</p><h2>Requirements</h2><ul>
 <li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
-<li>Optional: Vault (teleport cost), WorldGuard (skip protected regions) and PlaceholderAPI (placeholders).</li>
+<li>Optional: Vault (teleport cost), WorldGuard and ClaimsForge (keep players off protected land) and PlaceholderAPI (placeholders).</li>
 </ul>
 <p>None of them is required. Without Vault teleports are free. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Does the server lag while it looks for a spot?</strong><br>Safe spots are found ahead of time and a few are kept ready for each world, so most teleports don't wait for a search.</p>
 <p><strong>Can I keep players out of the Nether?</strong><br>Yes. Leave it disabled in <code>worlds.yml</code>, or give <code>safertp.world.world_nether</code> only to the ranks you choose.</p>
 <p><strong>Can I charge for teleports?</strong><br>Yes. Set a <code>cost</code> per world in <code>worlds.yml</code>. It needs Vault and an economy plugin.</p>
 <p><strong>Can I translate the messages?</strong><br>Yes. English and Spanish are included in <code>lang/</code>, in MiniMessage, and missing keys fall back to English.</p>
-<p><strong>Does /rtp lag the server?</strong></p><p>No. SafeRTP keeps a cache of safe spots for each world, found in the background, so a <code>/rtp</code> is answered straight away instead of searching chunks while the player waits.</p><p></p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='placeholderapi.html'>PlaceholderAPI integration</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p></p>
+<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
