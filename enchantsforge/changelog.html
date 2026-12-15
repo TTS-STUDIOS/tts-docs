@@ -62,9 +62,69 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Changelog</h1><h2 id='v1-9-4'>1.9.4 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Changelog</h1><h2 id='v1-9-9'>1.9.9 <small>2026-12-15</small></h2><h3 id="added">Added</h3>
 <ul>
-<li>Code cleanup, no functional changes. Config and language files keep their comments.</li>
+<li><strong>Three exclusive gathering enchants</strong> (only through <code>/ef apply</code> or the API, never from the altar, books, orbs or fusion):
+<code>second_wind</code> (pickaxes: every 48 blocks mined gives Haste for 6 s, Haste II at level II), <code>regrowth</code> (axes: chopping the
+bottom log of a tree plants its sapling back) and <code>dew</code> (hoes: while held, one nearby crop grows a stage every 8 s; level II
+reaches further). Tunable under <code>exclusive:</code> in config.yml.</li>
+<li><strong><code>rich_seam</code> (pickaxes, exclusive):</strong> now and then (12 % per level) an ore you mine drops one more of its normal drop
+plus a little extra experience, with a chime and a spark. Silk touch never gets the bonus and the ore block is never
+duplicated. Tunable under <code>exclusive.rich_seam</code> (<code>chance-per-level</code>, <code>extra-xp</code>).</li>
+<li><strong><code>model-enchants</code> in config.yml:</strong> items handed out before an enchant existed can get it by model. An item of that
+material and custom model data without EnchantsForge data acts as if it had the listed enchants
+(<code>"NETHERITE_PICKAXE:7623": "rich_seam:1"</code>). Nothing is written to the item; empty by default.</li>
+<li><strong>Take an enchantment off an item, keep it as a book.</strong> <code>/enchantreturns</code> (<code>/libros</code>) has a button to change the enchantments of the
+item in your hand: each custom enchantment it carries is listed, and a click takes it off and keeps it in <code>/libros</code> at the same level.
+Exclusive (boss) enchantments and <code>legacy.always-keep</code> ones never come off. Every click checks the item in hand is still the same,
+so a double click, swapping hands or moving the item with the menu open does nothing. Free by default; <code>legacy.strip.cost-levels</code>
+charges levels, <code>legacy.strip.enabled: false</code> hides the button. The menu now opens even with no books waiting.</li>
+<li><code>EnchantsForgeApi.redrawLore(item)</code>: draws our lines again, for plugins that rewrite the whole lore (ItemForge).</li>
+<li><strong>What a forge piece comes with stays on it.</strong> <code>EnchantsForgeApi.setBaseEnchants(...)</code> lets ItemForge say which enchantments each
+piece has from its catalog (a dagger's venom, an axe's tree feller). The conversion and the strip menu never take them off, they do
+not count towards the cap, and a piece that lost one to an older conversion gets it back on join (the book it became is taken out of
+<code>/libros</code>, so it is not kept twice).</li>
+<li><code>limits.not-counted</code> (default <code>[soulbound]</code>): enchantments that ride along free of the cap everywhere.</li>
+<li>Spears and maces have their own name in "Applies to"; the four EFV2Addon spear and mace enchantments have descriptions in es and en.
+A test fails when a registered enchantment has no description, and the server log names any that is missing at startup.</li>
+<li><strong>Limits between players (<code>pvp:</code> in config.yml, off by default).</strong> Reflecting, dodging and damage reduction count for the whole
+armour up to a maximum, healing per hit is capped, and slowing, blinding or poisoning reach a victim once every few seconds. One
+switch turns all our enchantments off between players, another keeps area damage away from bystanders. Mobs are not affected.</li>
+<li><strong>The legacy conversion goes looking for old items.</strong> On join the whole inventory, armour, off hand and ender chest are converted
+at once, including what is inside shulker boxes and bundles, with a single message. <code>/ef legacy sweep</code> converts every online player
+and every chest, barrel, hopper or shulker in loaded chunks right now (books from a container go back into it). <code>/ef legacy scan</code>
+only lists who and where still has items over the cap: online players, player files of offline ones, TiamatCofres /pv and, with
+<code>regions</code>, every container of the worlds read from disk without loading chunks. The list goes to <code>legacy-scan-&lt;date&gt;.txt</code>.</li>
+<li><strong>The legacy conversion gives the enchantments back.</strong> What it takes off an item waits for the player as books in <code>/enchantreturns</code>
+(alias <code>/libros</code>): one click per book, or all that fit. Nothing is lost with a full inventory. <code>legacy.return-books: false</code> turns it off.</li>
+<li><strong>You choose what the legacy conversion leaves on the item.</strong> <code>legacy.prefer</code> lists the enchantments that stay first, best first, and
+<code>legacy.max-kept</code> raises what stays to its top level.</li>
+<li><strong>Redo for players converted under an older choice.</strong> <code>/ef legacy redo &lt;player&gt;</code>, or their uuid in <code>legacy.redo</code> (done once on
+their next join): each full item keeps the best of what it has plus their waiting books that fit it, and what leaves goes back
+to the books. An item never gains a slot and no enchantment ends up both on the item and in a book.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Enchant names follow the server language.</strong> Item lore, the altar, the browser, books, anvil hints and command replies
+used the English name even with <code>language: es</code>. Each enchant now reads <code>enchants.&lt;id&gt;.name</code> from the language file and
+falls back to the English name; Spanish names ship for every enchant.</li>
+<li><strong>Soulbound no longer takes a slot at the altar and the anvil</strong>, as it already did not in the conversion: 3 enchantments, plus
+soulbound, plus exclusive ones, plus what the piece came with, the same rule everywhere.</li>
+<li>The anvil never asks for 40 levels or more: the client showed "Too Expensive!" and would not hand over the item even when the server
+allowed it (Berserker III, Explosive III). The cost now stops at 39.</li>
+<li>No "[missing: ...]" text where an enchantment has no description: the line is left out.</li>
+<li>"Item full" no longer sends players to the grindstone (which wipes every enchantment, vanilla ones too): it points to <code>/libros</code>.</li>
+<li>Two exclusive enchantments in the same incompatible group (a forge pickaxe with <code>vein</code> and <code>excavator_pick</code>) can share an item
+again; the second one was refused and the piece came out without it.</li>
+<li><strong>Windows made by other plugins are never converted.</strong> They only show copies of the items.</li>
+</ul><h2 id='v1-9-4'>1.9.4 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>Code cleanup. Config and language files keep their comments.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Web no longer throws its victim 400 blocks up.</strong> It used a jump boost that stopped jumps on old versions and does the opposite
+since 1.20.5.</li>
 </ul><h2 id='v1-9-3'>1.9.3 <small>2026-12-07</small></h2><h3 id="changed">Changed</h3>
 <ul>
 <li><strong>Legacy conversion keeps Soulbound.</strong> Soulbound is now kept on every converted item, does not count towards the cap and wins any

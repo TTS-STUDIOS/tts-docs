@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> EnchantsForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>disabled-enchants</code>, <code>limits</code>, <code>legacy</code>, <code>altar</code>, <code>soulbound</code>, <code>anvil</code>, <code>grindstone</code>, <code>enchants</code>, <code>exclusive</code>, <code>boss-loot-to-killer</code>.</p><pre class='config'><code># =============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> EnchantsForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>disabled-enchants</code>, <code>limits</code>, <code>legacy</code>, <code>pvp</code>, <code>altar</code>, <code>soulbound</code>, <code>anvil</code>, <code>grindstone</code>, <code>enchants</code>, <code>exclusive</code>, <code>model-enchants</code>, <code>boss-loot-to-killer</code>.</p><pre class='config'><code># =============================================================================
 #  EnchantsForge — main config
 # =============================================================================
 #  Custom enchantments suite by TTS-Studio.
@@ -115,6 +115,9 @@ limits:
     default: 3
   # Enchants of one group never share an item (ids from /enchant list). Delete the list to
   # drop them; ids that do not exist are ignored. Each enchant&#x27;s own built-in conflicts stay.
+  # Ride along free of the cap everywhere (altar, anvil, conversion). Exclusive (boss) enchants
+  # and the ones an ItemForge piece comes with never count either.
+  not-counted: [soulbound]
   incompatible-groups:
     - [lifesteal, vampiric, vampire_lord]          # heal on hit
     - [venom, wither, withering]                   # damage over time
@@ -136,9 +139,44 @@ legacy:
   clamp-vanilla: false
   # Custom enchants that are always kept, never count towards the cap and win any clash (like boss ones).
   always-keep: [soulbound]
+  # Enchants kept first on an old item, best first (ids). Empty: the highest levels stay.
+  prefer: []
+  # true: what stays on a converted item goes up to its top level.
+  max-kept: false
+  # Players (uuids) converted under an older choice: on their next join each full item is redone once with today&#x27;s
+  # choice, using their waiting books. Same as /ef legacy redo &lt;player&gt;.
+  redo: []
+  # true = the enchants taken off an item wait for the player as books in /enchantreturns (/libros).
+  return-books: true
+  # A button in /enchantreturns (/libros) takes one custom enchant off the item in hand and keeps it there as a book,
+  # same level. Exclusive (boss) and always-keep enchants never come off.
+  strip:
+    enabled: true
+    # Levels charged per enchant taken off (0 = free).
+    cost-levels: 0
   # Run once per player, the first time one of their items is converted. {player} = name.
   compensation-commands: []
   # e.g. - &quot;cf givekey {player} comun_key 1&quot;
+
+# -----------------------------------------------------------------------------
+# Player against player
+# -----------------------------------------------------------------------------
+# What our enchants may do when both sides are players. Against mobs and bosses nothing changes.
+pvp:
+  # false = none of our enchants works between players.
+  custom-enchants: true
+  # true = the limits below apply. They count the whole armour, not each piece.
+  limits: false
+  max-reflect-percent: 15
+  max-dodge-percent: 10
+  max-reduction-percent: 15
+  # Health an attacker&#x27;s enchants may give back per hit (2 = one heart).
+  max-heal-per-hit: 0.5
+  # These reach a victim once every so many seconds, all of them together.
+  status-cooldown-seconds: 8
+  status-enchants: [frostbite, crippling, blinding, venom, wither, withering, toxic, web, bite]
+  # false = area enchants (Explosive, Cleave) only hurt the player who was hit.
+  area-damage: true
 
 # -----------------------------------------------------------------------------
 # Altar
@@ -211,6 +249,22 @@ exclusive:
   watcher_sight: {radius: 16}
   lava_walk: {seconds: 4}
   plunder: {chance-per-level: 30, max-extra-stacks: 8}
+  # Gathering exclusives (1.9.8): pickaxe, axe and hoe.
+  second_wind: {blocks: 48, seconds: 6}
+  regrowth: {delay-ticks: 2}
+  dew: {interval-seconds: 8}
+  # 1.9.9: rich_seam (pickaxe): chance per level that an ore drops one more item, plus extra-xp.
+  rich_seam: {chance-per-level: 12, extra-xp: 3}
+
+# -----------------------------------------------------------------------------
+# Enchants by model (1.9.9)
+# -----------------------------------------------------------------------------
+# For items you handed out before an enchant existed: an item of this material with
+# this custom model data and no EnchantsForge data acts as if it had these enchants.
+# Nothing is written to the item. Format &quot;MATERIAL:model-data&quot;: &quot;id:level,id:level&quot;.
+model-enchants: {}
+# model-enchants:
+#   &quot;NETHERITE_PICKAXE:7623&quot;: &quot;rich_seam:1&quot;
 
 # -----------------------------------------------------------------------------
 # Boss loot straight to the killer (MythicMobs)
