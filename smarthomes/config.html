@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>limits</code>, <code>sethome</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>, <code>claims</code>, <code>safety</code>, <code>arrival</code>, <code>combat</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>limits</code>, <code>sethome</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>, <code>claims</code>, <code>safety</code>, <code>arrival</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
 #  SmartHomes — config.yml
 #  by TTS-Studio · MiniMessage formatting throughout · all values hot-reloadable
 #  via /sh reload (warmups in flight finish on their original timing).
@@ -74,6 +74,11 @@
 # Missing keys fall back to en automatically. Operators can drop extra
 # lang/&lt;code&gt;.yml files in plugins/SmartHomes/lang/.
 language: en
+
+# ─── Chat prefix ──────────────────────────────────────────────────────────────
+# Replaces the default &quot;◈ SmartHomes:&quot; prefix on every chat message (MiniMessage).
+# Leave empty to keep the default. Applied on /sh reload.
+chat-prefix: &quot;&quot;
 
 # ─── Limits ───────────────────────────────────────────────────────────────────
 # How many homes a player can have. The actual limit is the highest
@@ -95,6 +100,12 @@ sethome:
 # minigame or event world. `smarthomes.bypass.worlds` skips the rule.
 teleport:
   blocked-from-worlds: []
+  # Worlds players cannot /home or /back INTO (case-insensitive), even to a
+  # home that already exists there. `smarthomes.bypass.worlds` skips it.
+  blocked-to-worlds: []
+  # Whitelist: when not empty, /home and /back only work from AND to these
+  # worlds. Leave empty to allow every world. `smarthomes.bypass.worlds` skips it.
+  allowed-worlds: []
 
 # ─── Warmup ───────────────────────────────────────────────────────────────────
 # Brief countdown before the teleport actually happens. Cancels on movement

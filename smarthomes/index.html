@@ -62,31 +62,40 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>SmartHomes</h1><p class='linea'>Named homes with a menu instead of a command list</p><p class='version'>Current version <strong>1.8.0</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>SmartHomes is a free homes plugin for Paper and Spigot, from 1.17 to 26.x. Players name their homes, give each one an icon and manage them from a menu instead of a list of commands. Overwriting an existing home or deleting one always asks for confirmation first.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>SmartHomes</h1><p class='linea'>Named homes with a menu instead of a command list</p><p class='version'>Current version <strong>1.8.0</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>SmartHomes is a free homes plugin for Paper, Spigot and Folia, from 1.17 to 26.x. Players name their homes, give each one an icon and manage them from a menu instead of a list of commands. Overwriting an existing home or deleting one always asks for confirmation first, and every trip lands on a safe block.</p>
 <figure class='clip'><img src='../media/smarthomes/gif-homes-menu.gif' alt='Homes menu' loading='lazy' width='960' height='540'><figcaption>Homes menu</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-icon-rename.gif' alt='Icon and name' loading='lazy' width='960' height='540'><figcaption>Icon and name</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-safe-delete.gif' alt='Delete asks first' loading='lazy' width='960' height='540'><figcaption>Delete asks first</figcaption></figure><h2>How it works in play</h2><ul>
-<li><strong>Setting homes:</strong> <code>/sethome &lt;name&gt;</code>. If the name is already taken, a confirmation window asks before moving it.</li>
+<li><strong>Setting homes:</strong> <code>/sethome &lt;name&gt;</code> (letters, numbers, <code>_</code> and <code>-</code>, up to 24). If the name is already taken, a confirmation window asks before moving it.</li>
 <li><strong>The menu:</strong> <code>/homes</code> shows every home with its icon, world and coordinates. Clicking one opens its options: teleport, set as default, rename, change the icon (hold an item and click), make it public or private, and delete.</li>
-<li><strong>Travelling:</strong> <code>/home &lt;name&gt;</code>, or just <code>/home</code> for your default home. A three-second warmup runs first, and moving or taking damage cancels it.</li>
-<li><strong>Public homes:</strong> once a home is public, other players reach it with <code>/home visit &lt;player&gt; [home]</code>.</li>
-<li><strong>Going back:</strong> <code>/back</code> returns you to where you last teleported from.</li>
+<li><strong>Travelling:</strong> <code>/home &lt;name&gt;</code>, or just <code>/home</code> for your default home. Part of the name is enough when it matches only one home (<code>/home por</code> finds <code>nether-portal</code>). A three-second warmup runs first; moving half a block, taking damage or riding something that moves cancels it.</li>
+<li><strong>Public homes:</strong> once a home is public, other players open its list with <code>/home visit &lt;player&gt;</code> or go straight there with <code>/home visit &lt;player&gt; &lt;home&gt;</code>. Each player can have 1 public home by default.</li>
+<li><strong>Going back:</strong> <code>/back</code> returns you to where you stood before your last <code>/home</code>. A cancelled trip does not overwrite that spot.</li>
 </ul>
-<figure class='clip'><img src='../media/smarthomes/gif-warmup-cancel.gif' alt='Warm-up' loading='lazy' width='960' height='540'><figcaption>Warm-up</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-back.gif' alt='Back where you were' loading='lazy' width='960' height='540'><figcaption>Back where you were</figcaption></figure><h2>How to use it</h2><ol>
+<figure class='clip'><img src='../media/smarthomes/gif-warmup-cancel.gif' alt='Warm-up' loading='lazy' width='960' height='540'><figcaption>Warm-up</figcaption></figure><figure class='clip'><img src='../media/smarthomes/gif-back.gif' alt='Back where you were' loading='lazy' width='960' height='540'><figcaption>Back where you were</figcaption></figure><h2>Safe trips</h2><ul>
+<li><strong>Safe arrival:</strong> before a trip the destination is checked: feet and head free, solid floor, no lava, fire, cactus or magma. If the home was covered or dug out, the player lands on the nearest safe spot within 3 blocks; if there is none, they stay put and are told why. <code>/back</code> is checked the same way.</li>
+<li><strong>Arrival shield:</strong> 3 seconds without damage from other players after arriving. It ends as soon as the player hits someone.</li>
+<li><strong>Money is safe:</strong> the optional Vault cost is taken just before the teleport and given back if the teleport fails. A cancelled warmup costs nothing.</li>
+<li><strong>Combat:</strong> for servers without a combat plugin, <code>combat.block-seconds</code> refuses <code>/home</code> and <code>/back</code> for a few seconds after a PvP hit. It is off by default.</li>
+</ul><h2>Claims and worlds</h2><ul>
+<li><strong>ClaimsForge:</strong> if it is installed, <code>/sethome</code> is refused inside another player's claim where you cannot build, and every trip is checked again when it starts. A player who lost their trust keeps the home, but <code>/homes</code> marks it and the trip is refused. A home inside someone else's claim cannot be made public.</li>
+<li><strong>Per-world rules</strong> in <code>config.yml</code>: worlds where <code>/sethome</code> is refused, a cap on homes in any one world, worlds you cannot <code>/home</code> out of, worlds you cannot travel into, and a whitelist of the only worlds homes work in. <code>smarthomes.bypass.worlds</code> skips all of them.</li>
+</ul><h2>How to use it</h2><ol>
 <li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. Homes are stored in SQLite with nothing to set up. English is the default; set <code>language: es</code> for Spanish.</li>
-<li><strong>Set the limits:</strong> every player gets 3 homes. Give ranks <code>smarthomes.limit.5</code>, <code>smarthomes.limit.10</code> or any other number; the highest one applies.</li>
-<li><strong>Tune the rules</strong> in <code>config.yml</code>: warmup length, a five-minute cooldown by default, an optional Vault cost per teleport, and whether <code>/back</code> is cleared on death.</li>
+<li><strong>Set the limits:</strong> every player gets 3 homes. Give ranks <code>smarthomes.limit.5</code>, <code>smarthomes.limit.10</code> or any other number; the highest one applies. <code>smarthomes.bonus.&lt;n&gt;</code> adds homes on top of the rank, so a prize is not lost on a rank-up. <code>smarthomes.limit.public.&lt;n&gt;</code> raises the public homes.</li>
+<li><strong>Tune the rules</strong> in <code>config.yml</code>: warmup length, a five-minute cooldown by default, an optional Vault cost per teleport, whether <code>/back</code> is cleared on death, the world rules and your own chat prefix.</li>
 <li><strong>Apply changes</strong> with <code>/sh reload</code>.</li>
 </ol><h2>Commands and permissions</h2><ul>
-<li>Everyone: <code>/sethome</code>, <code>/home</code>, <code>/homes</code>, <code>/delhome</code>, <code>/home visit</code> and <code>/back</code>.</li>
-<li><code>smarthomes.limit.&lt;n&gt;</code> sets how many homes a player can have.</li>
-<li><code>smarthomes.bypass.warmup</code>, <code>smarthomes.bypass.cooldown</code> and <code>smarthomes.bypass.cost</code> skip each rule (operators by default).</li>
-<li>Operators (<code>smarthomes.admin</code>): <code>/sh reload</code>.</li>
+<li>Everyone (<code>smarthomes.use</code>): <code>/sethome</code>, <code>/home</code>, <code>/homes</code> and <code>/delhome</code>. <code>/home visit</code> needs <code>smarthomes.visit</code>, making a home public <code>smarthomes.public</code> and <code>/back</code> <code>smarthomes.back</code>; all four are on by default.</li>
+<li><code>smarthomes.limit.&lt;n&gt;</code>, <code>smarthomes.bonus.&lt;n&gt;</code> and <code>smarthomes.limit.public.&lt;n&gt;</code> set how many homes and public homes a player can have.</li>
+<li><code>smarthomes.bypass.warmup</code>, <code>.cooldown</code>, <code>.cost</code>, <code>.combat</code> and <code>.worlds</code> skip each rule (operators by default).</li>
+<li>Operators (<code>smarthomes.admin</code>): <code>/sh reload</code>, and <code>/home admin &lt;player&gt; [home]</code> to list a player's homes, online or not, and teleport to one.</li>
 </ul><h2>Placeholders</h2><p>With PlaceholderAPI installed: <code>%smarthomes_count%</code>, <code>%smarthomes_limit%</code> and <code>%smarthomes_remaining%</code>.</p><h2>Requirements</h2><ul>
 <li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
-<li>Optional: Vault (teleport cost) and PlaceholderAPI (placeholders).</li>
+<li>Optional: Vault (teleport cost), PlaceholderAPI (placeholders) and ClaimsForge (claim checks).</li>
 </ul>
-<p>Neither is required. Without Vault teleports are free. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Can players lose a home by mistake?</strong><br>Overwriting a home by name and deleting one both need a confirmation click.</p>
-<p><strong>Can a home be used to escape a fight?</strong><br>The warmup is cancelled if the player moves or takes damage.</p>
-<p><strong>Can players share a home?</strong><br>Yes. Make it public from its options and others can visit it.</p>
+<p>None is required. Without Vault teleports are free. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Can players lose a home by mistake?</strong><br>Overwriting a home by name and deleting one both need a confirmation click. A home that stops working because of a claim is marked, never deleted.</p>
+<p><strong>Can a home be used to escape a fight?</strong><br>The warmup is cancelled if the player moves or takes damage. With <code>combat.block-seconds</code> you can also refuse <code>/home</code> right after a PvP hit.</p>
+<p><strong>Can a home kill the player?</strong><br>No. If someone poured lava on it or built over it, the trip goes to the nearest safe block or does not happen.</p>
+<p><strong>Can players share a home?</strong><br>Yes. Make it public from its options and others can visit it with <code>/home visit</code>.</p>
 <p><strong>Can I translate the messages?</strong><br>Yes. English and Spanish are included in <code>lang/</code>, in MiniMessage, and missing keys fall back to English.</p>
 <p></p>
 <p></p>

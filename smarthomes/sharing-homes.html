@@ -62,71 +62,18 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Sharing homes</h1><blockquote>
-<p><strong>Status — planned feature.</strong> Home sharing is part of a future SmartHomes release and is <strong>not</strong> present in the current jar. This page exists so server owners can plan permission setup ahead of time. The commands and permissions below will register only after the sharing release lands.</p>
-</blockquote>
-<h2 id="planned-behaviour">Planned behaviour</h2>
-<p>When sharing ships, owners will be able to invite specific players to a single home without giving up ownership:</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Sharing homes</h1><p>Homes are shared by making them <strong>public</strong>.</p>
+<ol>
+<li>Open <code>/homes</code>, click the home and press the public/private button (needs <code>smarthomes.public</code>, everyone has it).</li>
+<li>Other players go there with <code>/home visit &lt;player&gt; &lt;home&gt;</code>, or <code>/home visit &lt;player&gt;</code> to pick from a menu of that player's public homes. This works when the owner is offline.</li>
+</ol>
+<p>Visits go through the same warmup, cooldown, cost, world rules and safe arrival as your own homes. Visitors cannot rename, move or delete the home.</p>
+<h2 id="limits">Limits</h2>
 <ul>
-<li>The invited player can use <code>/home &lt;owner&gt;:&lt;homename&gt;</code> to teleport.</li>
-<li>Invited players <strong>cannot</strong> delete or modify the home.</li>
-<li>The owner can revoke access at any time.</li>
-<li>Sharing does <strong>not</strong> consume a home slot from the invited player.</li>
+<li><code>limits.public</code> (default 1) public homes per player; <code>smarthomes.limit.public.&lt;n&gt;</code> raises it.</li>
+<li>With ClaimsForge (<code>claims.respect: true</code>), a home inside another player's claim cannot be made public, and every visit is checked against the claim when it starts. <code>claims.allow-public-in-own-claim: true</code> keeps a public home inside its owner's own claim visitable.</li>
 </ul>
-<p>The feature is tracked under <strong>Phase E</strong> of the project roadmap alongside the new TTS-Studio styled <code>/homes</code> GUI.</p>
-<h2 id="planned-commands">Planned commands</h2>
-<table>
-<thead>
-<tr>
-<th>Command</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>/home invite &lt;player&gt; &lt;home&gt;</code></td>
-<td>Share one of your homes with another player</td>
-</tr>
-<tr>
-<td><code>/home uninvite &lt;player&gt; &lt;home&gt;</code></td>
-<td>Revoke a player's access to a shared home</td>
-</tr>
-</tbody>
-</table>
-<p>Both commands will route through the existing <code>/home</code> executor as subcommands. Deletion of a shared home will go through the same TTS-Studio ConfirmGui used by <code>/delhome</code> today and will revoke every active invite for that home.</p>
-<h2 id="planned-permissions">Planned permissions</h2>
-<table>
-<thead>
-<tr>
-<th>Action</th>
-<th>Permission</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Invite a player</td>
-<td><code>smarthomes.share</code></td>
-<td>true</td>
-</tr>
-<tr>
-<td>Uninvite a player</td>
-<td><code>smarthomes.share</code></td>
-<td>true</td>
-</tr>
-<tr>
-<td>Use a shared home</td>
-<td><code>smarthomes.use</code></td>
-<td>true</td>
-</tr>
-</tbody>
-</table>
-<p>Until sharing ships, granting <code>smarthomes.share</code> has no effect.</p>
-<h2 id="current-workaround">Current workaround</h2>
-<p>While sharing is not yet implemented, staff can still grant temporary access to a player's home via the admin subcommand:</p>
-<pre><code class="language-bash">/home admin &lt;player&gt; &lt;home&gt;
-</code></pre>
-<p>This requires <code>smarthomes.admin</code> and is intended for moderation, not regular sharing between players.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='home-limits.html'>Home limits</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>There are no per-player invites: a public home is open to everyone with <code>smarthomes.visit</code>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='home-limits.html'>Home limits</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
