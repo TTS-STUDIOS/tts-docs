@@ -62,28 +62,18 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchanting altar</h1><p>The Enchanting Altar is a multi-block structure that lets players apply custom enchantments through an interactive GUI. It is the primary way to enchant items with <strong>EnchantsForge</strong>.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchanting altar</h1><p>The Enchanting Altar is a multi-block structure that lets players apply custom enchantments through a GUI. It is the main way players enchant items with <strong>EnchantsForge</strong>.</p>
 <blockquote>
 <p><strong>Renamed:</strong> EnchantsForge was previously released as "CustomEnchants". The Altar mechanic is unchanged.</p>
 </blockquote>
 <h2 id="build-structure">Build structure</h2>
-<p>The Enchanting Altar requires exactly <strong>6 specific blocks</strong> arranged in the correct pattern:</p>
-<pre><code>         [EnchantingTable]
-                 |
-    [Obsidian][Beacon][Obsidian]
-                 |
-    [Obsidian]       [Obsidian]
-</code></pre>
-<p><strong>Top-down layout (same Y level for base blocks):</strong></p>
-<pre><code>  [ ]  [OBS] [ ]
- [OBS][BEAC][OBS]
-  [ ]  [OBS] [ ]
-</code></pre>
-<p><strong>Then place the Enchanting Table on top of the Beacon:</strong></p>
-<pre><code>  Vertical view:
-    [EnchantingTable]  ← Y+1 above Beacon
-    [    Beacon     ]  ← Center block
-    [   Obsidian   ]   ← 4 surrounding blocks at same Y as Beacon
+<p>The altar needs <strong>6 blocks</strong>: a Beacon, 4 Obsidian and an Enchanting Table.</p>
+<p><strong>Top-down layout (all at the Beacon's Y level):</strong></p>
+<pre><code>   [ ]  [ ]  [OBS]  [ ]  [ ]
+   [ ]  [ ]  [   ]  [ ]  [ ]
+  [OBS] [ ]  [BEAC] [ ] [OBS]
+   [ ]  [ ]  [   ]  [ ]  [ ]
+   [ ]  [ ]  [OBS]  [ ]  [ ]
 </code></pre>
 <h3 id="exact-block-placement">Exact Block Placement</h3>
 <table>
@@ -98,62 +88,57 @@
 <tr>
 <td><strong>Beacon</strong></td>
 <td>Center (0, 0, 0)</td>
-<td>The "core" of the altar</td>
-</tr>
-<tr>
-<td><strong>Enchanting Table</strong></td>
-<td>Directly above Beacon (0, +1, 0)</td>
-<td>Must be 1 block above</td>
+<td>The block you right-click</td>
 </tr>
 <tr>
 <td><strong>Obsidian</strong> (×4)</td>
-<td>N/S/E/W of Beacon, same Y level</td>
-<td>Cardinal directions, 1 block away</td>
+<td>2 blocks north, south, east and west of the Beacon, same Y</td>
+<td>Exactly 2 blocks away</td>
+</tr>
+<tr>
+<td><strong>Enchanting Table</strong></td>
+<td>Anywhere within 3 blocks of the Beacon sideways and 1 block up or down</td>
+<td>Put it where it looks best</td>
 </tr>
 </tbody>
 </table>
 <h3 id="required-blocks-checklist">Required Blocks Checklist</h3>
 <ul>
 <li>[ ] 1× Beacon</li>
-<li>[ ] 1× Enchanting Table</li>
 <li>[ ] 4× Obsidian</li>
+<li>[ ] 1× Enchanting Table</li>
 </ul>
 <blockquote>
-<p><strong>Warning:</strong> Regular obsidian must be used — <strong>Crying Obsidian will NOT work</strong> for this structure (Crying Obsidian is used in the V2 Fusion Altar instead).</p>
+<p><strong>Warning:</strong> Regular obsidian must be used — <strong>Crying Obsidian will NOT work</strong>.</p>
 <p><strong>Note:</strong> The Beacon does <strong>not</strong> need a pyramid base — just the bare Beacon block is sufficient.</p>
 </blockquote>
 <h2 id="how-to-use-the-altar">How to use the altar</h2>
-<h3 id="step-1-locate-your-altar">Step 1 — Locate your Altar</h3>
-<p>Ensure all 6 blocks are placed correctly. The altar is detected automatically when you interact with the Enchanting Table.</p>
-<h3 id="step-2-right-click-the-enchanting-table">Step 2 — Right-Click the Enchanting Table</h3>
-<p>Right-click the <strong>Enchanting Table</strong> (the top block) to open the Enchanting Altar GUI.</p>
-<blockquote>
-<p><strong>Note:</strong> Right-clicking the Beacon or the Obsidian blocks will not open the GUI.</p>
-</blockquote>
-<h3 id="step-3-place-your-item">Step 3 — Place Your Item</h3>
-<p>The GUI will open with slot for your item. Place the item you wish to enchant in the designated item slot.</p>
-<h3 id="step-4-browse-available-enchantments">Step 4 — Browse Available Enchantments</h3>
-<p>The GUI shows all enchantments compatible with your item. Each enchant displays:</p>
+<h3 id="step-1-right-click-the-beacon">Step 1 — Right-Click the Beacon</h3>
+<p>Right-click the <strong>Beacon</strong> to open the altar GUI (permission <code>enchantsforge.use</code>, everyone by default). If the structure is incomplete, chat tells you so.</p>
+<h3 id="step-2-place-your-item">Step 2 — Place Your Item</h3>
+<p>Put the item you want to enchant in the item slot in the middle of the GUI.</p>
+<h3 id="step-3-pick-an-enchantment">Step 3 — Pick an Enchantment</h3>
+<p>The GUI lists every enabled enchantment that goes on your item, at the next level it can reach. Each cell shows:</p>
 <ul>
-<li>Enchant name and level</li>
-<li>Description of the effect</li>
-<li>XP cost to apply</li>
-<li>/ Compatibility status</li>
+<li>Enchant name and rarity</li>
+<li>Max level</li>
+<li>Cost in levels</li>
+<li>A red cell when the item is full ("Item full") or the enchant clashes with one already on it; clicking it repeats the reason in chat</li>
 </ul>
-<h3 id="step-5-select-an-enchantment">Step 5 — Select an Enchantment</h3>
-<p>Click an enchantment to apply it. You will be charged the XP cost displayed. If you don't have enough XP, the enchantment cannot be applied.</p>
-<h3 id="step-6-retrieve-your-item">Step 6 — Retrieve Your Item</h3>
-<p>Take your enchanted item from the GUI. The enchantment data is stored in the item's PersistentDataContainer.</p>
+<p>Exclusive enchantments never appear here.</p>
+<h3 id="step-4-apply-and-take-your-item">Step 4 — Apply and Take Your Item</h3>
+<p>Click a cell to apply it and pay the cost. If you don't have enough experience, nothing is applied. Take your item back from the GUI.</p>
 <h2 id="xp-costs">XP costs</h2>
-<p>Enchantment costs scale with level and can be adjusted in <code>config.yml</code>:</p>
+<p>Each enchant has a base cost plus a cost per level; the altar multiplies it by <code>altar.xp-cost-multiplier</code>:</p>
 <pre><code class="language-yaml">altar:
-  cost-multiplier: 1.0  # 1.0 = default costs; 0.5 = half price; 2.0 = double price
+  xp-cost-multiplier: 1.0  # 1.0 = default; 0.5 = half price; 2.0 = double price (0.01-10)
 </code></pre>
+<p>The cost is paid in <strong>experience points</strong>: the points those levels are worth counted from zero. With 45 levels and a cost of 30 you keep about level 40, not level 15.</p>
 <blockquote>
-<p><strong>Tip:</strong> Lower the <code>cost-multiplier</code> on servers where XP is hard to obtain, or raise it to make enchanting more prestigious.</p>
+<p><strong>Tip:</strong> Lower the multiplier on servers where XP is hard to obtain, or raise it to make enchanting more prestigious.</p>
 </blockquote>
-<h2 id="conflict-enforcement">Conflict enforcement</h2>
-<p>The altar enforces the conflict system. If an item already has an enchantment that conflicts with another, the conflicting enchantment will be greyed out and unclickable in the GUI.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<h2 id="cap-and-clash-enforcement">Cap and clash enforcement</h2>
+<p>The altar follows the per-item cap and the clash groups (see <a href="applying-enchants.html">Applying Enchants</a>). Upgrading an enchant the item already has is always offered.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

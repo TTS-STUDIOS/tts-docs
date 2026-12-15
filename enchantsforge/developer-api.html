@@ -62,249 +62,271 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Developer API</h1><p><strong>EnchantsForge</strong> provides a clean developer API for creating and registering your own custom enchantments. You can extend the base <code>CustomEnchant</code> class, implement any of 5 event hooks, and register your enchant via <code>EnchantRegistry</code>.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Developer API</h1><p><strong>EnchantsForge</strong> gives other plugins two things: <code>EnchantsForgeApi</code>, a static facade to read and write enchants on items, and the <code>CustomEnchant</code> base class to add your own enchantments with any of 8 event hooks.</p>
 <blockquote>
-<p><strong>Renamed:</strong> EnchantsForge was previously released as "CustomEnchants". The Java package (<code>com.ttsstudio.customenchants</code>), class names (<code>CustomEnchant</code>, <code>EnchantRegistry</code>, <code>EnchantContext</code>), and the <code>plugin.yml</code> depend token are all preserved — only the plugin's display name and branding changed.</p>
+<p><strong>Renamed:</strong> EnchantsForge was previously released as "CustomEnchants". The Java package (<code>com.ttsstudio.customenchants</code>) and class names (<code>CustomEnchant</code>, <code>EnchantRegistry</code>, <code>EnchantContext</code>) are preserved — only the plugin's display name and branding changed.</p>
 </blockquote>
 <h2 id="adding-the-dependency">Adding the dependency</h2>
-<p>Add EnchantsForge as a dependency in your <code>plugin.yml</code>:</p>
 <pre><code class="language-yaml"># plugin.yml
 name: MyPlugin
 version: 1.0
-depend:
+depend:          # or softdepend
   - EnchantsForge
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> The <code>depend:</code> token must match the <code>name:</code> field in the EnchantsForge <code>plugin.yml</code>, which is now <code>EnchantsForge</code>. If your plugin was previously depending on <code>CustomEnchants</code>, update this token.</p>
+<p><strong>Note:</strong> The <code>depend:</code> token must match the <code>name:</code> field in the EnchantsForge <code>plugin.yml</code>, which is <code>EnchantsForge</code>. If your plugin was previously depending on <code>CustomEnchants</code>, update this token.</p>
 </blockquote>
-<p>Add the JAR to your build path (Maven/Gradle local file dependency or use a local Maven repository).</p>
+<p>Add the EnchantsForge jar to your build path as a <code>provided</code> / <code>compileOnly</code> dependency (local file or local Maven repository).</p>
+<h2 id="enchantsforgeapi"><code>EnchantsForgeApi</code></h2>
+<p><code>com.ttsstudio.customenchants.api.EnchantsForgeApi</code> — all methods are static and safe to call when EnchantsForge is missing or disabled (they return <code>false</code>, <code>0</code>, empty or do nothing).</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exists(String id)</code></td>
+<td><code>boolean</code></td>
+<td>Whether an enchant with that id is registered</td>
+</tr>
+<tr>
+<td><code>get(String id)</code></td>
+<td><code>Optional&lt;CustomEnchant&gt;</code></td>
+<td>The registered enchant</td>
+</tr>
+<tr>
+<td><code>apply(ItemStack item, String id, int level)</code></td>
+<td><code>boolean</code></td>
+<td>Puts the enchant on the item. Works for exclusive enchants. Follows the per-item cap and clashes; <code>false</code> if it does not fit, does not go on that item, or the item already has it at that level or higher</td>
+</tr>
+<tr>
+<td><code>remove(ItemStack item, String id)</code></td>
+<td><code>void</code></td>
+<td>Takes the enchant off</td>
+</tr>
+<tr>
+<td><code>getLevel(ItemStack item, String id)</code></td>
+<td><code>int</code></td>
+<td>Its level on the item, <code>0</code> if absent</td>
+</tr>
+<tr>
+<td><code>getAll(ItemStack item)</code></td>
+<td><code>Map&lt;String, Integer&gt;</code></td>
+<td>Every EnchantsForge enchant on the item, id level</td>
+</tr>
+<tr>
+<td><code>redrawLore(ItemStack item)</code></td>
+<td><code>boolean</code></td>
+<td>Draws our lore lines again, for plugins that rewrite the whole lore</td>
+</tr>
+<tr>
+<td><code>setBaseEnchants(Function&lt;ItemStack, Map&lt;String, Integer&gt;&gt; provider)</code></td>
+<td><code>void</code></td>
+<td>Tells EnchantsForge which enchants a piece comes with (id level). Those never count towards the cap and are never removed by the legacy conversion or <code>/libros</code></td>
+</tr>
+<tr>
+<td><code>CRACKED_KEY</code></td>
+<td><code>"itemforge:cracked"</code></td>
+<td>An item with this PDC key triggers no enchant until the key is removed</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">import com.ttsstudio.customenchants.api.EnchantsForgeApi;
+
+ItemStack sword = player.getInventory().getItemInMainHand();
+if (EnchantsForgeApi.apply(sword, &quot;bite&quot;, 2)) {
+    player.getInventory().setItemInMainHand(sword);
+}
+int lifesteal = EnchantsForgeApi.getLevel(sword, &quot;lifesteal&quot;);
+</code></pre>
 <h2 id="creating-a-custom-enchantment">Creating a custom enchantment</h2>
-<p>Extend the <code>CustomEnchant</code> abstract class and implement the required methods:</p>
+<p>Extend the <code>CustomEnchant</code> abstract class and implement its abstract methods:</p>
 <pre><code class="language-java">import com.ttsstudio.customenchants.api.CustomEnchant;
 import com.ttsstudio.customenchants.api.EnchantContext;
+import com.ttsstudio.customenchants.api.Rarity;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.Set;
 
 public class MyEnchant extends CustomEnchant {
 
-    public MyEnchant(JavaPlugin plugin) {
-        super(plugin);
-    }
+    private final NamespacedKey key = NamespacedKey.fromString(&quot;myplugin:my_enchant&quot;);
 
-    // ─── Required Methods ────────────────────────────────────────
-
-    @Override
-    public NamespacedKey getKey() {
-        return new NamespacedKey(plugin, &quot;my_enchant&quot;);
-    }
-
-    @Override
-    public String getId() {
-        return &quot;my_enchant&quot;;  // Used in commands: /enchant give my_enchant 1
-    }
-
-    @Override
-    public String getDisplayName() {
-        return &quot;My Enchant&quot;;  // Shown in GUI and item lore
-    }
-
-    @Override
-    public int getMaxLevel() {
-        return 3;
-    }
-
-    @Override
-    public Set&lt;Material&gt; getApplicableTo() {
-        return Set.of(Material.DIAMOND_SWORD, Material.NETHERITE_SWORD);
-    }
-
-    // ─── Optional: Declare XP cost per level ─────────────────────
-
-    @Override
-    public int getXpCost(int level) {
-        return level * 10;  // 10xp for I, 20xp for II, 30xp for III
-    }
-
-    // ─── Optional: Declare incompatible enchantments ─────────────
-
-    @Override
-    public Set&lt;String&gt; getConflicts() {
-        return Set.of(&quot;some_other_enchant&quot;);
-    }
-}
-</code></pre>
-<h2 id="event-hooks">Event hooks</h2>
-<p>Implement <strong>any combination</strong> of the 5 available hooks. You only need to override the hooks you want to use:</p>
-<h3 id="1-onmeleehit-melee-attack">1. <code>onMeleeHit</code> — Melee Attack</h3>
-<pre><code class="language-java">@Override
-public void onMeleeHit(EnchantContext.MeleeHit ctx) {
-    // ctx.getAttacker()  — the player who attacked
-    // ctx.getVictim()    — the entity that was hit
-    // ctx.getLevel()     — the enchant level on the weapon
-    // ctx.getDamage()    — the base damage of the hit
-    // ctx.setDamage(d)   — modify the damage
-
-    int level = ctx.getLevel();
-    double heal = level * 2.0;
-
-    // Heal the attacker
-    double maxHp = ctx.getAttacker().getMaxHealth();
-    double newHp = Math.min(ctx.getAttacker().getHealth() + heal, maxHp);
-    ctx.getAttacker().setHealth(newHp);
-}
-</code></pre>
-<h3 id="2-onkill-entity-kill">2. <code>onKill</code> — Entity Kill</h3>
-<pre><code class="language-java">@Override
-public void onKill(EnchantContext.Kill ctx) {
-    // ctx.getKiller()    — the player who killed
-    // ctx.getVictim()    — the entity that died
-    // ctx.getLevel()     — enchant level
-
-    ctx.getKiller().sendMessage(&quot;You got a kill bonus from &quot; + getDisplayName() + &quot;!&quot;);
-}
-</code></pre>
-<h3 id="3-ontick-passive-tick-runs-periodically">3. <code>onTick</code> — Passive Tick (runs periodically)</h3>
-<pre><code class="language-java">@Override
-public void onTick(EnchantContext.Tick ctx) {
-    // ctx.getPlayer()    — the player wearing/holding the enchanted item
-    // ctx.getLevel()     — enchant level
-    // Called on a BukkitRunnable loop while the player is online
-
-    // Example: slowly regenerate hunger
-    if (ctx.getPlayer().getFoodLevel() &lt; 20) {
-        ctx.getPlayer().setFoodLevel(ctx.getPlayer().getFoodLevel() + 1);
-    }
-}
-</code></pre>
-<blockquote>
-<p><strong>Note:</strong> The tick rate is managed by the base plugin. Do not create your own runnable for tick-based logic — use this hook instead.</p>
-</blockquote>
-<h3 id="4-ondamagetaken-player-takes-damage">4. <code>onDamageTaken</code> — Player Takes Damage</h3>
-<pre><code class="language-java">@Override
-public void onDamageTaken(EnchantContext.DamageTaken ctx) {
-    // ctx.getPlayer()    — the player wearing the enchanted armor
-    // ctx.getLevel()     — enchant level
-    // ctx.getDamage()    — incoming damage amount
-    // ctx.setDamage(d)   — reduce or increase the damage
-
-    // Example: reduce damage by 10% per level
-    double reduction = ctx.getLevel() * 0.10;
-    ctx.setDamage(ctx.getDamage() * (1.0 - reduction));
-}
-</code></pre>
-<h3 id="5-onprojectilehit-projectile-arrow-hit">5. <code>onProjectileHit</code> — Projectile (Arrow) Hit</h3>
-<pre><code class="language-java">@Override
-public void onProjectileHit(EnchantContext.ProjectileHit ctx) {
-    // ctx.getShooter()   — the player who fired the projectile
-    // ctx.getVictim()    — the entity hit (may be null if hit a block)
-    // ctx.getLevel()     — enchant level
-    // ctx.getProjectile()— the projectile entity
-
-    // Example: spawn a lightning bolt on arrow hit
-    if (ctx.getVictim() != null) {
-        ctx.getVictim().getWorld().strikeLightning(ctx.getVictim().getLocation());
-    }
-}
-</code></pre>
-<h2 id="registering-your-enchantment">Registering your enchantment</h2>
-<p>Register your enchantment in your plugin's <code>onEnable()</code> via the <code>EnchantRegistry</code> service:</p>
-<pre><code class="language-java">import com.ttsstudio.customenchants.api.EnchantRegistry;
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.RegisteredServiceProvider;
-
-public class MyPlugin extends JavaPlugin {
-
-    @Override
-    public void onEnable() {
-        // Get the EnchantRegistry from the ServicesManager
-        RegisteredServiceProvider&lt;EnchantRegistry&gt; provider =
-            Bukkit.getServicesManager().getRegistration(EnchantRegistry.class);
-
-        if (provider != null) {
-            EnchantRegistry registry = provider.getProvider();
-            registry.register(new MyEnchant(this));
-            getLogger().info(&quot;Registered MyEnchant!&quot;);
-        } else {
-            getLogger().severe(&quot;EnchantsForge API not found! Disabling.&quot;);
-            setEnabled(false);
-        }
-    }
-}
-</code></pre>
-<blockquote>
-<p><strong>Warning:</strong> Always check that the provider is not null — it will be null if EnchantsForge is not loaded. Make sure <code>EnchantsForge</code> is listed in your <code>plugin.yml</code> <code>depend</code> array.</p>
-</blockquote>
-<h2 id="complete-example">Complete example</h2>
-<p>Here is a full minimal enchantment that poisons enemies on melee hit:</p>
-<pre><code class="language-java">public class PoisonBlade extends CustomEnchant {
-
-    public PoisonBlade(JavaPlugin plugin) { super(plugin); }
-
-    @Override public NamespacedKey getKey() {
-        return new NamespacedKey(plugin, &quot;poison_blade&quot;);
-    }
-
-    @Override public String getId() { return &quot;poison_blade&quot;; }
-
-    @Override public String getDisplayName() { return &quot;Poison Blade&quot;; }
-
+    @Override public NamespacedKey getKey() { return key; }
+    @Override public String getId() { return &quot;my_enchant&quot;; }          // /enchant give my_enchant 1
+    @Override public String getDisplayName() { return &quot;My Enchant&quot;; } // used when the lang file has no name
     @Override public int getMaxLevel() { return 3; }
+    @Override public Rarity getRarity() { return Rarity.RARE; }       // COMMON, UNCOMMON, RARE, EPIC, LEGENDARY
 
     @Override public Set&lt;Material&gt; getApplicableTo() {
-        return Set.of(Material.IRON_SWORD, Material.DIAMOND_SWORD, Material.NETHERITE_SWORD);
+        return Set.of(Material.DIAMOND_SWORD, Material.NETHERITE_SWORD); // empty set = any item
     }
 
-    @Override
-    public void onMeleeHit(EnchantContext.MeleeHit ctx) {
-        int duration = ctx.getLevel() * 40;  // 2s / 4s / 6s (in ticks)
-        ctx.getVictim().addPotionEffect(
-            new PotionEffect(PotionEffectType.POISON, duration, ctx.getLevel() - 1)
-        );
+    @Override public Set&lt;NamespacedKey&gt; getConflicts() {
+        return Set.of(); // keys of enchants this one never shares an item with
+    }
+
+    // Cost in levels = getCostBase() + getCostPerLevel() * level
+    @Override public int getCostBase() { return 10; }
+    @Override public int getCostPerLevel() { return 5; }
+}
+</code></pre>
+<p>Optional overrides:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Default</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isExclusive()</code></td>
+<td><code>false</code></td>
+<td><code>true</code> = never from the altar, browser, books or anvil; only <code>/ef apply</code> or the API; not counted towards the cap</td>
+</tr>
+<tr>
+<td><code>changesDamage()</code></td>
+<td><code>false</code></td>
+<td><code>true</code> = <code>onHit</code> / <code>onDamageTaken</code> run at HIGHEST so you can change the damage; otherwise they run at MONITOR, only for damage that landed</td>
+</tr>
+<tr>
+<td><code>getCost(int level)</code></td>
+<td>base + per level × level</td>
+<td>Altar and anvil cost</td>
+</tr>
+</tbody>
+</table>
+<p>The name shown in game comes from <code>enchants.&lt;id&gt;.name</code> in the language file (falling back to <code>getDisplayName()</code>), and the description from <code>enchants.&lt;id&gt;.description</code>.</p>
+<h2 id="event-hooks">Event hooks</h2>
+<p>Override <strong>any</strong> of the 8 hooks. Each context is a Java record: read it with <code>ctx.level()</code>, <code>ctx.event()</code> and so on.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Context fields</th>
+<th>Fires when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>onHit(EnchantContext.Hit ctx)</code></td>
+<td><code>attacker</code>, <code>victim</code>, <code>event</code>, <code>level</code></td>
+<td>The player hits a living entity with the enchanted item</td>
+</tr>
+<tr>
+<td><code>onKill(EnchantContext.Kill ctx)</code></td>
+<td><code>killer</code>, <code>killed</code>, <code>event</code>, <code>level</code></td>
+<td>The player kills an entity with the enchanted item</td>
+</tr>
+<tr>
+<td><code>onDamageTaken(EnchantContext.DamageTaken ctx)</code></td>
+<td><code>victim</code>, <code>event</code>, <code>level</code></td>
+<td>The player wearing the enchanted armour takes damage</td>
+</tr>
+<tr>
+<td><code>onBlockBreak(EnchantContext.BlockBreak ctx)</code></td>
+<td><code>player</code>, <code>block</code>, <code>event</code>, <code>level</code></td>
+<td>The player breaks a block with the enchanted tool (only if the break goes ahead)</td>
+</tr>
+<tr>
+<td><code>onShoot(EnchantContext.Shoot ctx)</code></td>
+<td><code>shooter</code>, <code>proj</code>, <code>event</code>, <code>level</code></td>
+<td>The player launches a projectile with the enchanted item</td>
+</tr>
+<tr>
+<td><code>onProjectileHit(EnchantContext.ProjectileHit ctx)</code></td>
+<td><code>shooter</code>, <code>event</code>, <code>level</code></td>
+<td>That projectile hits</td>
+</tr>
+<tr>
+<td><code>onTick(EnchantContext.Tick ctx)</code></td>
+<td><code>player</code>, <code>item</code>, <code>level</code></td>
+<td>Every second, for worn armour and the item in the main hand</td>
+</tr>
+<tr>
+<td><code>onInteract(EnchantContext.Interact ctx)</code></td>
+<td><code>player</code>, <code>item</code>, <code>event</code>, <code>level</code></td>
+<td>The player right-clicks with the enchanted item</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">@Override
+public void onHit(EnchantContext.Hit ctx) {
+    int ticks = ctx.level() * 40;  // 2s / 4s / 6s
+    ctx.victim().addPotionEffect(new PotionEffect(PotionEffectType.POISON, ticks, 0));
+}
+
+@Override
+public void onTick(EnchantContext.Tick ctx) {
+    Player p = ctx.player();
+    if (p.getFoodLevel() &lt; 20) p.setFoodLevel(p.getFoodLevel() + 1);
+}
+</code></pre>
+<blockquote>
+<p><strong>Note:</strong> Do not start your own runnable for passive effects — use <code>onTick</code>. Hooks do nothing on items carrying <code>itemforge:cracked</code> or on switched-off enchants.</p>
+</blockquote>
+<h2 id="registering-your-enchantment">Registering your enchantment</h2>
+<p>EnchantsForge does not use the ServicesManager. Get the plugin and register on its <code>EnchantRegistry</code> in your <code>onEnable()</code>:</p>
+<pre><code class="language-java">import com.ttsstudio.customenchants.CustomEnchantsPlugin;
+import org.bukkit.plugin.Plugin;
+
+@Override
+public void onEnable() {
+    Plugin p = getServer().getPluginManager().getPlugin(&quot;EnchantsForge&quot;);
+    if (p instanceof CustomEnchantsPlugin ef &amp;&amp; p.isEnabled()) {
+        ef.getRegistry().register(new MyEnchant());
+    } else {
+        getLogger().severe(&quot;EnchantsForge not found! Disabling.&quot;);
+        getServer().getPluginManager().disablePlugin(this);
     }
 }
 </code></pre>
+<p>Registering an id that already exists replaces it (that is how an addon overrides a base enchant).</p>
+<h3 id="checking-the-cap-before-applying">Checking the cap before applying</h3>
+<p><code>ef.getApplier().check(item, enchant)</code> returns an <code>EnchantLimits.Verdict</code>: <code>kind()</code> is <code>OK</code>, <code>CONFLICT</code> (<code>other()</code> is the clashing enchant) or <code>FULL</code> (<code>cap()</code> is the limit).</p>
 <h2 id="api-summary">API summary</h2>
 <table>
 <thead>
 <tr>
-<th>Interface/Class</th>
+<th>Class</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>CustomEnchant</code></td>
+<td><code>api.EnchantsForgeApi</code></td>
+<td>Static facade: apply, remove, getLevel, getAll, exists, get, redrawLore, setBaseEnchants</td>
+</tr>
+<tr>
+<td><code>api.CustomEnchant</code></td>
 <td>Base class to extend for all custom enchantments</td>
 </tr>
 <tr>
-<td><code>EnchantRegistry</code></td>
-<td>Service for registering enchantments; obtained via ServicesManager</td>
+<td><code>api.Rarity</code></td>
+<td>COMMON, UNCOMMON, RARE, EPIC, LEGENDARY</td>
 </tr>
 <tr>
-<td><code>EnchantContext.MeleeHit</code></td>
-<td>Context object for <code>onMeleeHit</code> hook</td>
+<td><code>api.EnchantContext.*</code></td>
+<td><code>Hit</code>, <code>Kill</code>, <code>DamageTaken</code>, <code>BlockBreak</code>, <code>Shoot</code>, <code>ProjectileHit</code>, <code>Tick</code>, <code>Interact</code></td>
 </tr>
 <tr>
-<td><code>EnchantContext.Kill</code></td>
-<td>Context object for <code>onKill</code> hook</td>
+<td><code>registry.EnchantRegistry</code></td>
+<td><code>register</code>, <code>get(id)</code>, <code>getAll()</code>, <code>getObtainable()</code> (not exclusive), <code>isEnabled</code></td>
 </tr>
 <tr>
-<td><code>EnchantContext.Tick</code></td>
-<td>Context object for <code>onTick</code> hook</td>
-</tr>
-<tr>
-<td><code>EnchantContext.DamageTaken</code></td>
-<td>Context object for <code>onDamageTaken</code> hook</td>
-</tr>
-<tr>
-<td><code>EnchantContext.ProjectileHit</code></td>
-<td>Context object for <code>onProjectileHit</code> hook</td>
+<td><code>core.EnchantLimits</code></td>
+<td>Cap and clash verdicts (<code>check</code>)</td>
 </tr>
 </tbody>
-</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</table>
+<p>All classes are under <code>com.ttsstudio.customenchants</code>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

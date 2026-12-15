@@ -62,60 +62,92 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Applying enchants</h1><p>There are two ways to apply custom enchantments to items: via the <strong>Enchanting Altar GUI</strong> or via <strong>Enchant Books + Anvil</strong>. This page covers the enchant book + anvil workflow.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Applying enchants</h1><p>There are two ways for players to put custom enchantments on items: the <strong>Enchanting Altar GUI</strong> or <strong>Enchant Books + Anvil</strong>. This page covers books, the anvil, the per-item cap and <code>/libros</code>. Exclusive enchants are different: only <code>/ef apply</code> or the API (see <a href="enchantments.html">Enchantments</a>).</p>
 <h2 id="what-are-enchant-books">What are enchant books?</h2>
-<p>Enchant books are special items that store a single custom enchantment at a specific level. They look like vanilla enchanted books but are tracked via PDC rather than lore. When combined with a compatible item at an anvil, they transfer the enchantment.</p>
+<p>Enchant books store a single custom enchantment at a specific level. They are tracked via PDC rather than lore. Combined with a compatible item at an anvil, they transfer the enchantment.</p>
 <h2 id="obtaining-enchant-books">Obtaining enchant books</h2>
 <h3 id="method-1-admin-command-give">Method 1 — Admin Command (give)</h3>
-<p>Admins can give enchant books directly to players:</p>
 <pre><code class="language-bash"># Give a Lifesteal III book to yourself
 /enchant give lifesteal 3
 
-# Give a Wings II book to a specific player
-/enchant give wings 2 PlayerName
+# Give a Wings I book to a specific player
+/enchant give wings 1 PlayerName
 
-# Alias command
+# Same thing
 /enchantbook lifesteal 3 PlayerName
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> Requires the <code>enchantsforge.admin</code> permission.</p>
+<p><strong>Note:</strong> Requires the <code>enchantsforge.admin</code> permission. Exclusive enchants have no books: <code>/enchant give</code> refuses them.</p>
 </blockquote>
-<h3 id="method-2-craftable-books">Method 2 — Craftable Books</h3>
-<blockquote>
-<p><strong>Note:</strong> Check with your server's configuration — crafting recipes may be added through custom recipe plugins or future updates.</p>
-</blockquote>
+<h3 id="method-2-libros">Method 2 — <code>/libros</code></h3>
+<p>Books waiting for you (from the legacy conversion or from the strip button below) are collected in <code>/enchantreturns</code> (alias <code>/libros</code>).</p>
 <h3 id="method-3-enchanting-altar">Method 3 — Enchanting Altar</h3>
-<p>You can also obtain enchanted items (not books) directly through the <a href="enchanting-altar.html">Enchanting Altar</a> GUI.</p>
+<p>The <a href="enchanting-altar.html">Enchanting Altar</a> enchants the item directly (no book).</p>
+<blockquote>
+<p><strong>Note:</strong> There is no crafting recipe for books.</p>
+</blockquote>
 <h2 id="anvil-workflow">Anvil workflow</h2>
-<h3 id="step-1-get-your-enchant-book">Step 1 — Get Your Enchant Book</h3>
-<p>Obtain an enchant book for the desired enchantment and level using <code>/enchant give</code> or another method.</p>
-<h3 id="step-2-open-an-anvil">Step 2 — Open an Anvil</h3>
-<p>Right-click any anvil in the world to open it.</p>
-<h3 id="step-3-place-your-items">Step 3 — Place Your Items</h3>
-<pre><code>┌─────────────────────────────────┐
-│  [Your Item] + [Enchant Book]   │
-│         ↓                       │
-│    [Enchanted Item]             │
-└─────────────────────────────────┘
-</code></pre>
-<ul>
-<li><strong>Left slot</strong> — The item you want to enchant (sword, pickaxe, chestplate, etc.)</li>
-<li><strong>Right slot</strong> — The enchant book</li>
-</ul>
-<h3 id="step-4-check-the-cost">Step 4 — Check the Cost</h3>
-<p>The anvil will show the XP cost to combine. This cost is affected by the <code>anvil.xp-cost-multiplier</code> in config.yml.</p>
-<h3 id="step-5-take-the-result">Step 5 — Take the Result</h3>
-<p>Click the output slot to retrieve your enchanted item, paying the XP cost.</p>
-<h2 id="anvil-xp-cost-configuration">Anvil XP cost configuration</h2>
+<ol>
+<li>Put the item in the <strong>left slot</strong> (one item, not a stack).</li>
+<li>Put the enchant book in the <strong>right slot</strong>.</li>
+<li>
+<p>Check the cost and take the result. Only one book is spent, even if you put a stack.</p>
+</li>
+<li>
+<p>A book of a higher level than the item has sets that level.</p>
+</li>
+<li>A book of the <strong>same</strong> level as the item raises it by one, up to the max.</li>
+<li>If the book does nothing, the action bar says why: the item already has it at that level or better, the book does not go on that item, it clashes with an enchant already there, or the item is full.</li>
+</ol>
+<h2 id="anvil-xp-cost">Anvil XP cost</h2>
+<p>The cost is the enchant's cost for the resulting level times <code>anvil.xp-cost-multiplier</code>, and never more than <strong>39 levels</strong> (the client shows "Too Expensive!" at 40). It is paid in <strong>experience points</strong>: the points those levels are worth counted from zero, so with 45 levels and a cost of 30 you keep about level 40, not level 15.</p>
 <pre><code class="language-yaml"># config.yml
 anvil:
-  xp-cost-multiplier: 1.0  # Multiply all anvil combine costs
-                            # 0.5 = half cost, 2.0 = double cost
+  xp-cost-multiplier: 1.0  # 0.5 = half cost, 2.0 = double cost (0.01-10)
 </code></pre>
-<h2 id="conflict-checking">Conflict checking</h2>
-<p>The anvil respects the conflict system. If you try to combine an item that has Enchant A with a book for Enchant B (and they conflict), the combination will be <strong>blocked</strong> — you will see no output item in the anvil.</p>
+<h2 id="per-item-cap-and-clashes">Per-item cap and clashes</h2>
+<p>An item holds a limited number of custom enchants (<code>limits:</code> in <code>config.yml</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Max custom enchants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sword, axe, bow/crossbow, trident, pickaxe</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Helmet, chestplate, leggings, boots</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Shovel, hoe</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>3 (<code>default</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Vanilla enchants, exclusive enchants, the ones an ItemForge piece comes with and those in <code>limits.not-counted</code> (Soulbound by default) do not count.</li>
+<li>The cap only blocks a <strong>new</strong> enchant. Raising the level of one the item already has is always allowed, and items that already carry more keep everything.</li>
+<li>Enchants in the same <code>limits.incompatible-groups</code> group never share an item (for example Lifesteal and Vampiric).</li>
+<li>The same rule applies at the altar, the anvil, <code>/enchant apply</code> and the API. The altar paints the cell red with "Item full" or what it clashes with; the anvil says it in the action bar.</li>
+</ul>
+<h2 id="libros-take-an-enchant-off-keep-it-as-a-book"><code>/Libros</code> — take an enchant off, keep it as a book</h2>
+<p><code>/enchantreturns</code> (alias <code>/libros</code>, permission <code>enchantsforge.use</code>) opens your waiting books: one click per book, or all that fit. Its button <strong>changes the enchants of the item in your hand</strong>: each custom enchant on it is listed, and a click takes it off and keeps it in <code>/libros</code> at the same level, so you can make room on a full item.</p>
+<ul>
+<li>Exclusive enchants, <code>legacy.always-keep</code> ones (Soulbound by default) and what an ItemForge piece comes with never come off.</li>
+<li>Free by default; <code>legacy.strip.cost-levels</code> charges levels per enchant, <code>legacy.strip.enabled: false</code> hides the button.</li>
+<li>The item in hand is checked on every click, so a double click or swapping items does nothing.</li>
+</ul>
 <blockquote>
-<p><strong>Warning:</strong> Vanilla enchantment "Too Expensive" errors can block anvil operations at high levels. Consider using <code>/gamerule anvil_damage_chance 0</code> or a plugin to disable this.</p>
+<p><strong>Warning:</strong> The grindstone (<code>grindstone.remove-enchants: true</code>) strips <strong>every</strong> enchant except exclusive ones, vanilla ones too, and pays experience for them. Use <code>/libros</code> to keep one as a book.</p>
 </blockquote>
 <h2 id="quick-reference">Quick reference</h2>
 <table>
@@ -138,9 +170,19 @@ anvil:
 <td>Applying pre-obtained books</td>
 </tr>
 <tr>
+<td><code>/libros</code></td>
+<td><code>enchantsforge.use</code></td>
+<td>Moving an enchant to a book</td>
+</tr>
+<tr>
 <td><code>/enchant give</code></td>
 <td>Admin permission</td>
 <td>Server management, testing</td>
+</tr>
+<tr>
+<td><code>/ef apply</code></td>
+<td>Admin permission</td>
+<td>Exclusive enchants, boss rewards</td>
 </tr>
 </tbody>
 </table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>

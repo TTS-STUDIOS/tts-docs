@@ -107,7 +107,7 @@
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note:</strong> The <code>customenchants_</code> prefix on the placeholders is a stable identifier — it does <strong>not</strong> change with the plugin's display name. EnchantsForge's PAPI startup log line will still report <code>8 enchants · PAPI</code>.</p>
+<p><strong>Note:</strong> The <code>customenchants_</code> prefix on the placeholders is a stable identifier — it does <strong>not</strong> change with the plugin's display name. Both placeholders count every EnchantsForge enchant on the item, exclusive and addon ones included.</p>
 </blockquote>
 <h2 id="placeholder-descriptions">Placeholder descriptions</h2>
 <h3 id="customenchants_count_in_hand"><code>%customenchants_count_in_hand%</code></h3>
@@ -123,7 +123,7 @@ Enchants: %customenchants_count_in_hand%
 <p><strong>Returns:</strong></p>
 <ul>
 <li><code>0</code> — No EnchantsForge enchantments on held item, or no item held</li>
-<li><code>3</code> — Item has 3 EnchantsForge enchantments (e.g., Lifesteal, Vampiric, Beheading)</li>
+<li><code>3</code> — Item has 3 EnchantsForge enchantments (e.g., Lifesteal, Explosive, Beheading)</li>
 </ul>
 <h3 id="customenchants_total_levels_in_hand"><code>%customenchants_total_levels_in_hand%</code></h3>
 <p>Returns the <strong>sum of all level values</strong> of EnchantsForge enchantments on the held item.</p>
@@ -138,7 +138,7 @@ Enchant Power: %customenchants_total_levels_in_hand%
 <p><strong>Returns:</strong></p>
 <ul>
 <li><code>0</code> — No EnchantsForge enchantments</li>
-<li><code>7</code> — Item has Lifesteal III + Vampiric II + Beheading II (3+2+2 = 7)</li>
+<li><code>7</code> — Item has Lifesteal III + Explosive II + Beheading II (3+2+2 = 7)</li>
 </ul>
 <h2 id="setup">Setup</h2>
 <ol>

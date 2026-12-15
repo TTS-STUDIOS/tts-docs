@@ -62,9 +62,13 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchantments</h1><p><strong>EnchantsForge</strong> ships with <strong>32 enchantments</strong> — 15 of them new in 1.6 (marked ). They are stored in the
-item's data (PDC), not parsed from lore, so renaming an item or changing the language never loses them.
-Any of them can be switched off with <code>disabled-enchants</code> in <code>config.yml</code> (or by clicking it in <code>/enchant browse</code>).</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchantments</h1><p><strong>EnchantsForge</strong> ships with <strong>32 enchantments</strong> players can get — 15 of them new in 1.6 (marked ) — plus
+<strong>14 exclusive ones</strong> that only admins and other plugins hand out (see below). They are stored in the item's data
+(PDC), not parsed from lore, so renaming an item or changing the language never loses them. Their names follow the
+server language (<code>enchants.&lt;id&gt;.name</code> in <code>lang/en.yml</code> and <code>lang/es.yml</code>).
+Any of them can be switched off with <code>disabled-enchants</code> in <code>config.yml</code> (admins can also click it in <code>/enchant browse</code>).
+An item holds at most 3 custom enchants (2 on shovels and hoes) and some never share an item: see
+<a href="applying-enchants.html">Applying Enchants</a>.</p>
 <h2 id="all-enchantments">All enchantments</h2>
 <table>
 <thead>
@@ -220,7 +224,7 @@ Any of them can be switched off with <code>disabled-enchants</code> in <code>con
 <td>I</td>
 <td>Legendary</td>
 <td>Chestplates</td>
-<td>Enables double and triple jump in mid-air. Great for parkour and survival traversal.</td>
+<td>Double jump in mid-air (more jumps with <code>enchants.wings.max-jumps</code>). Great for parkour and survival traversal.</td>
 </tr>
 <tr>
 <td>Magnetic</td>
@@ -307,7 +311,7 @@ Any of them can be switched off with <code>disabled-enchants</code> in <code>con
 <td><code>telekinesis</code></td>
 <td>I</td>
 <td>Rare</td>
-<td>Any tool</td>
+<td>Any item</td>
 <td>Block drops go straight to your inventory, never landing on the ground.</td>
 </tr>
 <tr>
@@ -371,13 +375,134 @@ Any of them can be switched off with <code>disabled-enchants</code> in <code>con
 <td><code>soulbound</code></td>
 <td>I</td>
 <td>Legendary</td>
-<td>Diamond and netherite gear, bows, elytra</td>
-<td>Bound items stay in your inventory on death instead of dropping.</td>
+<td>Diamond and netherite swords, pickaxes and armour, bows, crossbows, elytra</td>
+<td>Bound items stay in your inventory on death instead of dropping. Does not count towards the per-item cap.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="exclusive-enchantments">Exclusive enchantments</h2>
+<p>These 14 never come from the altar, the browser, books or the anvil, and <code>/enchant give</code> refuses them. They are put
+on the item in hand with <code>/ef apply &lt;id&gt; &lt;level&gt; [player]</code> (<code>enchantsforge.admin</code>) or with the API
+(<code>EnchantsForgeApi.apply</code>), so they fit boss drops and forge items. They do not count towards the per-item cap, and
+neither the <code>/libros</code> strip button nor the grindstone takes them off. Numbers are tuned under <code>exclusive:</code> in
+<code>config.yml</code> (defaults shown).</p>
+<table>
+<thead>
+<tr>
+<th>Enchantment</th>
+<th>ID</th>
+<th>Max</th>
+<th>Applies to</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bite</td>
+<td><code>bite</code></td>
+<td>II</td>
+<td>Swords, axes</td>
+<td>The target bleeds for 3 s: 1 damage per second per level.</td>
+</tr>
+<tr>
+<td>Tide</td>
+<td><code>tide</code></td>
+<td>II</td>
+<td>Trident, boots</td>
+<td>In water: Dolphin's Grace (stronger at II) and Water Breathing.</td>
+</tr>
+<tr>
+<td>Whirlpool</td>
+<td><code>whirlpool</code></td>
+<td>II</td>
+<td>Trident, swords</td>
+<td>A hit pulls nearby creatures towards the target (radius 3 + level, max 8). Every 8 s.</td>
+</tr>
+<tr>
+<td>Web</td>
+<td><code>web</code></td>
+<td>II</td>
+<td>Swords, axes</td>
+<td>Roots the target for 1 s (+0.5 s at II). Every 10 s.</td>
+</tr>
+<tr>
+<td>Mend Aura</td>
+<td><code>mend_aura</code></td>
+<td>II</td>
+<td>Any item</td>
+<td>Right click with it heals you and players within 5 blocks by 4 health (+2 at II). Every 15 s.</td>
+</tr>
+<tr>
+<td>Shed</td>
+<td><code>shed</code></td>
+<td>II</td>
+<td>Any item</td>
+<td>Strips harmful effects (poison, wither, slowness…). Every 30 s, half that at II.</td>
+</tr>
+<tr>
+<td>Watcher's Sight</td>
+<td><code>watcher_sight</code></td>
+<td>I</td>
+<td>Helmets</td>
+<td>Invisible creatures within 16 blocks glow; immune to Blindness.</td>
+</tr>
+<tr>
+<td>Lava Walk</td>
+<td><code>lava_walk</code></td>
+<td>II</td>
+<td>Boots</td>
+<td>No fire or lava damage; still lava under your feet turns to obsidian for 4 s.</td>
+</tr>
+<tr>
+<td>Plunder</td>
+<td><code>plunder</code></td>
+<td>II</td>
+<td>Swords, axes</td>
+<td>In the Nether, each drop of a kill has a 30 % chance per level to drop twice (max 8 extra).</td>
+</tr>
+<tr>
+<td>Storm Stride</td>
+<td><code>storm_stride</code></td>
+<td>II</td>
+<td>Leggings</td>
+<td>Speed while sprinting in rain (Speed II at II).</td>
+</tr>
+<tr>
+<td>Second Wind</td>
+<td><code>second_wind</code></td>
+<td>II</td>
+<td>Pickaxes</td>
+<td>Every 48 blocks mined gives Haste for 6 s (Haste II at II).</td>
+</tr>
+<tr>
+<td>Regrowth</td>
+<td><code>regrowth</code></td>
+<td>I</td>
+<td>Axes</td>
+<td>Chopping the bottom log of a tree plants its sapling back.</td>
+</tr>
+<tr>
+<td>Dew</td>
+<td><code>dew</code></td>
+<td>II</td>
+<td>Hoes</td>
+<td>While held, one nearby crop grows a stage every 8 s; reaches further at II.</td>
+</tr>
+<tr>
+<td>Rich Seam</td>
+<td><code>rich_seam</code></td>
+<td>I</td>
+<td>Pickaxes</td>
+<td>12 % chance that an ore drops one more of its normal drop plus 3 extra experience. Never with Silk Touch.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Items handed out before an exclusive enchant existed can get it by model: see <code>model-enchants</code> in
+<a href="config.html">Configuration</a>.</p>
+</blockquote>
 <h2 id="efv2addon-four-themed-packs">EFV2Addon — four themed packs</h2>
-<p>The paid addon adds 17 more, grouped in packs you can switch on or off (<code>packs:</code> in its <code>config.yml</code>, or
+<p>The EFV2Addon adds 21 more, grouped in packs you can switch on or off (<code>packs:</code> in its <code>config.yml</code>, or
 <code>/ce packs &lt;pack&gt; on|off</code>):</p>
 <table>
 <thead>
@@ -391,7 +516,7 @@ Any of them can be switched off with <code>disabled-enchants</code> in <code>con
 <tr>
 <td>Warrior (<code>warrior</code>)</td>
 <td>melee</td>
-<td>berserker, cleave, withering, headhunter, vampire_lord</td>
+<td>berserker, cleave, withering, headhunter, vampire_lord, wyrmfall, hoardbreaker, drakepierce, wyrmhook</td>
 </tr>
 <tr>
 <td>Guardian (<code>guardian</code>)</td>
@@ -410,24 +535,52 @@ Any of them can be switched off with <code>disabled-enchants</code> in <code>con
 </tr>
 </tbody>
 </table>
-<h2 id="conflict-system">Conflict system</h2>
-<p>Enchantments that conflict with each other cannot be combined at the altar or anvil. Current conflict pairs:</p>
+<h2 id="clashes">Clashes</h2>
+<p>Some enchants never share an item. The groups live in <code>limits.incompatible-groups</code> in <code>config.yml</code> and can be edited:</p>
 <table>
 <thead>
 <tr>
-<th>Enchantment</th>
-<th>Cannot Combine With</th>
+<th>Group</th>
+<th>Enchantments</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><em>(No default conflicts defined — check config)</em></td>
-<td>—</td>
+<td>Heal on hit</td>
+<td>lifesteal, vampiric, vampire_lord</td>
+</tr>
+<tr>
+<td>Damage over time</td>
+<td>venom, wither, withering</td>
+</tr>
+<tr>
+<td>Slow / crowd control</td>
+<td>frostbite, crippling, blinding</td>
+</tr>
+<tr>
+<td>Area mining</td>
+<td>excavator, excavator_master, excavator_pick, vein, vein_miner, tree_feller</td>
+</tr>
+<tr>
+<td>Item pickup</td>
+<td>telekinesis, magnetic</td>
+</tr>
+<tr>
+<td>Damage reflection</td>
+<td>reflective, thors_plus</td>
+</tr>
+<tr>
+<td>Liquid walking</td>
+<td>lava_walk, frostwalkerplus</td>
+</tr>
+<tr>
+<td>Arrow modifiers</td>
+<td>homing, explosive_shot</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note:</strong> Conflicts are declared in the <code>CustomEnchant</code> implementation. Custom enchants added via the API can declare their own conflicts.</p>
+<p><strong>Note:</strong> Custom enchants added via the API can also declare their own conflicts (<code>getConflicts()</code>).</p>
 </blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
