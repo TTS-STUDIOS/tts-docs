@@ -64,23 +64,33 @@
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CraftBlockForge</a></p><h1>CraftBlockForge</h1><p class='linea'>Decide what players can craft, and where</p><p class='version'>Current version <strong>1.6.3</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>CraftBlockForge stops players from crafting the items you choose. Block them on the whole server, in one world, or inside WorldGuard regions, and change the lists in game without restarting.</p>
 <h2>Features</h2><ul>
-<li><strong>Blocked items look blocked.</strong> The result slot shows a barrier named "Blocked" before the player clicks, so nobody wastes materials guessing. You can also hide the slot, or keep the old behaviour (<code>settings.preview</code>).</li>
-<li><strong>Every station, not only the crafting table.</strong> The smithing table and the stonecutter follow the same lists. Furnaces, smokers, blast furnaces and the anvil can too (<code>stations</code>).</li>
-<li><strong>Blacklist or whitelist, per world.</strong> Block a few items, or block everything except a few.</li>
+<li><strong>Blocked items look blocked.</strong> The result slot shows a barrier named "Blocked" before the player clicks, so nobody wastes materials guessing. The barrier is never handed out and the materials stay put; clicking it still counts in the stats, alerts staff and sends your message. You can also hide the slot, or show the real item and stop it on click (<code>settings.preview</code>).</li>
+<li><strong>Every station, not only the crafting table.</strong> The smithing table and the stonecutter follow the same lists. Furnaces, smokers, blast furnaces, brewing stands and the anvil can too (<code>stations</code>); one blocked potion stops the whole brew. On 1.21+ the crafter block is stopped as well, so hoppers can't get around the list.</li>
+<li><strong>Blacklist or whitelist, per world.</strong> Block a few items, or block everything except a few. <code>/craftblock toggle [world]</code> turns blocking off for the whole server or for one world. A fresh install blocks nothing until you add items.</li>
 <li><strong>Wildcards.</strong> <code>*_SWORD</code> blocks every sword, <code>NETHERITE_*</code> every netherite item, <code>?</code> matches one character.</li>
 <li><strong>Items from other plugins.</strong> List custom items by their id: <code>itemsadder:myitems:ruby</code>, <code>oraxen:ruby_sword</code>, <code>nexo:ruby_sword</code>, <code>executableitems:ruby</code>, <code>mmoitems:SWORD:RUBY</code>, or <code>pdc:&lt;namespace:key&gt;=&lt;value&gt;</code> for any plugin that tags its items. <code>/craftblock block hand</code> adds the item you hold. None of those plugins is required.</li>
 <li><strong>WorldGuard regions.</strong> Give a region its own blacklist or whitelist in config.yml, or use the region flags <code>deny-craft</code>, <code>deny-craft-items</code> and <code>allow-craft-items</code>.</li>
 <li><strong>In-game menu.</strong> <code>/craftblock gui [world]</code> shows the list of that world: the blocked items, or the allowed ones in a whitelist world. Click one to take it off the list, or add the item in your hand.</li>
 <li><strong>Your own message.</strong> Chat, action bar or title, with a sound and a cooldown. <code>&amp;</code> colour codes and MiniMessage (hex colours, gradients) both work, and one item in one world can have its own message.</li>
 <li><strong>Bypass permissions</strong> for everything, for one world, for one region or for one item.</li>
-<li><strong>Staff alerts and logging</strong> when someone tries to craft a blocked item.</li>
-<li><strong>Stats</strong> of blocked attempts per player and for the whole server.</li>
+<li><strong>Staff alerts and logging</strong> when someone tries to craft a blocked item, without the spam: the same player and item report once every 10 seconds (<code>settings.notify-cooldown</code>), even with an auto-clicker.</li>
+<li><strong>Stats</strong> of blocked attempts per player and for the whole server: top items, top players and the last attempt (<code>/craftblock stats</code>). Saved safely, so a crash can't leave a half-written file.</li>
 <li><strong>PlaceholderAPI</strong>: <code>%craftblockforge_...%</code> (the old <code>%dib_...%</code> still work).</li>
 <li><strong>Developer API</strong>: check if an item is blocked, or listen to the cancellable <code>CraftBlockedEvent</code>.</li>
 </ul>
 <figure class='clip'><img src='../media/craftblockforge/gif-blocked.gif' alt='Blocked recipes' loading='lazy' width='960' height='540'><figcaption>Blocked recipes</figcaption></figure><figure class='clip'><img src='../media/craftblockforge/gif-wildcard.gif' alt='Block items live' loading='lazy' width='960' height='540'><figcaption>Block items live</figcaption></figure><figure class='clip'><img src='../media/craftblockforge/gif-gui.gif' alt='In-game menu' loading='lazy' width='960' height='540'><figcaption>In-game menu</figcaption></figure><figure class='clip'><img src='../media/craftblockforge/gif-worlds.gif' alt='Lists per world' loading='lazy' width='960' height='540'><figcaption>Lists per world</figcaption></figure><figure class='clip'><img src='../media/craftblockforge/gif-smithing.gif' alt='Smithing table too' loading='lazy' width='960' height='540'><figcaption>Smithing table too</figcaption></figure><h2>Requirements</h2><ul>
 <li>Spigot or Paper from 1.17 to 26.x, forks like Purpur included, and Folia.</li>
 <li>Optional: WorldGuard (regions) and PlaceholderAPI (placeholders).</li>
+<li>Messages in English and Spanish (<code>settings.locale</code>).</li>
+</ul><h2>Commands and permissions</h2><p><code>/craftblock</code> (aliases <code>/cbf</code>, <code>/dib</code>). Everything is op by default except <code>help</code> (everyone) and the bypass permissions (nobody, not even ops, until you give them).</p>
+<ul>
+<li><code>/craftblock block &lt;item|hand&gt; [world]</code> and <code>unblock &lt;item&gt; [world]</code>: <code>craftblockforge.block</code> / <code>.unblock</code></li>
+<li><code>/craftblock list [world]</code>, <code>check &lt;item&gt;</code>, <code>status</code>: <code>craftblockforge.list</code> / <code>.check</code> / <code>.status</code></li>
+<li><code>/craftblock gui [world]</code>: <code>craftblockforge.gui</code></li>
+<li><code>/craftblock toggle [world]</code>, <code>reload</code>: <code>craftblockforge.toggle</code> / <code>.reload</code></li>
+<li><code>/craftblock stats [player|reset [player]]</code>: <code>craftblockforge.stats</code> / <code>.stats.reset</code></li>
+<li>Staff alerts: <code>craftblockforge.notify</code></li>
+<li>Bypass: <code>craftblockforge.bypass</code> (everything), <code>craftblockforge.bypass.world.&lt;world&gt;</code>, <code>.region.&lt;region&gt;</code>, <code>.item.&lt;item&gt;</code></li>
 </ul><h2>Placeholders</h2><p><code>%craftblockforge_enabled%</code>, <code>%craftblockforge_mode%</code>, <code>%craftblockforge_total_blocked%</code>, <code>%craftblockforge_top_item%</code>, <code>%craftblockforge_top_item_count%</code>, <code>%craftblockforge_last_world%</code>, <code>%craftblockforge_last_region%</code>, <code>%craftblockforge_time_since_last%</code>, <code>%craftblockforge_wg_available%</code>, <code>%craftblockforge_global_total%</code>.</p><h2>Download</h2><p>CraftBlockForge is free on <a href="https://www.spigotmc.org/resources/113787/">SpigotMC</a>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
