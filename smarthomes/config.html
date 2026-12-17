@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>limits</code>, <code>sethome</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>, <code>claims</code>, <code>safety</code>, <code>arrival</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SmartHomes writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>limits</code>, <code>sethome</code>, <code>home</code>, <code>aliases</code>, <code>teleport</code>, <code>warmup</code>, <code>cooldown</code>, <code>vault</code>, <code>homes-gui</code>, <code>home-options-gui</code>, <code>back</code>, <code>claims</code>.</p><pre class='config'><code># ──────────────────────────────────────────────────────────────────────────────
 #  SmartHomes — config.yml
 #  by TTS-Studio · MiniMessage formatting throughout · all values hot-reloadable
 #  via /sh reload (warmups in flight finish on their original timing).
@@ -94,6 +94,26 @@ limits:
 # `smarthomes.bypass.worlds` can set homes anyway.
 sethome:
   blocked-worlds: []
+  # Whitelist: when not empty, /sethome only works in these worlds (case-insensitive).
+  # A world listed in both lists is blocked. `smarthomes.bypass.worlds` skips it.
+  allowed-worlds: []
+
+# ─── /home without a name ─────────────────────────────────────────────────────
+# With one home, /home always takes you there. With several and this set to true,
+# /home opens the homes menu instead of going to the default home.
+home:
+  open-menu-when-multiple: false
+
+# ─── Command aliases ──────────────────────────────────────────────────────────
+# Extra names for each command, without the slash. Empty by default. Example for
+# other languages:  home: [casa]   homes: [casas]
+# An alias already used by another plugin is skipped (see the console). Applied on
+# startup and /sh reload.
+aliases:
+  home: []
+  homes: []
+  sethome: []
+  delhome: []
 
 # ─── Leaving a world ──────────────────────────────────────────────────────────
 # Worlds players cannot /home or /back out of (case-insensitive), e.g. a

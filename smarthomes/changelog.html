@@ -62,7 +62,12 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Changelog</h1><h2 id='v1-8-0'>1.8.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Changelog</h1><h2 id='v1-8-1'>1.8.1 <small>2026-12-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>sethome.allowed-worlds</code>: whitelist of worlds where <code>/sethome</code> works. Empty means every world; a world in both <code>allowed-worlds</code> and <code>blocked-worlds</code> stays blocked. <code>smarthomes.bypass.worlds</code> skips it.</li>
+<li><code>aliases.home</code>, <code>aliases.homes</code>, <code>aliases.sethome</code> and <code>aliases.delhome</code>: extra command names (for example <code>casa</code> and <code>casas</code>), empty by default. Applied on startup and <code>/sh reload</code>; an alias already taken by another plugin is skipped with a console warning.</li>
+<li><code>home.open-menu-when-multiple</code>: when true, <code>/home</code> with no name opens the homes menu if the player has more than one home (off by default; with one home it always teleports).</li>
+</ul><h2 id='v1-8-0'>1.8.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
 <ul>
 <li>World whitelist for <code>/home</code> and <code>/back</code>: <code>teleport.allowed-worlds</code>. When filled, homes only work from and to those worlds.</li>
 <li><code>teleport.blocked-to-worlds</code>: stop players from teleporting INTO given worlds, even to a home that already exists there. <code>smarthomes.bypass.worlds</code> skips both.</li>
