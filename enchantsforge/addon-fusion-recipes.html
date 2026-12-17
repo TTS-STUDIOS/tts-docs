@@ -62,152 +62,124 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Fusion recipes (V2 addon)</h1><p>Fusion recipes define which enchant books can be combined at the Fusion Altar and what the result is. All recipes are defined in <code>plugins/EFV2Addon/fusion.yml</code>.</p>
-<blockquote>
-<p><strong>Rename notice:</strong> EFV2Addon was previously released as "CustomEnchantsV2"; its plugin data folder is now <code>plugins/EFV2Addon/</code>. The base dependency was renamed from "CustomEnchants" to <strong>EnchantsForge</strong>.</p>
-</blockquote>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Fusion recipes (V2 addon)</h1><p>Fusion recipes define which enchantments can be combined at the <a href="addon-fusion-altar.html">Fusion Altar</a> and what comes out. All recipes are in <code>plugins/EFV2Addon/fusion.yml</code>. In game, <code>/fusiones</code> (or <code>/fusions</code>) shows them to every player.</p>
 <h2 id="default-recipes">Default recipes</h2>
-<p>Two fusion recipes ship with the plugin:</p>
-<h3 id="vampire-lord">Vampire Lord</h3>
-<p>Combines the sustained healing of Lifesteal with the kill bonus of Vampiric.</p>
+<p>Six recipes ship with the plugin. Two make the fusion-only enchants; the other four take one EnchantsForge enchant and one EFV2Addon enchant.</p>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th>Recipe ID</th>
+<th>Input 1</th>
+<th>Input 2</th>
+<th>Output</th>
+<th>XP cost</th>
+<th>Success</th>
+<th>Protection item</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Recipe ID</strong></td>
 <td><code>vampire_lord</code></td>
-</tr>
-<tr>
-<td><strong>Input 1</strong></td>
 <td>Lifesteal III</td>
-</tr>
-<tr>
-<td><strong>Input 2</strong></td>
 <td>Vampiric II</td>
-</tr>
-<tr>
-<td><strong>Output</strong></td>
-<td>Vampire Lord I</td>
-</tr>
-<tr>
-<td><strong>XP Cost</strong></td>
+<td><strong>Vampire Lord I</strong></td>
 <td>30 levels</td>
-</tr>
-<tr>
-<td><strong>Success Rate</strong></td>
 <td>60%</td>
+<td>Netherite Scrap</td>
 </tr>
 <tr>
-<td><strong>Failure Protection</strong></td>
-<td>Netherite Scrap (optional)</td>
-</tr>
-</tbody>
-</table>
-<h3 id="excavator-master">Excavator Master</h3>
-<p>Combines area mining with automatic item collection.</p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Recipe ID</strong></td>
 <td><code>excavator_master</code></td>
-</tr>
-<tr>
-<td><strong>Input 1</strong></td>
 <td>Excavator I</td>
-</tr>
-<tr>
-<td><strong>Input 2</strong></td>
 <td>Telekinesis I</td>
+<td><strong>Excavator Master I</strong></td>
+<td>25 levels</td>
+<td>70%</td>
+<td>— (none)</td>
 </tr>
 <tr>
-<td><strong>Output</strong></td>
-<td>Excavator Master I</td>
+<td><code>headhunter</code></td>
+<td>Beheading III</td>
+<td>Cleave II</td>
+<td><strong>Headhunter I</strong></td>
+<td>25 levels</td>
+<td>65%</td>
+<td>Block of Gold</td>
 </tr>
 <tr>
-<td><strong>XP Cost</strong></td>
-<td>30 levels</td>
+<td><code>withering</code></td>
+<td>Wither III</td>
+<td>Berserker II</td>
+<td><strong>Withering II</strong></td>
+<td>20 levels</td>
+<td>70%</td>
+<td>Block of Gold</td>
 </tr>
 <tr>
-<td><strong>Success Rate</strong></td>
-<td>60% (assumed same as default)</td>
+<td><code>thors_plus_ii</code></td>
+<td>Thor's Plus I (bow)</td>
+<td>Thunderstrike II (sword or trident)</td>
+<td><strong>Thor's Plus II</strong> on the bow</td>
+<td>25 levels</td>
+<td>60%</td>
+<td>Netherite Scrap</td>
 </tr>
 <tr>
-<td><strong>Failure Protection</strong></td>
-<td>Netherite Scrap (optional)</td>
+<td><code>haste_aura_iii</code></td>
+<td>Haste Aura II</td>
+<td>Auto-Smelt I</td>
+<td><strong>Haste Aura III</strong></td>
+<td>20 levels</td>
+<td>75%</td>
+<td>Block of Gold</td>
 </tr>
 </tbody>
 </table>
+<p>Lifesteal, Vampiric, Excavator, Telekinesis, Beheading, Wither, Thunderstrike and Auto-Smelt are EnchantsForge enchantments.</p>
+<p>An input with a <strong>higher</strong> level than the recipe asks for also matches, and the two inputs can go in either slot. The output goes on whichever of the two items it can be applied to.</p>
 <h2 id="fusionyml-format">fusion.yml format</h2>
-<pre><code class="language-yaml"># fusion.yml — Fusion Altar recipes
-
-vampire_lord:
-  # Input enchant books required
-  inputs:
-    - id: lifesteal
-      level: 3
-    - id: vampiric
-      level: 2
-
-  # Output enchant book produced on success
-  output:
-    id: vampire_lord
-    level: 1
-
-  # XP levels consumed on attempt (success or failure)
-  cost-xp-levels: 30
-
-  # Probability of success (0.0 to 1.0)
-  # 0.6 = 60% chance of success, 40% chance of failure
-  success-rate: 0.6
-
-  # Optional: Material that can be placed in the protection slot
-  # If present and fusion fails, this item is consumed and inputs are returned
-  # Comment out or remove this line to have no failure protection option
-  failure-protection-item: NETHERITE_SCRAP
-
-excavator_master:
-  inputs:
-    - id: excavator
+<p>Every recipe sits under the top-level <code>fusions:</code> key:</p>
+<pre><code class="language-yaml">fusions:
+  # Lifesteal III + Vampiric II → Vampire Lord I
+  vampire_lord:
+    inputs:
+      - { id: lifesteal, level: 3 }
+      - { id: vampiric, level: 2 }
+    output:
+      id: vampire_lord
       level: 1
-    - id: telekinesis
+    cost-xp-levels: 30
+    success-rate: 0.6
+    failure-protection-item: NETHERITE_SCRAP
+
+  # Excavator I + Telekinesis I → Excavator Master I (no protection item)
+  excavator_master:
+    inputs:
+      - { id: excavator, level: 1 }
+      - { id: telekinesis, level: 1 }
+    output:
+      id: excavator_master
       level: 1
-  output:
-    id: excavator_master
-    level: 1
-  cost-xp-levels: 30
-  success-rate: 0.6
-  failure-protection-item: NETHERITE_SCRAP
+    cost-xp-levels: 25
+    success-rate: 0.7
 </code></pre>
 <h2 id="adding-custom-recipes">Adding custom recipes</h2>
-<p>You can add your own fusion recipes for any enchants registered in the system (EnchantsForge + EFV2Addon). Here's a template:</p>
-<pre><code class="language-yaml"># fusion.yml — Add your custom recipes below
+<p>You can add your own recipes for any enchant registered in EnchantsForge (its own + EFV2Addon's). Template:</p>
+<pre><code class="language-yaml">fusions:
+  # ...the default recipes...
 
-my_custom_fusion:
-  inputs:
-    - id: berserker        # Enchant ID (lowercase)
-      level: 2             # Required level of the input book
-    - id: cleave
-      level: 2
-  output:
-    id: berserker          # Can output any registered enchant
-    level: 2               # Output level
-  cost-xp-levels: 50       # XP levels consumed
-  success-rate: 0.5        # 50% success rate
-  failure-protection-item: DIAMOND  # Optional protection item
+  my_custom_fusion:
+    inputs:
+      - { id: berserker, level: 2 }   # enchant id and minimum level
+      - { id: cleave, level: 2 }
+    output:
+      id: berserker                   # any registered enchant
+      level: 3
+    cost-xp-levels: 25
+    success-rate: 0.5
+    failure-protection-item: DIAMOND  # optional
 </code></pre>
 <blockquote>
-<p><strong>Note:</strong> Enchant IDs must match exactly the IDs registered in the system. Use <code>/enchant list</code> to see all available IDs.</p>
+<p><strong>Note:</strong> Enchant IDs must match the registered IDs. <code>/enchant list</code> shows the obtainable ones. The output cannot be one of the exclusive enchants (Vein, Excavator); the fusion-only ones (Vampire Lord, Excavator Master) are allowed.</p>
 </blockquote>
 <h2 id="field-reference">Field reference</h2>
 <table>
@@ -224,64 +196,65 @@ my_custom_fusion:
 <td><code>inputs</code></td>
 <td>List</td>
 <td>Yes</td>
-<td>Exactly 2 input enchant books required</td>
+<td>The two input enchants (a recipe with fewer than 2 is skipped)</td>
 </tr>
 <tr>
 <td><code>inputs[].id</code></td>
 <td>String</td>
 <td>Yes</td>
-<td>Enchant ID (must be registered)</td>
+<td>Enchant ID</td>
 </tr>
 <tr>
 <td><code>inputs[].level</code></td>
 <td>Integer</td>
 <td>Yes</td>
-<td>Required level of the input book</td>
+<td>Minimum level of that enchant on the item</td>
 </tr>
 <tr>
 <td><code>output.id</code></td>
 <td>String</td>
 <td>Yes</td>
-<td>Enchant ID of the output book</td>
+<td>Enchant ID of the result</td>
 </tr>
 <tr>
 <td><code>output.level</code></td>
 <td>Integer</td>
-<td>Yes</td>
-<td>Level of the output book</td>
+<td>No</td>
+<td>Level of the result (default <code>1</code>)</td>
 </tr>
 <tr>
 <td><code>cost-xp-levels</code></td>
 <td>Integer</td>
-<td>Yes</td>
-<td>XP levels consumed per attempt</td>
+<td>No</td>
+<td>XP levels charged per attempt, success or failure (default <code>20</code>)</td>
 </tr>
 <tr>
 <td><code>success-rate</code></td>
 <td>Double</td>
-<td>Yes</td>
-<td>0.0 (always fail) to 1.0 (always succeed)</td>
+<td>No</td>
+<td><code>0.0</code> (always fails) to <code>1.0</code> (always succeeds); default <code>1.0</code></td>
 </tr>
 <tr>
 <td><code>failure-protection-item</code></td>
 <td>Material</td>
 <td>No</td>
-<td>Bukkit material name; consumed on failure to return inputs</td>
+<td>Bukkit material name; one is used up on failure and the items are kept. Leave it out for no protection</td>
 </tr>
 </tbody>
 </table>
+<p>A recipe with a broken entry is skipped with a <code>Bad fusion recipe</code> warning in the console.</p>
 <h2 id="reloading-recipes">Reloading recipes</h2>
 <p>After editing <code>fusion.yml</code>, reload without restarting:</p>
 <pre><code class="language-bash">/ce reload
 </code></pre>
+<p>The console prints <code>Loaded N fusion recipes.</code></p>
 <blockquote>
-<p><strong>Warning:</strong> Reloading clears and re-registers all fusion recipes. Any ongoing fusion GUIs will be closed.</p>
+<p><strong>Note:</strong> <code>fusion.yml</code> is only created when it does not exist. An update never overwrites yours, so new default recipes from an update must be added by hand.</p>
 </blockquote>
 <h2 id="recipe-design-tips">Recipe design tips</h2>
 <blockquote>
 <p><strong>Tip:</strong> Set <code>success-rate: 1.0</code> during testing to guarantee outputs, then tune the rate before going live.</p>
 <p><strong>Tip:</strong> Use rare or hard-to-obtain materials as failure protection (like Netherite) to make the protection meaningful.</p>
-<p><strong>Warning:</strong> Creating circular fusion recipes (A+B C, and C+D A) is technically possible but may confuse players. Document your recipes clearly.</p>
 </blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>

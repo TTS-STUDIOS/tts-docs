@@ -62,13 +62,11 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchant orbs (V2 addon)</h1><p>Enchant Orbs are special consumable items that drop from hostile mobs and can be applied to any enchanted item to add a random custom enchantment. They come in 3 tiers with different drop chances and rarity pools.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchant orbs (V2 addon)</h1><p>Enchant Orbs are consumable items that drop from mobs a player kills. Used on an item, an orb adds a random custom enchantment (or raises one by a level). There are 3 tiers, each with its own drop chance and rarity pool.</p>
 <h2 id="what-are-enchant-orbs">What are enchant orbs?</h2>
-<p>Enchant Orbs (an EFV2Addon feature) are mob drops that add a <strong>random</strong> enchantment — from the EnchantsForge + EFV2Addon enchantment pool — to an existing enchanted item. The tier of the orb determines which enchantments can be rolled — higher tier orbs have access to rarer enchantments.</p>
-<blockquote>
-<p><strong>Rename notice:</strong> EFV2Addon was previously released as "CustomEnchantsV2". The base plugin is now called <strong>EnchantsForge</strong> (formerly CustomEnchants).</p>
-</blockquote>
+<p>An orb is an experience bottle named <strong>Enchant Orb (Common / Rare / Mythic)</strong>; with <code>language: es</code> it is called <em>Orbe de encantamiento</em>. It rolls from the pool of EnchantsForge + EFV2Addon enchantments that fit the item, are switched on, and are not fusion-only or exclusive. The orb's tier decides which rarities it can roll.</p>
 <h2 id="orb-tiers">Orb tiers</h2>
+<p>The tiers are fixed in the plugin; they are not configurable.</p>
 <table>
 <thead>
 <tr>
@@ -82,27 +80,33 @@
 <tr>
 <td><strong>Common</strong></td>
 <td>0.5%</td>
-<td>All hostile mobs</td>
+<td>Any mob a player kills (see below)</td>
 <td>COMMON 70% / UNCOMMON 25% / RARE 5%</td>
 </tr>
 <tr>
 <td><strong>Rare</strong></td>
 <td>0.1%</td>
-<td>All hostile mobs</td>
+<td>Any mob a player kills (see below)</td>
 <td>UNCOMMON 40% / RARE 45% / EPIC 15%</td>
 </tr>
 <tr>
 <td><strong>Mythic</strong></td>
 <td>0.01%</td>
-<td>Special bosses only</td>
+<td>Wither, Ender Dragon, Ravager, Warden (when the server has it)</td>
 <td>EPIC 60% / LEGENDARY 40%</td>
 </tr>
 </tbody>
 </table>
-<h2 id="drop-chance-details">Drop chance details</h2>
+<p>Each tier is rolled separately on every kill.</p>
+<h2 id="when-orbs-drop">When orbs drop</h2>
+<ul>
+<li><strong>Only when a player kills the mob.</strong> Mobs that die any other way drop nothing, and kills by or of NPCs (e.g. Citizens) do not count.</li>
+<li><strong><code>orbs.hostile-only: true</code></strong> (default): only hostile mobs, the ones Bukkit counts as monsters (zombies, skeletons, creepers…), drop orbs. The Ender Dragon is not one of them, so with the default setting it never drops a Mythic orb; set <code>hostile-only: false</code> to let every living entity drop orbs.</li>
+<li><strong>Spawner and spawn-egg mobs</strong> drop orbs at <code>orbs.from-spawners-factor</code> times the normal chance (default <code>0.2</code>, a fifth; <code>0</code> = never, <code>1</code> = same).</li>
+<li><strong><code>orbs.enabled: false</code></strong> stops orb drops. Orbs already in the world can still be used.</li>
+</ul>
 <h3 id="common-orb">Common Orb</h3>
 <pre><code>Drop Chance: 0.5% (1 in 200 kills)
-Drops From: All hostile mobs
 Rarity Pool:
   ├─ COMMON enchants:   70%
   ├─ UNCOMMON enchants: 25%
@@ -110,7 +114,6 @@ Rarity Pool:
 </code></pre>
 <h3 id="rare-orb">Rare Orb</h3>
 <pre><code>Drop Chance: 0.1% (1 in 1,000 kills)
-Drops From: All hostile mobs
 Rarity Pool:
   ├─ UNCOMMON enchants: 40%
   ├─ RARE enchants:     45%
@@ -118,86 +121,105 @@ Rarity Pool:
 </code></pre>
 <h3 id="mythic-orb">Mythic Orb</h3>
 <pre><code>Drop Chance: 0.01% (1 in 10,000 kills)
-Drops From (special mobs only):
+Drops From (these mobs only):
   ├─ WITHER
-  ├─ ENDER_DRAGON
+  ├─ ENDER_DRAGON  (only with orbs.hostile-only: false)
   ├─ RAVAGER
-  └─ WARDEN
+  └─ WARDEN        (when the server has it)
 Rarity Pool:
   ├─ EPIC enchants:      60%
   └─ LEGENDARY enchants: 40%
 </code></pre>
-<blockquote>
-<p><strong>Note:</strong> The Mythic Orb has an extremely low drop chance and only drops from 4 specific boss-type mobs. It is designed to be a very rare and prestigious item.</p>
-</blockquote>
 <h2 id="how-to-apply-an-enchant-orb">How to apply an enchant orb</h2>
-<p>Applying an orb is a simple two-hand interaction:</p>
 <pre><code>Step 1: Hold the item you want to enchant in your MAIN HAND
-         (must already have at least 1 enchantment — vanilla or custom)
+         (one item: a stack is refused — split it first)
 
 Step 2: Hold the Enchant Orb in your OFF-HAND
 
-Step 3: Right-click
+Step 3: Right-click (in the air or on a block)
 
-Result: A random enchantment from the orb's rarity pool is applied to your item!
+Result: one orb is used and a random enchantment from its pool goes on the item,
+        or an enchantment it already has goes up one level.
 </code></pre>
-<blockquote>
-<p><strong>Warning:</strong> The enchantment rolled is <strong>random</strong> — you cannot choose which enchantment you receive. Make sure your item is compatible with the possible enchantments in the rarity pool.</p>
-<p><strong>Note:</strong> If the rolled enchantment conflicts with an existing enchantment on the item, a different enchantment will be rolled. If no valid enchantment can be applied (all conflict), the orb is returned.</p>
-</blockquote>
+<p>The item does not need to be enchanted already. The orb is never thrown like an experience bottle; with the orb in the main hand nothing happens.</p>
+<h3 id="what-the-orb-can-roll">What the orb can roll</h3>
+<ul>
+<li>Only enchantments that fit the item type, are switched on, and are not fusion-only or exclusive.</li>
+<li>It respects EnchantsForge's per-item limit and conflicts: it never rolls an enchantment that the limit or a conflict would refuse.</li>
+<li>It rolls among the rarities of its table that have an enchantment fitting the item, keeping the weights. If none of them has one, it drops to the closest lower rarity, never a higher one.</li>
+</ul>
+<h3 id="when-the-orb-is-not-used-up">When the orb is not used up</h3>
+<p>In these cases you get a message and <strong>keep the orb</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Message (config key)</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>orb-one-item</code></td>
+<td>The main hand holds a stack</td>
+</tr>
+<tr>
+<td><code>orb-incompatible</code></td>
+<td>No enchantment of the orb's pool fits this item</td>
+</tr>
+<tr>
+<td><code>orb-item-full</code></td>
+<td>The item is at its custom-enchant cap, or everything the orb could give clashes with what it has</td>
+</tr>
+<tr>
+<td><code>orb-max-level</code></td>
+<td>The rolled enchantment is already at its max level on the item</td>
+</tr>
+</tbody>
+</table>
 <h2 id="admin-giving-orbs">Admin: giving orbs</h2>
-<p>Admins can give orbs to players:</p>
-<pre><code class="language-bash"># Give a Common orb to PlayerName
-/ce orb give PlayerName common
-
-# Give a Rare orb
+<pre><code class="language-bash">/ce orb give PlayerName common
 /ce orb give PlayerName rare
-
-# Give a Mythic orb
 /ce orb give PlayerName mythic
 </code></pre>
-<p>Requires permission: <code>enchantsforge.admin</code></p>
+<p>Requires permission: <code>enchantsforge.admin</code>. Valid tiers: <code>common</code>, <code>rare</code>, <code>mythic</code> (not case-sensitive). If the player's inventory is full, the orb drops at their feet.</p>
 <h2 id="strategy-tips">Strategy tips</h2>
 <blockquote>
-<p><strong>Tip:</strong> Save Mythic Orbs for your best weapons — the LEGENDARY rarity pool contains the most powerful enchantments.</p>
-<p><strong>Tip:</strong> Common Orbs are great for experimenting on new gear since they're relatively easy to obtain.</p>
-<p><strong>Tip:</strong> Farm boss mobs (Wither, Ender Dragon) repeatedly for a chance at Mythic Orbs — they have the best enchantment pool.</p>
+<p><strong>Tip:</strong> Save Mythic Orbs for your best gear — only they reach LEGENDARY enchantments.</p>
+<p><strong>Tip:</strong> Common Orbs are the easiest to get, good for experimenting on new gear.</p>
 </blockquote>
-<h2 id="rarity-tier-definitions">Rarity tier definitions</h2>
-<p>For reference, the enchantment rarity tiers:</p>
+<h2 id="efv2addon-enchantments-by-rarity">EFV2Addon enchantments by rarity</h2>
+<p>EnchantsForge's own enchantments are in the pools too, with the rarity EnchantsForge gives them.</p>
 <table>
 <thead>
 <tr>
 <th>Rarity</th>
-<th>Examples</th>
+<th>EFV2Addon enchantments that orbs can roll</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>COMMON</td>
-<td>Reinforced I, Bait I, Pocket Anvil I</td>
+<td>—</td>
 </tr>
 <tr>
 <td>UNCOMMON</td>
-<td>Berserker I, Cleave I, Sapper I</td>
+<td>Death Cry, Bait, Haste Aura</td>
 </tr>
 <tr>
 <td>RARE</td>
-<td>Withering II, Tree Feller II, Reflective II</td>
+<td>Cleave, Wyrmfall, Hoardbreaker, Wyrmhook, Reflective, Thor's Plus, Tree Feller, Pocket Anvil</td>
 </tr>
 <tr>
 <td>EPIC</td>
-<td>Homing II, Thor's Plus II, Explosive I</td>
+<td>Withering, Drakepierce, Reinforced, Explosive Shot</td>
 </tr>
 <tr>
 <td>LEGENDARY</td>
-<td>Death Cry I, Soulbound I, Haste Aura II</td>
+<td>Berserker, Headhunter, Soulbound, Homing</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Note:</strong> Rarity tiers are defined per-enchant in the plugin. The exact placement of each enchant in rarity tiers may vary with plugin updates.</p>
-</blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>Vampire Lord, Excavator Master (fusion only), Vein and Excavator (exclusive) never come from orbs.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchantments.html'>Enchantments (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

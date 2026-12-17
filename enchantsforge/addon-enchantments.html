@@ -62,8 +62,14 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchantments (V2 addon)</h1><p>EFV2Addon adds <strong>19 enchantments</strong> to <strong>EnchantsForge</strong>: 15 you can get the usual ways (EnchantsForge altar, books, <a href="addon-enchant-orbs.html">orbs</a>), <strong>2 made only at the <a href="addon-fusion-altar.html">Fusion Altar</a></strong> and <strong>2 exclusive</strong> ones that only an admin can give.</p>
-<p>All but Vein and Excavator belong to one of four packs you can switch on and off with <code>/ce packs</code> (see <a href="addon-commands.html">Commands</a>).</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Enchantments (V2 addon)</h1><p>EFV2Addon adds <strong>23 enchantments</strong> to <strong>EnchantsForge</strong>:</p>
+<ul>
+<li><strong>15</strong> you can get the usual ways (EnchantsForge altar, books, <a href="addon-enchant-orbs.html">orbs</a>);</li>
+<li><strong>4 for the mace and the spear</strong>, obtained the same ways: Wyrmfall and Hoardbreaker are only registered when the server has the mace, Drakepierce and Wyrmhook only when it has spears. On servers without those weapons they simply do not exist;</li>
+<li><strong>2 made only at the <a href="addon-fusion-altar.html">Fusion Altar</a></strong> (Vampire Lord, Excavator Master);</li>
+<li><strong>2 exclusive</strong> ones that only an admin can give (Vein, Excavator).</li>
+</ul>
+<p>All but Vein and Excavator belong to one of four packs you can switch on and off with <code>/ce packs</code> (see <a href="addon-commands.html">Commands</a>). Each enchant can also be switched off or have its max level lowered on its own (see <em>Settings per enchantment</em> below).</p>
 <h2 id="overview">Overview</h2>
 <table>
 <thead>
@@ -274,24 +280,24 @@
 <h3 id="withering">Withering</h3>
 <p>Each melee hit gives the target <strong>Wither I</strong> for <strong>2 seconds per level</strong> (I 2 s, II 4 s).</p>
 <h3 id="headhunter">Headhunter</h3>
-<p>Every kill has a <strong>5 % chance</strong> to drop a head: the player's own head, or the mob's (skeleton, wither skeleton, zombie, creeper, piglin, dragon; other mobs drop a zombie head).</p>
+<p>Every kill has a <strong>5 % chance</strong> to drop a head: the player's own head, or the mob's (skeleton, wither skeleton, zombie, creeper, piglin and zombified piglin; every other mob drops a zombie head).</p>
 <h3 id="wyrmfall">Wyrmfall</h3>
-<p>A smash attack from at least 1.5 blocks up sends a shockwave through the other mobs around the target: <strong>25 % of the hit per level</strong> (at most 12 HP), radius 2.5 / 3.5 / 4.5 blocks, and they are thrown up a little. Only mobs, never players. Mace, 1.21+.</p>
+<p>A smash attack from at least 1.5 blocks up sends a shockwave through the other mobs around the target: <strong>25 % of the hit per level</strong> (at most 12 HP), radius 2.5 / 3.5 / 4.5 blocks, and they are thrown up a little. Only mobs, never players or armour stands. Mace: only on servers that have it (1.21+).</p>
 <h3 id="hoardbreaker">Hoardbreaker</h3>
-<p>The mace hits <strong>+5 % per level for every armor piece</strong> the target wears: up to +60 % at III against a full set. Mace, 1.21+.</p>
+<p>The mace hits <strong>+5 % per level for every armor piece</strong> the target wears: up to +60 % at III against a full set. Mace: only on servers that have it (1.21+).</p>
 <h3 id="drakepierce">Drakepierce</h3>
-<p>A spear hit while you are <strong>sprinting</strong> deals <strong>+12 % damage per level</strong>. Spear, 1.21.11+.</p>
+<p>A spear hit while you are <strong>sprinting</strong> deals <strong>+12 % damage per level</strong>. Spear: only on servers that have spears (1.21.11+).</p>
 <h3 id="wyrmhook">Wyrmhook</h3>
-<p>A spear hit drags the target towards you: <strong>0.25 per level</strong>, only when it is more than 1.5 blocks away. Spear, 1.21.11+.</p>
+<p>A spear hit drags the target towards you: <strong>0.25 per level</strong>, only when it is more than 1.5 blocks away. Spear: only on servers that have spears (1.21.11+).</p>
 <h2 id="guardian-pack">Guardian pack</h2>
 <h3 id="reflective">Reflective</h3>
-<p>When something hits you, it takes back <strong>15 % per level</strong> of the damage (I 15 %, II 30 %, III 45 %), never more than 50 %.</p>
+<p>When a living attacker hits you directly, it takes back <strong>15 % per level</strong> of the damage (I 15 %, II 30 %, III 45 %). All the pieces you wear share one budget per hit: at most <strong>half of the damage and 6 HP</strong> in total. Projectiles are not reflected.</p>
 <h3 id="reinforced">Reinforced</h3>
 <p>All damage you take is <strong>4 % lower per level</strong> (I −4 %, II −8 %).</p>
 <h3 id="death-cry">Death Cry</h3>
-<p>When a hit would kill you, there is a <strong>30 % chance</strong> you survive at 1 HP instead, with a totem effect and sound. Once every <strong>60 seconds</strong> at most. The chat line is <code>messages.death-cry-saved</code> in <code>config.yml</code> (empty = no message).</p>
+<p>When a hit would kill you, there is a <strong>30 % chance</strong> you survive at 1 HP instead, with a totem effect and sound. Once every <strong>60 seconds</strong> at most per player. The chat line is <code>messages.death-cry-saved</code> in <code>config.yml</code> (empty = no message).</p>
 <h3 id="soulbound">Soulbound</h3>
-<p>The item stays with you when you die and comes back when you respawn (handled by EnchantsForge). If the server already keeps inventory, nothing changes.</p>
+<p>The item stays with you when you die and comes back when you respawn (handled by EnchantsForge). It uses the same id as EnchantsForge's own Soulbound and takes its place.</p>
 <h2 id="hunter-pack">Hunter pack</h2>
 <h3 id="homing">Homing</h3>
 <p>Arrows steer towards the nearest living creature within 30 blocks for <strong>3 seconds</strong> after the shot.</p>
@@ -300,29 +306,42 @@
 <h3 id="explosive-shot">Explosive Shot</h3>
 <p>An arrow that lands makes a harmless explosion (no blocks broken, no fire) and deals <strong>6 damage</strong> to every creature within 3 blocks, except you. Its id is <code>explosive_shot</code> so it does not clash with EnchantsForge's melee <code>explosive</code>.</p>
 <h3 id="bait">Bait</h3>
-<p>Each fish you catch has a <strong>5 % per level</strong> chance (I 5 %, II 10 %, III 15 %) to come out better: a cod turns into a salmon, and any other fish comes out doubled. Junk and treasure are not touched.</p>
+<p>Each fish you catch has a <strong>5 % per level</strong> chance (I 5 %, II 10 %, III 15 %) to come out better: a cod turns into a salmon, and a salmon, tropical fish or pufferfish comes out with one more fish. Junk and treasure are not touched.</p>
 <h2 id="gatherer-pack">Gatherer pack</h2>
 <h3 id="tree-feller">Tree Feller</h3>
 <p>Chopping a log fells the connected logs of <strong>the same tree kind</strong>, up to <strong>100 logs</strong> (<code>tree-feller.max-logs</code> in <code>config.yml</code>). Two different trees side by side are not felled together. Works with every log, wood, stem and hyphae, stripped or not, nether trees and bamboo blocks included.</p>
-<p><strong>Sneak while chopping</strong> to break a single log.</p>
+<p><strong>Sneak while chopping</strong> to break a single log. Mushroom stems are not felled.</p>
 <p>Every extra log breaks as the player: ClaimsForge, WorldGuard and similar can refuse it, and the axe wears for each one. Felling stops if the axe breaks.</p>
 <h3 id="haste-aura">Haste Aura</h3>
 <p>While you hold the pickaxe you have <strong>Haste</strong> of the same level (I, II or III).</p>
 <h3 id="pocket-anvil">Pocket Anvil</h3>
 <p>The tool you hold repairs <strong>1 point of durability every 60 seconds</strong>.</p>
 <h2 id="fusion-only">Fusion only</h2>
-<p>These two are made <strong>only at the <a href="addon-fusion-altar.html">Fusion Altar</a></strong> (see <a href="addon-fusion-recipes.html">Fusion Recipes</a>). They never show up in the EnchantsForge altar, as books or from orbs.</p>
+<p>These two are made <strong>only at the <a href="addon-fusion-altar.html">Fusion Altar</a></strong> (see <a href="addon-fusion-recipes.html">Fusion Recipes</a>). They never show up in the EnchantsForge altar or from orbs. EnchantsForge's <code>/enchant info &lt;id&gt;</code> for either of them adds a line with its recipe.</p>
 <h3 id="vampire-lord">Vampire Lord</h3>
-<p>Recipe: Lifesteal III + Vampiric II. Each hit heals you <strong>half of the damage dealt</strong>, and each kill heals <strong>2 hearts</strong> more. Cannot share an item with Lifesteal or Vampiric.</p>
+<p>Recipe: Lifesteal III + Vampiric II (both from EnchantsForge). Each hit heals you <strong>half of the damage dealt</strong>, and each kill heals <strong>2 hearts</strong> more. Cannot share an item with Lifesteal or Vampiric.</p>
 <h3 id="excavator-master">Excavator Master</h3>
-<p>Recipe: Excavator I + Telekinesis I. Mining dirt, sand, gravel, snow, clay, soul sand and similar soft blocks breaks a <strong>3×3</strong> on the face you hit, and the drops go straight to your inventory. Cannot share an item with Excavator or Telekinesis.</p>
+<p>Recipe: Excavator I + Telekinesis I (both from EnchantsForge). Mining dirt, sand, gravel, snow, clay, soul sand and similar soft blocks breaks a <strong>3×3</strong> on the face you hit, and the drops go straight to your inventory. Cannot share an item with Excavator or Telekinesis.</p>
 <h2 id="exclusive">Exclusive</h2>
-<p>Only an admin can give these (EnchantsForge command or API). They never come from the altar, books, orbs or fusion.</p>
+<p>Only an admin can give these (EnchantsForge command or API). They never come from the EnchantsForge altar, orbs or fusion.</p>
 <h3 id="vein">Vein</h3>
-<p>Mining an ore mines the whole connected vein of that ore, <strong>its deepslate form included</strong>, up to <strong>32 blocks</strong> (<code>exclusive.vein.max-blocks</code>). Sneak to mine one block.</p>
+<p>Mining an ore (any <code>*_ore</code> block or Ancient Debris) mines the whole connected vein of that ore, <strong>its deepslate form included</strong>, up to <strong>32 blocks</strong> (<code>exclusive.vein.max-blocks</code>). Sneak to mine one block.</p>
 <h3 id="excavator">Excavator</h3>
 <p><strong>Sneak and mine</strong> stone-like blocks or ores to break a <strong>3×3</strong> on the plane you face (looking steeply up or down breaks a flat 3×3).</p>
-<p>Vein and Excavator break each extra block as the player, like Tree Feller: claims can refuse it and the pickaxe wears.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>Vein and Excavator break each extra block as the player, like Tree Feller: claims can refuse it and the pickaxe wears.</p>
+<h2 id="settings-per-enchantment">Settings per enchantment</h2>
+<p>Every enchant has its own entry in <code>config.yml</code>:</p>
+<pre><code class="language-yaml">enchants:
+  berserker:
+    enabled: true
+    max-level: 3
+</code></pre>
+<ul>
+<li><code>enabled: false</code> keeps the enchant on items but inert and not obtainable, like a pack switched off.</li>
+<li><code>max-level</code> can only <strong>lower</strong> the built-in cap (the "Max" column above), never raise it.</li>
+<li>Other limits: <code>tree-feller.max-logs</code> (100) and <code>exclusive.vein.max-blocks</code> (32).</li>
+</ul>
+<p><code>/ce reload</code> applies them. In game, <code>/ce admin</code> does the same from a menu (see <a href="addon-commands.html">Commands</a>). Switching enchants off needs EnchantsForge 1.6 or newer.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='applying-enchants.html'>Applying enchants</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='enchanting-altar.html'>Enchanting altar</a></li><li><a href='enchantments.html'>Enchantments</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='addon-commands.html'>Commands and permissions (V2 addon)</a></li><li><a href='addon-config.html'>Configuration reference (V2 addon)</a></li><li><a href='addon-enchant-orbs.html'>Enchant orbs (V2 addon)</a></li><li><a href='addon-fusion-altar.html'>Fusion altar (V2 addon)</a></li><li><a href='addon-fusion-recipes.html'>Fusion recipes (V2 addon)</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
