@@ -65,11 +65,11 @@
   <main id="principal"><p class='miga'><a href='../index.html'>Docs</a> / <a href='index.html'>TTSCore</a></p><h1>FAQ</h1><h2 id="will-my-plugins-work">Will my plugins work?</h2>
 <p>TTSCore is Paper 1.21.11 with changes on top, and it leaves the plugin API as Paper has it. A plugin that runs on Paper 1.21.11 runs here. The full TTS-Studio suite runs on it.</p>
 <h2 id="does-it-change-anything-when-i-first-install-it">Does it change anything when i first install it?</h2>
-<p>No. Every setting starts at its vanilla value. Until you edit <code>ttscore.yml</code>, the server plays like Paper.</p>
+<p>No. Every raid and combat setting starts at its vanilla value, so until you edit <code>ttscore.yml</code> the server plays like Paper. The three <code>performance.*</code> options are on from the start; they change what a tick costs, not what happens in it.</p>
 <h2 id="can-i-have-cannons-in-one-world-and-not-in-another">Can i have cannons in one world and not in another?</h2>
 <p>Yes. Each world has its own block and inherits from <code>default</code>. See <a href="per-world-settings.html">per-world settings</a>.</p>
 <h2 id="do-i-have-to-restart-to-try-a-value">Do i have to restart to try a value?</h2>
-<p>No. Edit the file and run <code>/ttscore reload</code>.</p>
+<p>No. Edit the file and run <code>/ttscore reload</code>. The one exception is <code>performance.waypoint-index</code>, which is read when the world loads.</p>
 <h2 id="something-behaves-oddly-is-it-ttscore-or-the-game">Something behaves oddly. is it TTSCore or the game?</h2>
 <p>Set <code>raid.enabled: false</code> in that world and reload. Every setting on this site goes back to vanilla at once. If the behaviour is still there, it is not ours.</p>
 <h2 id="i-typed-a-value-that-makes-no-sense-what-happens">I typed a value that makes no sense. what happens?</h2>

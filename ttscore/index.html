@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Docs</a> / <a href='index.html'>TTSCore</a></p><h1>TTSCore</h1><p class='linea'>The server under the plugins: 1.8 raiding on Paper 1.21</p><p>TTSCore is the server jar under the TTS-Studio plugins: a fork of Paper 1.21.11 that reaches the parts of the game a plugin cannot. Cannons that fire the same way twice, swings that land the way they did on 1.8, spawner rooms that stack, and chests that stay shut when somebody looks at them through a wall.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Docs</a> / <a href='index.html'>TTSCore</a></p><h1>TTSCore</h1><p class='linea'>The server under the plugins: 1.8 raiding on Paper 1.21</p><p class='version'>Current version <strong>1.21.11-R0.2</strong></p><p>TTSCore is the server jar under the TTS-Studio plugins: a fork of Paper 1.21.11 that reaches the parts of the game a plugin cannot. Cannons that fire the same way twice, swings that land the way they did on 1.8, spawner rooms that stack, and chests that stay shut when somebody looks at them through a wall.</p>
 <p>It runs like any Paper jar. Your plugins, your worlds and your start script stay as they are.</p>
 <h2 id="what-it-reaches">What it reaches</h2>
 <table>
@@ -76,6 +76,18 @@
 <tr>
 <td>Cannons</td>
 <td>TNT merging, dispensed TNT that flies straight, column dispensing, chain-explosion control, sand merging and how a merged stack lands</td>
+</tr>
+<tr>
+<td>Cannons across the map</td>
+<td>Primed TNT and falling sand keep the chunks they fly through loaded; collisions resolved in 1.8's axis order</td>
+</tr>
+<tr>
+<td>1.8 combat</td>
+<td>No attack cooldown, no sweep, no shield blocking, 1.8 weapon damage, Strength and Weakness, armor, golden apple, regeneration, and sword blocking with the 1.8 pose</td>
+</tr>
+<tr>
+<td>Knockback and projectiles</td>
+<td>Your own knockback profile, 0-damage hits from rods, snowballs and eggs, push away from the shooter, arrow spread, potion throw speed and angle</td>
 </tr>
 <tr>
 <td>Anvils</td>
@@ -105,9 +117,9 @@
 </table>
 <h2 id="three-rules-it-keeps">Three rules it keeps</h2>
 <ol>
-<li><strong>Nothing is on until you turn it on.</strong> A fresh TTSCore behaves exactly like the Paper it is built from. Every setting starts at its vanilla value.</li>
+<li><strong>Gameplay starts vanilla.</strong> A fresh TTSCore plays like the Paper it is built from: every raid and combat setting starts at its vanilla value. The three <code>performance.*</code> options are on; they change what a tick costs, not what happens in it.</li>
 <li><strong>Everything is per world.</strong> Worlds inherit a <code>default</code> block and write only what they change, so the cannon world and the spawn world can disagree.</li>
-<li><strong>Nothing needs a restart.</strong> <code>/ttscore reload</code> applies the file to every loaded world while players are online.</li>
+<li><strong>Reload with players online.</strong> <code>/ttscore reload</code> applies the file to every loaded world. Only <code>performance.waypoint-index</code> waits for a restart.</li>
 </ol>
 <h2 id="works-with-dominionforge-required-by-nothing">Works with DominionForge, required by nothing</h2>
 <p>DominionForge is complete on plain Paper. On TTSCore it detects the server and adds a page to <code>/df adminconfig</code> where every setting on this site can be changed with a click. New settings show up in that menu by themselves, because the server describes them to the plugin.</p>
