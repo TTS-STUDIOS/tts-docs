@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ItemForge — Commands and permissions · TTS-Studio docs</title>
-<meta name="description" content="The item in your hand, edited from one command">
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
 <li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
-<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul>
 <p class='nav-grupo'>Free</p><ul class='nav-lista'>
@@ -63,14 +63,20 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Commands and permissions</h1><h2>Commands</h2><table><thead><tr><th>Command</th><th>What it does</th><th>Aliases</th></tr></thead><tbody>
-<tr><td><code>/item</code></td><td>Edit the item in your hand.<br><span class='uso'>/item name|lore|enchant|flag|unbreakable|amount|model|head|strip|give|list|abilities</span></td><td>/itemforge, /if</td></tr>
+<tr><td><code>/item</code></td><td>Edit the item in your hand, and create, give and upgrade custom items.<br><span class='uso'>/item name|lore|enchant|flag|unbreakable|amount|model|head|strip|give|list|armory|gem|upgrade|table|progress|create|editor|recipe|set|abilities|reload</span></td><td>/itemforge, /if</td></tr>
 <tr><td><code>/rename</code></td><td>Rename the item in your hand (the same as /item name).<br><span class='uso'>/rename &lt;name&gt;</span></td><td>—</td></tr>
 </tbody></table>
 <h2>Permissions</h2><p>Every node below is declared in the plugin itself, so your permissions plugin lists them without you typing them by hand.</p><table><thead><tr><th>Node</th><th>Grants</th><th>Default</th></tr></thead><tbody>
 <tr><td><code>itemforge.player</code></td><td>Rename and write lore with colours — the player kit.</td><td>nobody</td></tr>
+<tr><td><code>itemforge.seal.alert</code></td><td>Get a message when two copies of the same sealed item show up.</td><td>operators</td></tr>
 <tr><td><code>itemforge.bypass.cost</code></td><td>Edit without paying the costs in config.yml.</td><td>operators</td></tr>
 <tr><td><code>itemforge.bypass.cooldown</code></td><td>Edit without waiting for the cooldowns in config.yml.</td><td>operators</td></tr>
 <tr><td><code>itemforge.gems</code></td><td>Socket gems into catalog items by clicking them with the gem.</td><td>everyone</td></tr>
+<tr><td><code>itemforge.gems.remove</code></td><td>Take a gem out of an item (/item gem remove).</td><td>everyone</td></tr>
+<tr><td><code>itemforge.gems.fuse</code></td><td>Fuse equal gems into the next rank (/item gem fuse).</td><td>everyone</td></tr>
+<tr><td><code>itemforge.upgrade</code></td><td>Upgrade the item in hand from +1 to +10 (/item upgrade).</td><td>everyone</td></tr>
+<tr><td><code>itemforge.forge.table</code></td><td>Open the forge table (/item table or the configured block).</td><td>everyone</td></tr>
+<tr><td><code>itemforge.progress.admin</code></td><td>Set the XP of the item in hand (/item progress set).</td><td>operators</td></tr>
 <tr><td><code>itemforge.use</code></td><td>Use /item at all.</td><td>operators</td></tr>
 <tr><td><code>itemforge.name</code></td><td>Rename the item in hand.</td><td>operators</td></tr>
 <tr><td><code>itemforge.lore</code></td><td>Edit the lore.</td><td>operators</td></tr>
@@ -82,13 +88,19 @@
 <tr><td><code>itemforge.head</code></td><td>Turn a head into somebody&#x27;s head.</td><td>operators</td></tr>
 <tr><td><code>itemforge.give</code></td><td>Give catalog items and list the catalog.</td><td>operators</td></tr>
 <tr><td><code>itemforge.abilities.edit</code></td><td>Open the in-game ability editor (/item abilities) and write catalog files with it.</td><td>operators</td></tr>
+<tr><td><code>itemforge.abilities.edit.console</code></td><td>Save command actions that run as the console in the ability editor (outside the whitelist). Gives the power of the console; nobody has it by default.</td><td>nobody</td></tr>
+<tr><td><code>itemforge.items.edit</code></td><td>Create and edit catalog items in the game (/item create, /item editor).</td><td>operators</td></tr>
+<tr><td><code>itemforge.armory.view</code></td><td>Open the armory (/item armory).</td><td>everyone</td></tr>
+<tr><td><code>itemforge.armory.try</code></td><td>Try an armory item for a short time and spawn the practice dummy.</td><td>everyone</td></tr>
+<tr><td><code>itemforge.armory.take</code></td><td>Take real copies from the armory.</td><td>operators</td></tr>
+<tr><td><code>itemforge.armory.hint</code></td><td>Get the one-line armory hint when joining.</td><td>operators</td></tr>
 <tr><td><code>itemforge.reload</code></td><td>Reload config and language files.</td><td>operators</td></tr>
 <tr><td><code>itemforge.format.colour</code></td><td>Use colours in names and lore.</td><td>operators</td></tr>
 <tr><td><code>itemforge.format.style</code></td><td>Use bold, italic, underline and strikethrough.</td><td>operators</td></tr>
 <tr><td><code>itemforge.format.magic</code></td><td>Use obfuscated text, which renders as unreadable scrambling.</td><td>nobody</td></tr>
 <tr><td><code>itemforge.protected</code></td><td>Edit the materials listed in protected-materials.</td><td>operators</td></tr>
 <tr><td><code>itemforge.limits.bypass</code></td><td>Ignore the length and enchantment-level limits.</td><td>nobody</td></tr>
-</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

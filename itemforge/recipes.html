@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Recipes, repair and upgrades · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Recipes, repair and upgrades</h1><h2 id="ingredients">Ingredients</h2>
+<table>
+<thead>
+<tr>
+<th>you write</th>
+<th>it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DIAMOND</code></td>
+<td>the plain Minecraft item. Catalog items or items from other plugins do not count</td>
+</tr>
+<tr>
+<td><code>hollow_axe</code></td>
+<td>an item from your catalog</td>
+</tr>
+<tr>
+<td><code>mythic:ink</code></td>
+<td>a MythicMobs item</td>
+</tr>
+<tr>
+<td><code>nexo:id</code>, <code>itemsadder:ns:id</code>, <code>oraxen:id</code>, <code>mmoitems:TYPE:ID</code></td>
+<td>items from those plugins</td>
+</tr>
+<tr>
+<td><code>...*8</code></td>
+<td>how many</td>
+</tr>
+</tbody>
+</table>
+<p>A recipe that names a plugin you do not have is skipped with a warning.</p>
+<h2 id="the-seven-types">The seven types</h2>
+<table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>where</th>
+<th>keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shaped</code></td>
+<td>crafting table and crafter</td>
+<td><code>shape</code>, <code>ingredients: { M: ... }</code></td>
+</tr>
+<tr>
+<td><code>shapeless</code></td>
+<td>crafting table and crafter</td>
+<td><code>ingredients: [ ... ]</code></td>
+</tr>
+<tr>
+<td><code>smithing</code></td>
+<td>smithing table, Minecraft 1.20 or newer</td>
+<td><code>template</code>, <code>base</code>, <code>addition</code>, <code>extra-cost</code>, <code>money</code>, <code>carry</code></td>
+</tr>
+<tr>
+<td><code>cooking</code></td>
+<td>furnaces</td>
+<td><code>input</code>, <code>station</code> (<code>furnace</code>, <code>smoker</code>, <code>blast</code>), <code>xp</code>, <code>time</code> (ticks)</td>
+</tr>
+<tr>
+<td><code>stonecutting</code></td>
+<td>stonecutter</td>
+<td><code>input</code>, <code>money</code>, <code>levels</code></td>
+</tr>
+<tr>
+<td><code>anvil</code></td>
+<td>anvil</td>
+<td><code>base</code>, <code>addition</code>, <code>levels</code>, <code>money</code>, <code>extra-cost</code></td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>/item table</code>, or the block in <code>forge.table-block</code></td>
+<td><code>ingredients</code> with amounts, <code>levels</code>, <code>money</code>, <code>extra-cost</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-yaml">recipes:
+  hollow_axe_1:
+    type: shaped
+    result: hollow_axe
+    shape: [&quot;MM&quot;, &quot;MS&quot;, &quot; S&quot;]
+    ingredients: { M: DIAMOND_BLOCK, S: STICK }
+  hollow_axe_2:
+    type: smithing
+    result: hollow_axe_echo
+    template: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+    base: hollow_axe
+    addition: &quot;NETHERITE_INGOT*2&quot;
+</code></pre>
+<ul>
+<li><code>result</code> and <code>amount</code> are common to all. <code>since: "1.19"</code> skips a recipe on older servers without a warning.</li>
+<li>
+<p><code>extra-cost</code> is taken from the inventory. <code>money</code> needs Vault. Without enough of either, the result cannot be taken and a
+message says what is missing.</p>
+</li>
+<li>
+<p>A step up at the smithing table keeps the enchantments, the gems, the name and the wear (<code>carry: true</code>). A cracked item has
+to be repaired first.</p>
+</li>
+<li>
+<p>Catalog items stay out of vanilla recipes: <code>recipes.protect-custom-items</code>.</p>
+</li>
+<li><code>/item table</code> opens only if there is a recipe of type <code>table</code>.</li>
+<li>On Folia, recipe changes made with players online start working when nobody is online or after a restart.</li>
+</ul>
+<h2 id="repair">Repair</h2>
+<p>Left slot of the anvil: the item. Right slot: the first material in <code>repair.materials</code>. The others are taken from the
+inventory. It removes the crack and, with <code>restore-durability</code>, the wear.</p>
+<h2 id="upgrades-from-1-to-10">Upgrades from +1 to +10</h2>
+<p><code>/item upgrade</code> tries the next step on the item in hand, and <code>/item upgrade info</code> says the chance. A failed try spends the
+cost but <strong>never breaks the item or takes a level off it</strong>. Each level adds 5% to every positive attribute
+(<code>upgrade.bonus-per-level</code>). Chances and costs are in <code>upgrade</code> in <code>config.yml</code>; as it comes, a try is free.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

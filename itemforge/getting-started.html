@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Getting started · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Getting started</h1><h2 id="requirements">Requirements</h2>
+<ul>
+<li>Spigot, Paper, Purpur or Folia <strong>1.17 to 26.x</strong>, with the Java your Minecraft version asks for.</li>
+<li>Nothing else is needed. Vault adds prices, PlaceholderAPI adds placeholders; see <a href="compatibility.html">Compatibility</a>.</li>
+</ul>
+<h2 id="install">Install</h2>
+<ol>
+<li>Put the jar in <code>plugins/</code> and restart.</li>
+<li>
+<p>If your store gave you a licence key, write it in <code>license-key</code> in <code>plugins/ItemForge/config.yml</code>. BuiltByBit
+downloads already carry theirs: leave it blank.</p>
+</li>
+<li>
+<p>Choose your language in <code>language</code>: <code>en</code>, <code>es</code>, <code>pt</code> or <code>fr</code>. Then <code>/item reload</code>.</p>
+</li>
+</ol>
+<p>ItemForge comes with 60 ready items in six packs (beasts, mining, gems, magic, PvP and bosses). Open
+<code>/item armory</code> to see them all and try any of them for a minute. The names and descriptions of those items are in English;
+edit them in <code>catalog/</code>.</p>
+<h2 id="your-first-item">Your first item</h2>
+<p>In the game: <code>/item create my_sword</code>, pick what you want in the menu, and <code>/item give my_sword</code>.</p>
+<p>In a file, <code>plugins/ItemForge/catalog/mine.yml</code>:</p>
+<pre><code class="language-yaml">items:
+  my_sword:
+    material: DIAMOND_SWORD
+    name: &quot;&lt;gradient:#ffd166:#ff6b6b&gt;My sword&lt;/gradient&gt;&quot;
+    rarity: epic
+    description:
+      - &quot;&lt;gray&gt;Right-click to dash.&quot;
+    abilities:
+      dash:
+        trigger: right_click
+        cooldown: 5
+        actions:
+          - { type: launch, forward: 1.5, flat: true }
+</code></pre>
+<p><code>/item reload</code> and it exists. A file with a mistake is reported in the console and does not take the others down.</p>
+<h2 id="updating-from-3x">Updating from 3.x</h2>
+<p>Replace the jar and restart. Your catalog, recipes and sets work as they are.</p>
+<ul>
+<li><strong>Nothing new switches on by itself.</strong> <code>/item upgrade</code>, the Armory and taking gems out would give players something they
+did not have, so with a config.yml from 3.x they stay off and the console says which lines to add:</li>
+</ul>
+<p><code>yaml
+  upgrade:
+    enabled: true
+  modules:
+    armory: true
+  gems:
+    remove: true</code></p>
+<ul>
+<li>
+<p><strong>Items players already own are sealed</strong> within two seconds of reaching an inventory. That is <code>seal.migrate: true</code>.
+Once everybody has joined since the update, set it to <code>false</code>: from then on an item without a seal is a fake.</p>
+</li>
+<li>
+<p><strong>Chests, shulkers and ender chests</strong> do not need opening beforehand: each item is sealed when it is taken out.</p>
+</li>
+<li>
+<p><strong>Do your own plugins write the <code>itemforge:id</code> tag?</strong> They must call <code>ItemForgeApi.seal(stack)</code> afterwards, or the item
+turns grey. See <a href="developer-api.html">Developer API</a>.</p>
+</li>
+<li>
+<p>Going back to 3.0.5 works: it reads sealed items without trouble.</p>
+</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

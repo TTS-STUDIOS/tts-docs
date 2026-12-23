@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Catalog: items, gems, levels and sets · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Catalog: items, gems, levels and sets</h1><pre><code>plugins/ItemForge/
+  catalog/*.yml   items      (root key items:)
+  recipes/*.yml   recipes    (root key recipes:)
+  sets/*.yml      sets       (root key sets:)
+</code></pre>
+<p>Use as many files as you like. Ids are lower case (<code>a-z 0-9 _</code>) and texts are MiniMessage.</p>
+<h2 id="an-item">An item</h2>
+<pre><code class="language-yaml">items:
+  hollow_axe:
+    material: DIAMOND_AXE
+    name: &quot;&lt;gradient:#7b2ff7:#f107a3&gt;Hollow Axe&lt;/gradient&gt;&quot;
+    rarity: rare
+    description: [&quot;&lt;gray&gt;It weighs like a memory.&quot;]
+    enchants: [&quot;sharpness:5&quot;, &quot;ef:vein:1&quot;]
+    attributes:
+      - { attribute: attack_damage, amount: 2.0, operation: add, slot: hand }
+    on-death: crack
+    repair: { materials: [&quot;NETHERITE_INGOT*2&quot;], cost-levels: 3 }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>material</code></td>
+<td>the Minecraft item</td>
+</tr>
+<tr>
+<td><code>name</code>, <code>description</code>, <code>warnings</code></td>
+<td>texts; warnings go after the description</td>
+</tr>
+<tr>
+<td><code>rarity</code></td>
+<td><code>common</code>, <code>rare</code>, <code>epic</code>, <code>legendary</code>, one you add in <code>catalog.rarities</code>, or your own text</td>
+</tr>
+<tr>
+<td><code>origin</code>, <code>piece</code></td>
+<td>the "Origin: ..." line, and "Piece 1 of 4" (<code>"1/4"</code>)</td>
+</tr>
+<tr>
+<td><code>custom_model_data</code></td>
+<td>the number your resource pack uses</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>take the look of a Nexo, ItemsAdder or Oraxen item (<code>nexo:ruby_sword</code>)</td>
+</tr>
+<tr>
+<td><code>trim</code></td>
+<td>a vanilla armor trim, <code>pattern:material</code> (<code>"flow:quartz"</code>), with or without a resource pack</td>
+</tr>
+<tr>
+<td><code>enchants</code></td>
+<td><code>name:level</code>; <code>ef:id:level</code> for EnchantsForge</td>
+</tr>
+<tr>
+<td><code>attributes</code></td>
+<td><code>attribute</code>, <code>amount</code>, <code>operation</code> (<code>add</code>, <code>mult_base</code>, <code>mult_total</code>), <code>slot</code> (<code>hand</code>, <code>off_hand</code>, <code>head</code>, <code>chest</code>, <code>legs</code>, <code>feet</code>, <code>any</code>). They add to the values the item has in Minecraft</td>
+</tr>
+<tr>
+<td><code>durability</code>, <code>unbreakable</code></td>
+<td>its own durability, or none</td>
+</tr>
+<tr>
+<td><code>flags</code>, <code>glow</code></td>
+<td>things to hide in the description (<code>HIDE_ATTRIBUTES</code>), and the enchanted shine</td>
+</tr>
+<tr>
+<td><code>on-death</code></td>
+<td><code>drop</code>, or <code>crack</code>: it comes back to its owner cracked</td>
+</tr>
+<tr>
+<td><code>repair</code></td>
+<td><code>materials</code>, <code>cost-levels</code>, <code>restore-durability</code>: how it is repaired at an anvil</td>
+</tr>
+<tr>
+<td><code>soulbound</code></td>
+<td><code>true</code>: bound to its first owner; not dropped, stored, traded or lost on death</td>
+</tr>
+<tr>
+<td><code>set</code>, <code>tier</code></td>
+<td>the set it belongs to and its step in the line (1 by default)</td>
+</tr>
+<tr>
+<td><code>sockets</code>, <code>socket-colors</code></td>
+<td>up to 6 gem sockets, or a list of colours: <code>[red, blue, any]</code></td>
+</tr>
+<tr>
+<td><code>gem</code>, <code>gem-color</code>, <code>gem-rank</code>, <code>gem-fuse</code></td>
+<td>makes it a gem; see below</td>
+</tr>
+<tr>
+<td><code>abilities</code></td>
+<td>see <a href="abilities.html">Abilities</a></td>
+</tr>
+<tr>
+<td><code>progression</code></td>
+<td>see below</td>
+</tr>
+</tbody>
+</table>
+<p>The description is written for you, and again when the item cracks, is repaired or goes up. Its order is in
+<code>catalog.lore-layout</code>.</p>
+<h2 id="cracked-items">Cracked items</h2>
+<p>With <code>on-death: crack</code> the item is not dropped: it comes back when its owner respawns, cracked. A cracked item gives half its
+attributes and has no abilities until it is repaired at an anvil. Graves plugins do not see it, so it is never doubled.</p>
+<h2 id="gems">Gems</h2>
+<pre><code class="language-yaml">items:
+  ruby:
+    material: RED_DYE
+    gem: true
+    gem-color: red
+    gem-fuse: ruby_2
+    attributes:
+      - { attribute: attack_damage, amount: 1.5, operation: add, slot: hand }
+</code></pre>
+<p>Click the gem on an item with a free socket. A gem adds its <code>attributes</code> and its <code>abilities</code>. A <code>red</code>, <code>blue</code> or <code>green</code> gem
+needs a socket of its colour or an <code>any</code> one; a <code>prism</code> gem fits everywhere.</p>
+<p><code>/item gem remove</code> takes the last gem out and gives it back (<code>gems.remove-cost</code> sets a price, and <code>gems.remove: false</code> forbids it). <code>/item gem fuse &lt;gem&gt;</code> turns
+three equal gems into the one named in <code>gem-fuse</code> (<code>gems.fuse-count</code>).</p>
+<h2 id="levels">Levels</h2>
+<pre><code class="language-yaml">    progression:
+      mode: item
+      xp: { kill: 10, mine: 1, chop: 1, fish: 5 }
+      levels:
+        - { xp: 0,  title: &quot;&lt;gray&gt;Level I&quot; }
+        - { xp: 20, title: &quot;&lt;gold&gt;Level II&quot;, model: 1902, attributes: [{ attribute: attack_damage, amount: 3, slot: hand }] }
+</code></pre>
+<p><code>xp</code> in a level is the total needed to reach it. Each level can change the title, <code>model</code>, <code>lore</code> and <code>attributes</code>; its
+attributes replace those of the level before. With <code>mode: item</code> the level lives in the item. With <code>mode: player</code> it lives in
+the player, who gets the item back if it is lost (<code>progression.restore</code>). <code>/item progress</code> shows where you are.</p>
+<h2 id="sets">Sets</h2>
+<pre><code class="language-yaml">sets:
+  echoes:
+    name: &quot;&lt;gradient:#7b2ff7:#f107a3&gt;Echo Set&lt;/gradient&gt;&quot;
+    count-hands: false
+    cracked-counts: false
+    bonuses:
+      2:
+        hearts: 2
+        attributes: [ { attribute: armor, amount: 2 } ]
+      4:
+        effects: [ { type: speed, amplifier: 0, duration: 6, every: 30 } ]
+        triggers:
+          - below-health-percent: 30
+            cooldown: 120
+            effects: [ { type: resistance, amplifier: 1, duration: 4 } ]
+</code></pre>
+<p>Items join with <code>set: echoes</code>. Bonuses add up: with 4 pieces you also have the one for 2.</p>
+<table>
+<thead>
+<tr>
+<th>bonus</th>
+<th>what it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hearts</code></td>
+<td>extra hearts</td>
+</tr>
+<tr>
+<td><code>effects</code></td>
+<td>a potion effect every <code>every</code> seconds (0 = always on)</td>
+</tr>
+<tr>
+<td><code>triggers</code></td>
+<td>effects when health falls under a %, with a wait</td>
+</tr>
+<tr>
+<td><code>attributes</code></td>
+<td>flat values while worn</td>
+</tr>
+<tr>
+<td><code>particles</code></td>
+<td><code>{ type: flame, count: 3 }</code> around the player</td>
+</tr>
+<tr>
+<td><code>immune</code></td>
+<td>damage that does nothing: <code>[fire, fire_tick, lava]</code></td>
+</tr>
+<tr>
+<td><code>gem-bonus</code></td>
+<td>% more from the gems in the pieces</td>
+</tr>
+<tr>
+<td><code>ability</code></td>
+<td><code>{ type: high-jump, amplifier: 2, duration: 3 }</code> when crouching</td>
+</tr>
+</tbody>
+</table>
+<p><code>includes: [other_set]</code> makes a mixed set that also counts pieces of those. <code>awakened: { pieces: 4, min-tier: 3, triggers: [...] }</code>
+replaces the triggers when every piece is of that <code>tier</code> or better. <code>sets.disabled-worlds</code> in <code>config.yml</code> switches bonuses
+off in a world.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ItemForge — ItemForge · TTS-Studio docs</title>
-<meta name="description" content="The item in your hand, edited from one command">
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
 <li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
-<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul>
 <p class='nav-grupo'>Free</p><ul class='nav-lista'>
@@ -62,73 +62,50 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>ItemForge</h1><p class='linea'>The item in your hand, edited from one command</p><p class='version'>Current version <strong>3.0.1</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ItemForge edits the item in your hand from one command, on Paper and Spigot from 1.17 to 26.x: name, lore, enchantments, flags, unbreakable, stack size, custom model data and player heads. No other plugin is needed.</p>
-<p>It also keeps a catalog: the custom items of your server written once in a file, with their own recipes, sets, abilities, gem sockets and what happens to them when a player dies.</p><p>What sets it apart from the rename command your server probably has is not the list of verbs. It is that the three things those commands get wrong are the three things a staff member gets blamed for later.</p><figure class='clip'><img src='../media/itemforge/gif-rename.gif' alt='Name and lore' loading='lazy' width='960' height='540'><figcaption>Name and lore</figcaption></figure><h2>The three decisions</h2><ul>
-<li><strong>Length is a limit, and it counts what the player sees:</strong> formatting codes take no room on screen, so they don't count against it. A name past the limit breaks anvils, holograms and hover text, which is why the ceiling exists.</li>
-<li><strong>Colour, style and obfuscated text are three permissions:</strong> colour is decoration, bold is how a dropped item passes for a staff one, and obfuscated text scrambles what the item is. <code>itemforge.format.magic</code> defaults to false, not to operators.</li>
-<li><strong>It lives in your config:</strong> to protect another material you don't recompile anything, and a material name that doesn't exist is reported on startup instead of silently doing nothing.</li>
-</ul><h2>Your own items, in a file</h2><ul>
-<li><strong>The catalog:</strong> each item in <code>catalog/*.yml</code> has its material, model, a name with gradients, enchantments (vanilla, or EnchantsForge ones with <code>ef:</code>), attributes and its own durability. The description is written for you: rarity, where it comes from, "Piece 1 of 2" and any warning. <code>/item give &lt;id&gt;</code> hands it out and <code>/item list</code> shows them all.</li>
-<li><strong>Recipes and tiers:</strong> shaped and shapeless crafting, the smithing table (with amounts, and a price in money if you want one) and anvil repair with one or two materials you choose. An ingredient is matched exactly, so a renamed stick is not your custom stick. Going up a tier keeps the enchantments, the durability, the name the player gave it and its armor trim. Every smithing and repair is written to <code>forge.log</code>.</li>
-<li><strong>Custom items stay out of vanilla recipes:</strong> a custom nether star does not craft a beacon and a catalog diamond piece is not turned into netherite outside its own recipe. On by default.</li>
-<li><strong>Sets:</strong> wearing two or more pieces gives potion effects, extra hearts, or a bonus that fires when health drops below a percentage, with its own cooldown. Lobbies and creative worlds can be left out.</li>
-<li><strong>Cracked items:</strong> with <code>on-death: crack</code> the item is never dropped. It comes back at respawn cracked, without its ability and with half its attributes, until someone repairs it at an anvil.</li>
-<li><strong>Owned items follow the catalog:</strong> change a value in the file and the copies players already carry are updated when they join or after <code>/item reload</code>.</li>
-</ul><h2>Abilities</h2><p>A catalog item can do something when it is used: leap at an enemy and bite it, heal its wearer when hit, mine a 3x3 square, throw up a wall for five seconds. An ability is built from pieces: one trigger, any conditions, then actions in order.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>ItemForge</h1><p class='linea'>Build custom items in the game, with 60 ready to use</p><p class='version'>Current version <strong>4.0.1</strong> (2026-12-23) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>ItemForge lets you build custom items inside the game. Hold an item, run <code>/item create</code>, and pick its name, rarity, sockets and abilities from a menu. You don't need to open a file, and it runs on Paper, Spigot and Folia from 1.17 to 26.x with no other plugin.</p>
+<figure class='clip'><img src='../media/itemforge/gif-editor.gif' alt='Build it in a menu' loading='lazy' width='960' height='540'><figcaption>Build it in a menu</figcaption></figure><figure class='clip'><img src='../media/itemforge/gif-library.gif' alt='Add an ability' loading='lazy' width='960' height='540'><figcaption>Add an ability</figcaption></figure><h2>What you can build</h2><ul>
+<li><strong>Items with abilities:</strong> pick one of 40 finished abilities, or put your own together from 20 triggers, 22 conditions and 44 actions. Leaps, beams, chain lightning, 3x3 mining, shields, hooks and teleports are all in there.</li>
+<li><strong>Items that grow:</strong> an item can gain XP from kills, mining, chopping and fishing, and change its title, look and stats at each level.</li>
+<li><strong>Recipes:</strong> crafting table, smithing table, furnaces, stonecutter, anvil and a forge table of its own. A recipe can cost money or levels.</li>
+<li><strong>Sets:</strong> wearing two or more pieces gives effects, extra hearts, or a bonus that fires when health is low.</li>
+</ul>
+<p>Prefer files? Everything is in <code>catalog/</code>, <code>recipes/</code> and <code>sets/</code>, and the editor keeps the comments you write there.</p><h2>60 Items ready to use</h2><p>Six packs come in the jar: beasts, mining, gems, magic, PvP and bosses. Every item in these clips is in the download, except the sword we build in the first two. Delete a pack's file and its items are gone.</p>
+<figure class='clip'><img src='../media/itemforge/gif-armory.gif' alt='Try before you give' loading='lazy' width='960' height='540'><figcaption>Try before you give</figcaption></figure>
 <ul>
-<li><strong>35 pieces in the jar:</strong> 8 triggers (right click, crouch and right click, hit, crouch, taking damage, breaking a block, a kill), 9 conditions (aimed target, owner, permission, world, health, crouching, block, creature, chance) and 18 actions, from <code>leap</code>, <code>jaws</code>, <code>damage</code> and <code>heal</code> to <code>break_area</code>, <code>place_temp</code>, <code>explosion</code>, <code>bossbar</code>, <code>command</code> and <code>consume</code>. Each one can be switched off in <code>config.yml</code>.</li>
-<li><strong>They ask before they hit:</strong> regions, claims, PvP toggles and teams are checked first. An ally in the line of sight is skipped for the enemy behind them, an explosion never hurts its owner, and the area tools break only what the player could break.</li>
-<li><strong>Nothing is left behind:</strong> temporary blocks only go into air, drop nothing and are put back after a crash. A failed condition spends no cooldown.</li>
-<li><strong>Cooldowns per item:</strong> the grey shadow is on that item only, abilities can share a wait, and a sound tells the player when it is ready.</li>
-<li><strong>Bound items:</strong> <code>/item give &lt;id&gt; &lt;player&gt; 1 bound</code>, or bind on first use. In anyone else's hands the item does nothing.</li>
-<li><strong>Edited in game:</strong> <code>/item abilities</code> opens a chest menu with every piece, what each option does and its default. Anything that would not load is shown in red before you save.</li>
-<li><strong>Open to other plugins:</strong> add your own triggers, conditions and actions through <code>ItemForgeApi.abilities()</code>, and cancel or change a hit with <code>ItemAbilityHitEvent</code>.</li>
-</ul><h2>Gems and sockets</h2><ul>
-<li><strong>Sockets:</strong> give a catalog item <code>sockets: 1</code> to <code>6</code> and the empty sockets show in its description.</li>
-<li><strong>Gems:</strong> a catalog item with <code>gem: true</code> is a gem. Click it on the item in an inventory and its attributes are added to the item.</li>
-<li><strong>They stay put:</strong> gems survive a tier upgrade and a catalog reload. Players can set them by default (<code>itemforge.gems</code>).</li>
+<li><strong>The Armory:</strong> <code>/item armory</code> shows every item in tabs. A player can try one for a minute. The copy can't be dropped, stored or sold.</li>
+<li><strong>The practice dummy:</strong> it shows the damage of each hit and ability.</li>
+<li><strong>Resource pack:</strong> 12 of the items have a texture of their own in an optional pack. Without it they look like vanilla items.</li>
 </ul>
-<figure class='clip'><img src='../media/itemforge/gif-bite.gif' alt='Abilities on items' loading='lazy' width='960' height='540'><figcaption>Abilities on items</figcaption></figure><figure class='clip'><img src='../media/itemforge/gif-sockets.gif' alt='Gem sockets' loading='lazy' width='960' height='540'><figcaption>Gem sockets</figcaption></figure><h2>Details that only show up in use</h2><ul>
-<li><strong>Italic is turned off</strong> on every name and lore line. Minecraft italicises any custom name by itself, so a name typed with no formatting would otherwise come out formatted.</li>
-<li><strong>A tag nobody granted has no meaning:</strong> the parser is built from the player's permissions, so a tag that isn't colour, style or obfuscated is left on the item as plain text.</li>
-<li><strong><code>/item head &lt;player&gt;</code> never freezes the server.</strong> The head is set by owner name, and a name nobody has used shows the default skin instead of an error.</li>
-<li><strong><code>/item strip</code> asks for every permission it uses.</strong> It removes the name, lore, enchantments, flags, unbreakable and the model, so it needs all six, not just the two for name and lore.</li>
-<li><strong>Both <code>&amp;</code> codes and modern tags</strong> are accepted, so your staff don't have to relearn anything.</li>
-<li><strong>Vanilla <code>/item replace</code> and <code>/item modify</code> still work.</strong> They are handed to Minecraft instead of showing ItemForge's usage.</li>
-</ul>
-<figure class='clip'><img src='../media/itemforge/gif-editor.gif' alt='Edit abilities in game' loading='lazy' width='960' height='540'><figcaption>Edit abilities in game</figcaption></figure><h2>Commands</h2><ul>
-<li><code>/item name &lt;text&gt;</code>, or with no text to clear it. <code>/rename &lt;text&gt;</code> does the same.</li>
-<li><code>/item lore add|set|remove|clear</code></li>
-<li><code>/item enchant &lt;name&gt; &lt;level&gt;</code>, <code>/item unenchant &lt;name&gt;</code> and <code>/item clearenchants</code>. Names resolve the way a player would type them, with tab completion.</li>
-<li><code>/item flag &lt;flag&gt;</code>, <code>/item unbreakable</code>, <code>/item amount &lt;n&gt;</code> and <code>/item model &lt;n&gt;</code></li>
-<li><code>/item give &lt;id&gt; [player] [amount] [bound]</code> and <code>/item list</code> for the catalog.</li>
-<li><code>/item abilities [id]</code> opens the ability editor for a catalog item, or the one in your hand.</li>
-<li><code>/item head &lt;player&gt;</code>, <code>/item strip</code> and <code>/item reload</code> (aliases <code>/itemforge</code> and <code>/if</code>).</li>
-</ul><h2>Permissions</h2><ul>
-<li>One per verb (<code>itemforge.name</code>, <code>itemforge.lore</code>, <code>itemforge.enchant</code> and so on), so a builder rank can rename but not make things unbreakable. All default to operators.</li><li><code>itemforge.player</code> is the kit to hand a default group: rename and lore with colours only. No bold or italic, no obfuscated text and no protected materials.</li>
-<li><code>itemforge.give</code> to hand out catalog items and see the list, and <code>itemforge.abilities.edit</code> for the ability editor.</li>
-<li><code>itemforge.gems</code> lets a player set gems, and is the one node every player has by default.</li>
-<li>Three for formatting: <code>itemforge.format.colour</code>, <code>itemforge.format.style</code> and <code>itemforge.format.magic</code>.</li>
-<li><code>itemforge.protected</code> for the material list, and <code>itemforge.limits.bypass</code> for a staff member testing something. The second defaults to false: it is granted, not inherited by being an operator.</li>
-<li>Every node is declared in <code>plugin.yml</code>, so your permissions plugin can see them all.</li>
-</ul><h2>Configurable</h2><ul>
-<li>Longest display name, longest lore line and how many lore lines an item may carry.</li>
-<li>The highest enchantment level, and the largest stack <code>/item amount</code> will set.</li>
-<li>The protected material list: spawners, written books and filled maps out of the box, because a renamed one of those is how a fake passes for the real thing. Add your own.</li>
-<li>Whether every edit is written to the console: who, which item and what changed.</li><li>A price (with Vault) and a cooldown per verb, for the player kit. The money is checked before the edit and taken after it; if the payment fails, the item goes back as it was. Staff skip both with <code>itemforge.bypass.cost</code> and <code>itemforge.bypass.cooldown</code>.</li>
-<li>Abilities on or off, piece by piece, and a debug mode that tells you in the console why a gesture did or didn't fire.</li>
-<li>The order of the automatic description, and your own rarities.</li>
-<li>English and Spanish are included, item descriptions follow the server language, and every string a player sees lives in the language file.</li>
+<figure class='clip'><img src='../media/itemforge/gif-bite.gif' alt='Beast Fang IV' loading='lazy' width='960' height='540'><figcaption>Beast Fang IV</figcaption></figure>
+<figure class='clip'><img src='../media/itemforge/gif-hammer.gif' alt='Hammer and vein pick' loading='lazy' width='960' height='540'><figcaption>Hammer and vein pick</figcaption></figure><h2>Gems, upgrades and death</h2><figure class='clip'><img src='../media/itemforge/gif-gems.gif' alt='Gems and sockets' loading='lazy' width='960' height='540'><figcaption>Gems and sockets</figcaption></figure>
+<ul>
+<li><strong>Gems:</strong> up to six sockets per item, each with its colour if you want. A gem adds stats or a whole ability. Players can take gems out and fuse three into a better one.</li>
+<li><strong>Upgrades:</strong> <code>/item upgrade</code> goes from +1 to +10. You set the chance and the price of each step, and a failed try never breaks the item or lowers its level.</li>
+<li><strong>Cracked items:</strong> an item can come back from a death at half strength and without its ability until its owner repairs it at an anvil.</li>
+<li><strong>Soulbound items:</strong> they stay with their owner. They can't be dropped, stored or traded, and they come back after a death.</li>
+</ul><h2>Protection</h2><ul>
+<li><strong>Signed items:</strong> each item carries a signature made with a key only your server has. A forged one turns grey and does nothing, and two copies of the same item send your staff an alert.</li>
+<li><strong>Abilities ask first:</strong> regions, claims, PvP toggles and teams are checked before a hit, and the area tools break only what the player could break.</li>
+<li><strong>Vanilla recipes stay safe:</strong> a custom nether star does not craft a beacon.</li>
+</ul><h2>The rename command is still here</h2><p><code>/rename</code> and <code>/item name</code>, <code>lore</code>, <code>enchant</code>, <code>flag</code>, <code>model</code> and <code>head</code> edit the item in your hand. Give your players <code>itemforge.player</code> and they get names and lore with colours, and nothing else. You can set a price and a wait. Colour, bold and scrambled text are three separate permissions.</p><h2>Updating from 3.x</h2><ul>
+<li>Replace the jar and restart. Your items, recipes and sets work as they are.</li>
+<li>Upgrades, the Armory and taking gems out stay off until you turn them on. The console tells you which lines to add.</li>
+<li>The update is free for everyone who owns ItemForge.</li>
 </ul><h2>Requirements</h2><ul>
-<li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
-<li>No other plugin needed. Smithing recipes need 1.20 or newer. Optional: Vault for prices, MythicMobs items as ingredients, EnchantsForge enchantments on catalog items, and CombatLogger (a combat-logger's cracking pieces drop already cracked).</li>
-</ul><h2>FAQ</h2><p><strong>Can a player use it?</strong><br>Yes, and safely: give them <code>itemforge.player</code> and they get <code>/rename</code> and lore with colours, nothing else. Set a price and a cooldown in <code>config.yml</code> if renaming should cost something. Everything else defaults to operators.</p>
-<p><strong>Can I stop people renaming spawners?</strong><br>Spawners are protected out of the box. Add any other material to the protected list in <code>config.yml</code>.</p>
-<p><strong>Can a catalog item do something special?</strong><br>Yes: give it an <code>abilities:</code> section, or build it in game with <code>/item abilities</code>. The example <code>fang_blade</code> leaps at a target and bites it.</p>
-<p><strong>Can I see who edited what?</strong><br>Yes. Turn on the console log and every edit is written with the player, the item and the change.</p>
+<li>Paper, Spigot, Purpur or Folia from 1.17 to 26.x, on the Java version your server already uses.</li>
+<li>Smithing recipes need 1.20 or newer.</li>
+<li>Optional: Vault for prices, PlaceholderAPI, MythicMobs items as ingredients, and links with CrateForge, QuestForge, HudForge, TradeForge, EnchantsForge and CombatLogger.</li>
+</ul><h2>What we have not tested</h2><ul>
+<li><strong>Nexo, ItemsAdder, Oraxen and MMOItems:</strong> they are paid plugins and we don't own them. Nexo, ItemsAdder and Oraxen items are supported as ingredients and as a look, written from their public API. If something does not fit, tell us and we'll fix it.</li>
+<li><strong>Bedrock on a phone:</strong> menus open as forms through Geyser, and we checked them with a test client.</li>
+<li><strong>Languages:</strong> English and Spanish are ours. Portuguese and French are included, no native speaker has read them yet, and community translations are welcome. The names and descriptions of the 60 items are in English, and you can edit them.</li>
+</ul><h2>FAQ</h2><p><strong>Do I have to use the 60 items?</strong><br>No. Delete the pack files you don't want, or turn off the Armory and keep them for yourself.</p>
+<p><strong>Can I turn parts of it off?</strong><br>Yes. There are 12 modules, each with its own switch in <code>config.yml</code>, and each ability piece can be switched off too.</p>
+<p><strong>Can my plugin add abilities?</strong><br>Yes. Register your own triggers, conditions and actions through the API. The guide has examples.</p>
+<p><strong>What happens to items players already own when I change one?</strong><br>Their copies are updated when they join or after <code>/item reload</code>.</p>
 <p></p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord. Every update is announced on the Discord before it reaches the listing.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

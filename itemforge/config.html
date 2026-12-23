@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ItemForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="The item in your hand, edited from one command">
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
 <li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
-<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul>
 <p class='nav-grupo'>Free</p><ul class='nav-lista'>
@@ -62,9 +62,11 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ItemForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>limits</code>, <code>protected-materials</code>, <code>costs</code>, <code>cooldowns</code>, <code>log</code>, <code>recipes</code>, <code>abilities</code>, <code>debug</code>, <code>catalog</code>, <code>sets</code>.</p><pre class='config'><code># ItemForge — the item in your hand, edited from one command.
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ItemForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>limits</code>, <code>protected-materials</code>, <code>costs</code>, <code>cooldowns</code>, <code>log</code>, <code>recipes</code>, <code>modules</code>, <code>pack</code>, <code>armory</code>, <code>forge</code>, <code>progression</code>, <code>gems</code>.</p><pre class='config'><code># ItemForge: custom items with abilities, gems, levels, sets and recipes.
 #
-# Every message lives in lang/&lt;language&gt;.yml. Everything that decides what is
+# Guide: https://docs.tiamatmc.net/itemforge/
+#
+# Every message lives in lang/&lt;language&gt;.yml (en, es, pt, fr). Everything that decides what is
 # allowed lives here, which is the point: the plugins this replaces keep their
 # protected list inside the code, so a server that wants to protect anything
 # else has to recompile.
@@ -133,18 +135,175 @@ recipes:
   # plugins are not touched.
   protect-custom-items: true
 
-# Abilities of catalog items (abilities: in catalog/*.yml, see docs/ABILITIES.md).
+# Systems that can be switched off on their own. An item keeps living in the catalog when its
+# module is off; that part just does nothing, and one line in the console says so.
+modules:
+  seal: true
+  abilities: true
+  gems: true
+  progression: true
+  soulbound: true
+  forge: true
+  sets: true
+  editors: true
+  armory: true
+  rename: true
+  integrations: true
+  pack: true
+
+# Optional resource pack (module pack). Never forced: with url empty nothing is sent and every item keeps its
+# vanilla look (the 12 star items use custom_model_data 4701-4712; the pack is built by scripts/pack/gen_pack.py).
+# Host ItemForge-pack.zip anywhere with a direct link; sha1 = the 40 hex chars of that file.
+pack:
+  url: &quot;&quot;
+  sha1: &quot;&quot;
+  delay-ticks: 40
+  # true = a player who says no is not asked again until the server restarts. Everyone else is offered it on every
+  # join, because the client drops a server pack when it leaves.
+  offer-once-per-session: true
+
+# Armory (module armory). /item armory: a chest menu with every catalog item.
+# Left click = trial copy for trial-seconds (cannot be dropped, stored or sold, gone when time is up); right click = real copy (itemforge.armory.take).
+# tabs: extra tabs next to &quot;All&quot;; name is MiniMessage, icon a material, items the catalog ids shown in it.
+armory:
+  trial-seconds: 60
+  dummy-seconds: 60
+  join-hint: true
+  tabs:
+    beasts:
+      name: &quot;&lt;gold&gt;Beasts&quot;
+      icon: BONE
+      items: [beast_fang_1, beast_fang_2, beast_fang_3, beast_fang_4, lynx_claw, ram_horn, boar_tusk, serpent_fang, hawk_talon, bear_maul]
+    mining:
+      name: &quot;&lt;aqua&gt;Mining and logging&quot;
+      icon: DIAMOND_PICKAXE
+      items: [ember_hammer, timber_axe, excavator_shovel, vein_pickaxe, farmer_hoe, sawbones_axe, deepcut_pickaxe, tidal_spade, prospector_pick, abyss_rod]
+    gems:
+      name: &quot;&lt;light_purple&gt;Gems&quot;
+      icon: AMETHYST_SHARD
+      items: [ruby_gem, ruby_gem_2, ruby_gem_3, sapphire_gem, sapphire_gem_2, sapphire_gem_3, emerald_gem, emerald_gem_2, emerald_gem_3, prism_gem]
+    magic:
+      name: &quot;&lt;light_purple&gt;Magic&quot;
+      icon: BLAZE_ROD
+      items: [fire_staff, frost_staff, storm_staff, arcane_staff, earth_staff, wind_staff, tome_of_mending, tome_of_warding, tome_of_embers, tome_of_haste]
+    pvp:
+      name: &quot;&lt;red&gt;PvP&quot;
+      icon: DIAMOND_SWORD
+      items: [duelist_sword, skirmisher_dagger, bulwark_axe, hunter_bow, gladiator_helm, gladiator_plate, gladiator_greaves, gladiator_boots, warden_shield, second_wind]
+    bosses:
+      name: &quot;&lt;dark_red&gt;Bosses&quot;
+      icon: NETHERITE_SWORD
+      items: [bull_breaker, wardens_maul, lich_scythe, dread_greatsword, hydra_trident, wraith_bow, dragon_ember_blade, frost_queens_rapier, colossus_shield, hollow_crown]
+
+# Forge (module forge). table-block: a block type that opens the forge table on right click (empty = only /item table).
+# Recipe types: shaped, shapeless, smithing, cooking, stonecutting, anvil, table (see recipes/example.yml).
+forge:
+  table-block: &quot;&quot;
+
+# Progression (module progression). An item with a progression: section gains XP from kill, mine, chop and fish.
+# mode: player keeps the level in progression.yml and gives the item back if it is lost (restore: true).
+progression:
+  restore: true
+  levelup-effect:
+    enabled: true
+    sound: entity.player.levelup
+    particle: TOTEM_OF_UNDYING
+
+# Gems 2.0 (module gems). Socket colours: socket-colors: [red, blue, any] on an item; gem-color: red|blue|green|prism
+# on a gem (prism fits any socket). A gem with abilities: gives them to the item it sits in.
+gems:
+  # /item gem remove takes the last gem out and hands it back. false = a gem that goes in stays in.
+  remove: true
+  # The cost is charged first; leave all at 0 for free.
+  remove-cost:
+    money: 0
+    levels: 0
+    item: &quot;&quot;
+    item-amount: 1
+  # /item gem fuse &lt;gem&gt; turns this many equal gems (gem-fuse: next_gem_id in the catalog) into one of the next rank.
+  fuse-count: 3
+  socket-effect:
+    enabled: true
+    sound: block.amethyst_block.chime
+    pitch: 1.2
+    particle: END_ROD
+    count: 12
+
+# Upgrade +1...+10 (module forge): /item upgrade on the item in hand, /item upgrade info for the next chance.
+# A failed try spends the cost but NEVER destroys or lowers the item. Each level adds bonus-per-level (0.05 = 5 %)
+# of every positive attribute the item has, and shows +N in its name.
+upgrade:
+  enabled: true
+  max-level: 10
+  bonus-per-level: 0.05
+  # Chance in percent for +1, +2 ... +10.
+  chances: [100, 90, 80, 70, 60, 50, 40, 30, 20, 10]
+  # Cost of each try: money grows by money-per-level for every level the item already has; item-amount is multiplied by the target level.
+  cost:
+    money: 0
+    money-per-level: 0
+    levels: 0
+    item: &quot;&quot;
+    item-amount: 1
+
+# Abilities of catalog items (abilities: in catalog/*.yml). Every piece: https://docs.tiamatmc.net/itemforge/abilities.html.
 abilities:
   # Off = no catalog item does anything special; everything else keeps working.
   enabled: true
   # Write to the console why each gesture did or did not run an ability. For setting items up; leave off after.
   debug: false
+  # Bedrock players and Java clients older than the server miss two things: the grey cooldown shadow on the item
+  # (1.21.2+) and the biting jaws (1.19.4+). They get a countdown above the hotbar and jaws made of particles.
+  # Older clients are told apart with ViaVersion on this server, Bedrock with Floodgate.
+  old-clients:
+    countdown: true
+    jaws-particles: true
+  # Console commands the editor may save without itemforge.abilities.edit.console: first word only, e.g. [say, give].
+  console-whitelist: []
   # Every trigger, condition and action is a piece of its own. Turn one off here and items that use it
   # skip that ability and say why in the console. Other plugins can add pieces of their own.
   pieces:
     # triggers
     right_click: true
     sneak_right_click: true
+    left_click: true
+    sneak_left_click: true
+    swap_hands: true
+    drop: true
+    shoot_bow: true
+    projectile_hit: true
+    fish: true
+    consume: true
+    projectile: true
+    beam: true
+    area: true
+    chain: true
+    lifesteal: true
+    knockup: true
+    root: true
+    ignite: true
+    freeze: true
+    blink: true
+    grapple: true
+    shield: true
+    cleanse: true
+    give_item: true
+    xp: true
+    firework: true
+    delay: true
+    repeat: true
+    random: true
+    set_cooldown: true
+    item_damage: true
+    mythic_skill: true
+    shapes: true
+    damage_numbers: true
+    trail: true
+    title: true
+    hold: true
+    wear: true
+    block_place: true
+    glide_start: true
     hit: true
     sneak: true
     damaged: true
@@ -160,6 +319,20 @@ abilities:
     sneaking: true
     block: true
     entity: true
+    chance: true
+    time: true
+    weather: true
+    biome: true
+    y_level: true
+    in_water: true
+    on_ground: true
+    gliding: true
+    hunger: true
+    xp_level: true
+    item_level: true
+    set_pieces: true
+    in_combat: true
+    placeholder: true
     # actions
     leap: true
     damage: true
@@ -177,14 +350,18 @@ abilities:
     explosion: true
     bossbar: true
     glow: true
+    consume: true
+    # Runs commands, also as the console: off on new installs; turn it on knowing who can edit items.
+    command: false
 
 debug:
   # Anonymous usage stats at bstats.org. Turn it off on an offline network.
   bstats: true
 
-# Catalog items (catalog/*.yml), recipes (recipes/*.yml) and sets (sets/*.yml): see docs/CATALOG.
+# Catalog items (catalog/*.yml), recipes (recipes/*.yml) and sets (sets/*.yml): https://docs.tiamatmc.net/itemforge/catalog.html
 catalog:
   # Order of the automatic description. An empty line is a spacer; unknown lines are kept as written.
+  # {sockets}, {progress} and {soulbound} place themselves; write them here to choose where they go.
   lore-layout:
     - &quot;{rarity}&quot;
     - &quot;{origin}&quot;
@@ -209,7 +386,29 @@ sets:
   # Worlds where set bonuses (effects, extra hearts, triggers) stay off, e.g. a lobby
   # or a creative plot world. Case-insensitive. Items still show their set lore.
   disabled-worlds: []
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+# Seal: every item ItemForge makes carries a serial number and a signature only this
+# server can produce. An item with the catalog tag but no valid signature (made in
+# creative, edited with NBT, brought from another server) turns grey, reads
+# &quot;Unsealed&quot; and does nothing: no abilities, gems or set bonus. The key lives in
+# seal.key; keep it out of backups you share, and never replace it, or every
+# sealed item on the server turns inert.
+seal:
+  enabled: true
+  # Items made before the seal existed (catalog tag, no serial at all) get sealed the
+  # moment their owner joins or closes an inventory, and each one is written to
+  # seal.log. Turn it off once every player has logged in since the update: from then
+  # on an item with the tag and no serial is a fake and goes grey.
+  migrate: true
+  # Two stacks with the same serial (a dupe) are reported to staff with the permission
+  # itemforge.seal.alert within a few seconds, and to seal.log.
+
+# Anticheat: movement abilities (leap, blink, push, grapple, launch) look like speed hacks.
+# For window-ms after one of them moves a player, the anticheat&#x27;s flag on that player is cancelled (Vulcan and Grim APIs; on Grim only its movement checks).
+anticheat:
+  exempt: true
+  window-ms: 2000
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

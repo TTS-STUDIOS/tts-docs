@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ItemForge — Changelog · TTS-Studio docs</title>
-<meta name="description" content="The item in your hand, edited from one command">
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
 <li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
-<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul>
 <p class='nav-grupo'>Free</p><ul class='nav-lista'>
@@ -62,7 +62,82 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v4-0-1'>4.0.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Right-clicking the practice dummy handed it the item in your hand, and the item was gone when the dummy left. The dummy takes nothing now.</li>
+<li>Items on trial and soulbound items could be placed on an armor stand. They cannot any more.</li>
+<li>Right-click abilities, and abilities that need a target or a hit, did nothing on the practice dummy. They work, and it shows their damage.</li>
+</ul><h2 id='v4-0-0'>4.0.0 <small>2026-12-23</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Item editor in the game.</strong> <code>/item create</code>, <code>/item editor</code>, <code>/item recipe</code> and <code>/item set</code> build items, recipes and sets in a menu.
+Your files keep their comments.</li>
+<li><strong>Armory.</strong> <code>/item armory</code> shows every item in tabs. Players can try one for a minute, on a dummy that shows the damage.</li>
+<li><strong>60 ready items</strong> in six packs: beasts, mining, gems, magic, PvP and bosses. An optional resource pack gives 12 of them their own look.</li>
+<li><strong>Abilities.</strong> 20 triggers, 22 conditions and 44 actions, with a library of 40 ready-made abilities in the editor: projectiles, beams,
+chains, blink, hooks, shields, roots, delays, repeats and more.</li>
+<li><strong>Seal.</strong> Every item is signed with a key only your server has. Forged items turn grey and do nothing, and two copies of the same
+item are reported to staff.</li>
+<li><strong>Items that level up</strong> when killing, mining, chopping or fishing, with a new title, look and attributes per level.</li>
+<li><strong>Soulbound items.</strong> They cannot be dropped, stored or traded, and come back after death.</li>
+<li><strong>Gems 2.0.</strong> Coloured sockets, gems with abilities, <code>/item gem remove</code> and <code>/item gem fuse</code>.</li>
+<li><strong>Upgrades from +1 to +10</strong> with <code>/item upgrade</code>. A failed try never breaks the item or takes a level off it.</li>
+<li><strong>More recipes.</strong> Furnaces, stonecutter, anvil and a forge table of its own, with money and levels as a price.</li>
+<li><strong>Twelve modules</strong> you can switch off one by one in <code>config.yml</code>.</li>
+<li><strong>12 placeholders</strong> for PlaceholderAPI, and links with CrateForge, QuestForge, HudForge and TradeForge.</li>
+<li><strong>Looks from Nexo, ItemsAdder and Oraxen</strong> with <code>model:</code>. Not tested by us on the paid plugins.</li>
+<li><strong>Portuguese and French.</strong></li>
+<li>New guide in English and Spanish: modules, catalog, recipes, every ability piece with its options, compatibility and API.
+It is on https://docs.tiamatmc.net/itemforge/ and the comments in the files point there.</li>
+<li><strong>API 4.</strong> Creating, sealing, socketing and upgrading items, nine item events and an example addon.</li>
+<li><strong>Hammers and job plugins.</strong> <code>rewards</code> in <code>break_area</code> says how many of the extra blocks mcMMO and similar plugins count.</li>
+<li><strong>Vulcan and Grim.</strong> No movement alerts for two seconds after a leap, blink, push or hook.</li>
+<li><strong>Bedrock and older clients.</strong> Players who cannot see the cooldown shadow or the block jaws get a countdown above the hotbar
+and jaws made of particles. <code>bedrock-trigger</code> gives an ability another gesture for Bedrock players, also in the editor.
+The Armory opens as a form on Bedrock, and <code>/item gem</code> opens one to set or take out gems without dragging.</li>
+<li><strong><code>since:</code> in recipes.</strong> A recipe with <code>since: "1.19"</code> is skipped without a warning on older servers.</li>
+<li><strong>Sets 2.0.</strong> Set bonuses can add attributes, particles, damage immunity, a gem bonus (% of the socketed gems' attributes) and a sneak high-jump ability; <code>includes:</code> makes a mixed set that counts pieces of other sets.</li>
+<li><strong><code>ItemForgeApi.seal(stack)</code></strong> for plugins that write or change the <code>itemforge:id</code> tag themselves: call it after the change, or the
+item turns grey ("Unsealed") because the signature no longer matches its id.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Updating from 3.x switches nothing on.</strong> With a config.yml from 3.x, <code>/item upgrade</code>, the Armory and taking gems out stay off and the console
+says which lines to add. <code>/item table</code> opens once there is a recipe of type <code>table</code>. New installs have it all on.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li><strong>Light with many players.</strong> With 50 players fighting and mining, ItemForge takes about 0.3 ms of each tick. Items are read once and
+players take turns across the ticks.</li>
+<li>Closing an inventory only redraws the items that changed.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Folia.</strong> The charge brake and console commands from abilities work on Folia (they threw an error).</li>
+<li>Costs and missing materials are shown with their name in the player's language instead of the material id.</li>
+<li>Stopping the server no longer removes recipes while players are still inside.</li>
+</ul><h2 id='v3-0-5'>3.0.5 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The server froze for many seconds after a restart or <code>/item reload</code> with players online.</strong> On Paper 1.21.11 and newer, every
+recipe added or removed made the server reload the advancements of everyone online. Recipes now go in before anyone can join,
+a reload touches only the recipes that changed, and all of them go in together.</li>
+<li><strong>Minecraft 1.17: weapons, tools and armor with <code>attributes:</code> lost their vanilla damage, speed and armor.</strong> Existing items are
+corrected when the player joins.</li>
+</ul><h2 id='v3-0-4'>3.0.4 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Leap.</strong> The bite at the end of a leap was lost about 3 times in 10, and more with a high ping, because the leap ended before
+the player took off. It now waits for the real landing.</li>
+<li><strong>Low-health abilities.</strong> "When damaged" abilities look at the health left after the hit, so they also work when one hit takes a
+player from full to almost dead. A deadly hit still runs them first.</li>
+</ul><h2 id='v3-0-3'>3.0.3 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Crafter block.</strong> It accepted any item of the right material, so a recipe that asks for a catalog item could be made with a
+plain one. It now checks the exact ingredients like the crafting table, and does not use catalog items in vanilla recipes.</li>
+<li><strong><code>/item reload</code> no longer costs online players their latest advancements.</strong> Players are saved before recipes change.</li>
+<li><strong>Folia:</strong> a reload with players online no longer kicks them; recipe changes start working after a restart and the console says so.</li>
+</ul><h2 id='v3-0-2'>3.0.2 <small>2026-12-21</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Catalog key <code>trim: pattern:material</code> (for example <code>flow:quartz</code>) puts a vanilla armor trim on an armor piece. It shows to every player, with or without a resource pack. Nothing else changes from 3.0.1.</li>
+</ul><h2 id='v3-0-1'>3.0.1 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>Same content as 3.0.0, rebuilt from the final merge: includes the 2.2.1 and 2.2.2 fixes (bites on servers with EssentialsX, forgiving aim, elytra leap).</li>
 </ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
@@ -267,7 +342,7 @@ that was already off. Both are real now: id <code>34015</code>, and the switch i
 <li>Configurable enchantment level ceiling and stack-size ceiling, with a bypass permission that defaults to nobody.</li>
 <li>Console log of every edit.</li>
 <li>English and Spanish language files, English as fallback.</li>
-</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li></ul></main>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

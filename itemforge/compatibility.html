@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Compatibility · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Compatibility</h1><h2 id="placeholders-placeholderapi">Placeholders (PlaceholderAPI)</h2>
+<p>They read the item in the player's main hand.</p>
+<table>
+<thead>
+<tr>
+<th>placeholder</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%itemforge_hand_id%</code></td>
+<td>its id, empty if it is not a catalog item</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_name%</code></td>
+<td>its name, without colours</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_level%</code></td>
+<td>its level, 0 without progression</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_xp%</code></td>
+<td>its experience</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_next%</code></td>
+<td>total experience for the next level, <code>-</code> at the top</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_title%</code></td>
+<td>the title of its level</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_gems%</code></td>
+<td>gems set</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_sockets_free%</code></td>
+<td>free sockets</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_upgrade%</code></td>
+<td>upgrades, 0 to 10</td>
+</tr>
+<tr>
+<td><code>%itemforge_hand_owner%</code></td>
+<td>who it belongs to</td>
+</tr>
+<tr>
+<td><code>%itemforge_cooldown_&lt;group&gt;%</code></td>
+<td>seconds left for a <code>cooldown-group</code>, 0 = ready</td>
+</tr>
+<tr>
+<td><code>%itemforge_items_total%</code></td>
+<td>items in the catalog</td>
+</tr>
+</tbody>
+</table>
+<h2 id="other-plugins">Other plugins</h2>
+<p>All of them are optional. "Seen working" means we ran it on a server with that plugin and used it in the game.</p>
+<table>
+<thead>
+<tr>
+<th>plugin</th>
+<th>what it does with ItemForge</th>
+<th>state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vault</td>
+<td>prices for edits, recipes, gems and upgrades</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>MythicMobs</td>
+<td>its items as ingredients (<code>mythic:</code>), its skills in abilities</td>
+<td>ingredients seen working</td>
+</tr>
+<tr>
+<td>WorldGuard, GriefPrevention</td>
+<td>hammers and temporary blocks respect other people's land</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>Vulcan, Grim</td>
+<td>no movement alerts for 2 seconds after a leap, blink, push or hook (<code>anticheat</code>)</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>mcMMO</td>
+<td>counts the extra blocks of a hammer: <code>rewards</code> of <code>break_area</code> says how many</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>AxGraves</td>
+<td>cracked and soulbound items go back to their owner, never into the grave</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>ViaVersion, Geyser and Floodgate</td>
+<td>see below</td>
+<td>seen working; no real phone tried yet</td>
+</tr>
+<tr>
+<td>EnchantsForge</td>
+<td>its enchantments on your items (<code>ef:id:level</code>)</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>CombatLogger</td>
+<td>the <code>in_combat</code> condition; items of who logs out in a fight fall cracked</td>
+<td>from the same studio</td>
+</tr>
+<tr>
+<td>CrateForge</td>
+<td>prize <code>type: ITEMFORGE</code> with <code>item: &lt;id&gt;</code></td>
+<td>seen working, needs CrateForge 2.0</td>
+</tr>
+<tr>
+<td>QuestForge</td>
+<td>objective <code>ITEM_LEVEL</code>, with <code>item: itemforge:&lt;id&gt;</code> if you want a certain one</td>
+<td>seen working, needs QuestForge 3.0</td>
+</tr>
+<tr>
+<td>HudForge</td>
+<td>any placeholder above, like a cooldown over the hotbar</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>TradeForge</td>
+<td>refuses soulbound items</td>
+<td>seen working</td>
+</tr>
+<tr>
+<td>Nexo, ItemsAdder, Oraxen</td>
+<td>their items as ingredients and as a look (<code>model:</code>)</td>
+<td><strong>not tested by us</strong>: they are paid plugins</td>
+</tr>
+<tr>
+<td>MMOItems</td>
+<td>its items as ingredients</td>
+<td><strong>not tested by us</strong></td>
+</tr>
+<tr>
+<td>GravesX, AngelChest, Jobs, AuraSkills</td>
+<td>they read the same server events as the ones above</td>
+<td><strong>not tested by us</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="bedrock-and-older-clients">Bedrock and older clients</h2>
+<p>Two effects need a recent Java client: the grey shadow over an item that is recharging (1.21.2) and the block jaws of <code>jaws</code>
+(1.19.4). Bedrock players and older Java clients see a countdown over the hotbar and jaws made of particles instead. Turn them
+off in <code>abilities.old-clients</code>. On a network, ViaVersion and Floodgate have to be on this server too, not only on the proxy.</p>
+<p>On Bedrock the Armory and <code>/item gem</code> are forms. Phones have no F or Q key: give those abilities a <code>bedrock-trigger</code>.</p>
+<p>On servers older than 1.20, smithing recipes are skipped.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

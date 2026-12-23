@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Modules · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Modules</h1><p>Each part of ItemForge can be switched off on its own in <code>config.yml</code>, under <code>modules:</code>. <code>/item reload</code> applies it.
+An item stays in the catalog when its module is off: that part just does nothing, and the console says so in one line.</p>
+<table>
+<thead>
+<tr>
+<th>module</th>
+<th>what it does</th>
+<th>what you lose without it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seal</code></td>
+<td>signs every item with a key only your server has, and reports two copies of the same one</td>
+<td>copied and forged items work like real ones</td>
+</tr>
+<tr>
+<td><code>abilities</code></td>
+<td>runs the <code>abilities:</code> of the items</td>
+<td>items hit and nothing else</td>
+</tr>
+<tr>
+<td><code>gems</code></td>
+<td>sockets, taking gems out and fusing them</td>
+<td>gems already set stay, but no more can be set</td>
+</tr>
+<tr>
+<td><code>progression</code></td>
+<td>items that gain levels when killing, mining, chopping or fishing</td>
+<td>levels stop growing</td>
+</tr>
+<tr>
+<td><code>soulbound</code></td>
+<td>items that cannot be dropped, stored or lost on death</td>
+<td><code>soulbound: true</code> items behave like any other</td>
+</tr>
+<tr>
+<td><code>forge</code></td>
+<td>recipes, the forge table and <code>/item upgrade</code></td>
+<td>nothing can be crafted, forged or upgraded</td>
+</tr>
+<tr>
+<td><code>sets</code></td>
+<td>bonuses for wearing several pieces</td>
+<td>armor gives only its own values</td>
+</tr>
+<tr>
+<td><code>editors</code></td>
+<td><code>/item create</code>, <code>editor</code>, <code>recipe</code>, <code>set</code> and <code>abilities</code></td>
+<td>everything is edited in files</td>
+</tr>
+<tr>
+<td><code>armory</code></td>
+<td><code>/item armory</code>: see every item, try it, take it</td>
+<td>no menu; <code>/item give</code> still works</td>
+</tr>
+<tr>
+<td><code>rename</code></td>
+<td><code>/rename</code></td>
+<td><code>/item name</code> still works</td>
+</tr>
+<tr>
+<td><code>integrations</code></td>
+<td>the link with Vault, for prices</td>
+<td>whatever has a price in money is refused, not given away</td>
+</tr>
+<tr>
+<td><code>pack</code></td>
+<td>offers the resource pack to players</td>
+<td>items keep the vanilla look</td>
+</tr>
+</tbody>
+</table>
+<h2 id="seal">Seal</h2>
+<p>Every item gets a serial number and a signature. If the tag is there but the signature is not valid (made in creative,
+edited with NBT, brought from another server), the item turns grey, reads "Unsealed" and does nothing.
+Two copies with the same serial are reported within seconds to staff with <code>itemforge.seal.alert</code>, and in <code>seal.log</code>.</p>
+<p>The key is in <code>plugins/ItemForge/seal.key</code>. <strong>Never replace it</strong>, or every sealed item turns grey. On a network where items
+travel between servers, use the same file on all of them.</p>
+<h2 id="armory">Armory</h2>
+<p><code>/item armory</code> shows every item in tabs. Left click gives a copy for <code>trial-seconds</code> that cannot be dropped, stored or sold.
+Right click takes a real one, only with <code>itemforge.armory.take</code>. There is a practice dummy that shows the damage.
+On Bedrock it opens as a form. The tabs are yours to change in <code>armory.tabs</code>.</p>
+<h2 id="resource-pack">Resource pack</h2>
+<p>ItemForge brings 12 items with their own look. Players are offered them with these two lines in <code>config.yml</code>:</p>
+<pre><code class="language-yaml">pack:
+  url: &quot;https://docs.tiamatmc.net/media/itemforge/ItemForge-pack.zip&quot;
+  sha1: &quot;1806e65e3e7f7d38b9ec380389937c05db398ad2&quot;
+</code></pre>
+<p>You can also download that file and host it yourself, or add it to your own pack: any direct link works, and <code>sha1</code> is the 40-character
+code of the file. It is never forced on anybody. With <code>url</code> empty, nothing is sent.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

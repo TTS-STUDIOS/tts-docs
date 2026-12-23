@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Abilities · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Abilities</h1><p>An ability has one <strong>trigger</strong> (the gesture), <strong>conditions</strong> that must all pass (none needed) and <strong>actions</strong>, run in order.
+Write them in the item, or build them in the game with <code>/item abilities &lt;id&gt;</code>, where 40 ready-made ones wait in the library.</p>
+<pre><code class="language-yaml">items:
+  fang_blade:
+    material: IRON_SWORD
+    abilities:
+      bite:
+        trigger: sneak_right_click
+        cooldown: 12
+        conditions:
+          - { type: target, range: 10 }
+        actions:
+          - type: leap
+            on-arrive:
+              - { type: damage, amount: 4, players: 0.5 }
+              - { type: fangs }
+</code></pre>
+<p>If a condition fails, nothing runs and no cooldown is spent. A cracked item has no abilities.
+Any piece can be switched off in <code>abilities.pieces</code> in <code>config.yml</code>; items that use it skip that ability and the console says why.
+If something does not fire, set <code>abilities.debug: true</code> and the console tells you the reason for each gesture.</p>
+<h2 id="options-of-an-ability">Options of an ability</h2>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trigger</code></td>
+<td>the gesture</td>
+</tr>
+<tr>
+<td><code>bedrock-trigger</code></td>
+<td>another gesture for Bedrock players, who have no F or Q key on a phone (needs Floodgate on this server)</td>
+</tr>
+<tr>
+<td><code>cooldown</code></td>
+<td>seconds, or ticks with a <code>t</code> (<code>30t</code>)</td>
+</tr>
+<tr>
+<td><code>cooldown-group</code></td>
+<td>abilities with the same group wait together</td>
+</tr>
+<tr>
+<td><code>cooldown-shadow</code>, <code>cooldown-message</code></td>
+<td>the grey shadow on the item, and "Wait N s" (both on)</td>
+</tr>
+<tr>
+<td><code>ready-sound</code>, <code>ready-pitch</code></td>
+<td>a sound for the player when it is ready again</td>
+</tr>
+<tr>
+<td><code>uses</code></td>
+<td>how many of the item each use spends, 1 to 64 (for scrolls and potions)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="triggers">Triggers</h2>
+<!-- triggers -->
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>fires on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>right_click</code></td>
+<td>right click with the item in the main hand</td>
+</tr>
+<tr>
+<td><code>sneak_right_click</code></td>
+<td>right click while crouching (a shield in the off hand still blocks when nothing fires)</td>
+</tr>
+<tr>
+<td><code>left_click</code></td>
+<td>left click in the air or on a block</td>
+</tr>
+<tr>
+<td><code>sneak_left_click</code></td>
+<td>the same while crouching</td>
+</tr>
+<tr>
+<td><code>swap_hands</code></td>
+<td>pressing the swap-hands key (F) with the item in the main hand</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>dropping the item (Q)</td>
+</tr>
+<tr>
+<td><code>shoot_bow</code></td>
+<td>shooting with the bow or crossbow; the arrow is the target</td>
+</tr>
+<tr>
+<td><code>projectile_hit</code></td>
+<td>something launched with the item lands; the entity it hit, if any, is the target</td>
+</tr>
+<tr>
+<td><code>fish</code></td>
+<td>catching something with the rod; the catch is the target</td>
+</tr>
+<tr>
+<td><code>consume</code></td>
+<td>eating or drinking the item</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td>switching to the item in the hotbar</td>
+</tr>
+<tr>
+<td><code>wear</code></td>
+<td>putting the piece of armor on (not when joining with it on)</td>
+</tr>
+<tr>
+<td><code>block_place</code></td>
+<td>placing the item as a block</td>
+</tr>
+<tr>
+<td><code>glide_start</code></td>
+<td>starting to glide; the item is the one in the chest slot (elytra)</td>
+</tr>
+<tr>
+<td><code>hit</code></td>
+<td>hitting an entity with the item; that entity is the target</td>
+</tr>
+<tr>
+<td><code>sneak</code></td>
+<td>starting to crouch with the item in the main hand (not while flying)</td>
+</tr>
+<tr>
+<td><code>damaged</code></td>
+<td>taking damage of any kind while holding the item in either hand or wearing it; the attacker, if any, is the target</td>
+</tr>
+<tr>
+<td><code>damaged_by_entity</code></td>
+<td>the same, only for hits from a mob or player (an arrow counts as its shooter)</td>
+</tr>
+<tr>
+<td><code>break_block</code></td>
+<td>breaking a block with the item in the main hand (not in creative). Blocks broken by <code>break_area</code> do not fire it again</td>
+</tr>
+<tr>
+<td><code>kill</code></td>
+<td>killing a mob or player with the item in the main hand; the dead one is the target</td>
+</tr>
+</tbody>
+</table>
+<!-- /triggers -->
+
+<h2 id="conditions">Conditions</h2>
+<p>Lists of names take a <code>*</code> at the start or the end (<code>*_ore</code>) and a <code>!</code> to leave one out (<code>!ancient_debris</code>).</p>
+<!-- conditions -->
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>options (default; range)</th>
+<th>passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>owner</code></td>
+<td><code>bind-first-use</code> (false), <code>require</code> (false), <code>message</code> (ability-not-owner)</td>
+<td>the item belongs to the player. <code>bind-first-use</code> binds a free item to whoever uses it first; <code>require</code> refuses free items</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>range</code> (10; 1 to 64), <code>aim-width</code> (0.35; 0.1 to 2), <code>aim-angle</code> (8; 0 to 45), <code>aim-down</code> (8; 0 to 60), <code>players</code> (true), <code>mobs</code> (true), <code>attackable</code> (true)</td>
+<td>the player looks at a living entity in <code>range</code> with no wall between. Anything within <code>aim-angle</code> degrees of the crosshair counts, plus <code>aim-down</code> when looking at the ground in front of it. <code>attackable</code> skips anyone regions, claims, PvP rules or teams protect</td>
+</tr>
+<tr>
+<td><code>permission</code></td>
+<td><code>node</code> (required), <code>message</code> (empty)</td>
+<td>the player has the permission <code>node</code></td>
+</tr>
+<tr>
+<td><code>world</code></td>
+<td><code>in</code> (list), <code>not-in</code> (list)</td>
+<td>the player's world is in <code>in</code> (if set) and not in <code>not-in</code></td>
+</tr>
+<tr>
+<td><code>health</code></td>
+<td><code>below</code> (not set; 0 to 1024), <code>above</code> (not set; 0 to 1024), <code>percent</code> (false), <code>of</code> (<strong>self</strong> / target), <code>message</code> (empty)</td>
+<td>health is under <code>below</code> and over <code>above</code>, in points (20 = full bar) or, with <code>percent</code>, in % of the maximum. Give at least one</td>
+</tr>
+<tr>
+<td><code>sneaking</code></td>
+<td><code>value</code> (true)</td>
+<td>the player is crouching (<code>false</code>: standing)</td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td><code>blocks</code> (required)</td>
+<td>the block of the gesture (the broken one, else the one looked at) is in the list</td>
+</tr>
+<tr>
+<td><code>entity</code></td>
+<td><code>types</code> (required)</td>
+<td>the target is one of these types</td>
+</tr>
+<tr>
+<td><code>chance</code></td>
+<td><code>chance</code> (25; 0 to 100)</td>
+<td>passes that % of the time</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>is</code> (<strong>night</strong> / day)</td>
+<td>it is day or night in the player's world</td>
+</tr>
+<tr>
+<td><code>weather</code></td>
+<td><code>is</code> (<strong>rain</strong> / clear / thunder)</td>
+<td>the weather in the player's world</td>
+</tr>
+<tr>
+<td><code>biome</code></td>
+<td><code>biomes</code> (required)</td>
+<td>the biome the player stands in</td>
+</tr>
+<tr>
+<td><code>y_level</code></td>
+<td><code>min</code> (not set; -64 to 320), <code>max</code> (not set; -64 to 320)</td>
+<td>the player's height is in range</td>
+</tr>
+<tr>
+<td><code>in_water</code></td>
+<td><code>value</code> (true)</td>
+<td>the player is in water</td>
+</tr>
+<tr>
+<td><code>on_ground</code></td>
+<td><code>value</code> (true)</td>
+<td>the player stands on the ground (<code>false</code>: in the air)</td>
+</tr>
+<tr>
+<td><code>gliding</code></td>
+<td><code>value</code> (true)</td>
+<td>the player is flying with elytra</td>
+</tr>
+<tr>
+<td><code>hunger</code></td>
+<td><code>min</code> (not set; 0 to 20), <code>max</code> (not set; 0 to 20)</td>
+<td>the food bar (0-20) is in range</td>
+</tr>
+<tr>
+<td><code>xp_level</code></td>
+<td><code>min</code> (not set; 0 to 100000), <code>max</code> (not set; 0 to 100000)</td>
+<td>the player's XP level is in range</td>
+</tr>
+<tr>
+<td><code>item_level</code></td>
+<td><code>min</code> (not set; 0 to 100), <code>max</code> (not set; 0 to 100)</td>
+<td>the <code>tier</code> of the item in the catalog is in range (not its <code>progression</code> level)</td>
+</tr>
+<tr>
+<td><code>set_pieces</code></td>
+<td><code>set</code> (required), <code>min</code> (2; 1 to 12)</td>
+<td>at least <code>min</code> pieces of the set count right now</td>
+</tr>
+<tr>
+<td><code>in_combat</code></td>
+<td><code>value</code> (true)</td>
+<td>the player is in combat according to CombatLogger (never, without it)</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>text</code> (required), <code>compare</code> (<strong>equals</strong> / not-equals / more / less / contains), <code>value</code> (empty)</td>
+<td>compares a PlaceholderAPI value with <code>value</code></td>
+</tr>
+</tbody>
+</table>
+<!-- /conditions -->
+
+<h2 id="actions">Actions</h2>
+<p><code>at</code> says where or to whom: <code>self</code> is the player, <code>target</code> the target and <code>block</code> the block of the gesture.
+Actions that hurt or move somebody ask regions, claims, PvP rules and teams first. Times are in seconds.</p>
+<!-- actions -->
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>options (default; range)</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leap</code></td>
+<td><code>distance</code> (6; 1 to 16), <code>max-speed</code> (2; 0.2 to 4), <code>stop-distance</code> (2; 0 to 6), <code>arrive-distance</code> (3; 0.5 to 8), <code>brake</code> (0; 0 to 20), <code>timeout</code> (1.5 s; 0.25 to 5), <code>no-fall</code> (true), <code>trail</code> (empty), <code>trail-count</code> (3; 1 to 20), <code>on-arrive</code> (list of actions), <code>on-miss</code> (list of actions)</td>
+<td>jumps at the target (forward without one) and lands <code>stop-distance</code> blocks short of it, with no fall damage. Then <code>on-arrive</code> or, if it never got there in <code>timeout</code>, <code>on-miss</code>. <code>arrive-distance</code> is worked out from the target's size unless set. <code>brake</code> = ticks standing still on arrival, <code>trail</code> = particle left behind</td>
+</tr>
+<tr>
+<td><code>jaws</code></td>
+<td><code>block</code> (bone_block), <code>size</code> (1.3; 0.3 to 3), <code>close-ticks</code> (3; 1 to 20), <code>hold</code> (8; 0 to 60), <code>particles</code> (24; 0 to 100), <code>on-close</code> (list of actions)</td>
+<td>jaws in the colour of <code>block</code> snap shut on the target, then <code>on-close</code> runs (put the <code>damage</code> there). Looks only</td>
+</tr>
+<tr>
+<td><code>fangs</code></td>
+<td><code>count</code> (8; 1 to 32), <code>radius</code> (1.3; 0.5 to 6), <code>facing-gap</code> (0; 0 to 359), <code>at</code> (<strong>target</strong> / self)</td>
+<td>evoker fangs in a ring; looks only. <code>facing-gap</code> leaves that many degrees open towards the player</td>
+</tr>
+<tr>
+<td><code>damage</code></td>
+<td><code>amount</code> (required; 0.5 to 1024), <code>players</code> (1; 0 to 4), <code>ignore-immunity</code> (false)</td>
+<td>hurts the target as the player; armor counts. <code>players</code> multiplies the damage against players</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td><code>amount</code> (required; 0.5 to 1024), <code>shape</code> (<strong>ring</strong> / cone), <code>radius</code> (4; 1 to 12), <code>angle</code> (90; 20 to 180), <code>players</code> (1; 0 to 4)</td>
+<td>hurts everything around the player (<code>ring</code>) or in front (<code>cone</code>, <code>angle</code> degrees wide)</td>
+</tr>
+<tr>
+<td><code>beam</code></td>
+<td><code>amount</code> (required; 0.5 to 1024), <code>range</code> (12; 2 to 40), <code>pierce</code> (1; 1 to 8), <code>players</code> (1; 0 to 4)</td>
+<td>a straight ray from the eyes that stops at walls and hurts up to <code>pierce</code> targets</td>
+</tr>
+<tr>
+<td><code>chain</code></td>
+<td><code>amount</code> (required; 0.5 to 1024), <code>jumps</code> (3; 1 to 8), <code>range</code> (5; 1 to 12), <code>falloff</code> (0.8; 0.1 to 1), <code>players</code> (true)</td>
+<td>hits the target and jumps to the nearest one up to <code>jumps</code> times; each jump keeps <code>falloff</code> of the damage</td>
+</tr>
+<tr>
+<td><code>lifesteal</code></td>
+<td><code>amount</code> (required; 0.5 to 1024), <code>ratio</code> (0.5; 0.05 to 1), <code>players</code> (1; 0 to 4)</td>
+<td>hurts the target and heals the player <code>ratio</code> of what it really took</td>
+</tr>
+<tr>
+<td><code>projectile</code></td>
+<td><code>kind</code> (<strong>arrow</strong> / fireball / trident / snowball), <code>damage</code> (6; 0 to 100), <code>speed</code> (2; 0.5 to 4), <code>burn</code> (0 s; 0 to 30)</td>
+<td>shoots a projectile. Fireballs break and burn nothing; <code>burn</code> sets the one hit on fire. At most 3 per second and player</td>
+</tr>
+<tr>
+<td><code>explosion</code></td>
+<td><code>radius</code> (3; 0.5 to 8), <code>damage</code> (6; 0 to 100), <code>knockback</code> (0.8; 0 to 4), <code>players</code> (1; 0 to 4), <code>hit-players</code> (true), <code>mobs</code> (true), <code>at</code> (<strong>target</strong> / self / block)</td>
+<td>a blast that never breaks blocks or hurts its owner: full damage in the centre, half at the edge</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td><code>strength</code> (1; -4 to 4), <code>up</code> (0.35; -4 to 4), <code>players</code> (true)</td>
+<td>knocks the target away; negative <code>strength</code> pulls it in</td>
+</tr>
+<tr>
+<td><code>knockup</code></td>
+<td><code>height</code> (0.9; 0.2 to 2), <code>radius</code> (0; 0 to 8), <code>players</code> (true)</td>
+<td>throws the target up; with <code>radius</code>, everyone around it</td>
+</tr>
+<tr>
+<td><code>launch</code></td>
+<td><code>forward</code> (1; -4 to 4), <code>up</code> (0.4; -4 to 4), <code>flat</code> (false), <code>no-fall</code> (true)</td>
+<td>throws the player where they look; <code>flat</code> keeps it level (a dash)</td>
+</tr>
+<tr>
+<td><code>blink</code></td>
+<td><code>distance</code> (8; 1 to 16), <code>no-fall</code> (true)</td>
+<td>teleports the player where they look, never through a wall and never into a place they could not build in</td>
+</tr>
+<tr>
+<td><code>grapple</code></td>
+<td><code>distance</code> (20; 4 to 30), <code>speed</code> (1.4; 0.5 to 3), <code>pull</code> (<strong>self</strong> / target), <code>players</code> (true), <code>no-fall</code> (true)</td>
+<td>a hook: pulls the player to the block looked at or, with <code>pull: target</code>, brings the creature looked at</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td><code>duration</code> (3 s; 0.5 to 20), <code>players</code> (true)</td>
+<td>holds the target in place</td>
+</tr>
+<tr>
+<td><code>freeze</code></td>
+<td><code>duration</code> (4 s; 0.5 to 30), <code>level</code> (2; 1 to 5), <code>players</code> (true)</td>
+<td>slows the target with frost</td>
+</tr>
+<tr>
+<td><code>ignite</code></td>
+<td><code>duration</code> (4 s; 0.5 to 30), <code>at</code> (<strong>target</strong> / self), <code>players</code> (true)</td>
+<td>sets the target on fire</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>effect</code> (required), <code>level</code> (1; 1 to 10), <code>duration</code> (5 s; 0.5 to 600), <code>at</code> (<strong>self</strong> / target), <code>particles</code> (true), <code>icon</code> (true)</td>
+<td>a potion effect. A stronger or longer one already there is kept</td>
+</tr>
+<tr>
+<td><code>heal</code></td>
+<td><code>amount</code> (required; 0.5 to 1024), <code>at</code> (<strong>self</strong> / target)</td>
+<td>gives health back (2 = one heart), never past the maximum</td>
+</tr>
+<tr>
+<td><code>shield</code></td>
+<td><code>amount</code> (6; 1 to 40), <code>duration</code> (10 s; 0.5 to 60), <code>at</code> (<strong>self</strong> / target)</td>
+<td>gives yellow hearts, in points, rounded up to whole blocks of 4</td>
+</tr>
+<tr>
+<td><code>cleanse</code></td>
+<td><code>at</code> (<strong>self</strong> / target), <code>fire</code> (true)</td>
+<td>removes bad effects (poison, wither, slowness, weakness...) and, with <code>fire</code>, puts the fire out</td>
+</tr>
+<tr>
+<td><code>break_area</code></td>
+<td><code>shape</code> (<strong>plane</strong> / cube / vein), <code>radius</code> (not set; 1 to 16), <code>max</code> (not set; 1 to 64), <code>blocks</code> (list), <code>preferred-tool</code> (true), <code>wear</code> (true), <code>rewards</code> (<strong>all</strong> / first-block / none)</td>
+<td>breaks more blocks around the broken one as the player would: asks regions and claims, drops what the tool drops, gives XP and wears the tool. <code>plane</code> = flat square facing the player (radius 1 = 3x3), <code>cube</code>, or <code>vein</code> = connected blocks of the same kind. Radius: up to 3, or 16 for <code>vein</code> (default 1, or 8). <code>max</code> is 64, or 32 for <code>vein</code>. <code>rewards</code> is what mcMMO, Jobs and similar see: <code>all</code> the extra blocks, only the <code>first-block</code>, or <code>none</code>; the block the player mines always counts</td>
+</tr>
+<tr>
+<td><code>place_temp</code></td>
+<td><code>block</code> (required), <code>shape</code> (<strong>single</strong> / wall / cage / floor), <code>at</code> (<strong>self</strong> / target / block), <code>width</code> (3; 1 to 7), <code>height</code> (2; 1 to 4), <code>distance</code> (2; 0 to 6), <code>roof</code> (false), <code>duration</code> (5 s; 0.5 to 60)</td>
+<td>puts blocks for a while, only in air and only where the player could build. They drop nothing and go back to air on time, also after a crash</td>
+</tr>
+<tr>
+<td><code>give_item</code></td>
+<td><code>item</code> (required), <code>amount</code> (1; 1 to 64), <code>at</code> (<strong>self</strong> / target)</td>
+<td>gives a catalog item or a material</td>
+</tr>
+<tr>
+<td><code>consume</code></td>
+<td><code>amount</code> (1; 1 to 64)</td>
+<td>uses up the item. It is charged before anything else runs, wherever you write it: if it cannot be charged, nothing happens</td>
+</tr>
+<tr>
+<td><code>item_damage</code></td>
+<td><code>amount</code> (1; 1 to 500), <code>break</code> (true)</td>
+<td>wears the item down; with <code>break: false</code> it stops at the last point</td>
+</tr>
+<tr>
+<td><code>xp</code></td>
+<td><code>amount</code> (10; 1 to 1000), <code>kind</code> (<strong>points</strong> / levels), <code>at</code> (<strong>self</strong> / target)</td>
+<td>gives experience points or levels (up to 30 levels)</td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td><code>command</code> (required), <code>as</code> (<strong>console</strong> / player)</td>
+<td>runs a command. <code>&lt;player&gt; &lt;target&gt; &lt;target_uuid&gt; &lt;world&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code> are filled in. <strong>Off on new installs</strong>: turn it on knowing who can edit items</td>
+</tr>
+<tr>
+<td><code>mythic_skill</code></td>
+<td><code>skill</code> (required), <code>caster</code> (<strong>self</strong> / target)</td>
+<td>casts a MythicMobs skill as the player or the target. Skipped with one warning without MythicMobs</td>
+</tr>
+<tr>
+<td><code>set_cooldown</code></td>
+<td><code>duration</code> (5 s; 0 to 600), <code>group</code> (empty)</td>
+<td>starts the wait of a cooldown group (empty = this ability); 0 ends it</td>
+</tr>
+<tr>
+<td><code>message</code></td>
+<td><code>text</code> (empty), <code>key</code> (empty), <code>to</code> (<strong>actionbar</strong> / chat / title)</td>
+<td>a line to the player. Give <code>text</code>, or <code>key</code> to read it from the language file</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td><code>text</code> (empty), <code>subtitle</code> (empty), <code>key</code> (empty), <code>subtitle-key</code> (empty), <code>stay</code> (30; 5 to 200), <code>to</code> (<strong>self</strong> / target)</td>
+<td>a title in the middle of the screen, from <code>text</code> or <code>key</code>; <code>stay</code> is in ticks</td>
+</tr>
+<tr>
+<td><code>bossbar</code></td>
+<td><code>text</code> (empty), <code>key</code> (empty), <code>duration</code> (5 s; 1 to 300), <code>color</code> (<strong>purple</strong> / pink / blue / red / green / yellow / white), <code>style</code> (<strong>solid</strong> / segmented_6 / segmented_10 / segmented_12 / segmented_20), <code>countdown</code> (true), <code>to</code> (<strong>self</strong> / target)</td>
+<td>a bar at the top, with <code>text</code> or <code>key</code>, that empties as time runs out; <code>&lt;seconds&gt;</code> is the time left and <code>&lt;target&gt;</code> the target's name</td>
+</tr>
+<tr>
+<td><code>sound</code></td>
+<td><code>sound</code> (required), <code>volume</code> (1; 0.1 to 4), <code>pitch</code> (1; 0.5 to 2), <code>at</code> (<strong>self</strong> / target)</td>
+<td>plays a sound</td>
+</tr>
+<tr>
+<td><code>particle</code></td>
+<td><code>particle</code> (required), <code>count</code> (12; 1 to 200), <code>spread</code> (0.4; 0 to 5), <code>speed</code> (0.1; 0 to 2), <code>height</code> (1; 0 to 3), <code>at</code> (<strong>target</strong> / self)</td>
+<td>a puff of particles</td>
+</tr>
+<tr>
+<td><code>shapes</code></td>
+<td><code>shape</code> (<strong>ring</strong> / helix / sphere / line), <code>particle</code> (END_ROD), <code>radius</code> (2; 0.5 to 8), <code>height</code> (3; 0.5 to 8), <code>points</code> (24; 6 to 120), <code>duration</code> (1 s; 0.25 to 5), <code>at</code> (<strong>self</strong> / target / block)</td>
+<td>draws a shape with particles</td>
+</tr>
+<tr>
+<td><code>trail</code></td>
+<td><code>particle</code> (CLOUD), <code>duration</code> (5 s; 0.5 to 30), <code>count</code> (2; 1 to 10)</td>
+<td>leaves particles behind the player as they walk</td>
+</tr>
+<tr>
+<td><code>firework</code></td>
+<td><code>colors</code> (red,white), <code>shape</code> (<strong>ball</strong> / large / star / burst / creeper), <code>trail</code> (false), <code>flicker</code> (false), <code>at</code> (<strong>self</strong> / target / block)</td>
+<td>a firework that hurts nobody. Up to 6 colours, by name or <code>#rrggbb</code></td>
+</tr>
+<tr>
+<td><code>damage_numbers</code></td>
+<td><code>amount</code> (not set; 0.5 to 1024), <code>color</code> (red), <code>sign</code> (true)</td>
+<td>a number that floats up from the target; without <code>amount</code>, the damage of the hit that fired the ability</td>
+</tr>
+<tr>
+<td><code>glow</code></td>
+<td><code>duration</code> (5 s; 0.5 to 300), <code>at</code> (<strong>target</strong> / self)</td>
+<td>an outline seen through walls</td>
+</tr>
+<tr>
+<td><code>delay</code></td>
+<td><code>delay</code> (1 s; 0.05 to 60), <code>then</code> (list of actions)</td>
+<td>runs <code>then</code> after a wait</td>
+</tr>
+<tr>
+<td><code>repeat</code></td>
+<td><code>times</code> (3; 1 to 20), <code>interval</code> (0.5 s; 0.05 to 5), <code>do</code> (list of actions)</td>
+<td>runs <code>do</code> several times; times x interval cannot go over 30 seconds</td>
+</tr>
+<tr>
+<td><code>random</code></td>
+<td><code>one-of</code> (list of actions)</td>
+<td>runs one action of <code>one-of</code>, picked at random</td>
+</tr>
+</tbody>
+</table>
+<!-- /actions --><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

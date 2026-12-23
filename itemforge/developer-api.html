@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItemForge — Developer API · TTS-Studio docs</title>
+<meta name="description" content="Build custom items in the game, with 60 ready to use">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class=' activo' href='../itemforge/index.html'>ItemForge</a>
+<ul class='nav-sub'><li><a href='../itemforge/commands.html'>Commands and permissions</a></li><li><a href='../itemforge/config.html'>Configuration reference</a></li><li><a href='../itemforge/abilities.html'>Abilities</a></li><li><a href='../itemforge/catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='../itemforge/compatibility.html'>Compatibility</a></li><li><a href='../itemforge/developer-api.html'>Developer API</a></li><li><a href='../itemforge/getting-started.html'>Getting started</a></li><li><a href='../itemforge/modules.html'>Modules</a></li><li><a href='../itemforge/recipes.html'>Recipes, repair and upgrades</a></li><li><a href='../itemforge/changelog.html'>Changelog</a></li></ul>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Developer API</h1><p>Add <code>softdepend: [ItemForge]</code> to your <code>plugin.yml</code> and compile against the jar. The entry point is
+<code>com.ttsstudio.itemforge.api.ItemForgeApi</code>, all static. Calls are safe when ItemForge is off: they return <code>null</code>, <code>false</code>, 0 or
+an empty list. <code>apiVersion()</code> is 4. The full javadoc is in <code>docs/api</code>, and <code>examples/addon</code> is a working addon.</p>
+<table>
+<thead>
+<tr>
+<th>method</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create(id)</code>, <code>create(id, amount)</code></td>
+<td>a new sealed item, <code>null</code> if there is no such id</td>
+</tr>
+<tr>
+<td><code>give(player, id, amount)</code></td>
+<td>puts it in the inventory; what does not fit falls at their feet</td>
+</tr>
+<tr>
+<td><code>ids()</code>, <code>exists(id)</code></td>
+<td>the catalog</td>
+</tr>
+<tr>
+<td><code>idOf(stack)</code>, <code>baseOf(stack)</code>, <code>isItem(stack)</code></td>
+<td>which catalog item it is, and the first of its line of steps</td>
+</tr>
+<tr>
+<td><code>seal(stack)</code>, <code>isSealed(stack)</code></td>
+<td>signs the item again, and says if the signature is good</td>
+</tr>
+<tr>
+<td><code>refresh(stack)</code></td>
+<td>writes the description again</td>
+</tr>
+<tr>
+<td><code>ownerOf(stack)</code>, <code>setOwner(stack, uuid)</code>, <code>isSoulbound(stack)</code></td>
+<td>ownership</td>
+</tr>
+<tr>
+<td><code>isCracked(stack)</code>, <code>crack(stack)</code>, <code>repair(stack)</code></td>
+<td>cracks. The last two return the new item</td>
+</tr>
+<tr>
+<td><code>isGem(stack)</code>, <code>gemsOf(stack)</code>, <code>freeSockets(stack)</code>, <code>socket(stack, gemId)</code>, <code>unsocket(stack)</code></td>
+<td>gems</td>
+</tr>
+<tr>
+<td><code>upgrade(stack, targetId)</code></td>
+<td>the item turned into another step, with everything it carried</td>
+</tr>
+<tr>
+<td><code>cooldownLeft(player, group)</code>, <code>clearCooldown(player, group)</code></td>
+<td>milliseconds left, and ending a cooldown</td>
+</tr>
+<tr>
+<td><code>moduleOn(key)</code>, <code>activeModules()</code></td>
+<td><a href="modules.html">modules</a></td>
+</tr>
+<tr>
+<td><code>abilities()</code></td>
+<td>the registry for your own pieces, <code>null</code> while ItemForge is off</td>
+</tr>
+</tbody>
+</table>
+<h2 id="if-you-write-the-id-yourself">If you write the ID yourself</h2>
+<p>A plugin that changes the <code>itemforge:id</code> tag of an item breaks its signature, and the item turns grey. Call this after the change:</p>
+<pre><code class="language-java">ItemForgeApi.seal(stack);
+</code></pre>
+<h2 id="events">Events</h2>
+<p>In <code>com.ttsstudio.itemforge.api.event</code>:</p>
+<table>
+<thead>
+<tr>
+<th>event</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ItemCreateEvent</code></td>
+<td>an item is made</td>
+</tr>
+<tr>
+<td><code>GemSocketEvent</code></td>
+<td>a gem is about to be set. Can be cancelled</td>
+</tr>
+<tr>
+<td><code>GemUnsocketEvent</code></td>
+<td>a gem was taken out</td>
+</tr>
+<tr>
+<td><code>ItemUpgradeEvent</code></td>
+<td>an item went up a step</td>
+</tr>
+<tr>
+<td><code>ItemLevelUpEvent</code></td>
+<td>an item gained a level</td>
+</tr>
+<tr>
+<td><code>ItemCrackEvent</code>, <code>ItemRepairEvent</code></td>
+<td>it cracked, it was repaired</td>
+</tr>
+<tr>
+<td><code>ItemDuplicateEvent</code></td>
+<td>two copies with the same serial were found</td>
+</tr>
+<tr>
+<td><code>CatalogReloadEvent</code></td>
+<td>the catalog was read again</td>
+</tr>
+<tr>
+<td><code>ModuleChangeEvent</code></td>
+<td>a module went on or off</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>com.ttsstudio.itemforge.api.ability</code>:</p>
+<table>
+<thead>
+<tr>
+<th>event</th>
+<th>when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ItemAbilityEvent</code></td>
+<td>an ability is about to run. Cancel it and nothing runs or is spent</td>
+</tr>
+<tr>
+<td><code>ItemAbilityHitEvent</code></td>
+<td>an ability is about to hurt something. Change the damage or cancel it</td>
+</tr>
+<tr>
+<td><code>AbilityProbeEvent</code></td>
+<td>a pretend hit that asks protection plugins. Nothing is hurt: if you count hits, ignore this class</td>
+</tr>
+</tbody>
+</table>
+<h2 id="your-own-ability-pieces">Your own ability pieces</h2>
+<pre><code class="language-java">ItemForgeApi.abilities().registerAction(this, new ActionType() {
+    @Override public String id() { return &quot;myplugin:burst&quot;; }
+    @Override public List&lt;Param&gt; params() { return List.of(Param.integer(&quot;count&quot;, 20, 1, 200)); }
+    @Override public Action create(AbilityParams p) {
+        int count = p.integer(&quot;count&quot;, 20);
+        return ctx -&gt; ctx.player().getWorld().spawnParticle(Particle.FLAME, ctx.player().getLocation(), count);
+    }
+});
+</code></pre>
+<p><code>registerTrigger</code> and <code>registerCondition</code> work the same way. Options listed in <code>params()</code> show up in the in-game editor.
+The pieces are dropped when your plugin is disabled.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='catalog.html'>Catalog: items, gems, levels and sets</a></li><li><a href='compatibility.html'>Compatibility</a></li><li><a href='getting-started.html'>Getting started</a></li><li><a href='modules.html'>Modules</a></li><li><a href='recipes.html'>Recipes, repair and upgrades</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
