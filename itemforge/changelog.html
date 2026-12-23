@@ -62,7 +62,18 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v4-0-1'>4.0.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ItemForge</a></p><h1>Changelog</h1><h2 id='v4-0-2'>4.0.2 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>With PvP off in the world, or between players of a team without friendly fire, abilities did no damage but still set the other player
+on fire, froze, rooted, poisoned or pushed them. Now nothing reaches them. <code>push</code> and harmful <code>effect</code>s also ask regions and claims.</li>
+<li>Soulbound items and items on trial could be put in a bundle, a decorated pot, a shelf or the hands of an allay. They cannot any more.</li>
+<li>An item with levels in <code>mode: player</code> could be copied: put it in a chest, join again and you got another one. It is bound to its owner
+now, like a soulbound item, while <code>progression.restore</code> is on. With the <code>soulbound</code> module off, it is not given back.</li>
+<li>An item with <code>soulbound: true</code> and <code>mode: player</code> could come back twice after dying.</li>
+<li>With two stonecutter recipes for the same item, only the first one worked.</li>
+<li>Folia: stopping the server while a wall or a cage of <code>place_temp</code> was up gave an error and left its blocks in the world for ever.</li>
+<li><code>mythic_skill</code> did nothing, without a word, when the name of the skill was wrong. The console says it once.</li>
+</ul><h2 id='v4-0-1'>4.0.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>Right-clicking the practice dummy handed it the item in your hand, and the item was gone when the dummy left. The dummy takes nothing now.</li>
 <li>Items on trial and soulbound items could be placed on an armor stand. They cannot any more.</li>

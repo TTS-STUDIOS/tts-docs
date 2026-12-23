@@ -196,7 +196,8 @@ three equal gems into the one named in <code>gem-fuse</code> (<code>gems.fuse-co
 </code></pre>
 <p><code>xp</code> in a level is the total needed to reach it. Each level can change the title, <code>model</code>, <code>lore</code> and <code>attributes</code>; its
 attributes replace those of the level before. With <code>mode: item</code> the level lives in the item. With <code>mode: player</code> it lives in
-the player, who gets the item back if it is lost (<code>progression.restore</code>). <code>/item progress</code> shows where you are.</p>
+the player, who gets the item back if it is lost (<code>progression.restore</code>) and cannot
+drop, store or trade it, as with <code>soulbound</code>. <code>/item progress</code> shows where you are.</p>
 <h2 id="sets">Sets</h2>
 <pre><code class="language-yaml">sets:
   echoes:

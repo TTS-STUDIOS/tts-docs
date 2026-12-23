@@ -201,7 +201,8 @@ forge:
   table-block: &quot;&quot;
 
 # Progression (module progression). An item with a progression: section gains XP from kill, mine, chop and fish.
-# mode: player keeps the level in progression.yml and gives the item back if it is lost (restore: true).
+# mode: player keeps the level in progression.yml and gives the item back if it is lost (restore: true). While it does, the item
+# is bound to its owner like a soulbound one, so nobody can make copies of it. It needs the soulbound module on.
 progression:
   restore: true
   levelup-effect:
