@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> TradeForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>trade</code>, <code>money</code>, <code>extra-currencies</code>, <code>experience</code>, <code>log</code>, <code>debug</code>.</p><pre class='config'><code># TradeForge — player-to-player trading.
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> TradeForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>trade</code>, <code>money</code>, <code>extra-currencies</code>, <code>experience</code>, <code>storage</code>, <code>log</code>, <code>debug</code>.</p><pre class='config'><code># TradeForge — player-to-player trading.
 #
 # Every message lives in lang/&lt;language&gt;.yml. Everything that decides what is
 # allowed lives here.
@@ -121,6 +121,26 @@ trade:
   block-in-combat: true
   combat-metadata-key: &quot;in-combat&quot;
 
+  # Game modes in which nobody may trade: a player in creative could otherwise
+  # conjure items and sell them to someone in survival. Changing into one of these
+  # with a window open cancels the trade. Anyone with tradeforge.bypass.gamemode
+  # ignores this. [] = trade in any mode.
+  blocked-gamemodes: [CREATIVE, SPECTATOR]
+
+  # Refuse trades between two players connected from the same IP address, so alt
+  # accounts cannot pass money and items to each other. Behind a proxy it needs IP
+  # forwarding on. Anyone with tradeforge.bypass.same-ip ignores this.
+  block-same-ip: false
+
+  # Minutes a player must have played on this server before they may trade. 0 = no
+  # minimum. Anyone with tradeforge.bypass.playtime ignores this.
+  min-playtime: 0
+
+  # Cancel the trade (everything goes back) when either trader, with the window
+  # open, runs a command other than /trade or is teleported. Values: command,
+  # teleport. [] = never.
+  abort-on: []
+
 money:
   # Put money on the table alongside items.
   enabled: true
@@ -156,10 +176,33 @@ experience:
   # Most levels a single side may offer. 0 = no limit.
   max-levels: 0
 
+storage:
+  # Where trades, /trade toggle and /trade ignore are kept.
+  #   sqlite = one file, plugins/TradeForge/tradeforge.db (nothing to set up)
+  #   mysql  = a MySQL or MariaDB database, shared by every server that points at it
+  # Goods left on a trade table when the server stops always stay in the local
+  # tradeforge.db: they belong to this server&#x27;s players.
+  # On the first start after 2.x, trades.log, prefs.yml and pending-returns.yml
+  # are moved into the store and a copy of each file is kept in plugins/TradeForge/backup-2.x/.
+  type: sqlite
+  # A Discord webhook address that hears about it when trades, toggles or ignores
+  # cannot be saved (the console always does). At most one message every 10 minutes.
+  # &quot;&quot; = console only.
+  alert-webhook: &quot;&quot;
+  mysql:
+    host: localhost
+    port: 3306
+    database: tradeforge
+    user: tradeforge
+    password: &quot;&quot;
+    # Put in front of every table name, so several plugins can share one database.
+    table-prefix: tf_
+    # Extra connection settings, as in a JDBC address.
+    params: &quot;useSSL=false&amp;characterEncoding=utf8&quot;
+
 log:
-  # Every settled trade is appended to plugins/TradeForge/trades.log, which is
-  # tab separated so you can grep it. This is how many of them are kept in
-  # memory for /trade log, and how many are read back from the file on start.
+  # Every settled trade is saved to the store (see storage). This is how many of
+  # them are kept in memory for /trade log, and how many are read back on start.
   keep-last: 200
   # Also write each settled trade to the server console.
   to-console: false
