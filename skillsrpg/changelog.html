@@ -62,7 +62,14 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-2'>2.0.2 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-3'>2.0.3 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Tunneler, the reward of Mining level 25, did nothing on recent Minecraft versions: it launched the player so fast that the server took it for a cheat and sent them back. It now travels its 12 blocks. The top ranks of Miner's Step and Charge had the same problem and now go as far as the server allows. The other launches keep the range they had.</li>
+<li>The text of Tunneler no longer says it digs, because it does not. Servers that never touched that text get the new one on their own.</li>
+<li><code>/skills respec</code>: choosing a single skill opens again. The menu had 12 slots for 15 skills.</li>
+<li>The mana bar at the top of the screen moves again. It stayed on the first number while you spent and recovered mana.</li>
+<li>Equipped abilities are back when a player joins again. The bar came up empty on every login, and equipping anything overwrote what was saved.</li>
+</ul><h2 id='v2-0-2'>2.0.2 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>A mistake in <code>config.yml</code> (a missing quote, a tab) no longer puts the plugin on factory settings, nor a server using MySQL on an empty local database. It keeps running with the last settings that worked, saved in <code>backups/config-last-good.yml</code>, and both the console and the reload command say which line to fix. If there is no earlier copy, the plugin stays off until the file is fixed.</li>
 </ul><h2 id='v2-0-1'>2.0.1 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
