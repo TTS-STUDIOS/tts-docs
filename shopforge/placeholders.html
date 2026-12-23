@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopForge — Placeholders · TTS-Studio docs</title>
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Placeholders</h1><p>They need <a href="https://www.spigotmc.org/resources/6245/">PlaceholderAPI</a>; ShopForge registers them on its own, with nothing to download. Values are read in the background, so the first request after a player joins may show <code>...</code> for a moment. If the module behind a placeholder is off, it returns <code>-</code> or <code>0</code>.</p>
+<h2 id="player">Player</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%shopforge_total_spent%</code></td>
+<td>Money spent in every shop</td>
+</tr>
+<tr>
+<td><code>%shopforge_total_earned%</code></td>
+<td>Money earned by selling</td>
+</tr>
+<tr>
+<td><code>%shopforge_transactions_count%</code></td>
+<td>Number of purchases and sales</td>
+</tr>
+<tr>
+<td><code>%shopforge_cart_lines%</code></td>
+<td>Different items in the cart (<code>cart</code> module)</td>
+</tr>
+<tr>
+<td><code>%shopforge_loyalty_level%</code></td>
+<td>Customer level, or <code>-</code> (<code>loyalty</code> module)</td>
+</tr>
+<tr>
+<td><code>%shopforge_loyalty_discount%</code></td>
+<td>Discount of that level, in percent</td>
+</tr>
+<tr>
+<td><code>%shopforge_loyalty_next%</code></td>
+<td>Money left to reach the next level</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prices">Prices</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%shopforge_price_&lt;shop&gt;_&lt;item&gt;%</code></td>
+<td>Buy price for this player, with their discounts</td>
+</tr>
+<tr>
+<td><code>%shopforge_sell_&lt;shop&gt;_&lt;item&gt;%</code></td>
+<td>Sell price right now</td>
+</tr>
+</tbody>
+</table>
+<h2 id="deals-deals-module">Deals (<code>deals</code> module)</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%shopforge_deals_count%</code></td>
+<td>Deals running for this player</td>
+</tr>
+<tr>
+<td><code>%shopforge_deals_time%</code></td>
+<td>Time left until the list changes</td>
+</tr>
+<tr>
+<td><code>%shopforge_deal_1%</code></td>
+<td>The first deal, as <code>shop/item</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="server-totals-stats-module">Server totals (<code>stats</code> module)</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%shopforge_today_in%</code></td>
+<td>Money players spent today</td>
+</tr>
+<tr>
+<td><code>%shopforge_today_out%</code></td>
+<td>Money paid to players today</td>
+</tr>
+<tr>
+<td><code>%shopforge_today_count%</code></td>
+<td>Transactions today</td>
+</tr>
+<tr>
+<td><code>%shopforge_week_in%</code></td>
+<td>Money players spent in the last 7 days</td>
+</tr>
+<tr>
+<td><code>%shopforge_week_out%</code></td>
+<td>Money paid to players in the last 7 days</td>
+</tr>
+<tr>
+<td><code>%shopforge_week_count%</code></td>
+<td>Transactions in the last 7 days</td>
+</tr>
+<tr>
+<td><code>%shopforge_top_item_1%</code> … <code>%shopforge_top_item_3%</code></td>
+<td>The three items that move most money</td>
+</tr>
+<tr>
+<td><code>%shopforge_top_player_1%</code> … <code>%shopforge_top_player_3%</code></td>
+<td>The three players who trade most</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>%shopforge_price_blacksmith_diamond_sword%</code>. Shop and item ids are the ones in the files under <code>shops/</code>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='modules-overview.html'>Modules overview</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

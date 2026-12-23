@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopForge — Guard &amp; audit · TTS-Studio docs</title>
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Guard &amp; audit</h1><p>Layers against mispriced items and exploits.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sell shield</td>
+<td><code>sell.shield.enabled</code> (true)</td>
+<td>A sale never pays more than the item's buy price, whatever boosters stack, and no discount, deal or coupon sells it for less than it pays back; admins warned once per item</td>
+</tr>
+<tr>
+<td>Click guard</td>
+<td><code>guard.click-cooldown-ms</code> (150)</td>
+<td>One operation in flight per player, minimum gap between clicks</td>
+</tr>
+<tr>
+<td>Discount cap</td>
+<td><code>discount.max-percent</code> (90)</td>
+<td>A rank node above it is cut and logged</td>
+</tr>
+<tr>
+<td>Sell bonus cap</td>
+<td><code>sell.max-bonus-percent</code> (100)</td>
+<td>Same for <code>shopforge.sell-bonus.N</code></td>
+</tr>
+<tr>
+<td>Sell limits</td>
+<td><code>sell-limits</code></td>
+<td>Optional per-player / global caps per refill window</td>
+</tr>
+<tr>
+<td>Damaged gear</td>
+<td><code>sell.damaged</code></td>
+<td><code>full</code>, <code>proportional</code> (default), <code>refuse</code></td>
+</tr>
+<tr>
+<td>Creative loophole</td>
+<td><code>disabled-gamemodes: [CREATIVE]</code></td>
+<td>Creative players cannot buy or sell</td>
+</tr>
+<tr>
+<td>Price audit</td>
+<td><code>/shop audit</code></td>
+<td>Prices that pay for nothing at worst case (<code>audit.*</code>), untradable items</td>
+</tr>
+</tbody>
+</table>
+<h2 id="guard-module-modulesguard">Guard module (<code>modules.guard</code>)</h2>
+<ul>
+<li><code>blocked-buy: [BEACON]</code> — materials nobody can buy.</li>
+<li>Radar: an item that is <code>item-percent</code> (40) of all money paid today (after <code>min-day-total</code>) or a player earning over <code>player-per-hour</code> in 60 min raises an alert (console, online admins, optional <code>webhook-url</code>, https only). <code>0</code> disables each. <code>/shop guard</code> shows the state.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='modules-overview.html'>Modules overview</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

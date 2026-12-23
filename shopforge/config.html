@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="Shops you edit and reload with players online">
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
 <li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
-<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ShopForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>license-key</code>, <code>shop</code>, <code>dynamic-pricing</code>, <code>stock-refill-task-interval-minutes</code>, <code>stock-daily-timezone</code>, <code>confirm-gui-threshold</code>, <code>sell-hand-confirm</code>, <code>discount</code>, <code>audit</code>, <code>sell</code>, <code>sell-limits</code>.</p><pre class='config'><code># =============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ShopForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>license-key</code>, <code>shop</code>, <code>dynamic-pricing</code>, <code>stock-refill-task-interval-minutes</code>, <code>stock-daily-timezone</code>, <code>gui</code>, <code>confirm-gui-threshold</code>, <code>sell-hand-confirm</code>, <code>discount</code>, <code>audit</code>, <code>sell</code>, <code>log-retention-days</code>.</p><pre class='config'><code># =============================================================================
 #                        ShopForge — main configuration
 # =============================================================================
 # Edit this file then run /shop reload (or restart the server) to apply.
@@ -183,6 +183,16 @@ stock-refill-task-interval-minutes: 5
 stock-daily-timezone: America/Mexico_City
 
 
+# ===== Menu style =====
+# gui.style picks the look of the menus (shop list, shop, quantity, sell window, sell hand
+# confirm). &quot;classic&quot; is the built-in one. Define your own under gui.styles.&lt;name&gt; with any
+# of: frame accent shelf divider pane minus-big plus-big minus-ten minus-one plus-one plus-ten
+# confirm cancel (item names). Built-in: classic dark donut medieval compact (compact = 3-row shop for phones). Missing roles use the classic item. Changes apply with
+# /shop reload, no restart.
+gui:
+  style: classic
+  styles: {}
+
 # ===== Transactions =====
 # When a player tries to buy &gt;= this many items in one transaction, ShopForge
 # opens a ConfirmGui asking them to confirm before deducting money. This
@@ -219,6 +229,39 @@ sell:
   # Rank sell bonus: shopforge.sell-bonus.N pays N% more on every sale (the biggest one
   # counts). Nodes above this cap are cut to it. Default: 100
   max-bonus-percent: 100
+  # Live shield: a sale never pays more than the buy price of that item (boosters and rank
+  # included), and a discount, deal or coupon never sells it for less than what it pays back.
+  # Admins are told once per item. Default: true
+  shield:
+    enabled: true
+
+# Transaction log rows older than this many days are deleted at startup (0 = keep forever).
+# Player totals for %shopforge_total_spent% and friends are kept apart and never shrink. Default: 0
+log-retention-days: 0
+
+# Where stock, limits, totals and the transaction log live.
+# type: sqlite (file shopforge.db) or mariadb (also MySQL). To move an existing shopforge.db into MariaDB,
+# set type to mariadb, restart and run /shop migrate (once: the old file is renamed to shopforge-migrated.db).
+storage:
+  type: sqlite
+  mariadb:
+    host: 127.0.0.1
+    port: 3306
+    database: shopforge
+    user: shopforge
+    password: &quot;&quot;
+    pool-size: 4
+    ssl: false
+
+guard:
+  click-cooldown-ms: 150
+
+# Items that run a console command: a purchase is cut to this many units, so nobody pays for
+# runs that do not happen (a command using %qty% runs once with the real amount and has no cut).
+# Runs are spread N per tick. Defaults: 64 and 10
+buy:
+  commands-max-per-purchase: 64
+  commands-per-tick: 10
 
 # Optional sell caps, off by default. per-player / global are items per refill window;
 # refill-hours is a number or daily. Keys are shop id then item id.
@@ -229,7 +272,152 @@ sell:
 #       beacon: { per-player: 4, global: 0, refill-hours: daily }
 sell-limits:
   enabled: false
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+# Optional modules. A module that is off registers no commands, tasks or listeners.
+# &quot;selftest&quot; only proves that modules start and stop cleanly (/shop modules shows its counts).
+modules:
+  wands:
+    enabled: false
+    cooldown-ms: 400
+    # uses: -1 = unlimited; multiplier is capped at 3; shops: empty = every shop the player can use
+    types:
+      basic:
+        material: BLAZE_ROD
+        name: &quot;&lt;gold&gt;Sell wand&quot;
+        uses: 100
+        multiplier: 1.0
+        shops: []
+      master:
+        material: BREEZE_ROD
+        name: &quot;&lt;light_purple&gt;Master sell wand&quot;
+        uses: 50
+        multiplier: 1.5
+        shops: []
+  # Players with shopforge.autosell sell what they pick up, in one batch every second.
+  autosell:
+    enabled: false
+    # full = only when the inventory has no free slot; always = every second
+    mode: full
+    # One chat message at most every N seconds (totals are summed)
+    message-seconds: 5
+  deals:
+    enabled: false
+    # daily, weekly (Mondays) or Nh (every N hours, fixed windows)
+    every: daily
+    # Rotation time for daily/weekly (HH:mm in zone); empty zone = server zone
+    at: &quot;04:00&quot;
+    zone: &quot;&quot;
+    count: 5
+    discount-percent: 30
+    announce: true
+    # true = every player gets their own list of deals
+    per-player: false
+    flash-discount-percent: 50
+    # Candidates: item ids or shop/item; shop/* = a whole shop; empty = every buyable item
+    pool: []
+  # Locks a shop, a category or an item until the player meets every condition of a rule
+  requirements:
+    enabled: false
+    # target: shop | shop#category | shop/item. Conditions (all optional, all must pass):
+    # rank (LuckPerms group), playtime-minutes, spent (total bought), skill &quot;mining:10&quot; (SkillsRPG, needs PlaceholderAPI),
+    # placeholder &quot;%player_level% &gt;= 5&quot; and its text &quot;Reach level 5&quot; (what players read). Permission shopforge.requirements.bypass skips every rule.
+    rules: []
+  # Customer level by total spent; the level discount adds to shopforge.discount.N and both stay under discount.max-percent
+  loyalty:
+    enabled: false
+    levels: []
+    # levels: [{name: Bronze, spent: 500, discount: 2}, {name: Silver, spent: 1500, discount: 5}]
+  # Hologram with a spinning item over a block; right-click the block to open the shop (needs 1.19.4+, otherwise it switches itself off)
+  showcase:
+    enabled: false
+    max: 50
+    spin-ticks: 80
+  # Cart: /shop cart add|remove|list|clear|pay; pay is all or nothing and ends with a receipt
+  # extras: /shop gift &lt;player&gt; (next purchase goes to them), /shop coupon &lt;code&gt;, no shopping in combat, sounds
+  extras:
+    enabled: false
+    gift-seconds: 60
+    combat-block-seconds: 10
+    coupons:
+      max-percent: 50
+    sounds:
+      buy: entity.experience_orb.pickup
+      sell: entity.item.pickup
+  cart:
+    enabled: false
+    max-lines: 20
+    max-qty: 2304
+  # Bedrock: with Floodgate, clicking an item opens a native form (action + typed quantity) and then a confirmation
+  bedrock:
+    enabled: false
+  # ParticleForge effects on buy, sell, no funds and locked item (needs ParticleForge 1.2.1+); false turns them off
+  particles:
+    enabled: true
+  # TTS Suite links: currency &quot;escamas&quot; (CoinsForge). CrateForge tokens: currency crate-tokens:&lt;type&gt;
+  suite:
+    enabled: false
+    escamas: true
+    item-currency: true   # currency: item:EMERALD (plain items, no renamed/enchanted ones)
+    votingplugin: true
+    gemseconomy: true     # currency: gemseconomy or gemseconomy:&lt;name&gt;
+    crate-tokens: true    # currency: crate-tokens:premium
+  # Owner panel: /shop admin shows money in and out per day, top items and top players; /shop admin csv [days] exports transactions
+  stats:
+    enabled: false
+    days: 7
+    top: 5
+  # Network: servers sharing one MariaDB (storage.type: mariadb) share stock, sell limits, prices and flash deals; stays off without MariaDB
+  network:
+    enabled: false
+    sync-seconds: 3
+  # Importer: /shop import economyshopgui|shopguiplus|zshop|ultimateshop [folder] reads their YAML in plugins/ and writes shops/ files plus import-report.txt
+  importer:
+    enabled: false
+  selftest:
+    enabled: false
+  guard:
+    enabled: false
+    # Materials nobody can buy (e.g. [BEACON, WITHER_SKELETON_SKULL])
+    blocked-buy: []
+    radar:
+      # An item that is this % of all money paid today (once the day total passes min-day-total) raises an alert. 0 = off
+      item-percent: 40
+      min-day-total: 1000
+      # A player earning more than this in the last 60 minutes raises an alert (once per hour). 0 = off
+      player-per-hour: 100000
+      # Optional Discord-style webhook (https only); empty = console and online admins only
+      webhook-url: &quot;&quot;
+  market:
+    enabled: false
+    # Adds a trend chart and &quot;today %&quot; to the lore of items with dynamic pricing
+    chart: true
+    today-percent: true
+    chart-bars: 8
+    # demand = price follows purchases and sales; stock = price follows the global stock left
+    # (items with stock: N and dynamic pricing; max price at or below low-stock-percent, base at 50 %, min when full)
+    mode: demand
+    low-stock-percent: 10
+    # demand mode: true = selling lowers the buy price too; false = buys and sells move their own price only
+    coupled: true
+    # One chart point per this many seconds; the last one of a period is the one kept
+    sample-seconds: 600
+    history-points: 48
+    # Zone that decides when &quot;today&quot; starts; empty = server zone
+    zone: &quot;&quot;
+    # Timed price shocks. /shop market event start &lt;id&gt; [minutes] runs one by hand.
+    # items: item ids (empty or &quot;*&quot; = every dynamic item); factor multiplies the price;
+    # every-minutes: 0 = manual only, N = starts by itself every N minutes
+    events:
+      wheat-crash:
+        name: &quot;Wheat crash&quot;
+        items: [wheat]
+        factor: 0.6
+        duration-minutes: 10
+        every-minutes: 0
+        announce: true
+
+config-version: 2
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='modules-overview.html'>Modules overview</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

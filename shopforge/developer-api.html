@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopForge — Developer API · TTS-Studio docs</title>
-<meta name="description" content="Shops you edit and reload with players online">
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
 <li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
-<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
@@ -116,7 +116,100 @@ public void onSell(ShopSellEvent e) {
 <td>Multiplies the current payout.</td>
 </tr>
 </tbody>
-</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</table>
+<h2 id="api-service-20">API service (2.0)</h2>
+<pre><code class="language-java">ShopForgeAPI api = Bukkit.getServicesManager().load(ShopForgeAPI.class);
+api.setPrices(&quot;farmers-market&quot;, &quot;wheat&quot;, 3.0, 1.0);
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shopIds()</code> / <code>itemIds(shop)</code></td>
+<td>What is loaded right now.</td>
+</tr>
+<tr>
+<td><code>buyPrice(shop, item)</code> / <code>sellPrice(shop, item)</code></td>
+<td>The configured prices, empty when the item does not exist.</td>
+</tr>
+<tr>
+<td><code>setPrices(shop, item, buy, sell)</code></td>
+<td>Writes the shop file and reloads it. <code>false</code> if refused or cancelled.</td>
+</tr>
+<tr>
+<td><code>registerModule(module)</code> / <code>unregisterModule(id)</code></td>
+<td>Adds your own module; it is switched with <code>modules.&lt;id&gt;.enabled</code>.</td>
+</tr>
+<tr>
+<td><code>moduleIds()</code> / <code>isModuleEnabled(id)</code></td>
+<td>The modules and their state.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="events-20">Events (2.0)</h2>
+<p>All of them live in <code>com.ttsstudio.shopforge.api</code> and fire on the server thread.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When</th>
+<th>Can change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ShopPreBuyEvent</code></td>
+<td>Before a purchase is charged</td>
+<td>Cancel it, <code>setTotal(double)</code></td>
+</tr>
+<tr>
+<td><code>ShopPostBuyEvent</code></td>
+<td>After the items were handed out</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>ShopPreSellEvent</code></td>
+<td>Before a sale</td>
+<td>Cancel it</td>
+</tr>
+<tr>
+<td><code>ShopPostSellEvent</code></td>
+<td>After the money was paid</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>ShopPriceChangeEvent</code></td>
+<td><code>setPrices</code> of this API</td>
+<td>Cancel it</td>
+</tr>
+<tr>
+<td><code>ShopRotationEvent</code></td>
+<td>The deals of the server changed</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>ShopWandSellEvent</code></td>
+<td>A sell wand is used on a container</td>
+<td>Cancel it</td>
+</tr>
+<tr>
+<td><code>ShopGuardAlertEvent</code></td>
+<td>The guard raised an alert</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td><code>ShopModuleRegisteredEvent</code></td>
+<td>A module was added</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<p>Both <code>Post</code> events have <code>getItemId()</code> (the shop entry) and <code>getMaterial()</code> (<code>WHEAT</code>, <code>itemforge:ruby</code>).</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='modules-overview.html'>Modules overview</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

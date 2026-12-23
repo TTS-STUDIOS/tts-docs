@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopForge — Modules overview · TTS-Studio docs</title>
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Modules overview</h1><p>ShopForge 2.0 keeps the core small. Everything optional lives under <code>modules:</code> in <code>config.yml</code>. <strong>A module that is off registers no commands, tasks or listeners.</strong> <code>/shop modules</code> lists which are running and their counts; <code>/shop reload</code> applies changes.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wands</code></td>
+<td>Sell wands for chests, barrels, shulker boxes</td>
+<td><a href="wands-and-autosell.html">Wands &amp; Autosell</a></td>
+</tr>
+<tr>
+<td><code>autosell</code></td>
+<td>Sells what players with <code>shopforge.autosell</code> pick up</td>
+<td><a href="wands-and-autosell.html">Wands &amp; Autosell</a></td>
+</tr>
+<tr>
+<td><code>deals</code></td>
+<td>Daily / weekly / flash discounts, per player if you want</td>
+<td><a href="deals-and-loyalty.html">Deals &amp; Loyalty</a></td>
+</tr>
+<tr>
+<td><code>loyalty</code></td>
+<td>Customer levels by total spent</td>
+<td><a href="deals-and-loyalty.html">Deals &amp; Loyalty</a></td>
+</tr>
+<tr>
+<td><code>requirements</code></td>
+<td>Lock shops, categories or items behind conditions</td>
+<td><a href="requirements.html">Requirements</a></td>
+</tr>
+<tr>
+<td><code>market</code></td>
+<td>Trend chart and "today %" in item lore; stock-driven prices</td>
+<td><a href="dynamic-pricing.html">Dynamic Pricing</a></td>
+</tr>
+<tr>
+<td><code>guard</code></td>
+<td>Blocked items, abuse radar, optional webhook</td>
+<td><a href="guard-and-audit.html">Guard &amp; Audit</a></td>
+</tr>
+<tr>
+<td><code>cart</code>, <code>extras</code>, <code>bedrock</code></td>
+<td>Cart, gifts, coupons, combat block, Floodgate forms</td>
+<td><a href="player-extras.html">Player Extras</a></td>
+</tr>
+<tr>
+<td><code>suite</code></td>
+<td>CoinsForge scales (Escamas), CrateForge tokens, item / VotingPlugin / GemsEconomy / RoyaleEconomy currencies</td>
+<td><a href="currencies.html">Currencies</a></td>
+</tr>
+<tr>
+<td><code>particles</code></td>
+<td>ParticleForge effects on buy, sell, no funds, locked (on by default)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>showcase</code></td>
+<td>Spinning item hologram over a block, right-click opens the shop (1.19.4+)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td><code>/shop admin</code>: money in/out per day, top items and players; <code>/shop admin csv [days]</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>network</code></td>
+<td>Servers sharing one MariaDB share stock, sell limits, prices and flash deals</td>
+<td>below</td>
+</tr>
+<tr>
+<td><code>importer</code></td>
+<td><code>/shop import …</code></td>
+<td><a href="importer-and-upgrading.html">Importer &amp; Upgrading</a></td>
+</tr>
+<tr>
+<td><code>selftest</code></td>
+<td>Proves modules start and stop cleanly</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="presets">Presets</h2>
+<p><code>/shop preset &lt;name&gt;</code> applies a bundle of settings (and keeps a copy of your config first). Bundled: <code>survival-calm</code> (light limits, daily deals, guard watching), <code>lifesteal-pvp</code>, <code>skyblock-generators</code>.</p>
+<h2 id="network">Network</h2>
+<p>Set <code>storage.type: mariadb</code> on every server (same database), then <code>modules.network.enabled: true</code>. <code>sync-seconds</code> (default 3) is how often servers pull each other's changes. Without MariaDB the module stays off.</p>
+<blockquote>
+<p>Sell caps in a network can go slightly over: two servers selling at the same moment only learn about each other at the next sync. In our test a cap of 100 ended at 110. Limited stock does not: the last item is sold once.</p>
+</blockquote>
+<h2 id="storage">Storage</h2>
+<p><code>storage.type: sqlite</code> (default, file <code>shopforge.db</code>) or <code>mariadb</code> (MySQL works too). To move an existing SQLite file: set <code>mariadb</code>, restart, run <code>/shop migrate</code> (once; the old file becomes <code>shopforge-migrated.db</code>).</p>
+<blockquote>
+<p>Network: keep the same shop files on every server. The deals of the day are picked from the shops of each one, so different files give different deals.</p>
+</blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

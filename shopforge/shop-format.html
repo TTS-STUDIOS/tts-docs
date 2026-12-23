@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopForge — Shop format · TTS-Studio docs</title>
-<meta name="description" content="Shops you edit and reload with players online">
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
 <li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
-<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
@@ -68,6 +68,7 @@
 
 id: blacksmith                 # used in /shop &lt;id&gt; and shopforge.use.&lt;id&gt;
 display-name: &quot;&lt;gray&gt;⚒ Blacksmith&quot;
+# icon: ANVIL                  # item shown for this shop in /shop; without it, the icon of its first category
 # menu-title: &quot;&lt;white&gt;&lt;lang_or:pack.menu.blacksmith:'&lt;shop&gt;'&gt;&quot;   # optional window title (MiniMessage,
 #   &lt;shop&gt; = the name). A title that draws its own background (a pack glyph, &lt;lang_or&gt;, &lt;font&gt;)
 #   leaves out the glass panes so they do not cover it.
@@ -353,6 +354,26 @@ and selling only accepts that item:</p>
 <td><code>mmoitems:&lt;TYPE&gt;:&lt;ID&gt;</code> (or <code>mmo:</code>)</td>
 <td>MMOItems</td>
 </tr>
+<tr>
+<td><code>itemforge:&lt;id&gt;</code> (or <code>if:</code>)</td>
+<td>ItemForge</td>
+</tr>
+<tr>
+<td><code>executableitems:&lt;id&gt;</code> (or <code>ei:</code>)</td>
+<td>ExecutableItems</td>
+</tr>
+<tr>
+<td><code>mythicmobs:&lt;id&gt;</code> (or <code>mythic:</code>)</td>
+<td>MythicMobs</td>
+</tr>
+<tr>
+<td><code>craftengine:&lt;namespace&gt;:&lt;id&gt;</code> (or <code>ce:</code>)</td>
+<td>CraftEngine</td>
+</tr>
+<tr>
+<td><code>ecoitems:&lt;id&gt;</code> (or <code>eco:</code>)</td>
+<td>EcoItems</td>
+</tr>
 </tbody>
 </table>
 <p>While the plugin is missing or still loading, the menu shows a barrier with the reason and the
@@ -394,7 +415,7 @@ player's own limit.</p>
         buy-price: 5000
         commands:
           - &quot;lp user %player% parent add vip&quot;
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='modules-overview.html'>Modules overview</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

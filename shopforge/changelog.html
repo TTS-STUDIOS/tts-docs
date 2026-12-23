@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShopForge — Changelog · TTS-Studio docs</title>
-<meta name="description" content="Shops you edit and reload with players online">
+<meta name="description" content="Fifteen shops ready to sell, edited in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
 <li><a class=' activo' href='../shopforge/index.html'>ShopForge</a>
-<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../shopforge/commands.html'>Commands and permissions</a></li><li><a href='../shopforge/config.html'>Configuration reference</a></li><li><a href='../shopforge/currencies.html'>Currencies</a></li><li><a href='../shopforge/deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='../shopforge/developer-api.html'>Developer API</a></li><li><a href='../shopforge/dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='../shopforge/guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='../shopforge/importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='../shopforge/item-providers.html'>Custom item providers</a></li><li><a href='../shopforge/menu-styles.html'>Menu styles</a></li><li><a href='../shopforge/modules-overview.html'>Modules overview</a></li><li><a href='../shopforge/placeholders.html'>Placeholders</a></li><li><a href='../shopforge/player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='../shopforge/requirements.html'>Requirements</a></li><li><a href='../shopforge/shop-editor.html'>Shop editor</a></li><li><a href='../shopforge/shop-format.html'>Shop format</a></li><li><a href='../shopforge/traders.html'>‍ Traders and named items</a></li><li><a href='../shopforge/wands-and-autosell.html'>Sell wands &amp; autosell</a></li><li><a href='../shopforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
@@ -62,7 +62,83 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Changelog</h1><h2 id='v1-22-0'>1.22.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ShopForge</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-23</small></h2><h3 id="upgrading-from-1x">Upgrading from 1.x</h3>
+<ul>
+<li>On first start the plugin saves an untouched copy of your <code>config.yml</code> as <code>config-1.x.yml</code> and stamps <code>config-version: 2</code>; settings, shops and database are kept. New keys take their defaults, and old installs do not receive the new bundled shops.</li>
+<li>Shops with <code>permission:</code> or <code>restricted: true</code> now really require that permission (see Security).</li>
+</ul>
+<h3 id="fixed-before-release-tested-with-the-real-plugins">Fixed before release (tested with the real plugins)</h3>
+<ul>
+<li>MariaDB / MySQL now works in the jars of the stores: the driver was unusable in them. The jar is also 3 MB smaller.</li>
+<li><code>/shop migrate</code> moves everything or nothing, keeps what was sold after the switch, and can only run once.</li>
+<li>The network module adds up sell limits from every server (they used to overwrite each other) and shares <code>/shop rotate</code>.</li>
+<li>The importer reads the current layouts of EconomyShopGUI (subfolders, <code>sections/</code>, <code>stack-size</code>), ShopGUI+ (<code>shops/&lt;id&gt;.yml</code>), zShop (subfolders) and UltimateShop (<code>products</code>, <code>shared_prices</code>). Items it cannot carry whole are left out instead of being sold as the plain item.</li>
+<li><code>votingplugin</code> works with VotingPlugin 7, <code>crate-tokens:&lt;type&gt;</code> pays with CrateForge tokens, and CoinsForge coins cannot be spent twice while a purchase is being saved.</li>
+<li><code>itemforge:</code>, <code>executableitems:</code>, <code>craftengine:</code> and <code>ecoitems:</code> items work with the current versions of those plugins.</li>
+<li>Other plugins can register modules in the jars of the stores, <code>ShopRotationEvent</code> fires, and the post events say the material.</li>
+<li>With <code>mode: stock</code> the price moves right after a sale, not on the next one.</li>
+<li>Currencies of plugins that start after ShopForge are linked when the server is up, so their items no longer disappear from the shop.</li>
+<li><code>/sell all</code> and <code>/sell gui</code> name custom items by their own name instead of the material.</li>
+<li><code>stock-max</code> is no longer reported as an unknown key. Currency names follow the language.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li>Five more custom item providers (tts-sdk 0.22.0): <code>itemforge:&lt;id&gt;</code>, <code>executableitems:&lt;id&gt;</code>, <code>mythicmobs:&lt;id&gt;</code>, <code>craftengine:&lt;ns&gt;:&lt;id&gt;</code>, <code>ecoitems:&lt;id&gt;</code> work as <code>material:</code>, in sell and in buy-back by id.</li>
+<li>
+<p>Requirements module (<code>modules.requirements</code>): lock a shop, a category (<code>shop#category</code>) or an item (<code>shop/item</code>) behind rank, minutes played, total spent, a SkillsRPG level (<code>mining:10</code>) or any placeholder comparison (with <code>text:</code> for what players read). Locked items show a with every missing condition in the lore, and buying or selling them is refused with the reason. <code>shopforge.requirements.bypass</code> skips the rules.</p>
+</li>
+<li>
+<p>Showcases carry the shop name and "Right-click to open" above the item, and use the shop icon when you create one with an empty hand. The label has a text shadow and no background box, and <code>/shop reload</code> updates its name and language.</p>
+</li>
+<li>The built-in menu styles also paint the frame, and <code>gui.styles.&lt;name&gt;</code> accepts <code>frame</code>.</li>
+<li><code>/shop deals</code> opens a menu with your deals of the day and the flash deals, ready to buy, and <code>/shop</code> has a button for it. <code>/shop deals list</code> prints them in chat.</li>
+<li>Shop menus show what you really pay: with a rank discount, a loyalty level, a deal or a flash deal, the item adds "Your price" with the percent off and when the deal ends.</li>
+<li>Starting a flash deal tells the players who can use that shop (<code>modules.deals.announce</code>).</li>
+<li>Every shop has its own icon in <code>/shop</code>: the new <code>icon:</code> key of the shop file, or the icon of its first category. Before, all of them were the same ender chest.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Names and prices in the shop menus are no longer in italics. Items players buy keep the same name and lore, so they still stack and sell.</li>
+</ul>
+<h3 id="security">Security</h3>
+<ul>
+<li>A shop with <code>permission:</code> or <code>restricted: true</code> now really requires that permission (<code>shopforge.use</code> alone no longer opens it) in <code>/shop &lt;id&gt;</code>, search, the shop list, NPCs, <code>/sell hand</code>, <code>/sell all</code> and <code>/sell gui</code>. Servers that relied on <code>shopforge.use.&lt;id&gt;</code> without <code>restricted: true</code> see no change.</li>
+<li>Unloading or reloading the plugin now closes every open shop menu and <code>/sell gui</code> window first, so icons never reach an inventory and items left in the sell window are returned.</li>
+<li>Sell caps no longer wait for the database on the game thread: counters live in memory and are saved in the background, so <code>/sell all</code> and click spam cannot freeze the server.</li>
+<li>New <code>guard.click-cooldown-ms</code> (default 150): the buy/sell prompt allows one operation in flight per player and a minimum gap between clicks.</li>
+<li>Live sell shield (<code>sell.shield.enabled</code>, default true): a sale never pays more than the buy price of that item, whatever boosters and rank bonus stack; the player is told and admins get one warning per item, so a mispriced item cannot be looped.</li>
+<li>The same shield covers the other side: a rank discount, loyalty level, deal, flash deal or coupon never sells an item for less than the shop pays for it, so a big flash deal is not a money loop.</li>
+<li>Bundled shops: eight items (bow, fishing rod, armor stand, painting, chiseled bookshelf, oak door, copper ingot, torch) sold for more than their materials cost in the same shops. Their sell prices are lower now. Shops you already have are not touched: run <code>/shop audit</code> and lower those sell prices yourself.</li>
+<li>An item that runs a console command is sold in at most <code>buy.commands-max-per-purchase</code> units at a time; before, the player paid for all of them and only that many ran.</li>
+<li>Placeholders (<code>%shopforge_total_spent%</code>, <code>_total_earned%</code>, <code>_transactions_count%</code>) read one row of a new running-totals table instead of summing the log; the log has indexes and at most one refresh per player runs at a time.</li>
+<li>New <code>log-retention-days</code> (default 0 = keep): older log rows are deleted at startup; totals are kept apart and never shrink.</li>
+<li>Selling into a global-stock item no longer lifts stock above its initial amount; optional <code>stock-max</code> per item raises that cap.</li>
+<li>Shop, category and item ids outside <code>A-Z a-z 0-9 _ - .</code> are reported by <code>/shop reload</code>; <code>/shop search</code> links strip them.</li>
+<li>A console command using <code>%player%</code> logs one warning per item (Bedrock names with spaces split the command): use <code>%uuid%</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A mistake in <code>config.yml</code> no longer starts the shop with factory settings or another database.</strong> The plugin keeps the last settings that worked (<code>backups/config-last-good.yml</code>) and the console says the line to fix. With a mistake and no earlier copy it stays off and says why.</li>
+<li><strong>A mistake in <code>config.yml</code> never wipes it.</strong> <code>/shop preset</code>, <code>/shop npc</code> and <code>/shop reload</code> refuse to write a file they cannot read and say the line of the mistake; hand edits not reloaded yet and your comments are kept.</li>
+<li>Bedrock: the shop buttons show the buy and sell price (with the discount) instead of the first line of the item description.</li>
+<li><code>%shopforge_top_player_1%</code> to <code>_3%</code> and the owner panel no longer read player files on the main thread: names are looked up in the background with the figures.</li>
+<li>Folia: autosell, deals, market events, showcases, the owner panel, the importer and the Bedrock forms now run on Folia.</li>
+<li>A showcase no longer opens a restricted shop to a player without its permission.</li>
+<li><code>/sell all</code> and <code>/sell gui</code> called wheat "Wheat Crops".</li>
+</ul>
+<h3 id="changed_1">Changed</h3>
+<ul>
+<li>Internal: <code>PriceRules</code>, <code>ShopAdminCommands</code> and <code>ShopStore</code> split out of <code>TransactionService</code>, <code>ShopCommand</code> and <code>ShopEditor</code>; no behaviour change.</li>
+<li>Docs: SHOP_FORMAT click table, README config table and language files brought in line with the code.</li>
+<li>Permission descriptions in plugin.yml list every sub-command they allow; the wiki lists <code>/shop list</code>, <code>/shop npc</code>, <code>/shop &lt;id&gt; [category]</code> and the config keys added since 1.19 (<code>currency-locale</code>, <code>stock-daily-timezone</code>, <code>discount</code>, <code>audit</code>, <code>sell</code>, <code>sell-limits</code>).</li>
+</ul>
+<h3 id="added_1">Added</h3>
+<ul>
+<li>Market module (<code>modules.market</code>, off by default): items with dynamic pricing show a trend chart () and today's change in their lore; history is kept in the database for 7 days.</li>
+<li>Market module: <code>modules.market.mode: stock</code> prices items by their global stock (max price at 10 % left, base at half, minimum when full); <code>coupled: false</code> makes sales and purchases move only their own price.</li>
+</ul>
+<h2 id="1220-2026-12-13-never-reached-the-stores-its-changes-ship-in-the-next-release">[1.22.0] — 2026-12-13 (never reached the stores; its changes ship in the next release)</h2>
+<h3 id="added_2">Added</h3>
 <ul>
 <li>Command items: an entry with <code>commands</code> (run from the console, <code>%player%</code> replaced) runs them on purchase and hands over no item unless <code>give-item: true</code>.</li>
 <li><code>/shop search &lt;text&gt;</code>: finds items across every shop; the results are clickable and open the shop.</li>
@@ -73,8 +149,9 @@
 <li><code>sell.damaged: full | proportional | refuse</code> (default <code>proportional</code>): a worn tool or armor pays price x durability left. Shulker boxes and bundles with contents are never bought.</li>
 <li>Optional sell caps, off by default: <code>sell-limits.enabled</code> plus per item <code>per-player</code>, <code>global</code> and <code>refill-hours</code>, with the same counters as the buy caps. New lang key <code>sell-limit-reached</code>.</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed_1">Fixed</h3>
 <ul>
+<li>Six texts showed <code>[missing: …]</code>: the market state in the editor, the Yes and No buttons of the Bedrock confirmation, and the replies of <code>/shop</code> when the guard or extras module is off.</li>
 <li>Stopping the server could lose writes still queued for the database (last sale log, key limits, price demand): the plugin now waits up to 10 s for the queue before closing.</li>
 <li><code>/sell hand</code> (with or without the confirmation window) sold the first matching stack in the backpack instead of the one in the hand; it now takes the held slot only, and only while it still matches what was shown.</li>
 <li>A booster that set the payout to NaN or infinity was paid as-is by <code>/sell</code>; it is now ignored and the listening plugins are logged.</li>
@@ -503,7 +580,7 @@ server runs on. Linux, Windows and macOS (x86_64 and arm64) stay.</li>
 <h3 id="fixed">Fixed</h3>
 <ul>
 <li><code>plugin.yml</code> is now resource-filtered by Maven; the version shows as <code>v1.0.0</code> instead of the literal <code>${project.version}</code> token</li>
-</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li></ul></main>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='currencies.html'>Currencies</a></li><li><a href='deals-and-loyalty.html'>Deals &amp; loyalty</a></li><li><a href='developer-api.html'>Developer API</a></li><li><a href='dynamic-pricing.html'>Dynamic pricing &amp; market</a></li><li><a href='guard-and-audit.html'>Guard &amp; audit</a></li><li><a href='importer-and-upgrading.html'>Importer &amp; upgrading from 1.x</a></li><li><a href='item-providers.html'>Custom item providers</a></li><li><a href='menu-styles.html'>Menu styles</a></li><li><a href='modules-overview.html'>Modules overview</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='player-extras.html'>Player extras: cart, gifts, coupons, bedrock</a></li><li><a href='requirements.html'>Requirements</a></li><li><a href='shop-editor.html'>Shop editor</a></li><li><a href='shop-format.html'>Shop format</a></li><li><a href='traders.html'>‍ Traders and named items</a></li><li><a href='wands-and-autosell.html'>Sell wands &amp; autosell</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
