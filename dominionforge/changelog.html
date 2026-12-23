@@ -62,7 +62,11 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v2-0-4'>2.0.4 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v2-0-5'>2.0.5 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The war bar moves again.</strong> The time left, the bar and the siege percentage at the top of the screen stayed as they were when the bar first appeared: a war about to start kept saying so until it was over. They now change every <code>wars.tick_seconds</code>.</li>
+<li><strong>Players who leave and come back during a war see the bar again.</strong> Before, it stayed hidden for them until that war ended.</li>
+</ul><h2 id='v2-0-4'>2.0.4 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>A typing mistake in <code>config.yml</code> no longer starts the server without its factions.</strong> With MySQL, a restart with a broken file fell back to an empty SQLite database: no factions, no protected land. Now the plugin keeps running with the last settings that worked (<code>backups/config-last-good.yml</code>) and the console says which line to fix. If there is no such copy yet, no database is opened and nobody can build, break or open containers until the line is fixed.</li>
 <li><strong>Messages to the whole server are back in the chat.</strong> KOTH, bounties, coin flips, streaks, raidable factions and grace periods were shown for a moment above the hotbar and never reached the chat.</li>
