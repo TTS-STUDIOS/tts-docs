@@ -62,7 +62,25 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v2-0-4'>2.0.4 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A typing mistake in <code>config.yml</code> no longer starts the server without its factions.</strong> With MySQL, a restart with a broken file fell back to an empty SQLite database: no factions, no protected land. Now the plugin keeps running with the last settings that worked (<code>backups/config-last-good.yml</code>) and the console says which line to fix. If there is no such copy yet, no database is opened and nobody can build, break or open containers until the line is fixed.</li>
+<li><strong>Messages to the whole server are back in the chat.</strong> KOTH, bounties, coin flips, streaks, raidable factions and grace periods were shown for a moment above the hotbar and never reached the chat.</li>
+<li>The console and <code>/df reload</code> point at the right line when <code>config.yml</code> has an indentation mistake.</li>
+</ul><h2 id='v2-0-3'>2.0.3 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>MySQL and MariaDB: the faction ranking works again on every server.</strong> When the database and the MySQL server had different default collations, 2.0.2 could not read them: <code>%df_faction_top_rank%</code> stayed at 0 and the console repeated "Illegal mix of collations". No data was lost.</li>
+</ul><h2 id='v2-0-2'>2.0.2 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Placeholders no longer make the server stutter.</strong> <code>%df_faction_top_rank%</code> recalculated every faction on the main thread every 30 seconds, and power, value and claim limit read the database and each member's stats file the first time they were shown after a restart. The ranking is now worked out in the background every 10 seconds and every <code>%df_...%</code> placeholder answers from memory. Numbers and names are the same.</li>
+<li>Placeholders for a player who is offline and has no faction asked the database every time. The answer is now looked up once in the background and kept for a minute.</li>
+<li>A stats file that could not be read reset that player's weekly activity. It is now left as it was.</li>
+</ul><h2 id='v2-0-1'>2.0.1 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A typing mistake in <code>config.yml</code> no longer costs you your settings.</strong> Before, one click in the config menu or <code>/df preset</code> with a broken file replaced all of it with a few lines. Now the menu, <code>/df preset</code> and <code>/df reload</code> say which line is wrong and change nothing until it is fixed.</li>
+<li><strong>The config menu and <code>/df preset</code> change only their own lines of <code>config.yml</code>.</strong> Comments, spacing and anything you edited by hand without reloading stay as they were.</li>
+<li><strong>TTSCore with 1.8 combat:</strong> Strength, Weakness and sword blocking were applied by the server and again by the plugin (a punch with Strength I did no damage, Weakness I hit harder). The plugin now leaves them to the server in the worlds where TTSCore handles them.</li>
+</ul><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>Overclaim</strong> (<code>overclaim.enabled</code>, off by default): land beyond its owner's power can be claimed by another faction.</li>
 <li><strong><code>/df preset classic|war|vanilla</code></strong>: raid profiles in one command.</li>
