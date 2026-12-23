@@ -62,7 +62,11 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Changelog</h1><h2 id='v2-0-1'>2.0.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Beds and chests inside the houses were invisible to players: the block was there, but without the data the game needs to draw it. Everything AtlasForge builds now has it.</li>
+<li>Towns you already built with <code>/atlas town</code> are put right the next time their chunks load. What players keep in their chests is not touched.</li>
+</ul><h2 id='v2-0-0'>2.0.0 <small>2026-12-13</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><code>/atlas town N --villagers</code>: each house gets a named villager with a job that fits it; <code>undo</code> removes them.</li>
 <li><code>/atlas town N --extend</code>: grows a new quarter next to the nearest built town (up to 40 blocks away), inheriting its culture, detail and state.</li>
