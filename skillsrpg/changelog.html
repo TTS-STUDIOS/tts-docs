@@ -62,7 +62,10 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-1'>2.0.1 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v2-0-2'>2.0.2 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>A mistake in <code>config.yml</code> (a missing quote, a tab) no longer puts the plugin on factory settings, nor a server using MySQL on an empty local database. It keeps running with the last settings that worked, saved in <code>backups/config-last-good.yml</code>, and both the console and the reload command say which line to fix. If there is no earlier copy, the plugin stays off until the file is fixed.</li>
+</ul><h2 id='v2-0-1'>2.0.1 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>
 <ul>
 <li>The bundled pets and mounts (companions.yml) are now generic and in English: wolf, otter, salamander, lion, scorpion, bull, kraken, snake, raven, bird, sprout, eagle and six mounts. Give a seal with the permission <code>skillsrpg.bond.seal.&lt;seal&gt;</code>, <code>skills admin bond seal &lt;seal&gt;</code> or by listing permissions under <code>companions.seal-permissions</code> in config.yml.</li>
 <li>companions.yml is now saved in the plugin folder on first start and read from there, so you can edit it or replace the species. If you edit it, your copy is never overwritten.</li>
