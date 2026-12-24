@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeForge — Player market · TTS-Studio docs</title>
+<meta name="description" content="Safe trades, a player market and a mailbox">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class=' activo' href='../tradeforge/index.html'>TradeForge</a>
+<ul class='nav-sub'><li><a href='../tradeforge/commands.html'>Commands and permissions</a></li><li><a href='../tradeforge/config.html'>Configuration reference</a></li><li><a href='../tradeforge/importing-listings.html'>Importing listings</a></li><li><a href='../tradeforge/player-market.html'>Player market</a></li><li><a href='../tradeforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Player market</h1><p><code>/market</code> is a market for the whole server: fixed prices, auctions and buy orders. It needs Vault with an economy plugin, or another currency from the list below. Settings are in <code>market.yml</code>; run <code>/trade reload</code> after a change.</p>
+<p>New installs start with it on. If you updated from 2.x it starts off: set <code>enabled: true</code> in <code>modules/market.yml</code> and run <code>/trade reload</code>.</p>
+<h2 id="selling">Selling</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/market sell &lt;price&gt; [amount] [currency]</code></td>
+<td>Lists the item in your hand</td>
+</tr>
+<tr>
+<td><code>/market mine</code></td>
+<td>Your listings: take one back, or pick up what ran out</td>
+</tr>
+<tr>
+<td><code>/market price</code></td>
+<td>Average price and last sale of the item in your hand</td>
+</tr>
+<tr>
+<td><code>/market search &lt;text&gt;</code></td>
+<td>Search by item, material or seller</td>
+</tr>
+</tbody>
+</table>
+<p>A listing lasts 48 hours (<code>duration-hours</code>) and the seller gets the price minus 5 % (<code>commission-percent</code>). Each player can have 10 at once. To give a rank more, add its permission under <code>limits.permissions</code> with its number.</p>
+<p><code>price-limits</code> sets the lowest and highest price for one item of a material:</p>
+<pre><code class="language-yaml">price-limits:
+  DIAMOND: {min: 10, max: 500}
+  &quot;*_ORE&quot;: {max: 200}
+</code></pre>
+<h2 id="auctions">Auctions</h2>
+<p><code>/market auction &lt;starting price&gt; [amount] [currency]</code> puts the item in your hand up for bids for 24 hours. The top bid is held until the end. Whoever is outbid gets the money back at once, or in <code>/mailbox</code> when offline. A bid in the last minute adds a minute.</p>
+<h2 id="buy-orders">Buy orders</h2>
+<p><code>/market order &lt;item&gt; &lt;amount&gt; &lt;price each&gt;</code> asks for items and holds the whole price. Anyone can deliver part or all of it from <code>/market orders</code> and is paid on the spot. The items wait for the buyer in <code>/mailbox</code>. After 72 hours, whatever nobody delivered is refunded.</p>
+<h2 id="stalls">Stalls</h2>
+<p>Look at a block, a sign or an NPC and run <code>/market stall &lt;page&gt;</code>. The page can be <code>hub</code>, <code>all</code>, <code>auctions</code>, <code>orders</code> or a category id from <code>market.yml</code>. <code>/market stall list</code> shows them and <code>/market stall remove</code> removes the one you look at.</p>
+<h2 id="mailbox">Mailbox</h2>
+<p><code>/mailbox</code> keeps sale money, refunds, deliveries and listings that ran out for players who were away. They get a message when they join. <code>/mailbox all</code> collects everything.</p>
+<h2 id="currencies">Currencies</h2>
+<p><code>currencies</code> in <code>market.yml</code> lists what a listing can ask for. The first one is used when the seller does not name one. <code>money</code> is the Vault money; <code>playerpoints</code>, <code>xp-levels</code>, <code>xp-points</code>, <code>tokenmanager</code> and <code>coinsengine:&lt;id&gt;</code> also work, and a missing plugin is skipped.</p>
+<h2 id="turning-parts-off">Turning parts off</h2>
+<p><code>modules/market.yml</code> switches the whole market. <code>modules/auction.yml</code>, <code>modules/order.yml</code> and <code>modules/stall.yml</code> switch one part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='importing-listings.html'>Importing listings</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TradeForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="One shared window, and nothing moves until both say yes">
+<meta name="description" content="Safe trades, a player market and a mailbox">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
 <li><a class=' activo' href='../tradeforge/index.html'>TradeForge</a>
-<ul class='nav-sub'><li><a href='../tradeforge/commands.html'>Commands and permissions</a></li><li><a href='../tradeforge/config.html'>Configuration reference</a></li><li><a href='../tradeforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../tradeforge/commands.html'>Commands and permissions</a></li><li><a href='../tradeforge/config.html'>Configuration reference</a></li><li><a href='../tradeforge/importing-listings.html'>Importing listings</a></li><li><a href='../tradeforge/player-market.html'>Player market</a></li><li><a href='../tradeforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../itemforge/index.html'>ItemForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> TradeForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>trade</code>, <code>money</code>, <code>extra-currencies</code>, <code>experience</code>, <code>storage</code>, <code>log</code>, <code>debug</code>.</p><pre class='config'><code># TradeForge — player-to-player trading.
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> TradeForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>trade</code>, <code>money</code>, <code>extra-currencies</code>, <code>placeholder-currencies</code>, <code>experience</code>, <code>storage</code>, <code>inspector</code>, <code>value</code>, <code>effects</code>, <code>log</code>, <code>reputation</code>, <code>debug</code>.</p><pre class='config'><code># TradeForge — player-to-player trading.
 #
 # Every message lives in lang/&lt;language&gt;.yml. Everything that decides what is
 # allowed lives here.
@@ -87,8 +87,16 @@ trade:
   # Measured again on every settlement: walking away mid-trade cancels it.
   max-distance: 15
 
-  # Slots each side may fill. 12 is three rows of four on each half.
-  slots-per-side: 12
+  # Trade window layout, from layouts.yml: classic, compact (8 slots per side),
+  # large (16 per side) or bedrock. You can draw your own there.
+  layout: classic
+
+  # Layout used when either trader plays on Bedrock (Geyser/Floodgate).
+  # Empty = the same as layout.
+  bedrock-layout: bedrock
+
+  # Most slots each side may fill. 0 = every offer slot the layout has.
+  slots-per-side: 0
 
   # Seconds between the second confirmation and the hand-over. The button shows the
   # count and any change (or a withdrawn confirmation) stops it, so a last-second
@@ -101,6 +109,17 @@ trade:
   # Sneak + right click on a player sends the request, so nobody has to type a name.
   click-to-trade: true
 
+  # Bedrock players (Geyser/Floodgate) have no sneak + right click on a phone: holding
+  # a finger on another player sends the request. Needs click-to-trade on.
+  bedrock-hold-to-trade: true
+
+  # Bedrock players only tap, they cannot right click a button to take money or
+  # levels back off. With this on, tapping the money, experience or extra currency
+  # button opens a small form where they type or slide the exact amount; the trade
+  # window comes back as soon as they answer. Off (or without Floodgate/Geyser):
+  # every tap adds a step and a tap at the top goes back to zero.
+  bedrock-forms: true
+
   # Cancel the trade when either trader is hit by a player.
   cancel-on-damage: true
 
@@ -108,7 +127,12 @@ trade:
   # confirmations. That is what stops the swap-at-the-last-moment scam, and it
   # is not optional: there is no setting here to weaken it.
 
-  # Materials that cannot be put on the table, by name. Anyone with
+  # Items that cannot be put on the table or sold on the market: a material by name (DIAMOND_BLOCK) or
+  # an item from another plugin by id: itemsadder:&lt;namespace&gt;:&lt;id&gt;, nexo:&lt;id&gt;,
+  # oraxen:&lt;id&gt;, mmoitems:&lt;TYPE&gt;:&lt;ID&gt;, executableitems:&lt;id&gt;, itemforge:&lt;id&gt;,
+  # mythicmobs:&lt;id&gt;, craftengine:&lt;namespace&gt;:&lt;id&gt;, ecoitems:&lt;id&gt;.
+  # &quot;nexo:*&quot; blocks every item of that plugin. Ids are read through each plugin&#x27;s
+  # API; without it, its item counts as its plain material. Anyone with
   # tradeforge.bypass.blocked ignores this.
   blocked-materials: []
 
@@ -116,14 +140,16 @@ trade:
   # ignores this.
   blocked-worlds: []
 
-  # Refuse to start a trade while either player is in combat. Needs a plugin
-  # that marks combat through the metadata key below; ignored when absent.
+  # Refuse to start or accept a trade while either player is in combat. Read from
+  # CombatLogX, PvPManager or DeluxeCombat when installed, and from any plugin that
+  # marks combat through the metadata key below (CombatLogger does).
   block-in-combat: true
   combat-metadata-key: &quot;in-combat&quot;
 
   # Game modes in which nobody may trade: a player in creative could otherwise
   # conjure items and sell them to someone in survival. Changing into one of these
-  # with a window open cancels the trade. Anyone with tradeforge.bypass.gamemode
+  # with a window open cancels the trade. Nobody can sell, auction or deliver to a buy
+  # order in them either. Anyone with tradeforge.bypass.gamemode
   # ignores this. [] = trade in any mode.
   blocked-gamemodes: [CREATIVE, SPECTATOR]
 
@@ -149,16 +175,24 @@ money:
   #   playerpoints      PlayerPoints
   #   tokenmanager      TokenManager tokens
   #   coinsengine:&lt;id&gt;  one currency of ExcellentEconomy / CoinsEngine
+  #   ultraeconomy:&lt;currency&gt;  one currency of UltraEconomy (by its name)
+  #   ecobits:&lt;id&gt;      one currency of EcoBits
+  #   royaleeconomy     RoyaleEconomy purse
+  #   beasttokens       BeastTokens
+  #   placeholder:&lt;name&gt;  a currency of your own, see placeholder-currencies below
   currency: vault
   # Largest amount a single trade may carry. 0 = no limit.
   max-amount: 0
   # What one click on the money button adds (left) or takes off (right).
-  # Shift-click moves 100 steps at once; Q empties it.
+  # Shift-click moves 100 steps at once; Q empties it. A left click when nothing
+  # more fits goes back to zero (the same on the experience and extra buttons).
   step: 100
 
-# Up to two more currencies on the table, each with its own button next to the
-# experience one. Same names as money.currency. Players click the button
-# (+1 / -1, shift x10) or type /trade offer &lt;currency&gt; &lt;amount&gt;. Every currency
+# Up to four more currencies on the table (five with money), each with its own
+# button around the experience one. Same names as money.currency. The compact and
+# large layouts have room for two; the classic and bedrock ones for all four.
+# Players click the button (+1 / -1, shift x10) or type
+# /trade offer &lt;currency&gt; &lt;amount&gt;. Every currency
 # moves in the same all-or-nothing step: if one payment is refused, the others
 # are given back and the trade stays open.
 extra-currencies: []
@@ -166,6 +200,18 @@ extra-currencies: []
 #    icon: AMETHYST_SHARD
 #    name: &quot;Points&quot;
 #    max-amount: 0
+
+# Any other currency, read through PlaceholderAPI: the balance comes from a
+# placeholder and the plugin moves it with console commands. {player}, {uuid}
+# and {amount} are filled in. Use it as placeholder:&lt;name&gt; in money.currency,
+# extra-currencies or a market listing. Needs PlaceholderAPI.
+placeholder-currencies: {}
+#  gems:
+#    balance: &quot;%gemsplugin_balance%&quot;
+#    give: &quot;gems give {player} {amount}&quot;
+#    take: &quot;gems take {player} {amount}&quot;
+#    whole-numbers: true
+#    format: &quot;{amount} gems&quot;
 
 experience:
   # Put experience levels on the table. The giver loses the levels and keeps their
@@ -182,6 +228,9 @@ storage:
   #   mysql  = a MySQL or MariaDB database, shared by every server that points at it
   # Goods left on a trade table when the server stops always stay in the local
   # tradeforge.db: they belong to this server&#x27;s players.
+  # Changing this does not copy what is already stored: empty the market first.
+  # If MySQL cannot be reached when the server starts, the market stays closed
+  # until a restart finds it.
   # On the first start after 2.x, trades.log, prefs.yml and pending-returns.yml
   # are moved into the store and a copy of each file is kept in plugins/TradeForge/backup-2.x/.
   type: sqlite
@@ -200,6 +249,72 @@ storage:
     # Extra connection settings, as in a JDBC address.
     params: &quot;useSSL=false&amp;characterEncoding=utf8&quot;
 
+inspector:
+  # The inspector module (modules/inspector.yml) adds a spyglass under each offer:
+  # a read-only view of the other side&#x27;s items, inside shulkers and bundles too,
+  # with warnings for renamed items, items named like another item, enchantments
+  # above the normal maximum and tools close to breaking.
+  # A tool counts as badly damaged below this percentage of durability. 0 = never.
+  damaged-below: 20
+  # Tell the other trader in chat (with a low note) the moment a suspicious item
+  # lands on the table. The spyglass turns into a red torch either way.
+  alert-in-chat: true
+
+value:
+  # The fair-trade meter (modules/value.yml) prices both offers whenever they change and
+  # paints the divider of the trade window: green is fair, yellow uneven, red very uneven,
+  # grey when items without a price make it impossible to tell.
+  # Where prices come from, in order; the first one that knows an item wins.
+  #   api        other plugins that register a price source with the TradeForge API
+  #   shopforge  ShopForge shop prices (items whose id is a material name)
+  #   essentials the worth.yml of Essentials
+  #   prices     plugins/TradeForge/prices.yml (about 450 items out of the box)
+  sources: [api, shopforge, essentials, prices]
+  # Which ShopForge price to use: sell (what the shop pays you) or buy.
+  shopforge-price: sell
+  # Prices are kept in memory and read again after this many seconds (and on /trade reload).
+  cache-seconds: 300
+  # One side worth this many times the other turns the meter yellow...
+  uneven-ratio: 2.0
+  # ...and this many times turns it red and warns whoever gives more.
+  unfair-ratio: 5.0
+  # Trades where the richer side is worth less than this are always shown as fair.
+  min-value: 50
+  # Tell the trader who gives far more, in chat with a low note, the moment the meter turns red.
+  alert-in-chat: true
+
+effects:
+  # The effects module (modules/effects.yml): sounds, titles, the countdown on the
+  # action bar and a short animation when a trade is settled. Turn the module off
+  # for silent trades; the chat lines stay either way.
+  # One sound per moment: &quot;&lt;sound&gt; &lt;volume&gt; &lt;pitch&gt;&quot;. The sound is a Minecraft sound
+  # key (block.note_block.pling) or a Bukkit name (BLOCK_NOTE_BLOCK_PLING). Volume 0-10,
+  # pitch 0.5-2. Leave it &quot;&quot; (or none) to keep that moment silent.
+  sounds:
+    request-sent: &quot;block.note_block.hat 0.6 1.4&quot;
+    request-received: &quot;block.note_block.chime 1.0 1.2&quot;
+    request-denied: &quot;block.note_block.bass 0.8 0.7&quot;
+    opened: &quot;block.chest.open 0.6 1.3&quot;
+    offer-changed: &quot;entity.item.pickup 0.4 1.6&quot;
+    confirmed: &quot;block.note_block.pling 0.8 1.5&quot;
+    unconfirmed: &quot;block.note_block.pling 0.8 0.7&quot;
+    # Played every second of the countdown, a little higher each time.
+    countdown: &quot;block.note_block.bit 1.0 1.0&quot;
+    completed: &quot;entity.player.levelup 0.8 1.2&quot;
+    cancelled: &quot;entity.villager.no 0.7 1.0&quot;
+    # Fair-trade meter and inspector warnings.
+    warning: &quot;block.note_block.bass 1.0 0.5&quot;
+  # Big title for whoever receives a request, and for both traders when the trade is done.
+  titles: true
+  # Countdown seconds and &quot;trade cancelled&quot; on the action bar.
+  action-bar: true
+  # What both traders see when the trade goes through, about half a second:
+  #   handshake  green sparks meet between the two players and burst into hearts
+  #   fireworks  a spark rises between them and bursts overhead
+  #   spiral     two white spirals climb around each player
+  #   none       no animation
+  closing-animation: handshake
+
 log:
   # Every settled trade is saved to the store (see storage). This is how many of
   # them are kept in memory for /trade log, and how many are read back on start.
@@ -207,10 +322,29 @@ log:
   # Also write each settled trade to the server console.
   to-console: false
 
+reputation:
+  # The reputation module (modules/reputation.yml). After a trade both players get a
+  # chat line to rate it: thumbs up or down. One vote per partner counts (a new trade
+  # with the same player lets you change it), so trading 50 times with a friend does
+  # not pump anyone&#x27;s rating.
+  # Minutes after a trade during which it can be rated.
+  vote-minutes: 10
+  # Minutes after a trade during which /trade report can still be used. The report keeps
+  # the whole trade (items, money, experience) for staff: /trade reports [player].
+  report-minutes: 10
+  # Votes a player needs before the stars show in invitations, so one bad vote does not
+  # sink a new trader. Below this only the number of trades is shown.
+  min-votes: 5
+  # Warn both traders when the other one has played less than this many minutes on
+  # this server (the vanilla play time statistic). 0 = no warning.
+  new-account-minutes: 120
+  # Longest reason accepted by /trade report, in letters.
+  report-max-length: 120
+
 debug:
   # Anonymous usage stats at bstats.org. Turn it off on an offline network.
   bstats: true
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='importing-listings.html'>Importing listings</a></li><li><a href='player-market.html'>Player market</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

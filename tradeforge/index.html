@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TradeForge — TradeForge · TTS-Studio docs</title>
-<meta name="description" content="One shared window, and nothing moves until both say yes">
+<meta name="description" content="Safe trades, a player market and a mailbox">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 <li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
 </li>
 <li><a class=' activo' href='../tradeforge/index.html'>TradeForge</a>
-<ul class='nav-sub'><li><a href='../tradeforge/commands.html'>Commands and permissions</a></li><li><a href='../tradeforge/config.html'>Configuration reference</a></li><li><a href='../tradeforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../tradeforge/commands.html'>Commands and permissions</a></li><li><a href='../tradeforge/config.html'>Configuration reference</a></li><li><a href='../tradeforge/importing-listings.html'>Importing listings</a></li><li><a href='../tradeforge/player-market.html'>Player market</a></li><li><a href='../tradeforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../itemforge/index.html'>ItemForge</a>
 </li>
@@ -62,56 +62,55 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>TradeForge</h1><p class='linea'>One shared window, and nothing moves until both say yes</p><p class='version'>Current version <strong>2.0.2</strong> (2026-12-23) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>TradeForge is player-to-player trading for Paper and Spigot, from 1.17 to 26.x. Two players, one shared window, items and money on the table, and nothing changes hands until both sides have said yes to the same offer.</p>
-<figure class='clip'><img src='../media/tradeforge/gif-offer.gif' alt='Ask, accept, put it on the table' loading='lazy' width='960' height='540'><figcaption>Ask, accept, put it on the table</figcaption></figure><h2>The three decisions</h2><ul>
-<li><strong>One shared window:</strong> there is exactly one place where a traded stack exists at any moment. With two copies to keep in sync on every click, any drift is an item that exists twice or not at all.</li>
-<li><strong>Any change clears both confirmations:</strong> items, money, either side. It isn't a setting you can weaken. It is the whole defence against changing the deal after somebody agreed to it.</li>
-<li><strong>All or nothing:</strong> inventory space and balance are checked for both players before anything moves, so a trade never ends with half the load on the floor.</li>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>TradeForge</h1><p class='linea'>Safe trades, a player market and a mailbox</p><p class='version'>Current version <strong>3.0.0</strong> (2026-12-24) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>TradeForge covers the ways players deal with each other: a trade window for two, a market for everyone, and a mailbox for whoever was offline. It runs on Paper, Spigot and Folia from 1.17 to 26.x. You can switch off any part you don't want.</p>
+<figure class='clip'><img src='../media/tradeforge/gif-trade.gif' alt='Trade in one window' loading='lazy' width='960' height='540'><figcaption>Trade in one window</figcaption></figure><figure class='clip'><img src='../media/tradeforge/gif-inspect.gif' alt='Look before you confirm' loading='lazy' width='960' height='540'><figcaption>Look before you confirm</figcaption></figure><h2>Trading</h2><ul>
+<li><strong>One shared window:</strong> both players look at the same table. If either offer changes, both confirmations are cleared, so nobody can swap an item at the last second.</li>
+<li><strong>All or nothing:</strong> space and balance are checked for both players before anything moves. If one inventory is full, the trade stays open and says whose.</li>
+<li><strong>Offer inspector:</strong> it opens shulker boxes and bundles, and warns about renamed items, look-alikes, badly damaged tools and enchantments above the normal maximum.</li>
+<li><strong>Fair-trade meter:</strong> it adds up what each side is worth from ShopForge, the Essentials worth.yml or the price list in the jar (458 items). Whoever gives far more gets a warning.</li>
+<li><strong>Ratings and reports:</strong> stars show in invitations after five votes. <code>/trade report</code> saves the whole trade for your staff.</li>
+<li><strong>Money, points and levels:</strong> Vault money, experience and up to four extra currencies on the same table.</li>
+</ul><h2>Player market</h2><figure class='clip'><img src='../media/tradeforge/gif-market.gif' alt='Buy from the market' loading='lazy' width='960' height='540'><figcaption>Buy from the market</figcaption></figure>
+<ul>
+<li><strong>Fixed price:</strong> <code>/market sell 500</code> lists the item in your hand. Listings last 48 hours, each player can have 10, and the commission is 5 %. You can change all three.</li>
+<li><strong>Price guide:</strong> sellers see the average price and the last sale of an item. You can set a lowest and highest price for each one.</li>
+<li><strong>Stalls:</strong> look at a block, a sign or an NPC and run <code>/market stall</code> to turn it into a door to the market.</li>
 </ul>
-<p>After the second confirmation the button counts down (<code>trade.countdown-seconds</code>, 3 by default, 0 hands over at once). Any change, or a confirmation taken back, stops the count.</p>
-<figure class='clip'><img src='../media/tradeforge/gif-money-xp.gif' alt='Money and levels too' loading='lazy' width='960' height='540'><figcaption>Money and levels too</figcaption></figure><figure class='clip'><img src='../media/tradeforge/gif-settle.gif' alt='Both confirm, then a countdown' loading='lazy' width='960' height='540'><figcaption>Both confirm, then a countdown</figcaption></figure><h2>When things go wrong</h2><ul>
-<li><strong>Somebody disconnects mid-trade:</strong> what they had on the table is written to disk and handed back the next time they log in.</li>
-<li><strong>Somebody dies mid-trade:</strong> the same, handed over on respawn.</li>
-<li><strong>The server stops mid-trade:</strong> the same again, written before the plugin disables.</li>
-<li><strong>The server crashes right after a trade:</strong> both players are saved to disk the moment the trade closes, so a crash can't hand the seller the item back after the buyer paid.</li>
-<li><strong>A balance drops between confirming and closing:</strong> the trade aborts and tells both players, instead of half-paying anybody.</li>
-<li><strong>One of you walks away:</strong> the distance is measured again at settlement, not only when the window opened.</li>
-<li><strong>Somebody's inventory is full:</strong> the trade stays open and says who has no room, so it can be fixed without starting over. Items on the floor aren't picked up while the window is open, so they can't take that room.</li>
-<li><strong>A cancelled offer doesn't fit back:</strong> it is never dropped. It is kept and handed over with <code>/trade claim</code>, on join or on respawn.</li>
-<li><strong>Somebody is hit by a player:</strong> the trade ends for both traders (<code>trade.cancel-on-damage</code>).</li>
-<li><strong>Both close the window at the same instant:</strong> the goods are returned once, not twice.</li>
-</ul><h2>Requests and records</h2><ul>
-<li><strong>Sneak and right-click a player</strong> to send a request without typing a name (<code>trade.click-to-trade</code>).</li>
-<li><strong><code>/trade toggle</code></strong> stops all requests to you and <strong><code>/trade ignore &lt;player&gt;</code></strong> stops one player's; run them again to undo. Both are saved per player.</li>
-<li><strong>Request cooldown:</strong> 5 seconds between two invitations from the same player (<code>trade.request-cooldown</code>, 0 turns it off).</li>
-<li><strong>Blocked worlds and materials:</strong> <code>trade.blocked-worlds</code> refuses trades in an arena or PvP world, checked again when the window opens. <code>trade.blocked-materials</code> also looks inside shulker boxes and bundles.</li>
-<li><strong>Summary and history:</strong> after every trade each side gets two chat lines, what they gave and what they got (<code>trade.summary</code>). <code>/trade history</code> shows a player's own last 8 trades, with who and when.</li>
-<li><strong>Emergency lock:</strong> <code>/trade lock</code> cancels every open trade and refuses new ones until <code>/trade unlock</code>, across restarts.</li>
+<figure class='clip'><img src='../media/tradeforge/gif-auction.gif' alt='Bid in auctions' loading='lazy' width='960' height='540'><figcaption>Bid in auctions</figcaption></figure>
+<p><strong>Auctions:</strong> the top bid is held until the end. A bid in the last minute adds a minute, and each player can place five a minute.</p>
+<figure class='clip'><img src='../media/tradeforge/gif-order.gif' alt='Fill a buy order' loading='lazy' width='960' height='540'><figcaption>Fill a buy order</figcaption></figure>
+<p><strong>Buy orders:</strong> <code>/market order diamond 32 42</code> asks for 32 diamonds at 42 each and holds the price. Whatever nobody delivers is refunded.</p>
+<figure class='clip'><img src='../media/tradeforge/gif-mail.gif' alt='Nothing gets lost' loading='lazy' width='960' height='540'><figcaption>Nothing gets lost</figcaption></figure>
+<p><strong>Mailbox:</strong> it keeps sale money, refunds, listings that ran out and goods from a cancelled trade that didn't fit. Players are told when they join.</p><h2>If the server crashes</h2><ul>
+<li><strong>In the middle of a trade:</strong> each player gets back what they had on the table, once.</li>
+<li><strong>In the middle of a sale or a bid:</strong> every step is written down before anything moves. The player ends up with the item or with the money.</li>
+<li><strong>We tried it:</strong> we killed the server at each step of a sale, with bots buying and selling. We found no lost or duplicated item.</li>
+</ul><h2>Coming from another plugin</h2><p><code>/trade import auctionhouse</code> shows what it would bring over, and adding <code>confirm</code> does it. Items go to their owner's mailbox and unpaid sales are paid. It reads AuctionHouse, zAuctionHouse and AxAuctions, and the docs say what to do with the old jar for each one. If you would rather keep yours, TradeForge never takes the <code>/ah</code> command.</p><h2>Updating from 2.x</h2><ul>
+<li>The update is free for everyone who owns TradeForge.</li>
+<li>Your config, history and player settings carry over, and the window keeps its layout.</li>
+<li>The market starts off. Turn it on with <code>enabled: true</code> in <code>modules/market.yml</code> and <code>/trade reload</code>.</li>
+</ul><h2>Commands</h2><ul>
+<li><strong>Trading:</strong> <code>/trade &lt;player&gt;</code>, <code>accept</code>, <code>deny</code>, <code>cancel</code>, <code>money</code>, <code>xp</code>, <code>offer</code>, <code>claim</code>, <code>toggle</code>, <code>ignore</code>, <code>history</code>, <code>vote</code> and <code>report</code>. Sneak and right-click a player to invite without typing.</li>
+<li><strong>Market:</strong> <code>/market</code>, <code>sell</code>, <code>auction</code>, <code>bid</code>, <code>order</code>, <code>fill</code>, <code>search</code>, <code>mine</code>, <code>price</code>, and <code>/mailbox</code>.</li>
+<li><strong>Staff:</strong> <code>/trade log</code>, <code>inspect</code>, <code>reports</code>, <code>lock</code>, <code>unlock</code>, <code>import</code>, <code>reload</code> and <code>/market stall</code>.</li>
 </ul>
-<figure class='clip'><img src='../media/tradeforge/gif-cancel.gif' alt='Cancel and it all comes back' loading='lazy' width='960' height='540'><figcaption>Cancel and it all comes back</figcaption></figure><h2>How to use it</h2><ol>
-<li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. English is the default.</li>
-<li><strong>Set the rules</strong> in <code>config.yml</code>: slots per side, blocked materials, the distance limit and the money ceiling.</li>
-<li><strong>Trade:</strong> <code>/trade &lt;player&gt;</code> sends a request, and the other player runs <code>/trade accept</code>. Shift-click an item to offer it. Click the money button to add money (left adds <code>money.step</code>, 100 by default, right takes it off, Shift moves a hundred steps, Q empties it) or type <code>/trade money &lt;amount&gt;</code>, and click the bottle on your side to put experience levels on the table (left click adds one, right click takes one off, Shift moves ten), or type <code>/trade xp &lt;levels&gt;</code>. Up to two more currencies get their own buttons, and <code>/trade offer &lt;currency&gt; &lt;amount&gt;</code> sets an exact amount.</li>
-</ol><h2>Commands and permissions</h2><ul>
-<li>Players: <code>/trade &lt;player&gt;</code>, <code>/trade accept</code>, <code>/trade deny</code>, <code>/trade cancel</code>, <code>/trade money &lt;amount&gt;</code>, <code>/trade xp &lt;levels&gt;</code>, <code>/trade offer &lt;currency&gt; &lt;amount&gt;</code>, <code>/trade claim</code>, <code>/trade toggle</code>, <code>/trade ignore &lt;player&gt;</code> and <code>/trade history</code> (aliases <code>/tradeforge</code> and <code>/tf</code>; accept, deny, cancel, claim, toggle, ignore and history also answer to their Spanish names).</li>
-<li>Staff: <code>/trade log [player]</code> shows the last 10 trades with every stack (<code>tradeforge.log</code>), <code>/trade lock</code> and <code>/trade unlock</code> (<code>tradeforge.admin</code>), <code>/trade reload</code> (<code>tradeforge.reload</code>).</li>
-<li><code>tradeforge.use</code>, <code>tradeforge.money</code> and <code>tradeforge.xp</code> are on for everyone. The rest default to operators, including the four bypasses: <code>tradeforge.bypass.blocked</code>, <code>tradeforge.bypass.worlds</code>, <code>tradeforge.bypass.distance</code> and <code>tradeforge.bypass.toggle</code> (send requests to players who turned theirs off).</li>
-<li>Every node is declared in <code>plugin.yml</code>, so your permissions plugin can see them all.</li>
-</ul><h2>Placeholders</h2><ul>
-<li><code>%tradeforge_trading%</code>: <code>true</code> while the player has a trade open.</li>
-<li><code>%tradeforge_partner%</code>: the name of the player they are trading with.</li>
-<li><code>%tradeforge_open_trades%</code>: open trades on the server.</li>
-</ul><h2>Requirements</h2><ul>
-<li>Paper or Spigot from 1.17 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses.</li>
-<li>Optional: <a href="https://www.spigotmc.org/resources/vault.34315/">Vault</a> with an economy plugin (money on the table), PlayerPoints, TokenManager or ExcellentEconomy / CoinsEngine (other currencies) and <a href="https://www.spigotmc.org/resources/placeholderapi.6245/">PlaceholderAPI</a>.</li>
-</ul>
-<p>Neither is required. Without Vault the money slot switches itself off and says so. Without PlaceholderAPI the placeholders aren't registered. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Can players trade money?</strong><br>Yes, with Vault and an economy plugin. Money is only taken and paid at settlement, with an optional ceiling per trade.</p>
-<p><strong>Can they trade points or tokens?</strong><br>Yes. The money button can trade PlayerPoints, TokenManager tokens or an ExcellentEconomy / CoinsEngine currency instead of Vault money, and up to two extra currencies can sit beside it. All of them move in one step: if an economy refuses one payment, the ones already made are given back and the trade stays open.</p>
-<p><strong>Can I stop certain items being traded?</strong><br>Yes. List them under blocked materials. Staff with the bypass permission can still trade them.</p>
-<p><strong>Where can I see what was traded?</strong><br>Every settled trade is added to <code>trades.log</code>, tab separated, with every stack named (material, amount, visible name, ItemForge and MythicMobs ids) before anything is handed over. <code>/trade log</code> shows the recent ones in game, and players see their own with <code>/trade history</code>.</p>
-<p><strong>Can players trade experience?</strong></p><p>Yes. Levels move as the experience points they are worth: the giver keeps their progress bar and the receiver gets exactly those points, so five levels at level 40 are worth what they cost and no trade creates or destroys experience. Nothing leaves the giver until both confirm, and spending the levels mid-trade stops the deal.</p><p><strong>Are trades blocked during a fight?</strong></p><p>Yes, when the server marks combat. CombatLogger (free, from the same suite) does it out of the box; any plugin that sets the <code>in-combat</code> metadata works too.</p><p></p>
+<p>Each one has its permission in <code>plugin.yml</code>. There are 18 placeholders and an API for other plugins, with an example. The full list is in the docs.</p><h2>Requirements</h2><ul>
+<li>Paper, Spigot, Purpur or Folia from 1.17 to 26.x, on the Java version your server already uses.</li>
+<li>Vault and an economy plugin if you want prices in money.</li>
+<li>Optional: PlaceholderAPI, PlayerPoints, TokenManager, CoinsEngine and other currency plugins, ShopForge for prices, Citizens for NPC stalls.</li>
+<li>SQLite works out of the box. MySQL and MariaDB are supported too.</li>
+</ul><h2>What we have not tested</h2><ul>
+<li><strong>Paid plugins we don't own:</strong> AxAuctions, zAuctionHouse 3, DeluxeCombat, UltraEconomy, BeastTokens, Nexo, ItemsAdder, Oraxen and MMOItems. Support for them follows their public API or files. If something doesn't fit, tell us and we'll fix it.</li>
+<li><strong>Bedrock on a phone:</strong> we checked the trade window and the forms through Geyser with a test client.</li>
+<li><strong>Several servers sharing one market:</strong> not in this version.</li>
+</ul><h2>FAQ</h2><p><strong>Can I use only the trade window?</strong><br>Yes. Set <code>enabled: false</code> in <code>modules/market.yml</code>. Auctions, orders and stalls go with it.</p>
+<p><strong>Can I stop certain items being traded or sold?</strong><br>Yes, by material or by custom item id, also inside shulkers and bundles.</p>
+<p><strong>Can players trade during a fight?</strong><br>Not by default. It reads CombatLogger, CombatLogX, PvPManager and any plugin that sets the <code>in-combat</code> metadata.</p>
+<p><strong>Which languages does it come in?</strong><br>English and Spanish. Players see item names in the language of their own game.</p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord. Every update is announced on our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p></p>
+<p>For questions or bug reports, use the discussion tab on this page or our Discord. Every update is announced on our Discord.</p>
+<p><em>The hall in the pictures is Royal Dungeon by OriginBuilds, not included.</em></p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='importing-listings.html'>Importing listings</a></li><li><a href='player-market.html'>Player market</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
