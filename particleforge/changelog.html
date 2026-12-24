@@ -62,7 +62,15 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-9-2'>1.9.2 <small>2026-12-14</small></h2><h3 id="changed">Changed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-9-3'>1.9.3 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Placed effects no longer switch each other off. With more than 64 of them near players, every new one stopped the oldest, so all of them kept restarting and flickering. They no longer count towards <code>global-max-active-effects</code>, which still limits effects started by commands and other plugins, and they leave it free for those.</li>
+<li>A placed effect with <code>pause: 0</code> starts again as soon as it ends. It used to stay off for up to half a second between plays.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>A placed effect sleeps when nobody is within <code>lod.send-range</code> + 32 blocks (64 by default, 96 before). Clients were not sent its particles from that far anyway.</li>
+</ul><h2 id='v1-9-2'>1.9.2 <small>2026-12-14</small></h2><h3 id="changed">Changed</h3>
 <ul>
 <li>Code cleanup, no functional changes. Config and language files keep their comments.</li>
 <li>The permission descriptions in <code>plugin.yml</code> list every <code>/pf</code> subcommand each one covers. The README and wiki count 57 bundled effects in 10 categories (the dragon aura was missing).</li>

@@ -65,6 +65,8 @@
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> ParticleForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>debug</code>, <code>budget</code>, <code>lod</code>, <code>lod-multipliers</code>, <code>auras</code>, <code>aura-disabled-worlds</code>, <code>chat-prefix</code>, <code>lang</code>.</p><pre class='config'><code>debug: false
 
 budget:
+  # Effects started by commands and other plugins, all together. Placed effects (/pf place) and worn auras
+  # do not count: they all keep playing.
   global-max-active-effects: 64
   per-player-max-active-effects: 4
   policy: NEWEST_FIRST  # FIFO | NEWEST_FIRST
