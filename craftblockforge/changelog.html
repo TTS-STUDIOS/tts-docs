@@ -62,7 +62,13 @@
 <ul class='nav-sub'><li><a href='../craftblockforge/commands.html'>Commands and permissions</a></li><li><a href='../craftblockforge/config.html'>Configuration reference</a></li><li><a href='../craftblockforge/changelog.html'>Changelog</a></li></ul>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CraftBlockForge</a></p><h1>Changelog</h1><h2 id='v1-6-3'>1.6.3 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CraftBlockForge</a></p><h1>Changelog</h1><h2 id='v1-6-4'>1.6.4 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A mistake in <code>config.yml</code> could wipe it.</strong> With a typo in the file, <code>/craftblock block</code>, <code>unblock</code>, <code>toggle</code> or a click in the item menu rewrote it almost empty. A <code>config.yml</code> that cannot be read
+is now never written: the chat and the console say the line of the mistake, and everything stays as it was.</li>
+<li><code>/craftblock reload</code> no longer applies a broken file: it says the line and keeps the settings that were working.</li>
+<li>Changes you made to the file by hand and had not reloaded yet are kept, and only the lines that change are rewritten, with your comments.</li>
+</ul><h2 id='v1-6-3'>1.6.3 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>Clicking the blocked-recipe preview (the barrier) now counts in the statistics, reports the attempt to the staff and sends the player the "blocked" message, in the crafting table and in the stations. Before, those clicks were silent.</li>
 </ul><h2 id='v1-6-2'>1.6.2 <small>2026-12-12</small></h2><h3 id="changed">Changed</h3>

@@ -115,10 +115,13 @@
   short-days: 7        # owners with under threshold-hours played
   long-days: 30        # everyone else, counted from the last visit
   threshold-hours: 2
+  oldtimer-days: 0     # veterans: days for owners with more than oldtimer-hours
+  oldtimer-hours: 0    # 0 in either one = no third step
   check-hours: 6
   batch: 10            # claims released per second at most
   exempt-uuids: []
 </code></pre>
+<p>For example, <code>short-days: 30</code>, <code>threshold-hours: 10</code>, <code>long-days: 90</code>, <code>oldtimer-hours: 50</code>, <code>oldtimer-days: 365</code> gives new owners a month, regulars three months and veterans a year.</p>
 <p>A release removes the claim and its trust list and touches nothing in the world. It runs off the main thread, at startup and every <code>check-hours</code>. Each release is written to <code>plugins/ClaimsForge/expiry.log</code>. Owners with <code>claimsforge.expiry.exempt</code>, those in <code>exempt-uuids</code> and server-owned claims are never released. Owners the server has no data for start their clock when the plugin first sees them, so they are never released early.</p>
 <h2 id="handling-grief-reports">Handling grief reports</h2>
 <ol>

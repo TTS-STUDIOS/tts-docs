@@ -62,7 +62,35 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-11-4'>1.11.4 <small>2026-12-14</small></h2><h3 id="changed">Changed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-12-1'>1.12.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>A mistake in <code>config.yml</code> or <code>channels.yml</code> (a missing quote, a tab) no longer wipes your settings from memory. With a broken <code>channels.yml</code> the server was left without channels, blocked words or auto-mute; with a broken <code>config.yml</code>, without the MySQL link between servers. The plugin keeps running with the last copy of each file that worked (<code>backups/config-last-good.yml</code> and <code>backups/channels-last-good.yml</code>), and the console and <code>/cc reload</code> say which file and line to fix.</li>
+<li>First start with a broken file, before any copy exists: with <code>config.yml</code> the plugin stays off until it is fixed; with <code>channels.yml</code> it runs with the factory channels and filters, and says so.</li>
+</ul><h2 id='v1-12-0'>1.12.0 <small>2026-12-23</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The repeat filter gets out of the way of normal chat. A line is only "almost the same" within 20 seconds (it was 60), and never when it has fewer than 12 letters: "accept me" or "hello" said twice goes through. Existing servers keep their own <code>similar-window-seconds</code>; set it to 20 to get the new one.</li>
+<li>Fixing a typo passes: a line that changes one or two letters of your previous one is delivered, once.</li>
+<li>The same line, short or long, is held from the fourth time in 60 seconds, with its own message. It does not count towards auto-mute. New settings: <code>similar-min-letters</code>, <code>repeat-max</code> and <code>repeat-window-seconds</code> under <code>filters.spam</code>.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Discord bridge: when Discord answers "slow down" (HTTP 429) the message is sent again after the time it asks for, once. Messages that do not get through are counted and reported in one console line every 10 minutes, only if there were any. Before, they were lost without a trace.</li>
+</ul><h2 id='v1-11-7'>1.11.7 <small>2026-12-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Chat translation with the Claude engine: the request no longer sends <code>temperature</code> (current Haiku models reject it with HTTP 400, so every line fell back to the original) and sends <code>thinking: disabled</code>, so a reply takes about 0.6 s instead of spending time on reasoning.</li>
+</ul><h2 id='v1-11-6'>1.11.6 <small>2026-12-15</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>The advertising filter no longer reads everyday Spanish as an address: «asi com oeste», «tengo club de amigos» or «el server host» pass. A name followed only by a space and <code>net</code>, <code>com</code>, <code>org</code> or <code>xyz</code> is still caught when it ends the line or comes before a port («entra a minepvp net», «minepvp net:25565»); with a dot, comma or «punto» in between, everything is caught as before.</li>
+<li>A line that is only <em>similar</em> to one you just sent (fixing a typo, asking again) is still held back but no longer counts towards auto-mute. The exact same line within <code>duplicate-window-seconds</code> still counts. The player is told the line was not sent.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Default <code>auto-mute.window-minutes</code> is now 2 (3 blocked lines in 2 minutes, not 10). <code>discord.com</code> is in the default <code>allowed-domains</code> (invites are still blocked) and <code>entrany</code>, <code>uestrany</code> are in the default <code>exceptions</code>.</li>
+<li>Flag log: similar lines are logged as <code>spam-similar</code> instead of <code>spam-duplicate</code>.</li>
+</ul><h2 id='v1-11-5'>1.11.5 <small>2026-12-14</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Typed text no longer carries resource-pack icons: every private-use character is stripped (<code>reserved-private-use</code>, on by default).</li>
+</ul><h2 id='v1-11-4'>1.11.4 <small>2026-12-14</small></h2><h3 id="changed">Changed</h3>
 <ul>
 <li>Code cleanup, no functional changes. Config and language files keep their comments.</li>
 </ul><h2 id='v1-11-3'>1.11.3 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>

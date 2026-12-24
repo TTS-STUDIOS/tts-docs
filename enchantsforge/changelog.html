@@ -62,7 +62,13 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Changelog</h1><h2 id='v1-9-9'>1.9.9 <small>2026-12-15</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>EnchantsForge</a></p><h1>Changelog</h1><h2 id='v1-9-10'>1.9.10 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A mistake in <code>config.yml</code> could wipe it.</strong> With a typo in the file, switching an enchant on or off in <code>/enchant browse</code> rewrote it almost empty. A <code>config.yml</code> that cannot be read
+is now never written: the chat and the console say the line of the mistake, and everything stays as it was.</li>
+<li><code>/enchant reload</code> no longer applies a broken file: it says the line and keeps the settings that were working.</li>
+<li>Changes you made to the file by hand and had not reloaded yet are kept, and only the lines that change are rewritten, with your comments.</li>
+</ul><h2 id='v1-9-9'>1.9.9 <small>2026-12-15</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>Three exclusive gathering enchants</strong> (only through <code>/ef apply</code> or the API, never from the altar, books, orbs or fusion):
 <code>second_wind</code> (pickaxes: every 48 blocks mined gives Haste for 6 s, Haste II at level II), <code>regrowth</code> (axes: chopping the

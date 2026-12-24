@@ -62,7 +62,20 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Changelog</h1><h2 id='v1-10-3'>1.10.3 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ClaimsForge</a></p><h1>Changelog</h1><h2 id='v1-10-5'>1.10.5 <small>2026-12-24</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>A third step for abandoned claims.</strong> <code>expiry.oldtimer-days</code> and <code>expiry.oldtimer-hours</code>: owners with more hours played than <code>oldtimer-hours</code> keep their claims for <code>oldtimer-days</code> without logging in. Both are <code>0</code> (off) by default.</li>
+<li><code>/claim info</code> and the manage menu tell owners how many days they can stay away, next to the release date (<code>expiry-days</code> in the language files).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The release date includes the year when it falls in another year.</li>
+</ul><h2 id='v1-10-4'>1.10.4 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Showing the name of an offline claim owner no longer reads from disk on the main thread.</strong> <code>%claimsforge_in_claim_of%</code>, the claim entry notice and the "protected by" message opened the owner's player file every time they were shown. Names are now loaded in the background at startup and answered from memory.</li>
+<li><strong>Tab-completing <code>/claim trust</code> and <code>/claim untrust</code> no longer reads the file of every player who ever joined on each keystroke.</strong> The list is loaded once, in the background, the first time someone completes <code>/claim</code>.</li>
+<li>The entry notice uses the <code>unknown-owner</code> text of your language file when an owner has no known name, instead of a fixed "unknown".</li>
+</ul><h2 id='v1-10-3'>1.10.3 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>Bees can fill their nests and hives inside a claim again.</strong> The mob-griefing guard cancelled every block change by a mob, which included the honey a bee adds to a nest and the crops it grows by pollinating. Bees are now let through; endermen, ravagers and the rest stay blocked.</li>
 </ul><h2 id='v1-10-2'>1.10.2 <small>2026-12-13</small></h2><h3 id="changed">Changed</h3>

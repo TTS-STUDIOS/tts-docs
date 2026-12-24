@@ -148,6 +148,10 @@ expiry:
   short-days: 7
   long-days: 30
   threshold-hours: 2
+  # Optional third step for veterans: owners with MORE than oldtimer-hours played
+  # wait oldtimer-days instead. 0 in either one = off.
+  oldtimer-days: 0
+  oldtimer-hours: 0
   # How often to check (also once a minute after startup).
   check-hours: 6
   # Claims released per second at most, so a big backlog never lags the server.
