@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuestForge — NPC dialogues · TTS-Studio docs</title>
-<meta name="description" content="Quests you write in a file, played through a GUI">
+<meta name="description" content="Quests, bosses and stories, made in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
 <li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
 </li>
 <li><a class=' activo' href='../questforge/index.html'>QuestForge</a>
-<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/dialogues.html'>NPC dialogues</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/developer-api.html'>Adding your own objectives from another plugin</a></li><li><a href='../questforge/dialogues.html'>NPC dialogues</a></li><li><a href='../questforge/editor.html'>The editor</a></li><li><a href='../questforge/groups.html'>Groups</a></li><li><a href='../questforge/integrations.html'>Works with</a></li><li><a href='../questforge/network.html'>Several servers, one progress</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-board.html'>Quest board</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/quick-setup.html'>Quick setup</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/sagas.html'>Sagas, chronicle and quests to discover</a></li><li><a href='../questforge/scenes.html'>Scenes</a></li><li><a href='../questforge/seasons-and-community.html'>Seasons and shared goals</a></li><li><a href='../questforge/updating-to-3.html'>Updating from 2.x to 3.0</a></li><li><a href='../questforge/zones-and-dungeons.html'>Zones, fights and dungeons</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
@@ -86,9 +86,10 @@ nodes:
   remember:
     text: &quot;You freed it. I wrote it down.&quot;
 </code></pre>
-<p>Give it to an NPC with <code>/npc select</code> then <code>/quest admin npc dialogue &lt;id&gt;</code> (no id removes it). <code>/quest talk &lt;id&gt;</code> opens it by hand.</p>
+<p>Give it to an NPC with <code>/npc select</code> then <code>/quest admin npc dialogue &lt;id&gt;</code> (no id removes it); for other characters, <code>/quest npc bind dialogue &lt;id&gt;</code> and a right-click. <code>/quest talk &lt;id&gt;</code> opens it by hand.</p>
 <h2 id="conditions-if-one-or-a-list-negates">Conditions (<code>if:</code>, one or a list; <code>!</code> negates)</h2>
-<p><code>quest_active:&lt;id&gt;</code> · <code>quest_done:&lt;id&gt;</code> · <code>quest_available:&lt;id&gt;</code> · <code>perm:&lt;node&gt;</code> · <code>flag:&lt;name&gt;</code></p>
+<p><code>quest_active:&lt;id&gt;</code> · <code>quest_done:&lt;id&gt;</code> · <code>quest_available:&lt;id&gt;</code> · <code>quest_step:&lt;id&gt; 2</code> (it is on that step now) · <code>perm:&lt;node&gt;</code> · <code>flag:&lt;name&gt;</code> · <code>item:&lt;item&gt; &lt;amount&gt;</code> · <code>money:500</code> · <code>level:10</code> · <code>skill:mining 10</code> · <code>placeholder:%votes% &gt;= 5</code> · <code>category:story 5</code> · <code>zone:old_tower</code> · <code>world:world</code> · <code>date:2026-12-20..2027-01-06</code> · <code>time:18:00-23:00</code> (or <code>time:night</code>) · <code>day:sat,sun</code></p>
+<p>They are the same as the <a href="quest-format.html">requirements of a quest</a>, items by their data included.</p>
 <h2 id="actions-do-one-or-a-list">Actions (<code>do:</code>, one or a list)</h2>
 <table>
 <thead>
@@ -110,11 +111,66 @@ nodes:
 <td><code>cmd:&lt;command&gt;</code></td>
 <td>Runs a console command; <code>%player%</code> is the player</td>
 </tr>
+<tr>
+<td><code>give:&lt;item&gt; &lt;amount&gt;</code> / <code>take:&lt;item&gt; &lt;amount&gt;</code></td>
+<td>Gives or takes items. If the player does not have them, the rest of the list stops there</td>
+</tr>
+<tr>
+<td><code>money:100</code> / <code>money:-50</code></td>
+<td>Pays or charges through Vault. Without enough money, the rest stops</td>
+</tr>
+<tr>
+<td><code>sound:&lt;name&gt;</code> · <code>title:&lt;title&gt; \| &lt;subtitle&gt;</code></td>
+<td>Sound and title for that player</td>
+</tr>
+<tr>
+<td><code>teleport:&lt;world&gt;, x, y, z</code></td>
+<td>Moves the player; <code>, yaw, pitch</code> are optional</td>
+</tr>
+<tr>
+<td><code>wait:1.5s</code></td>
+<td>Waits before the next action or node</td>
+</tr>
+<tr>
+<td><code>shop:&lt;id&gt;</code></td>
+<td>Opens a shop (<code>dialogue.shop-command</code> in <code>config.yml</code>)</td>
+</tr>
+<tr>
+<td><code>scene:&lt;id&gt;</code></td>
+<td>Plays a <a href="scenes.html">scene</a> and goes on when it ends</td>
+</tr>
+<tr>
+<td><code>mood:&lt;name&gt;</code></td>
+<td>Changes the portrait for the rest of the conversation</td>
+</tr>
 </tbody>
 </table>
 <p>Flags remember what a player chose, so an NPC can treat them differently later. Admins: <code>/quest admin flag add|remove|has &lt;player&gt; &lt;flag&gt;</code>; a quest can set one with a reward command (<code>quest admin flag add %player% done_intro</code>).</p>
+<h2 id="portraits-steps-without-options-and-typed-text">Portraits, steps without options and typed text</h2>
+<pre><code class="language-yaml"># dialogues/mara.yml
+id: mara
+name: &quot;&lt;gold&gt;Mara&quot;
+portrait: {normal: &quot;\uE010&quot;, angry: &quot;\uE011&quot;}
+nodes:
+  hello:
+    text: &quot;Wait. Not so fast.&quot;
+    do: [&quot;sound:ENTITY_VILLAGER_NO&quot;, &quot;wait:1s&quot;]
+    mood: angry
+    goto: more
+  more: {text: &quot;The crypt is closed.&quot;}
+</code></pre>
+<ul>
+<li>The face of whoever speaks appears beside the words. It is the skin of the Citizens or FancyNpcs character closest to the player with that dialogue, or the head of a villager, zombie, skeleton, creeper, piglin or dragon. Other creatures and ZNPCsPlus characters need <code>face:</code>.</li>
+<li><code>face:</code> picks another: an item (<code>face: BOOK</code>), a skin texture (its hash, its <code>textures.minecraft.net</code> address or the long value from a skin site) or <code>none</code>. It also takes one per mood, like <code>portrait:</code>. <code>dialogue.faces: false</code> in <code>config.yml</code> removes them all.</li>
+<li>With a <code>portrait:</code> the face is not shown. Chat and Bedrock forms show the words alone.</li>
+<li><code>portrait:</code> is one text, or one per mood. A glyph of your resource pack draws a face.</li>
+<li>A node takes <code>do:</code> (runs when it opens), <code>mood:</code> and <code>goto:</code>; with no options and a <code>goto:</code> it shows a "Continue" button.</li>
+<li><code>dialogue.typing</code> in <code>config.yml</code> writes the words letter by letter in the middle of the screen before the options open. Sneaking shows them at once. It is on in a new install and off after an update until you add the block. Bedrock players go straight to the form. The last words of a talk close by themselves; <code>window-at-end: true</code> keeps them in a window with a Close button.</li>
+<li><code>dialogue.style</code> picks the window (<code>auto</code>, <code>menu</code> or <code>chat</code>), and <code>dialogue.old-clients</code> what players on versions before 1.21.6 see.</li>
+<li>In chat, a conversation ends after <code>expire-seconds</code>; in any style, when the player goes further than <code>max-distance</code>.</li>
+</ul>
 <h2 id="marks-over-the-npc">Marks over the NPC</h2>
-<p><code>!</code> (gold) quest available, <code>?</code> (grey) in progress, <code>` (green) ready, shown per player (</code>npc-indicator<code>in</code>config.yml`, needs Citizens).</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p><code>!</code> (gold) quest available, <code>?</code> (grey) in progress, <code>` (green) ready, shown per player (on/off in</code>modules.yml<code>, colours and range under</code>npc-indicator<code>in</code>config.yml`).</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='developer-api.html'>Adding your own objectives from another plugin</a></li><li><a href='editor.html'>The editor</a></li><li><a href='groups.html'>Groups</a></li><li><a href='integrations.html'>Works with</a></li><li><a href='network.html'>Several servers, one progress</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-board.html'>Quest board</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='quick-setup.html'>Quick setup</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='sagas.html'>Sagas, chronicle and quests to discover</a></li><li><a href='scenes.html'>Scenes</a></li><li><a href='seasons-and-community.html'>Seasons and shared goals</a></li><li><a href='updating-to-3.html'>Updating from 2.x to 3.0</a></li><li><a href='zones-and-dungeons.html'>Zones, fights and dungeons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

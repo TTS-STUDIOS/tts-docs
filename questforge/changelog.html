@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuestForge — Changelog · TTS-Studio docs</title>
-<meta name="description" content="Quests you write in a file, played through a GUI">
+<meta name="description" content="Quests, bosses and stories, made in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
 <li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
 </li>
 <li><a class=' activo' href='../questforge/index.html'>QuestForge</a>
-<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/dialogues.html'>NPC dialogues</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/developer-api.html'>Adding your own objectives from another plugin</a></li><li><a href='../questforge/dialogues.html'>NPC dialogues</a></li><li><a href='../questforge/editor.html'>The editor</a></li><li><a href='../questforge/groups.html'>Groups</a></li><li><a href='../questforge/integrations.html'>Works with</a></li><li><a href='../questforge/network.html'>Several servers, one progress</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-board.html'>Quest board</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/quick-setup.html'>Quick setup</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/sagas.html'>Sagas, chronicle and quests to discover</a></li><li><a href='../questforge/scenes.html'>Scenes</a></li><li><a href='../questforge/seasons-and-community.html'>Seasons and shared goals</a></li><li><a href='../questforge/updating-to-3.html'>Updating from 2.x to 3.0</a></li><li><a href='../questforge/zones-and-dungeons.html'>Zones, fights and dungeons</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
@@ -62,7 +62,68 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v2-0-1'>2.0.1 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-24</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>One MySQL or MariaDB database for a whole network</strong> (<code>storage:</code> in config.yml). Quests, steps, counters and flags follow the player from server to server, and only one server at a time can change them, so nothing is lost or paid twice. The first start copies <code>quests.db</code> once and leaves the file as it was. Without the block, everything stays in <code>quests.db</code> as before.</li>
+<li><strong><code>/quest admin data info | export | import &lt;file&gt; [replace]</code></strong> counts, saves and brings back every player's progress, from the game or the console.</li>
+<li><strong>Eighteen new objective types</strong> (36 in all): <code>INTERACT_BLOCK</code>, <code>INTERACT_ENTITY</code>, <code>HARVEST</code>, <code>BREW</code>, <code>TRADE</code>, <code>SMITH</code>, <code>REPAIR</code>, <code>LEVEL_UP</code>, <code>ADVANCEMENT</code>, <code>ENTER_REGION</code>, <code>STAY_REGION</code>, <code>SURVIVE</code>, <code>DEFEND</code> (waves and mini-bosses with phases), <code>ESCORT</code>, <code>BOSS_DAMAGE</code>, <code>DUNGEON_CLEAR</code>, <code>PLACEHOLDER</code> and <code>ANSWER</code>. Zones with <code>/quest admin zone</code> or WorldGuard, and <code>description:</code> in every counting type.</li>
+<li><strong><code>/quest admin retry</code></strong> gives a player another try when a fight went wrong.</li>
+<li><strong>Rewards: choose one of several, luck, permissions for a time, effects, start another quest and set flags</strong> (<code>choose</code>, <code>loot</code>, <code>permissions</code>, <code>effects</code>, <code>start</code>, <code>flags</code>).</li>
+<li><strong>Requirements: skill level, quests of a category, any placeholder, dates, hours, days, world, zone and flags</strong>, and items known by the data other plugins write in them (<code>PAPER[mythicmobs:type=CryptSeal]</code>).</li>
+<li><strong>Conversations</strong>: 11 more conditions, 10 more actions, portraits with moods, nodes that go on by themselves, words that write themselves and a chest menu for older clients.</li>
+<li><strong>The quest log, the board and the sagas show what each quest asks for</strong> (<code>quest-icons: quest</code>): coal, a zombie head, a compass... and started ones glow. Easy quests come first, and the 257 quests in the box say how hard they are. <code>icon:</code> in a quest picks another item. Updated servers keep the books until they add the line.</li>
+<li><strong>The face of whoever speaks, beside the words</strong> (<code>dialogue.faces</code>, on by default). It is taken from the character: the skin of a Citizens or FancyNpcs one, or the head of a villager, zombie, skeleton, creeper or piglin. <code>face:</code> in the dialogue picks another, also one per mood.</li>
+<li><strong>Quest givers from FancyNpcs, ZNPCsPlus and any creature or armor stand</strong> (<code>/quest npc bind</code> and a right-click), and in <code>TALK</code> and <code>DELIVER</code> with <code>npc:</code>. Marks over their heads from 1.17 on: older servers use invisible armor stands, always one mark per player.</li>
+<li><strong>More of your plugins inside quests</strong>: <code>SKILL_LEVEL</code> (SkillsRPG), <code>CRATE_OPEN</code> (CrateForge), <code>CLAIM_CHUNK</code> (ClaimsForge), <code>BUILD</code> (AtlasForge) and <code>VOTE</code> (Votifier, also for votes cast while away), dungeons of MythicDungeons in <code>DUNGEON_CLEAR</code> (written from its API, not tried with the plugin yet), and the rewards <code>skillsrpg:xp</code>, <code>crateforge:key</code> and <code>hudforge:notice</code>. HudForge gets the step, its hint and the distance. Without the plugin the quest stays off and the console says which one is missing.</li>
+<li><strong><code>/quest setup</code>: ready-made quests, a demo and styles, in a menu.</strong> Six packs with 529 quests (<code>survival</code>, <code>saga</code>, <code>dungeons</code>, <code>skyblock</code>, <code>pvp</code> and <code>board</code>), each in English, Spanish and Brazilian Portuguese. <code>/quest setup demo</code> plants the eight characters of <em>The Lantern Road</em>, each with its own skin (with Citizens; villagers without it), a story in three chapters with a choice, and <code>/quest setup style classic | rpg | minimal</code> changes the bar, the marks, the sounds and the menus. Files you changed are never overwritten, and <code>remove</code> takes a pack away.</li>
+<li><strong>Templates in the editor</strong>: a chain of 5, a dungeon, a boss, dailies, a season or a shared goal, ready in seconds, and <strong>Try it</strong>, which plays any quest step by step without touching your progress.</li>
+<li><strong>Characters by role</strong> (<code>npc: cast:captain</code>): <code>/quest npc cast captain</code> and a right-click say who plays each one.</li>
+<li><strong>Brazilian Portuguese</strong> (<code>language: pt</code>), names of items and mobs included.</li>
+<li><strong><code>stacked-kills: all | one</code></strong> for WildStacker and RoseStacker when a whole stack dies at once, and the corpse WildStacker shows for each mob is never a second kill. Updated servers keep <code>one</code> until they add the line.</li>
+<li><strong>Quests work without PlaceholderAPI</strong> for the most used placeholders, also on versions it does not support yet.</li>
+<li><strong>The editor finds a quest by its name</strong>, shows each one by what it asks for, and takes a prize with a click on your inventory.</li>
+<li><strong>Bedrock players get the whole quest log</strong>: what is in progress first, the steps of every quest with their hints, prizes and time, sagas and the board, and a button to leave a quest. In the other menus, what used to be only for Java (notes, cards, whole sentences) is now read too.</li>
+<li><strong>Zones that a quest needs and nobody has made yet</strong> are named in one line of the console and after <code>/quest setup pack dungeons</code>.</li>
+<li><strong>The marks over characters have no grey box behind</strong> and are read from any side.</li>
+<li><strong>The quest log shows items of other plugins</strong> as they look, and every prize of the quest, not only money and XP.</li>
+<li><strong>What a talk gives you is told when the talk ends</strong>, so the chat never covers the words.</li>
+<li><strong>Waves say how many are left</strong> and the last ones glow.</li>
+<li><strong>Dialogues can ask which step a quest is on</strong> (<code>quest_step:&lt;id&gt; 2</code>), and a talk ends by itself after its last words (<code>dialogue.typing.window-at-end: true</code> keeps them in a window).</li>
+<li><strong>The editor does everything the files do</strong>: every objective with its settings, prizes to choose, lucky prizes, permissions, effects, other plugins, requirements, board, difficulty, seasons, shared goals and chronicle. It tells you when a change leaves the quest with a problem.</li>
+<li><strong>Hints</strong>: every step says how it is done (<code>hint:</code> for your own words), in the log, the preview and <code>/quest hint</code>. <code>/quest guide</code> now also takes you to the nearest character with a quest, and to zones, dungeons and exact blocks. New placeholders <code>hint</code>, <code>target_distance</code>, <code>target_x</code>, <code>target_y</code>, <code>target_z</code> and <code>target_world</code>.</li>
+<li><strong>Seasons</strong> (<code>available:</code>): a quest opens and closes by itself on its dates. <strong>Community goals</strong> (<code>community:</code>): the whole server, or the whole network, adds up to one goal with a shared bar, and everyone who helped gets the reward.</li>
+<li><strong>Tops</strong> (<code>/quest top</code>): all time, this week and by category, with 21 new placeholders, and <code>/quest admin stats</code> with the quests people leave the most.</li>
+<li><strong>Sagas</strong> (<code>sagas/</code>, <code>/quest saga</code>): chapters on a map, choices that open other chapters, a chronicle book that writes itself (<code>chronicle:</code>, <code>/quest chronicle</code>) and quests to discover (<code>discover:</code>).</li>
+<li><strong>Quest board</strong> (<code>/quest board</code>): daily and weekly quests drawn for each player, start them all, change one for another, and a <code>difficulty:</code> with its own filter in the quest log.</li>
+<li><strong>Groups</strong> (<code>/quest party</code>): invite with a menu, share what you do in <code>party: true</code> quests with your group, and split a boss between all. Works with Parties and mcMMO parties. Updated servers keep sharing with anyone nearby until they add <code>party.share-with: group</code>.</li>
+<li><strong>Scenes</strong> (<code>scenes/</code>): camera, titles, sounds and darkness, with a skip.</li>
+<li><strong>Public API for other plugins</strong> (<code>com.ttsstudio.questforge.api</code>, see <code>docs/API.md</code>): register your own objectives, rewards, dialogue conditions and dialogue actions, written <code>&lt;plugin&gt;:&lt;name&gt;</code> in the files. Quests that need a plugin that is not there stay off, are named in the console and keep the players' progress.</li>
+<li><strong>Five events</strong>: <code>QuestStartEvent</code> and <code>DialogueChoiceEvent</code> (cancellable), <code>QuestProgressEvent</code>, <code>QuestCompleteEvent</code> and <code>QuestFailEvent</code>.</li>
+<li><strong><code>rewards.custom:</code></strong> for the rewards other plugins add.</li>
+<li><strong><code>ITEM_LEVEL</code> objective</strong>: counts the levels an ItemForge item gains (<code>item: colmillo</code> or <code>item: itemforge:colmillo</code>). Optional; it needs ItemForge 4.0 or newer.</li>
+<li><strong><code>modules.yml</code>: one switch per optional part</strong> (<code>bossbar</code>, <code>action-bar</code>, <code>npc-indicator</code>, <code>dialogues</code>, <code>guide</code>, <code>party</code>, <code>anti-abuse</code>, <code>editor</code>), applied with <code>/quest reload</code>. On the first start it copies the <code>enabled:</code> values from your <code>config.yml</code>; after that those four keys are no longer read, and the console says so if they disagree.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A mistake in config.yml no longer leaves QuestForge on factory settings or on another database.</strong> The last settings that worked are kept in <code>backups/config-last-good.yml</code> and used until the file is fixed; without that copy QuestForge stays off and says the line.</li>
+<li><strong>The category button of the quest log covered one of the quests.</strong> It is now in the bottom row.</li>
+<li>
+<p><strong>A failed load of a player's progress is tried again</strong> instead of leaving them without quests until they log in again, and a save that fails is no longer dropped.</p>
+</li>
+<li>
+<p><strong>Quests that need a plugin you do not have were offered to players</strong>, who could never finish them (the seven MythicMobs bosses in the box, also with "accept all"). They are now hidden until the plugin is there, also when it is a wave, an escort or the boss of a dungeon, and the console mentions the ones in the box in one line instead of a warning.</p>
+</li>
+<li><strong>With an old MythicMobs, Parties or mcMMO, every kill and every block looked for its classes again.</strong> QuestForge now looks once.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Custom items show the name players see</strong> (ItemForge, Nexo, Oraxen, ItemsAdder...) in the bar, the menus and the messages, not their id. Your own name under <code>names:</code> still wins; an item that no longer exists shows its id.</li>
+<li><strong>One staggered check per player</strong> instead of a dozen timers, and every second it only looks at the quests with a time limit, a season or a shared goal, not at all of them.</li>
+<li><strong>Command and permission descriptions name every subcommand</strong>, so <code>/help quest</code> and permission plugins show what each node opens.</li>
+</ul><h2 id='v2-0-2'>2.0.2 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong><code>/quest guide</code> answered <code>[missing: guide.on]</code></strong> instead of saying that the guide is on or off. If you translated <code>guide.on</code> and <code>guide.off</code> in your own lang file, rename them to <code>guide.started</code> and <code>guide.stopped</code>.</li>
+</ul><h2 id='v2-0-1'>2.0.1 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>Quest preview opened with an error on quests that have requirements</strong> but no required item (<code>/quest preview</code> and the accept screen failed with "unexpected error"). It now lists the level, money and permission you are missing.</li>
 <li><strong>Refusing a quest because of its requirements showed a raw key</strong> (<code>quest-requirements-missing</code>) instead of the message in your language.</li>
@@ -74,6 +135,40 @@
 <li><strong>Party quests.</strong> <code>party: true</code> shares step progress with players within <code>party-radius</code> blocks.</li>
 <li><strong><code>/quest guide</code>.</strong> Arrow and particles pointing at the next REACH or NPC objective of the followed quest.</li>
 <li><strong>Editor buttons</strong> for category, NPC-only and party.</li>
+</ul><h2 id='v1-12-12'>1.12.12 <small>2026-12-22</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Start every quest at once.</strong> A button in /quest (and <code>/quest all [on|off]</code>, and the Bedrock journal) starts every quest the player can do right now, with one chat line. While it stays on, quests unlocked later and daily or weekly quests that come back start by themselves. Each player turns it on and off; quests already started stay. It never starts <code>repeatable: always</code> quests, quests with a <code>time-limit</code>, quests that take items from the inventory (<code>mode: have</code>; they are listed together, marked with a chest) or the ones below. <code>accept-all.enabled: false</code> in config.yml removes it.</li>
+<li><strong><code>bulk-accept: false</code></strong> in a quest keeps it out of that button. <code>bulk-accept: true</code> lets a <code>mode: have</code> quest in.</li>
+<li><strong><code>npc-only: true</code></strong> hides a quest from /quest until an NPC, a dialogue or a command starts it, and a finished one no longer starts again by logging out and in.</li>
+<li><strong><code>track-priority: &lt;number&gt;</code></strong> decides which quest the boss bar moves to when the followed one ends. Without it, the bar goes to the quest closest to being finished.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Active quests are listed by how far along they are</strong>, the most advanced first.</li>
+<li><strong>Several quests finished by one action give one summary</strong> instead of a block of lines for each.</li>
+<li><strong>The followed quest is remembered</strong> when the player leaves and comes back.</li>
+<li><strong>Much lighter with many active quests.</strong> An event only looks at quests with that kind of objective, and progress is saved once a second in one transaction (and always when a step or quest ends, when the player leaves and when the server stops) instead of one write per quest and block.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A finished daily quest with a <code>mode: have</code> objective kept taking the items while it waited to reset.</li>
+<li>A finished daily quest with a TALK or DELIVER objective could block the other quests of the same NPC until it reset.</li>
+</ul><h2 id='v1-12-11'>1.12.11 <small>2026-12-18</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Quest names and descriptions read PlaceholderAPI placeholders.</strong> Write <code>%anyplugin_value%</code> in a quest's <code>name:</code> or <code>description:</code> and each player sees their own value in /quest (chest menu, quest preview and the Bedrock journal). Useful for a page that fills in as the player progresses. Without PlaceholderAPI the text shows as written.</li>
+</ul><h2 id='v1-12-10'>1.12.10 <small>2026-12-18</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>One click on an NPC counts once.</strong> Some NPCs (armor stands, and any NPC clicked from Bedrock through Geyser) send two clicks for one tap. The dialogue opened twice and, on Bedrock, the answer to the form was lost, so the player could never pick an option; a talk objective could also count twice. A second click on the same NPC within 0.3 s is now ignored.</li>
+</ul><h2 id='v1-12-9'>1.12.9 <small>2026-12-17</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><strong>Menu buttons can use your resource pack.</strong> New lang keys <code>sdk.previous-item</code>, <code>sdk.next-item</code>, <code>sdk.back-item</code> and <code>sdk.close-item</code> take a material with an optional model number (<code>ARROW:7191</code>), so the page arrows of /quest can be a pack arrow instead of a player head, which some clients show as Steve. Left empty, nothing changes. A title with a pack glyph (<code>gui.log-title</code>, <code>gui.giver-title</code>, <code>gui.preview-title</code>) already drops the glass frame so the painted background shows. (tts-sdk 0.20.0)</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The quest preview has its close button again.</strong> The bottom-left slot was a clickable empty slot with no item; it now shows the barrier like the quest log.</li>
+</ul><h2 id='v1-12-8'>1.12.8 <small>2026-12-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Long quest descriptions no longer run off the screen in the quest log.</strong> The description in the quest list is split into short lines (34 characters), as the preview already did. Colours carry over to the next line, so a grey description stays grey and a gold reward stays gold.</li>
 </ul><h2 id='v1-12-7'>1.12.7 <small>2026-12-13</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>Collect quests for blocks that can only be crafted now count them.</strong> "Slime Farm Magnate" asked for 64 slime blocks, which only exist by crafting, and crafting never counted. The quest now uses <code>mode: have</code>, and the load-time warning also names slime, honey, dried kelp, coal, lapis, redstone, emerald, diamond and gold blocks when a collect objective lacks it.</li>
@@ -443,7 +538,7 @@ player-facing number is written with <code>Locale.ROOT</code> now, and a test ke
 <ul>
 <li><strong>Citizens-safe guards</strong>: <code>NpcInteractListener</code> is gated on <code>isPluginEnabled("Citizens")</code> and trait registration runs inside <code>try/catch</code> to survive Citizens versions that load-then-auto-disable.</li>
 <li><code>plugin.yml</code> resource-filtered by Maven so <code>version</code> shows as the actual artefact version instead of the literal <code>${project.version}</code> token.</li>
-</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='rewards.html'>Rewards</a></li></ul></main>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='developer-api.html'>Adding your own objectives from another plugin</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='editor.html'>The editor</a></li><li><a href='groups.html'>Groups</a></li><li><a href='integrations.html'>Works with</a></li><li><a href='network.html'>Several servers, one progress</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-board.html'>Quest board</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='quick-setup.html'>Quick setup</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='sagas.html'>Sagas, chronicle and quests to discover</a></li><li><a href='scenes.html'>Scenes</a></li><li><a href='seasons-and-community.html'>Seasons and shared goals</a></li><li><a href='updating-to-3.html'>Updating from 2.x to 3.0</a></li><li><a href='zones-and-dungeons.html'>Zones, fights and dungeons</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

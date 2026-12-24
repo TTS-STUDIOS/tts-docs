@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuestForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="Quests you write in a file, played through a GUI">
+<meta name="description" content="Quests, bosses and stories, made in the game">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@
 <li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
 </li>
 <li><a class=' activo' href='../questforge/index.html'>QuestForge</a>
-<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/dialogues.html'>NPC dialogues</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../questforge/commands.html'>Commands and permissions</a></li><li><a href='../questforge/config.html'>Configuration reference</a></li><li><a href='../questforge/citizens-integration.html'>Citizens integration</a></li><li><a href='../questforge/developer-api.html'>Adding your own objectives from another plugin</a></li><li><a href='../questforge/dialogues.html'>NPC dialogues</a></li><li><a href='../questforge/editor.html'>The editor</a></li><li><a href='../questforge/groups.html'>Groups</a></li><li><a href='../questforge/integrations.html'>Works with</a></li><li><a href='../questforge/network.html'>Several servers, one progress</a></li><li><a href='../questforge/objective-types.html'>Objective types</a></li><li><a href='../questforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../questforge/quest-board.html'>Quest board</a></li><li><a href='../questforge/quest-chains.html'>Quest chains</a></li><li><a href='../questforge/quest-format.html'>Quest format</a></li><li><a href='../questforge/quick-setup.html'>Quick setup</a></li><li><a href='../questforge/rewards.html'>Rewards</a></li><li><a href='../questforge/sagas.html'>Sagas, chronicle and quests to discover</a></li><li><a href='../questforge/scenes.html'>Scenes</a></li><li><a href='../questforge/seasons-and-community.html'>Seasons and shared goals</a></li><li><a href='../questforge/updating-to-3.html'>Updating from 2.x to 3.0</a></li><li><a href='../questforge/zones-and-dungeons.html'>Zones, fights and dungeons</a></li><li><a href='../questforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> QuestForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>currency-format</code>, <code>currency-locale</code>, <code>license-key</code>, <code>bossbar</code>, <code>action-bar</code>, <code>npc-indicator</code>, <code>reach-check-interval</code>, <code>party-radius</code>.</p><pre class='config'><code># ─────────────────────────────────────────────────────────────────────────────
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> QuestForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>time-zone</code>, <code>currency-format</code>, <code>currency-locale</code>, <code>license-key</code>, <code>storage</code>, <code>accept-all</code>, <code>quest-icons</code>, <code>bossbar</code>, <code>style</code>, <code>action-bar</code>, <code>npc-indicator</code>, <code>reach-check-interval</code>.</p><pre class='config'><code># ─────────────────────────────────────────────────────────────────────────────
 #  QuestForge — main configuration
 #  ───────────────────────────────────────────────────────────────────────────
 #  This file controls plugin-wide behaviour. Quest definitions live in the
@@ -71,7 +71,7 @@
 
 # ── Language ─────────────────────────────────────────────────────────────────
 # Active language. ISO-639-1 two-letter code (lowercase).
-# Bundled out of the box: es (Spanish), en (English).
+# Bundled out of the box: en (English), es (Spanish), pt (Brazilian Portuguese).
 # Missing keys fall back to en automatically. Operators can drop extra
 # lang/&lt;code&gt;.yml files in plugins/QuestForge/lang/.
 language: en
@@ -79,6 +79,10 @@ language: en
 # Chat prefix in front of every message (MiniMessage). Empty keeps the built-in
 # &quot;◈ QuestForge:&quot;. Example for a network style: &quot;&lt;gold&gt;Quests &lt;dark_gray&gt;»&quot;
 chat-prefix: &quot;&quot;
+
+# Clock used by quests with dates, hours or days, and by the daily change of the board,
+# such as Europe/Madrid or America/Mexico_City. Empty uses the server&#x27;s own clock.
+time-zone: &quot;&quot;
 
 # ── Money rewards ───────────────────────────────────────────────────────────
 # How a money reward is printed in the quest menus and the reward breakdown
@@ -98,29 +102,78 @@ currency-locale: &quot;&quot;
 # licence server cannot be reached, QuestForge keeps running.
 license-key: &quot;&quot;
 
+# ── Where progress is saved ─────────────────────────────────────────────────
+# sqlite: a file of this server (plugins/QuestForge/quests.db). Nothing to set up.
+# mysql or mariadb: one database for several servers. Players keep their quests and
+# flags when they change server. Every server needs the same quests/ folder.
+# The first start with mysql copies this server&#x27;s quests.db once; if two servers bring
+# the same quest, the one further along stays. quests.db is never changed.
+# Prizes waiting in /quest rewards stay on the server where they were earned.
+# If the database cannot be opened at start-up, QuestForge stays off on that server.
+# Changing this needs a restart. To move by hand: /quest admin data export | import.
+storage:
+  type: sqlite          # sqlite | mysql | mariadb
+  host: 127.0.0.1
+  port: 3306
+  database: questforge
+  user: questforge
+  password: &quot;&quot;
+  ssl: false
+  pool-size: 4
+  table-prefix: questforge_   # servers with another prefix keep separate progress
+
+# ── Start every quest at once ───────────────────────────────────────────────
+# Adds a button to /quest (and /quest all [on|off]) that starts every quest the
+# player can do right now. While it stays on, quests unlocked later and daily or
+# weekly quests that come back start by themselves. Each player turns it on; it is
+# off until then. Never started this way: `repeatable: always`, `time-limit`,
+# `npc-only: true`, quests that take items from the inventory (`mode: have`)
+# and quests with `bulk-accept: false`.
+accept-all:
+  enabled: true         # false removes the button and the command
+  item-off: &quot;GRAY_DYE&quot;  # button item: MATERIAL or MATERIAL:custom-model-data
+  item-on: &quot;LIME_DYE&quot;
+
+# ── Icons of the quest log ──────────────────────────────────────────────────
+# quest = each quest shows what it asks for (a coal quest, coal; a zombie quest, a
+# zombie head) and glows once started. book = a book for all of them.
+# `icon: DIAMOND` in a quest picks another.
+quest-icons: quest
+
 # ── Boss Bar tracker ────────────────────────────────────────────────────────
 # A boss-bar pinned to the player&#x27;s screen shows the current objective of
 # the tracked quest. Click an active quest in /quest to change tracking.
+# On/off: &quot;bossbar&quot; in modules.yml.
 bossbar:
-  enabled: true         # set to false to disable the boss bar entirely
   color: YELLOW         # PINK | BLUE | RED | GREEN | YELLOW | PURPLE | WHITE
   style: SOLID          # SOLID | PROGRESS | NOTCHED_6 | NOTCHED_10 | NOTCHED_12 | NOTCHED_20
+
+# ── Style ───────────────────────────────────────────────────────────────────
+# /quest setup style classic | rpg | minimal changes the bar, the marks over characters, the
+# sounds and the menus in one go. After that, change any value by hand.
+style:
+  sounds:               # empty = silent
+    start: &quot;ITEM_BOOK_PAGE_TURN&quot;
+    step: &quot;ENTITY_EXPERIENCE_ORB_PICKUP&quot;
+    complete: &quot;ENTITY_PLAYER_LEVELUP&quot;
+  complete-title: false # big text in the middle of the screen when a quest is finished
+  menu-pane: &quot;&quot;         # border of the menus, such as BLACK_STAINED_GLASS_PANE; empty = the usual one
 
 # ── Action bar progress ─────────────────────────────────────────────────────
 # Shows the tracked quest&#x27;s current objective progress in the action bar.
 # Off by default: the boss bar already shows it, and twice on screen is noise.
-# Turn it on if you disable the boss bar. /quest reload applies the change.
+# On/off: &quot;action-bar&quot; in modules.yml.
 # interval-ticks: how often to update. 20 = 1 second.
 action-bar:
-  enabled: false
   interval-ticks: 20
 
 # ── Marks over quest-giver NPCs ──────────────────────────────────────────────
 # Each player sees a gold &quot;!&quot; over an NPC with a quest for them, a grey &quot;?&quot; while it is
-# in progress and a green check when it is ready to hand in. Needs Citizens and a 1.19.4+
-# server (older ones show nothing). Only players within `range` blocks are shown the mark.
+# in progress and a green check when it is ready to hand in. Works with Citizens, FancyNpcs,
+# ZNPCsPlus and any creature bound with /quest npc bind. Only players within `range` blocks
+# are shown the mark. `scale` needs a 1.19.4+ server.
+# On/off: &quot;npc-indicator&quot; in modules.yml.
 npc-indicator:
-  enabled: true
   range: 24
   height: 0.55          # blocks above the NPC&#x27;s head
   scale: 1.0            # size of the mark (1 = normal); raise `height` with it, e.g. 2.0 + 0.9
@@ -134,9 +187,63 @@ npc-indicator:
 # objectives. Lower = tighter detection, higher = lighter CPU. 20 = 1 second.
 reach-check-interval: 20
 
-# Radius (blocks) within which party quests share progress with nearby players on the same step.
+# ── Groups ───────────────────────────────────────────────────────────────────
+# Quests with &quot;party: true&quot; share kills, blocks and other actions with companions on the
+# same step within party-radius blocks. What is handed in or carried is never shared.
+# share-with: group = the group made with /quest party (or Parties or mcMMO, if the player is
+# in one of theirs) | nearby = anyone close enough. Without this line it is nearby, as before.
+party:
+  share-with: group
+  max-size: 5
 party-radius: 30.0
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+# Repeatable quests once the cooldown ends: manual = the player starts it again, auto = it restarts by itself.
+repeatable-restart: manual
+
+# Stacked mobs (WildStacker, RoseStacker): when a whole stack dies at once, all = every mob
+# of the stack counts, one = the stack counts as one. Servers updated from 2.x without this line keep one.
+stacked-kills: all
+
+# ── Anti-abuse (module M1) ───────────────────────────────────────────────────
+# One switch per rule. Placing and breaking the same block never counts (always on).
+# All of them at once: &quot;anti-abuse&quot; in modules.yml.
+anti-abuse:
+  spawner-mobs-count: false     # mobs from spawners (and trial spawners) count for kill objectives
+  egg-mobs-count: false         # mobs from spawn eggs, dispensers and thrown eggs count
+  afk-playtime-counts: false    # &quot;play for X minutes&quot; keeps counting while the player stands still
+  afk-seconds: 180              # still for this long = AFK
+  pvp-same-ip-blocked: true     # killing a player on your own IP does not count
+  pvp-repeat-minutes: 10        # the same killer IP and victim IP count once per this many minutes (0 = off)
+
+# ── Quest board ──────────────────────────────────────────────────────────────
+# /quest board shows each player their own daily and weekly quests, drawn from the quests
+# with &quot;board: daily&quot; or &quot;board: weekly&quot;. Hours follow time-zone.
+board:
+  daily-quests: 3       # how many each day (0 to 7)
+  weekly-quests: 2      # and each week
+  change-time: &quot;00:00&quot;  # hour of the change
+  week-starts: monday
+  swaps: 1              # quests of each board a player can change for another one
+  swap-price: 0         # what each change costs (Vault)
+
+# DEFEND and ESCORT objectives: mobs of one fight alive at the same time; the rest wait their turn.
+defend:
+  max-mobs: 30
+
+# ── NPC conversations ────────────────────────────────────────────────────────
+dialogue:
+  expire-seconds: 60          # a chat conversation ends if nobody answers for this long (0 = never)
+  max-distance: 8.0           # and if the player walks this far from where it began (0 = no limit)
+  style: auto                 # auto = the game&#x27;s own window (1.21.6+) | menu = chest | chat
+  old-clients: menu           # with auto, what players on older versions see: menu | chat
+  faces: true                 # the head of whoever speaks, beside the words (choose another with face: in the dialogue)
+  typing:                     # the words appear letter by letter; sneak to show them at once
+    enabled: true
+    letters-per-second: 40
+    sound: &quot;BLOCK_NOTE_BLOCK_HAT&quot;   # empty = silent
+    window-at-end: false            # true = the last words of a talk also wait in a window with a Close button
+  shop-command: &quot;shop &lt;id&gt;&quot;   # what the shop:&lt;id&gt; action runs as the player
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='citizens-integration.html'>Citizens integration</a></li><li><a href='developer-api.html'>Adding your own objectives from another plugin</a></li><li><a href='dialogues.html'>NPC dialogues</a></li><li><a href='editor.html'>The editor</a></li><li><a href='groups.html'>Groups</a></li><li><a href='integrations.html'>Works with</a></li><li><a href='network.html'>Several servers, one progress</a></li><li><a href='objective-types.html'>Objective types</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='quest-board.html'>Quest board</a></li><li><a href='quest-chains.html'>Quest chains</a></li><li><a href='quest-format.html'>Quest format</a></li><li><a href='quick-setup.html'>Quick setup</a></li><li><a href='rewards.html'>Rewards</a></li><li><a href='sagas.html'>Sagas, chronicle and quests to discover</a></li><li><a href='scenes.html'>Scenes</a></li><li><a href='seasons-and-community.html'>Seasons and shared goals</a></li><li><a href='updating-to-3.html'>Updating from 2.x to 3.0</a></li><li><a href='zones-and-dungeons.html'>Zones, fights and dungeons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
