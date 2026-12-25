@@ -62,7 +62,10 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v2-0-0'>2.0.0 <small>2026-12-25</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Changelog</h1><h2 id='v2-0-1'>2.0.1 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>With a full inventory, the message that points to <code>/cf claim</code> came once per key and again at login. It now comes once, after the key message, and does not repeat for 10 seconds.</li>
+</ul><h2 id='v2-0-0'>2.0.0 <small>2026-12-25</small></h2><h3 id="added">Added</h3>
 <ul>
 <li>Eight sample crates on a new install instead of one: vote, common, rare, epic, legendary, seasonal, choice (pick 1 of 5) and portable, each with its key, aura, hologram and preview. They open without touching any file and none of their prizes needs another plugin. <code>/cf shop</code> comes with five keys for sale (money and tokens) and the lucky key upgrade with a ladder written and switched off. Servers that already have crates get none of this.</li>
 <li>The sample crates and keys come in the <code>language</code> of <code>config.yml</code> (names, prizes, holograms and key lore in English, Spanish, French or Portuguese). Change <code>language</code> later and <code>/cf reload</code> (or a restart) writes them again in the new one, but only the samples you have not edited; the console says how many. Files you edited, your own crates and everything that comes from 1.x are never touched (<code>samples.txt</code> keeps how each sample was created). Coming from 1.x and want the samples in your language: set <code>language</code>, move the <code>crates/</code> and <code>keys/</code> folders out of <code>plugins/CrateForge/</code> and run <code>/cf reload</code>.</li>
