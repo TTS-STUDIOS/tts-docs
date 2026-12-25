@@ -74,6 +74,50 @@ rewards:
   xp: 400
 </code></pre>
 <p>It opens and closes by itself. <code>12-20..01-06</code> comes back every year, and <code>2026-12-20..</code> never ends. Out of its dates it is not listed and cannot be started; an unfinished one ends with a message. The quest log says how much time is left.</p>
+<p>The 18 holiday quests in the box have their dates since 3.0.1:</p>
+<table>
+<thead>
+<tr>
+<th>Quests</th>
+<th>Open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seasonal_valentine_*</code></td>
+<td><code>02-01..02-15</code></td>
+</tr>
+<tr>
+<td><code>seasonal_carnival_*</code></td>
+<td><code>01-20..03-10</code></td>
+</tr>
+<tr>
+<td><code>seasonal_easter_*</code></td>
+<td><code>03-15..04-30</code></td>
+</tr>
+<tr>
+<td><code>seasonal_summer_*</code></td>
+<td><code>06-15..09-15</code></td>
+</tr>
+<tr>
+<td><code>seasonal_halloween_*</code></td>
+<td><code>10-01..11-02</code></td>
+</tr>
+<tr>
+<td><code>seasonal_thanksgiving_*</code></td>
+<td><code>11-10..11-30</code></td>
+</tr>
+<tr>
+<td><code>seasonal_xmas_*</code></td>
+<td><code>12-01..01-06</code></td>
+</tr>
+<tr>
+<td><code>seasonal_newyear_*</code></td>
+<td><code>12-26..01-06</code></td>
+</tr>
+</tbody>
+</table>
+<p>Carnival and Easter move every year, so their dates are wide. In the southern half of the world, give summer <code>12-21..03-20</code>. To keep one open all year, delete its <code>available:</code> line and use <code>/quest reload</code>: it will not come back. If you update from an older version, the dates are added once, only to the files you had not changed, with a copy in <code>backups/season-dates</code>; the console names the ones you did change. Players who were halfway through one can still finish it.</p>
 <h2 id="a-goal-for-the-whole-server">A goal for the whole server</h2>
 <pre><code class="language-yaml">id: long_night
 name: &quot;&lt;gold&gt;The Long Night&quot;

@@ -62,7 +62,18 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-24</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>QuestForge</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2026-12-25</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/quest admin track &lt;player&gt; &lt;quest&gt;</code> puts a quest on a player's screen, and <code>silent</code> at the end of <code>/quest admin start</code> and <code>/quest admin track</code> does it without a message, a sound or particles. If the quest cannot start, whoever typed the command reads why.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The 18 holiday quests in the box open only on their dates, every year: Valentine, Carnival, Easter, summer, Halloween, Thanksgiving, Christmas and New Year. A new server used to offer Christmas dinner in July. Servers that already have them get the dates once, only in the files nobody changed, with a copy in <code>backups/season-dates</code>; the console names the ones you changed and the line to add. Players who were halfway through one can finish it. Dates are the <code>available:</code> line of each file: summer comes for the northern half of the world, so change it if yours is the other.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Abandoning a quest in the middle of its waves or its escort and taking it again starts that fight over. You used to land in the wave that was left running, with the counter at zero. Friends still fighting keep their wave.</li>
+</ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-24</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>One MySQL or MariaDB database for a whole network</strong> (<code>storage:</code> in config.yml). Quests, steps, counters and flags follow the player from server to server, and only one server at a time can change them, so nothing is lost or paid twice. The first start copies <code>quests.db</code> once and leaves the file as it was. Without the block, everything stays in <code>quests.db</code> as before.</li>
 <li><strong><code>/quest admin data info | export | import &lt;file&gt; [replace]</code></strong> counts, saves and brings back every player's progress, from the game or the console.</li>
