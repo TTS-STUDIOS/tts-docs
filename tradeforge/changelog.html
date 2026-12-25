@@ -62,7 +62,15 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-24</small></h2><h3 id="read-before-updating">Read before updating</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>TradeForge</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>With MySQL down, the market says that it is paused before it takes anything from the player.</li>
+<li>Refunds, returned bids, deliveries and opened listings that were halfway when the database went away finish on their own when it is back. Some used to wait for a restart.</li>
+<li>Trades, votes, <code>/trade toggle</code> and <code>/trade ignore</code> made while the database is down are saved when it is back. They used to be lost.</li>
+<li><strong>A second purchase or bid that fails on the same listing is refunded too.</strong> The refund was filed under the listing and the player, so only the first one was ever paid back: a player who tried again, as the message asks, lost the money of every try after the first.</li>
+<li>A purchase whose answer got lost on the way is looked up before it is refunded, so it is never both delivered and refunded.</li>
+<li>A database that accepts the connection and then goes silent no longer hangs the market or the shutdown of the server.</li>
+</ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-24</small></h2><h3 id="read-before-updating">Read before updating</h3>
 <ul>
 <li><strong>Back up <code>plugins/TradeForge</code> first.</strong> Your <code>config.yml</code> keeps working as it is: no 2.x setting was removed or changed shape, and the database gets its new tables by itself on the first start.</li>
 <li><strong>Updating from 2.x leaves the player market off</strong>, so nothing changes for your players until you decide. Your <code>/market</code> command, if another plugin has one, keeps working. To open the TradeForge market set <code>enabled: true</code> in <code>modules/market.yml</code> and run <code>/trade reload</code>; the console reminds you once, on the first start. New installs start with it on. <code>/mailbox</code> is always on after updating, because that is where anything owed to a player waits.</li>
