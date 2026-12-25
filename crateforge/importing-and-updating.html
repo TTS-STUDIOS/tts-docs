@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateForge — Importing and updating · TTS-Studio docs</title>
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Importing and updating</h1><p>Bring your crates from another plugin, or move from CrateForge 1.x to 2.0. Neither changes your original files.</p>
+<h2 id="from-another-crate-plugin">From another crate plugin</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Reads</th>
+<th>If the id already exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/cf import excellentcrates</code></td>
+<td><code>plugins/ExcellentCrates</code></td>
+<td><code>ec_</code> in front</td>
+</tr>
+<tr>
+<td><code>/cf import crazycrates</code></td>
+<td><code>plugins/CrazyCrates</code></td>
+<td><code>cc_</code> in front</td>
+</tr>
+<tr>
+<td><code>/cf import specializedcrates</code></td>
+<td><code>plugins/SpecializedCrates</code></td>
+<td><code>sc_</code> in front</td>
+</tr>
+</tbody>
+</table>
+<p>It needs a Paper server and <code>crateforge.admin</code>. The other plugin does not have to be running; its folder is enough.</p>
+<h3 id="steps">Steps</h3>
+<ol>
+<li>Run the command. The crates and keys are ready at once.</li>
+<li>Read the report, in <code>plugins/CrateForge/imports/</code>. It lists what was made and what has no match here.</li>
+<li>Try the crates with <code>/cf preview</code> and <code>/cf demo</code>.</li>
+<li>Remove the other plugin's jar, restart and <strong>run the same command again</strong>: now the crate blocks in the world are moved too.</li>
+</ol>
+<p>While the other plugin is running its crate blocks stay with it, so the same chest never belongs to two plugins.</p>
+<blockquote>
+<p>Running it again writes the imported crates again. Do steps 1 to 4 before changing them by hand or in the editor.</p>
+</blockquote>
+<h3 id="what-comes-and-what-does-not">What comes and what does not</h3>
+<p>Names, colours, items, commands, chances, hologram text and the key come over. These do not, and the report says so:</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Has no match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ExcellentCrates</td>
+<td>Opening with money, cooldowns and opening limits, crate permissions, prizes hidden by permission, commands after opening, milestones, virtual key balances</td>
+</tr>
+<tr>
+<td>CrazyCrates</td>
+<td>Several keys per opening, permissions that block a prize, alternative prizes, virtual key balances</td>
+</tr>
+<tr>
+<td>SpecializedCrates</td>
+<td>Multicrates, paid opening, cooldowns, crate permissions, lucky chests, fallback rewards, NBT tags, virtual key balances</td>
+</tr>
+</tbody>
+</table>
+<p>The keys players already have in their inventories belong to the other plugin and do not open the new crates. Hand out new ones with <code>/cf givekey</code>.</p>
+<p>Paid opening, milestones, pick-a-prize crates and rerolls are in CrateForge too; set them up again: <a href="pay-to-open.html">Pay to Open</a>, <a href="milestones.html">Milestones</a>, <a href="choice-crates.html">Choice Crates</a>, <a href="reroll.html">Reroll</a>.</p>
+<h2 id="from-crateforge-1x-to-20">From CrateForge 1.x to 2.0</h2>
+<p>Change the jar and restart. On the first start:</p>
+<ol>
+<li>The whole <code>plugins/CrateForge</code> folder is copied to <code>backups/1.x-to-2.0-&lt;date&gt;/</code>.</li>
+<li>The new sections are added at the end of your <code>config.yml</code>, with their comments. Your lines are not touched.</li>
+<li><code>migration-report.txt</code>, inside that backup, lists every crate and key it read and what uses its built-in value.</li>
+</ol>
+<p>Crate and key files are never rewritten, and placed crates, keys, tokens and history stay as they were.</p>
+<h3 id="what-is-kept-as-in-1x">What is kept as in 1.x</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>After updating</th>
+<th>On a new install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>history.keep-days</code></td>
+<td><code>0</code>: keeps everything</td>
+<td><code>180</code></td>
+</tr>
+<tr>
+<td><code>command-prizes.unsafe-names</code></td>
+<td><code>raw</code></td>
+<td><code>uuid</code></td>
+</tr>
+<tr>
+<td><code>choice.crates</code>, <code>portable.crates</code></td>
+<td>empty</td>
+<td>the sample crate</td>
+</tr>
+</tbody>
+</table>
+<p>The eight sample crates are not added either.</p>
+<h3 id="what-does-change">What does change</h3>
+<ul>
+<li>Mobs from spawners, spawn eggs and breeding no longer drop keys. To allow it again, take them out of <code>mob-drop-rules.ignore-spawn-reasons</code>.</li>
+<li><code>CSGO</code>, <code>ROULETTE</code> and <code>WHEEL</code> look different. <code>WHEEL</code> now has five rows: if your <code>menu-title</code> paints that window, redraw it.</li>
+</ul>
+<h3 id="going-back">Going back</h3>
+<p>Stop the server, put the 1.x jar back and replace <code>plugins/CrateForge</code> with the backup. What players did in between is lost.</p>
+<h2 id="if-a-file-has-an-error">If a file has an error</h2>
+<p>CrateForge goes on with the last version that worked and the console names the file and the line. Fix it and run <code>/cf reload</code>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

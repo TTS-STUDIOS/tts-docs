@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateForge — Network and Discord · TTS-Studio docs</title>
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Network and Discord</h1><p>Share keys and history between several servers, and tell your Discord when somebody wins something big. Both modules are off from the start.</p>
+<h2 id="several-servers-one-database">Several servers, one database</h2>
+<p>You need a MySQL or MariaDB database that every server can reach.</p>
+<ol>
+<li>On each server, fill in the <code>network</code> section with the same database and a different <code>server-id</code>.</li>
+<li>Set <code>network: true</code> in its <code>modules.yml</code>.</li>
+<li>Restart it.</li>
+</ol>
+<pre><code class="language-yaml">network:
+  host: 127.0.0.1
+  port: 3306
+  database: crateforge
+  user: crateforge
+  password: &quot;your password&quot;
+  ssl: false
+  pool-size: 6
+  server-id: &quot;survival&quot;
+  refresh-seconds: 10
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server-id</code></td>
+<td>Short name of this server. Two servers with the same one would share their placed crates</td>
+</tr>
+<tr>
+<td><code>pool-size</code></td>
+<td>Connections this server keeps open</td>
+</tr>
+<tr>
+<td><code>refresh-seconds</code></td>
+<td>How often balances given on another server show up here</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-is-shared">What is shared</h3>
+<table>
+<thead>
+<tr>
+<th>Shared by the network</th>
+<th>Stays on each server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual keys and tokens</td>
+<td>Placed crates</td>
+</tr>
+<tr>
+<td>Opening history and <code>/cf top</code></td>
+<td>Prizes and items owed after a crash</td>
+</tr>
+<tr>
+<td>Pity, milestones, daily key and prize limits</td>
+<td>Daily caps of mob and gathered keys, and the files: config, crates, keys and texts</td>
+</tr>
+</tbody>
+</table>
+<p>Keys that are items stay in the inventory of each server. To use the same keys everywhere, make them virtual (<code>virtual: true</code>, see <a href="key-format.html">Key Format</a>).</p>
+<p>The files are not shared: copy <code>crates/</code> and <code>keys/</code> to every server so the ids match.</p>
+<h3 id="the-first-start">The first start</h3>
+<p>The data in this server's <code>crateforge.db</code> is copied to the shared database once. Virtual keys and tokens are added to what was there, and a second start does not copy them again.</p>
+<h3 id="if-the-database-is-down">If the database is down</h3>
+<p>If it does not answer when the server starts, CrateForge stays off on that server instead of using a local file. That way a key is never given or spent twice.</p>
+<p>If it goes down while people are playing, crates close by themselves: a click says the crate cannot be opened and no key is spent. The server does not freeze, and what was already won is saved when the database comes back. The console says when it was lost and when it is back; there is nothing to restart.</p>
+<h2 id="big-wins-in-discord">Big wins in Discord</h2>
+<ol>
+<li>In Discord: channel settings Integrations Webhooks New Webhook Copy Webhook URL.</li>
+<li>Paste it in <code>discord.webhook</code> and set <code>discord: true</code> in <code>modules.yml</code>.</li>
+<li>Run <code>/cf reload</code> and then <code>/cf discordtest</code>, which sends a sample.</li>
+</ol>
+<pre><code class="language-yaml">discord:
+  webhook: &quot;&quot;
+  username: &quot;CrateForge&quot;
+  avatar: &quot;&quot;
+  server-name: &quot;&quot;
+  min-rarity: LEGENDARY
+  crates: []
+  per-minute: 10
+  thumbnail: &quot;https://mc-heads.net/avatar/{uuid}/64&quot;
+  title: &quot;{rarity} prize!&quot;
+  text: &quot;**{player}** opened **{crate}** and won **{prize}** (a {chance} chance).&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>webhook</code></td>
+<td>Address of the webhook. Empty sends nothing</td>
+</tr>
+<tr>
+<td><code>username</code>, <code>avatar</code></td>
+<td>Name and picture of the message. Empty uses the ones of the webhook</td>
+</tr>
+<tr>
+<td><code>server-name</code></td>
+<td>Written under each message, to know which server sent it</td>
+</tr>
+<tr>
+<td><code>min-rarity</code></td>
+<td>Only prizes of this rarity or above</td>
+</tr>
+<tr>
+<td><code>crates</code></td>
+<td>Only these crates (empty = all)</td>
+</tr>
+<tr>
+<td><code>per-minute</code></td>
+<td>Most messages per minute; the rest only go to the console</td>
+</tr>
+<tr>
+<td><code>thumbnail</code></td>
+<td>Small picture on the right. Empty = none</td>
+</tr>
+<tr>
+<td><code>rarities</code></td>
+<td>Name and colour of each rarity</td>
+</tr>
+</tbody>
+</table>
+<p>Texts can use <code>{player}</code>, <code>{crate}</code>, <code>{prize}</code>, <code>{rarity}</code>, <code>{chance}</code>, <code>{crate_id}</code>, <code>{prize_id}</code> and <code>{server}</code>, with Discord's own format. The chance is the real one from the weights, and names can't ping anyone.</p>
+<blockquote>
+<p><strong>Keep the webhook address secret.</strong> Anyone who has it can write in that channel. If it leaks, delete it in Discord and make another.</p>
+</blockquote><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

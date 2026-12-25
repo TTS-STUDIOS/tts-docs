@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateForge — Portable crates · TTS-Studio docs</title>
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Portable crates</h1><p>A portable crate is an item. The player opens it wherever they are, from the hand or by placing it on the ground. The item is the key, so there is nothing else to hand out.</p>
+<p>A new install brings one ready to use, <code>portable</code>.</p>
+<h2 id="setup">Setup</h2>
+<p>Add the crate id to <code>portable.crates</code> and run <code>/cf reload</code>:</p>
+<pre><code class="language-yaml">portable:
+  crates: [portable, lootbox]
+  material: CHEST
+  item-model: &quot;&quot;
+  place-to-open: true
+  close-on-teleport-blocks: 8
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crates</code></td>
+<td><code>[portable]</code></td>
+<td>Crates that can be handed out as an item</td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td><code>CHEST</code></td>
+<td>Item it looks like in the inventory</td>
+</tr>
+<tr>
+<td><code>item-model</code></td>
+<td>empty</td>
+<td>Item model of your resource pack (1.21.4+), for example <code>myserver:lootbox</code></td>
+</tr>
+<tr>
+<td><code>place-to-open</code></td>
+<td><code>true</code></td>
+<td><code>true</code>: placing it opens it on that spot. <code>false</code>: only from the hand</td>
+</tr>
+<tr>
+<td><code>close-on-teleport-blocks</code></td>
+<td><code>8</code></td>
+<td>A teleport longer than this, or to another world, closes the crate at once (2 to 64)</td>
+</tr>
+</tbody>
+</table>
+<p>Then give it:</p>
+<pre><code class="language-bash">/cf giveportable Steve portable 1
+</code></pre>
+<p>The player has to be online and the amount goes from 1 to 64. What does not fit falls at their feet.</p>
+<h2 id="how-it-works-for-the-player">How it works for the player</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right-click with it in the hand</td>
+<td>It opens</td>
+</tr>
+<tr>
+<td>Right-click a block with <code>place-to-open: true</code></td>
+<td>It opens on that spot, with the world animation there</td>
+</tr>
+<tr>
+<td>Sneak + right-click</td>
+<td>Shows the prizes without spending it</td>
+</tr>
+</tbody>
+</table>
+<p>If the player dies or is teleported away while it opens, the crate closes and the prize is handed over right then.</p>
+<h2 id="protection">Protection</h2>
+<ul>
+<li>It is spent once, with the same crash protection as keys.</li>
+<li>Each item has its own serial number, so a copy made in creative or by a dupe glitch is refused and removed (<code>key-serials.enabled</code>).</li>
+<li>It can't be placed as a block, crafted with, renamed in an anvil or burnt.</li>
+<li>It does not open in the worlds of <code>disabled-worlds</code>.</li>
+</ul>
+<p>If you take a crate off the list, the items already handed out stay in the inventories and say that the crate is turned off.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

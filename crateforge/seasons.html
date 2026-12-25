@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateForge — Seasons · TTS-Studio docs</title>
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Seasons</h1><p>A crate can wear another look between two dates: animation, hologram, aura and body. When the dates end it goes back by itself, and it comes again every year. The prizes do not change.</p>
+<p>A new install brings a <code>seasonal</code> crate with the four seasons written.</p>
+<h2 id="the-dates">The dates</h2>
+<p>They are in <code>config.yml</code> and shared by every crate:</p>
+<pre><code class="language-yaml">seasons:
+  time-zone: &quot;&quot;
+  dates:
+    christmas: {from: &quot;12-15&quot;, to: &quot;01-06&quot;}
+    halloween: {from: &quot;10-25&quot;, to: &quot;11-08&quot;}
+    spring: {from: &quot;03-20&quot;, to: &quot;04-20&quot;}
+    summer: {from: &quot;06-21&quot;, to: &quot;08-31&quot;}
+</code></pre>
+<p>Dates are month-day (<code>MM-DD</code>) and a range can cross the new year. <code>time-zone</code> takes names like <code>Europe/Madrid</code>; empty uses the server's clock. Add seasons of your own with any name.</p>
+<h2 id="the-look">The look</h2>
+<p>It goes in the crate file. Write only what changes:</p>
+<pre><code class="language-yaml"># crates/seasonal.yml
+seasons:
+  christmas:
+    animation: GIANT
+    hologram-lines:
+      - &quot;&lt;red&gt;&lt;bold&gt;SEASONAL CRATE&lt;/bold&gt; &lt;white&gt;❄&quot;
+      - &quot;&lt;yellow&gt;Right-click to open&quot;
+    ambient:
+      particle: SNOWFLAKE
+  anniversary:
+    from: &quot;05-10&quot;
+    to: &quot;05-12&quot;
+    animation: METEOR
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animation</code></td>
+<td>Any animation (see <a href="animations.html">Animations</a>)</td>
+</tr>
+<tr>
+<td><code>hologram-lines</code></td>
+<td>Text above the crate</td>
+</tr>
+<tr>
+<td><code>ambient</code></td>
+<td><code>item</code>, <code>particle</code> and <code>color</code>; what you leave out stays as it is</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Another model over the block, or <code>body: {enabled: false}</code> to take it off for the season</td>
+</tr>
+<tr>
+<td><code>from</code> / <code>to</code></td>
+<td>Dates only for this crate. Needed if the season is not in <code>config.yml</code></td>
+</tr>
+</tbody>
+</table>
+<p>If two seasons overlap, the crate wears the one written first in its file.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>The date is checked every minute, and changes are written to the console.</li>
+<li>If the animation comes from a pack you don't have, the crate keeps its normal animation and the console says so once.</li>
+<li>A season with no dates anywhere never shows, and the console names it.</li>
+<li>The Seasons Pack brings one animation for each: <code>YULE</code>, <code>HAUNT</code>, <code>BLOOM</code> and <code>SOLSTICE</code>. The sample crate uses free ones, with the pack's name in a comment next to them.</li>
+<li><code>/cf editor</code> changes all of this in the game, with a button to try the animation.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

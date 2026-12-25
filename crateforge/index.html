@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrateForge — CrateForge · TTS-Studio docs</title>
-<meta name="description" content="Sixteen reveal animations and keys that survive anything">
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -62,54 +62,72 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>CrateForge</h1><p class='linea'>Sixteen reveal animations and keys that survive anything</p><p class='version'>Current version <strong>1.21.4</strong> (2026-12-13) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>CrateForge is a free crate plugin for Paper and Spigot, 1.19.4 to 26.x. Each crate has one of sixteen reveal animations, shows its key floating above it with a ring of particles in its own colour, and has a pity counter that guarantees a rare prize after a run of bad luck.</p>
-<h2>Animations in the world</h2><p>Three of the animations play over the crate itself instead of in a menu, and by default everyone within 24 blocks watches the same show. They are built only from the game's own blocks, items, particles and sounds, so no resource pack is needed.</p><h2>How it works in play</h2><ul>
-<li><strong>Placed crates:</strong> each one shows its key turning above it, a particle aura and a hologram with its name. Staff can locate any placed crate with <code>/cf find</code>.</li>
-<li><strong>Odds:</strong> <code>/cf preview &lt;crate&gt;</code> lists every prize with its rarity, weight and exact chance.</li>
-<li><strong>Opening:</strong> right-click the crate with its key anywhere in your inventory and the crate's animation plays. The options include a 3D reel, an enchanting ritual and a meteor over the crate, a CS:GO reel, a roulette, a slot machine and fireworks.</li>
-<li><strong>Pity counter:</strong> after 50 opens without a rare prize, the next one is guaranteed at that tier or above. Both numbers are set per crate.</li>
-<li><strong>Open many at once:</strong> shift + right-click with a stack of keys opens up to 64 in one go, with one line in chat listing everything won.</li>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>CrateForge</h1><p class='linea'>Eight crates ready to place and 24 ways to open them</p><p class='version'>Current version <strong>2.0.0</strong> (2026-12-25) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>CrateForge is a free crate plugin for Paper, Spigot and Folia, 1.19.4 to 26.x. Install it and you have eight crates ready to place, with their keys, prizes and holograms. Each crate opens with one of 24 animations, and eleven of them play in the world, over the crate, for everyone standing around.</p>
+<h2>Animations in the world</h2><p>The show happens over the crate itself: no menu opens and nobody needs a resource pack. By default every player within 24 blocks watches the same opening.</p>
+
+
+
+
+
+
+<p>The other thirteen are the classic ones: CS:GO, Roulette, Wheel, Slot, Quad, War, Cascade and more. CS:GO, Roulette and Wheel were redrawn for 2.0, with a strip or a lamp in the rarity colour of each prize. <code>/cf demo &lt;animation&gt;</code> plays any of them without spending a key.</p><h2>Eight crates to start with</h2><ul>
+<li><strong>Vote, common, rare, epic and legendary:</strong> five crates you open with a key, each with its own colour, aura, animation and prize list.</li>
+<li><strong>Seasonal:</strong> it changes its hologram, aura and animation at Christmas, Halloween, spring and summer, and goes back on its own.</li>
+<li><strong>Choice:</strong> the player picks one of five prizes. No luck involved.</li>
+<li><strong>Portable:</strong> a crate that is an item, opened from the hand or placed on the ground.</li>
 </ul>
-<figure class='clip'><img src='../media/crateforge/gif-preview.gif' alt='Preview the prizes' loading='lazy' width='960' height='540'><figcaption>Preview the prizes</figcaption></figure><figure class='clip'><img src='../media/crateforge/gif-key.gif' alt='Open with a key' loading='lazy' width='960' height='540'><figcaption>Open with a key</figcaption></figure>
-<figure class='clip'><img src='../media/crateforge/gif-csgo.gif' alt='Classic CS:GO roll' loading='lazy' width='960' height='540'><figcaption>Classic CS:GO roll</figcaption></figure><h2>Prizes and keys</h2><ul>
-<li><strong>Rewards:</strong> items (with enchantments), console commands, Vault money, XP levels, tokens and other currencies (PlayerPoints, TokenManager, ExcellentEconomy / CoinsEngine), several in one prize.</li>
-<li><strong>Keys:</strong> a key is recognised by data stored in the item, so renaming a tripwire hook in an anvil doesn't make one.</li>
-<li><strong>Getting keys:</strong> commands (your vote plugin can run <code>/cf givekey</code>), mob drops set in <code>mob-drops</code>, and the key shop (<code>/cf shop</code>), set per key in its own file. A key can cost CrateForge tokens, Vault money, PlayerPoints, experience levels or another currency. <code>/cf daily</code> gives one free key every 24 hours, or at a fixed time each day with <code>reset-time</code>, and can hand it out on join with <code>give-on-join</code>.</li>
-<li><strong>Virtual keys:</strong> a key with <code>virtual: true</code> is a balance instead of an item: <code>/cf keys</code> shows it and opening spends it.</li>
-<li><strong>Lucky key upgrade:</strong> an earned key (vote, drop, daily) can turn into the next key up with the chance you set in <code>key-upgrade</code>, and the server can be told. Off by default; keys from <code>/cf givekey</code> and the shop are never rolled.</li>
-<li><strong>Prize limits:</strong> a prize can be capped in total or per player, so the one rare item on the server can only drop once. When nothing is left, the key is not spent. <code>/cf limits &lt;crate&gt;</code> shows what is left. A prize can also need a permission (<code>requires-permission</code>), and comes out at most once in a mass open.</li>
-<li><strong>Nothing lands on the floor:</strong> a crate that gives items does not open, and keeps the key, when the inventory has no free slot. What still does not fit, and a reward that failed to run, is kept for <code>/cf claim</code> and handed over at the next login.</li>
-<li><strong>Missing plugins:</strong> if a prize needs a currency, Vault economy or suite plugin that is not running, the crate refuses to open without spending the key, and the console names the prize.</li>
-<li><strong>Prizes from the rest of the suite:</strong> EnchantsForge books, EFV2Addon orbs, SkillsRPG experience and QuestForge quests, each made by its own plugin.</li>
-<li><strong>Broadcasts:</strong> only prizes at or above the rarity you choose are announced to the server.</li>
-<li><strong>Custom items:</strong> prizes can be Nexo, ItemsAdder or Oraxen items; holograms can run on the built-in displays, DecentHolograms or CMI.</li>
-</ul><h2>How to use it</h2><ol>
-<li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart once. A sample Legendary crate and key are written to <code>crates/</code> and <code>keys/</code>; copy them to make your own.</li>
-<li><strong>Place a crate:</strong> <code>/cf set &lt;crate&gt;</code>, then click the block you want. <code>/cf remove</code> takes it away again.</li>
-<li><strong>Hand out keys:</strong> <code>/cf givekey &lt;player&gt; &lt;key&gt; [amount]</code>, votes or mob drops.</li>
-<li><strong>Try the animations:</strong> <code>/cf demo &lt;animation&gt;</code> plays any reveal on you without spending a key.</li>
-<li><strong>Edit in game:</strong> <code>/cf editor</code> opens the editor for crates and prizes; <code>/cf reload</code> re-reads the files.</li>
-</ol><h2>Commands and permissions</h2><ul>
-<li><code>/cf preview &lt;crate&gt;</code>, <code>/cf shop</code>, <code>/cf daily</code>, <code>/cf claim</code>, <code>/cf keys</code>, <code>/cf balance [type]</code>, <code>/cf history</code> (your last 10 opens) and <code>/cf top</code>: for every player. The shop needs <code>crateforge.shop</code> and opening many at once <code>crateforge.massopen</code>, both given to everyone.</li>
-<li><code>/cf givekey &lt;player|*&gt; &lt;key&gt; [amount]</code>, <code>/cf takekey &lt;player&gt; &lt;key&gt; [amount] [--then &lt;command&gt;]</code> and <code>/cf givetoken &lt;player&gt; &lt;type&gt; &lt;amount&gt;</code> (<code>crateforge.admin</code>, operators).</li>
-<li><code>/cf set</code>, <code>/cf remove</code>, <code>/cf find &lt;crate&gt;</code> (click to teleport) and <code>/cf scatter &lt;crate&gt; &lt;count&gt; &lt;radius&gt;</code>, which places up to 100 crates around you for a hunt (<code>crateforge.admin</code>).</li>
-<li><code>/cf limits &lt;crate&gt; [reset [prize]]</code>, <code>/cf purchases &lt;player&gt;</code> (keys bought in the shop, with price and date), <code>/cf demo</code> and <code>/cf reload</code> (<code>crateforge.admin</code>).</li>
+<p>None of their prizes needs another plugin. The samples come in English, Spanish, French or Portuguese, following <code>language</code> in <code>config.yml</code>. A server that already has crates does not get them.</p><h2>What players can do</h2><ul>
+<li><strong>See the odds:</strong> left-click a crate to see every prize with its real chance, filter by rarity, and check the last five winners and how many limited prizes are left.</li>
+<li><strong>Open many at once:</strong> shift + right-click opens up to 64 keys in one go.</li>
+<li><strong>Spin again:</strong> refuse a prize and reroll, for free or for a price you set. Off until you give rerolls.</li>
+<li><strong>Reach milestones:</strong> an extra prize at the openings you choose, once or every so many.</li>
+<li><strong>Pay instead of using a key:</strong> money, tokens, PlayerPoints or experience, on the crates you allow.</li>
+<li><strong>Give keys to a friend:</strong> <code>/cf gift</code> with a confirmation, a daily limit and a log. Off by default.</li>
+</ul><h2>Keys</h2><ul>
+<li><strong>Ten ways to get one:</strong> your vote plugin or any command, the key shop, the daily key, mob drops, mining, woodcutting, fishing, milestones, gifts and the lucky upgrade.</li>
+<li><strong>Checked by item data:</strong> renaming a tripwire hook in an anvil does not make a key.</li>
+<li><strong>Virtual keys:</strong> <code>virtual: true</code> turns a key into a balance instead of an item.</li>
+<li><strong>Keys with a number:</strong> <code>serial: true</code> on an expensive key makes each one unique. A copy opens nothing once the original is used, and staff are told.</li>
+<li><strong>No farming:</strong> mobs from spawners, eggs and breeding drop no keys, and blocks placed by players never give one.</li>
+</ul><h2>Prizes that do not get lost</h2><ul>
+<li><strong>Many kinds:</strong> items with their enchantments, commands, Vault money, experience levels, tokens, PlayerPoints, TokenManager or CoinsEngine, and Nexo, ItemsAdder or Oraxen items. One prize can give several. EnchantsForge, EFV2Addon, SkillsRPG, QuestForge and ItemForge prizes work too.</li>
+<li><strong>Safe if the server crashes:</strong> the prize is saved before the animation starts and handed over once, at the next login.</li>
+<li><strong>Full inventory:</strong> the crate does not open and the key is not spent. What still does not fit waits in <code>/cf claim</code>.</li>
+<li><strong>Limits:</strong> cap a prize for the whole server or per player, or ask for a permission.</li>
+<li><strong>Pity counter:</strong> a prize of the rarity you choose, guaranteed after a run of bad luck.</li>
+</ul><h2>For the owner</h2><ul>
+<li><strong>Editor in the game:</strong> <code>/cf editor</code> creates crates, keys and prizes with clicks, including seasons, milestones, rerolls and limits.</li>
+<li><strong>Bring your crates:</strong> <code>/cf import</code> copies crates, keys, prizes and placed blocks from ExcellentCrates, CrazyCrates or SpecializedCrates. It never changes their files, and leaves a report of what has no equivalent.</li>
+<li><strong>Real numbers:</strong> <code>/cf stats &lt;crate&gt;</code> compares how often each prize came out with the chance you set, and shows what the key shop earned.</li>
+<li><strong>Several servers:</strong> virtual keys, history, limits and milestones shared through MySQL or MariaDB. Off by default.</li>
+<li><strong>Chest rain:</strong> chests that fall at the times you set and open with one click. Off by default.</li>
+<li><strong>Discord:</strong> big wins posted to your webhook, with the player and the real chance. Off by default.</li>
+<li><strong>Fifteen modules:</strong> what you switch off in <code>modules.yml</code> is not loaded.</li>
+</ul><h2>Coming from 1.x</h2><p>Replace the jar and restart. Your whole folder is copied to <code>backups/</code> first, your crate and key files are not rewritten, and <code>migration-report.txt</code> lists what was read. Animation packs from 1.x keep loading. If a crate uses <code>WHEEL</code> with a window painted by your resource pack, redraw it: that menu now has five rows.</p><h2>How to use it</h2><ol>
+<li><strong>Install:</strong> drop the jar into <code>/plugins</code> and restart.</li>
+<li><strong>Place a crate:</strong> <code>/cf set legendary</code>, then right-click the block you want.</li>
+<li><strong>Get a key:</strong> <code>/cf givekey &lt;player&gt; legendary_key</code>. Right-click the crate to open it.</li>
+<li><strong>Make it yours:</strong> <code>/cf editor</code>, or edit the files and run <code>/cf reload</code>.</li>
+</ol><h2>More animations</h2><p>The free plugin is complete as it is. If you want bigger shows, there are four packs with four animations each: Power, Seasons, Elements and Legends, sold on their own or together. You can look before you buy: <code>/cf demo endgate</code> plays the first five seconds of any of them over your own crate.</p><h2>Commands and permissions</h2><ul>
+<li>For every player: <code>/cf preview &lt;crate&gt;</code>, <code>/cf shop</code> (<code>crateforge.shop</code>), <code>/cf daily</code>, <code>/cf claim</code>, <code>/cf keys</code>, <code>/cf balance [type]</code>, <code>/cf history</code>, <code>/cf top</code> and <code>/cf gift</code> (<code>crateforge.gift</code>). Opening many at once needs <code>crateforge.massopen</code>, given to everyone.</li>
+<li>For operators (<code>crateforge.admin</code>): <code>/cf set</code>, <code>remove</code>, <code>find</code>, <code>scatter</code>, <code>givekey</code>, <code>takekey</code>, <code>givetoken</code>, <code>giveportable</code>, <code>limits</code>, <code>stats</code>, <code>purchases</code>, <code>verifykey</code>, <code>rain</code>, <code>import</code>, <code>demo</code>, <code>modules</code>, <code>discordtest</code>, <code>guardtest</code> and <code>reload</code>.</li>
 <li><code>/cf editor</code> (<code>crateforge.editor</code>, operators): it can add console commands to prizes, so give it only to people you trust with the console.</li>
+<li>Rerolls: <code>crateforge.reroll.&lt;n&gt;</code>, or <code>crateforge.reroll.&lt;crate&gt;.&lt;n&gt;</code> for one crate.</li>
 </ul>
-<p>Aliases: <code>/crateforge</code>, <code>/crate</code>.</p><h2>Placeholders</h2><p>With PlaceholderAPI: <code>%crateforge_opens%</code>, <code>%crateforge_tokens_&lt;type&gt;%</code>, <code>%crateforge_keys_&lt;key&gt;%</code> (virtual keys), <code>%crateforge_daily_claimed%</code>, <code>%crateforge_daily_left%</code> and <code>%crateforge_daily_left_seconds%</code>.</p><h2>Requirements</h2><ul>
-<li>Paper or Spigot from 1.19.4 to 26.x, forks like Purpur included, and Folia, on the Java version your server already uses. Storage is SQLite, created on first start.</li>
-<li>Optional: Vault (money prizes), PlayerPoints, TokenManager or ExcellentEconomy / CoinsEngine (more currencies), PlaceholderAPI, DecentHolograms or CMI, Nexo, ItemsAdder or Oraxen, ParticleForge (extra reveal and auras).</li>
+<p>Aliases: <code>/crateforge</code>, <code>/crate</code>.</p><h2>Placeholders</h2><p>With PlaceholderAPI: <code>%crateforge_opens%</code>, <code>%crateforge_tokens_&lt;type&gt;%</code>, <code>%crateforge_keys_&lt;key&gt;%</code> (virtual keys), <code>%crateforge_daily_claimed%</code>, <code>%crateforge_daily_left%</code>, <code>%crateforge_daily_left_seconds%</code> and <code>%crateforge_milestone_&lt;progress|opens|next|left|percent&gt;_&lt;crate&gt;%</code>.</p><h2>Requirements</h2><ul>
+<li>Paper, Spigot, Purpur or Folia, from 1.19.4 to 26.x, on the Java version your server already uses. Data goes to SQLite, created on first start, or to your own MySQL or MariaDB.</li>
+<li>Optional: Vault, PlayerPoints, TokenManager, ExcellentEconomy / CoinsEngine, PlaceholderAPI, DecentHolograms, FancyHolograms or CMI, Nexo, ItemsAdder or Oraxen, ModelEngine and ParticleForge.</li>
 </ul>
-<p>None of them are required. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Is it really free?</strong><br>Yes. The whole plugin is free, with nothing to activate.</p>
-<p><strong>Will a spawn full of animated crates lag?</strong><br>Only players within 24 blocks receive the effect, and you cap how many crates animate at once. The refresh rate is one setting.</p>
-<p><strong>What do players on old versions or Bedrock see?</strong><br>Players whose client is older than 1.19.4, or who join from Bedrock through Geyser, get a classic animation instead (CS:GO by default) and win the same prize.</p>
-<p><strong>Can players spam-open crates?</strong><br>There's a minimum gap between two opens by the same player, and clicks during an animation are ignored.</p>
-<p><strong>Can other plugins react to openings?</strong><br>Yes: <code>CrateOpenStartEvent</code>, <code>CratePrizeWonEvent</code> and <code>KeyObtainedEvent</code>. An addon can also register its own animation with <code>CrateForgeApi#registerAnimation</code>; crates use it with <code>animation: ID</code>.</p>
-<p><strong>Can I turn crates off in some worlds?</strong><br>Yes: list them in <code>disabled-worlds</code>. Previews and key commands still work there.</p>
-<p><strong>Can I translate it?</strong><br>English and Spanish are included, in MiniMessage. Drop another <code>lang/&lt;code&gt;.yml</code> in the plugin folder and set <code>language</code>; missing lines fall back to English.</p>
+<p>None of them are required. The plugin never refuses to start because an optional plugin is missing.</p><h2>FAQ</h2><p><strong>Is it really free?</strong><br>Yes. The whole plugin is free, with nothing to activate. Only the extra animation packs are paid.</p>
+<p><strong>What do Bedrock players and old versions see?</strong><br>Bedrock players through Geyser get the preview, the shop and the prize picker as native forms. They, and players on clients older than 1.19.4, get a classic menu animation instead of the ones in the world, and win the same prize.</p>
+<p><strong>Will a spawn full of crates lag?</strong><br>Only players within 24 blocks receive the effects, and you cap how many crates animate at once. The animations load after the server starts, so the first player does not pay for it.</p>
+<p><strong>Can players spam-open crates?</strong><br>There is a minimum gap between two opens by the same player, and clicks during an animation are ignored.</p>
+<p><strong>Can other plugins hook into it?</strong><br>Yes. There are eight events, and an add-on can register its own animations, prize types, ways to get keys and modules.</p>
+<p><strong>Can I translate it?</strong><br>English, Spanish, French and Portuguese are included. For another language, drop a <code>lang/&lt;code&gt;.yml</code> in the plugin folder; missing lines fall back to English.</p>
+<p><strong>What has not been tested?</strong><br>The SpecializedCrates importer was tested with sample files, not with the paid plugin. Bedrock was tested with automated players through Geyser, not on a phone.</p>
 <p></p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

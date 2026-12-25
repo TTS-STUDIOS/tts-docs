@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrateForge — Crate format · TTS-Studio docs</title>
-<meta name="description" content="Sixteen reveal animations and keys that survive anything">
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -81,7 +81,7 @@ display-name: &quot;&lt;gradient:gold:yellow&gt;Legendary Crate&lt;/gradient&gt;
 key-id: legendary_key
 
 # Animation to play when this crate is opened
-# In the world, over the crate: ROLL3D | ORBIT | METEOR
+# In the world, over the crate: ROLL3D | ORBIT | METEOR | SUMMON | SPLIT | VORTEX | GIANT | STRIKE | FORGE | TREASURE | CARDS
 # Classic: CSGO | ROULETTE | WHEEL | QUAD | SLOT | COSMIC | WAR
 #            FIREWORKS | CASCADE | AUCTION | MYSTERY | PORTAL | PARTICLES
 animation: CSGO
@@ -208,6 +208,12 @@ pity:
 <td>Text above the placed crate; <code>%crate%</code> = the crate id. Default: the display name</td>
 </tr>
 <tr>
+<td><code>name-offset</code></td>
+<td>Decimal</td>
+<td>No</td>
+<td>Moves the prize name that floats over the crate at the end of a world animation, in blocks: <code>-1</code> = one block lower, for a crate under a roof, a beam or a banner; <code>0.5</code> = half a block higher. From -4 to 4, default 0. It never goes low enough to cover the prize, so animations that already show the name right above it do not move down (2.0.0)</td>
+</tr>
+<tr>
 <td><code>menu-title</code> / <code>preview-title</code></td>
 <td>String</td>
 <td>No</td>
@@ -266,7 +272,7 @@ pity:
 <td><code>material</code></td>
 <td>String</td>
 <td>Yes</td>
-<td>Bukkit material — shown in GUI and given for ITEM type. Also <code>nexo:&lt;id&gt;</code>, <code>oraxen:&lt;id&gt;</code>, <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code> (1.21.0). Not needed with <code>skull-texture</code> (a head) or <code>item</code></td>
+<td>Bukkit material — shown in GUI and given for ITEM type. If the prize gives something else, the icon hides the damage, speed and armour of that item (2.0). Also <code>nexo:&lt;id&gt;</code>, <code>oraxen:&lt;id&gt;</code>, <code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code> (1.21.0). Not needed with <code>skull-texture</code> (a head) or <code>item</code></td>
 </tr>
 <tr>
 <td><code>amount</code></td>
@@ -396,9 +402,15 @@ pity:
 <td><code>quest: &lt;id&gt;</code></td>
 <td>Starts that QuestForge quest</td>
 </tr>
+<tr>
+<td><code>ITEMFORGE</code></td>
+<td><code>item: &lt;id&gt;</code>, <code>amount: &lt;int&gt;</code></td>
+<td>An ItemForge object, sealed by ItemForge itself (<code>item give</code>)</td>
+</tr>
 </tbody>
 </table>
 <p>The last four need their plugin installed. A crate that uses one without it says so in the console when it loads and refuses to open, without spending the key, until the plugin is running (1.21.2). The same goes for <code>MONEY</code> without a Vault economy and for a <code>CURRENCY</code> that is not installed.</p>
+<p>Command prizes and Bedrock names: <code>{player}</code> works for names with a Floodgate prefix. A leading dot (<code>.Steve</code>) is left as it is. With another prefix (<code>*Steve</code>), plugin commands get the player's UUID and Minecraft's own (<code>/give</code>, <code>/xp</code>, <code>/title</code>) get the name in quotes. Change it with <code>command-prizes.unsafe-names</code> in <code>config.yml</code>. <code>{uuid}</code> is always the UUID, which <code>/give</code>, <code>/xp</code> and <code>/title</code> do not accept: use <code>{player}</code> there.</p>
 <h3 id="opening-many-at-once">Opening many at once</h3>
 <p>Shift + right-click a crate with at least <code>mass-open.min-keys</code> keys opens up to <code>mass-open.max</code> (64)
 in one go: no animation, one chat line with everything won, the best prize revealed. Pity, prize limits
@@ -471,7 +483,84 @@ display-name: &quot;&lt;aqua&gt;Normal Prize&lt;/aqua&gt;&quot;
 <p>Since 1.16.0 the old colour codes work too, in every text (names, holograms, titles, <code>lang/</code> files): <code>&amp;a</code>, <code>&amp;l</code>, <code>&amp;#RRGGBB</code> and <code>&amp;x&amp;R&amp;R&amp;G&amp;G&amp;B&amp;B</code> (also with <code>§</code>). They are turned into MiniMessage, so both styles can share a file. A colour code after a format code (<code>&amp;l&amp;aText</code>) resets the format, as in the old chat.</p>
 <pre><code class="language-yaml">display-name: &quot;&amp;#FFD54F&amp;lLegendary &amp;7Crate&quot;
 </code></pre>
+<h2 id="a-model-of-your-own-over-the-block">A model of your own over the block</h2>
+<p><code>body</code> puts a model from your resource pack over the crate. The block underneath stays and takes the clicks. This example uses two <a href="soft-dependencies.html">Nexo</a> items, one closed and one while it opens:</p>
+<pre><code class="language-yaml"># crates/legendary.yml
+body:
+  item: &quot;nexo:blueflame_chest&quot;
+  open-item: &quot;nexo:aetherburn_chest&quot;
+  scale: 1.0
+</code></pre>
+<p>Oraxen (<code>oraxen:&lt;id&gt;</code>) and ItemsAdder (<code>itemsadder:&lt;namespace&gt;:&lt;id&gt;</code>) work the same way. Without any of them, point to the model in your pack:</p>
+<pre><code class="language-yaml">body:
+  item: PAPER
+  custom-model-data: 7901
+  open-custom-model-data: 7902
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>item</code></td>
+<td>Material (default <code>ENDER_CHEST</code>) or an item from Nexo, Oraxen or ItemsAdder</td>
+</tr>
+<tr>
+<td><code>open-item</code></td>
+<td>Item from one of those plugins to show while it opens</td>
+</tr>
+<tr>
+<td><code>custom-model-data</code> / <code>open-custom-model-data</code></td>
+<td>Number your pack maps on <code>item</code>, closed and open</td>
+</tr>
+<tr>
+<td><code>model</code> / <code>open-model</code></td>
+<td>Item definition of your pack, <code>namespace:path</code> (<code>assets/&lt;namespace&gt;/items/&lt;path&gt;.json</code>)</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>Size, from 0.25 to 4 (default 1)</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td><code>false</code> turns it off without deleting the section</td>
+</tr>
+</tbody>
+</table>
+<p>It needs a 1.21.4 server or newer. Players without the resource pack, or with an older client, see the plain block (<code>body.require-pack</code> and <code>body.min-protocol</code> in <code>config.yml</code>). The front of the model faces the way the block faces.</p>
+<p>The crates of a new install have no <code>body</code>: a plain chest or shulker box, with the floating key and the aura.</p>
 <h2 id="design-the-prize-preview-1160">Design the prize preview (1.16.0)</h2>
+<p>Three ready-made designs save you the drawing (2.0):</p>
+<pre><code class="language-yaml">preview:
+  design: compact               # classic | compact | showcase
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>The built-in window: 6 rows, prizes in order, button to filter by rarity</td>
+</tr>
+<tr>
+<td><code>compact</code></td>
+<td>Only the rows it needs (3 for up to 7 prizes), with the prizes centred</td>
+</tr>
+<tr>
+<td><code>showcase</code></td>
+<td>The rarest prize on a pedestal framed in the colour of its rarity, the rest below, dark background</td>
+</tr>
+</tbody>
+</table>
+<p>Every option below also works on top of a design, for example <code>design: showcase</code> with another <code>filler-item</code>. <code>compact</code> and <code>showcase</code> have one more button, <code>winners</code> (latest winners); add it to any layout with <code>buttons: {winners: 47}</code>.</p>
 <p>Without a <code>preview:</code> section a crate keeps the built-in preview (6 rows, framed, prizes in order). Add it to lay the window out yourself:</p>
 <pre><code class="language-yaml">preview:
   rows: 5                       # 3 to 6 (default 6)
@@ -505,7 +594,7 @@ rewards:
     command: &quot;lp user {player} parent set vip&quot;
     run-as-console: true
 </code></pre>
-<p>If you customized a lang file and noticed literal <code>{player}</code> / <code>{crate}</code> / <code>{prize}</code> text appearing in chat on an earlier build, this fix makes them render properly without any config change on your part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>If you customized a lang file and noticed literal <code>{player}</code> / <code>{crate}</code> / <code>{prize}</code> text appearing in chat on an earlier build, this fix makes them render properly without any config change on your part.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

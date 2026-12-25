@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrateForge — Animations · TTS-Studio docs</title>
-<meta name="description" content="Sixteen reveal animations and keys that survive anything">
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Animations</h1><p>CrateForge includes <strong>16 animations</strong> that play when a crate is opened: <strong>3 in the world</strong>, over the crate itself, and <strong>13 classic ones</strong>, most of them in a menu. Set the animation per crate in the crate's <code>.yml</code> file (<code>animation:</code>, default <code>CSGO</code>), and try any of them without spending a key with <code>/cf demo &lt;animation&gt; [crate]</code>. Addons can register more through the <a href="public-api.html">Public API</a>; a crate whose animation is not registered opens with <code>CSGO</code>.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Animations</h1><p>CrateForge includes <strong>24 animations</strong> that play when a crate is opened: <strong>11 in the world</strong>, over the crate itself, and <strong>13 classic ones</strong>, most of them in a menu. Set the animation per crate in the crate's <code>.yml</code> file (<code>animation:</code>, default <code>CSGO</code>), and try any of them without spending a key with <code>/cf demo &lt;animation&gt; [crate]</code>. Addons can register more through the <a href="public-api.html">Public API</a>; a crate whose animation is not registered opens with <code>CSGO</code>.</p>
 <h2 id="world-animations-1120">World animations (1.12.0)</h2>
 <p>These play <strong>in the world, over the crate</strong>, with display entities: no menu opens, and the players standing around watch the same show as the opener. They are built only from what the game already has (items, blocks, particles and sounds), so they still look like Minecraft.</p>
 <table>
@@ -85,6 +85,38 @@
 <td><code>METEOR</code></td>
 <td>A block of magma falls out of the sky trailing fire and smoke and slams into the crate. Rock flies, a ring of dust runs along the ground, and what is left cracks three times, the last crack already in the prize's colour, before bursting open with the prize inside.</td>
 </tr>
+<tr>
+<td><code>SUMMON</code></td>
+<td>A six-pointed star and its ring draw themselves on the ground around the crate and six candles light up one after another. A dark gate opens in front of the crate, the whole circle turns to the prize's colour and the prize rises out of the ground, then the candles go out.</td>
+</tr>
+<tr>
+<td><code>SPLIT</code></td>
+<td>The crate shakes three times and a crack of light runs down it, the last time in the prize's colour. It breaks in two halves that fall open to the sides, some of the other prizes tumble out and the winner rises from the middle. At the end the halves close and the crate is whole again. It copies the look of the crate block; with a custom resource-pack <code>body</code>, the halves are those of the block underneath.</td>
+</tr>
+<tr>
+<td><code>VORTEX</code></td>
+<td>A whirlwind opens over the crate and carries up to ten prizes. It turns faster and closes in while it swallows them one by one. At the end it takes the rarity's colour and collapses on the one that is left: that is the prize.</td>
+</tr>
+<tr>
+<td><code>GIANT</code></td>
+<td>Blocks fly out of the crate and build a giant version of the prize from the ground up, with a note that climbs with each one. When it is finished it lights up in the rarity's colour, spins once and breaks open, with the real prize inside, just as big. Swords, tools, tridents, maces, bows, armour, gems, ingots, coins, apples, bread, bottles, books and keys have their own shape; full blocks build a big cube of that block, and anything else a gift box with a ribbon in the rarity's colour.</td>
+</tr>
+<tr>
+<td><code>STRIKE</code></td>
+<td>A small storm cloud gathers over the crate while up to ten prizes float around it. It picks one, hesitates, and a bolt of lightning turns it to ash; then the next, faster and faster, until only two are left and the mark jumps between them. The last bolt burns the wrong one, the cloud opens in the rarity's colour and the survivor is yours. No real lightning: nothing burns, nobody is hurt and no weather changes.</td>
+</tr>
+<tr>
+<td><code>FORGE</code></td>
+<td>An anvil drops on the crate and up to nine prizes fly in and melt into one glowing lump. Two hammers take turns on it, faster and faster, and the sparks climb from white to the colour of the rarity you are getting. Both hammers raise together, land the last blow at once, and the prize stands up from the anvil, freshly forged. Drawn with vanilla display pieces: no real anvil, nothing burns and nobody is hurt.</td>
+</tr>
+<tr>
+<td><code>TREASURE</code></td>
+<td>The crate shakes and sinks into the ground, and a mound with a red X takes its place. A shovel digs three times, throwing out other prizes, and hits wood. An old treasure chest then forces its way up, one jolt at a time, and the light around it climbs to the colour of the rarity you are getting. The last jolt throws it clear, the lock drops, the lid swings open and your prize comes out. Afterwards the ground closes and the crate comes back. Drawn with vanilla display pieces: no block is dug, moved or placed.</td>
+</tr>
+<tr>
+<td><code>CARDS</code></td>
+<td>Five cards fly out of the crate face down, change places and wait. You look at the one you want, it lifts and lights up, and any click picks it. Your card comes forward while the other four turn over and show what else was in the crate; its edge climbs to the colour of the rarity you are getting, and then it turns over with your prize. If nobody picks in <code>world-animations.pick-seconds</code> (8 by default, 3 to 20) a card is picked for you. The prize is decided when the key is spent, with the chances of the crate, as in every other animation: which card you pick does not change it. To let players really choose their prize, use a choice crate (<code>choice.crates</code> in <code>config.yml</code>).</td>
+</tr>
 </tbody>
 </table>
 <p>Every world animation ends the same way: the prize floats over the crate with its name and rarity in the rarity's colour and a beam of light, and the celebration (title, sound, particles, fireworks from epic up) goes off over the crate. While the show runs, the crate's own hologram and floating item step aside.</p>
@@ -103,8 +135,42 @@ world-animations:
   radius: 24
   min-protocol: 762        # 762 = 1.19.4
   fallback: CSGO
+  pack-previews: true      # /cf demo also shows 5 seconds of pack animations.
+  warm-up: true            # Plays each animation out of sight after the start.
 </code></pre>
 <p>Nothing is ever saved to the world: the show's entities are never written to disk, not even after a crash, and they are removed when the show ends, when the opener leaves or when the server stops.</p>
+<p><strong>Warm-up</strong>: right after the start, the server plays every world animation once where nobody can see it (the ones your crates use, once per rarity), in short slices spread over the first seconds (1 to 4 seconds of server time in total with every pack installed, depending on the machine). The first opening of the day is then as light as the rest. The console says when it is done. Turn it off with <code>world-animations.warm-up: false</code>.</p>
+<h3 id="animation-packs">Animation packs</h3>
+<p>More world animations come in separate packs. Each pack is its own jar: drop it in <code>plugins/</code> next to CrateForge, put your key in its <code>config.yml</code> and use its animations like any other (<code>animation: YULE</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Pack</th>
+<th>Animations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power Pack</strong></td>
+<td><code>ASCENSION</code>, <code>ECLIPSE</code>, <code>STORM</code>, <code>NOVA</code></td>
+</tr>
+<tr>
+<td><strong>Seasons Pack</strong></td>
+<td><code>YULE</code>, <code>BLOOM</code>, <code>SOLSTICE</code>, <code>HAUNT</code></td>
+</tr>
+<tr>
+<td><strong>Elements Pack</strong></td>
+<td><code>INFERNO</code>, <code>ABYSS</code>, <code>GEODE</code>, <code>ZEPHYR</code></td>
+</tr>
+<tr>
+<td><strong>Legends Pack</strong></td>
+<td><code>ENDGATE</code>, <code>WITHER</code>, <code>WARDEN</code>, <code>VAULT</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>ZEPHYR</code> and <code>VAULT</code> need Minecraft 1.21 or newer, on the server and for the player; anywhere older, <code>GEODE</code> plays instead of <code>ZEPHYR</code> and <code>WARDEN</code> instead of <code>VAULT</code>.</p>
+<p><strong>Room around the crate.</strong> <code>GEODE</code> and <code>ZEPHYR</code> reach about 2 blocks past the crate: leave 2 empty blocks to the next crate or wall, and 4 between two crates that use them. <code>ASCENSION</code>, <code>ECLIPSE</code>, <code>STORM</code>, <code>NOVA</code>, <code>YULE</code>, <code>INFERNO</code>, <code>ABYSS</code>, <code>WITHER</code>, <code>WARDEN</code> and <code>VAULT</code> need the same, and 6 free blocks above the floor. The dragon of <code>ENDGATE</code> flies up to 3 blocks around the crate and 6 above the floor.</p>
+<p>You can look before you buy: <code>/cf demo yule</code> plays the first 5 seconds of an animation from a pack you do not have, over your own crate and with its prizes, and then tells you which pack it comes from. Only admins can run <code>/cf demo</code>. A crate set to an animation whose pack is missing opens with <code>CSGO</code>. To hide the previews, set <code>world-animations.pack-previews: false</code>.</p>
 <h2 id="classic-animations-quick-reference">Classic animations — quick reference</h2>
 <table>
 <thead>
@@ -127,8 +193,8 @@ world-animations:
 </tr>
 <tr>
 <td><code>WHEEL</code></td>
-<td>A row of prizes rotating in a one-row menu</td>
-<td>Short openings</td>
+<td>A wheel of twelve prizes turns under a fixed pointer</td>
+<td>Daily spins, shorter openings</td>
 </tr>
 <tr>
 <td><code>QUAD</code></td>
@@ -187,10 +253,11 @@ world-animations:
 <blockquote>
 <p><em>"The classic Counter-Strike case-opening experience."</em></p>
 </blockquote>
-<p>A horizontal scrolling display of prizes, gradually decelerating until it lands on the winning prize. Familiar to most players from CS:GO/CS2 case openings.</p>
+<p>A reel of prizes flies past the marker and brakes, slower and slower, until it stops on the prize you won. Under each prize there is a strip with the colour of its rarity. In the last steps yellow lights close in on the marker, with a heartbeat between one prize and the next, and each prize that crosses the marker sounds like its rarity. When it stops, only your prize is left, glowing, and waves of its rarity colour run across the frame: one wave for common and uncommon, two for rare, three for epic and four for legendary.</p>
+<p>If your <code>menu-title</code> paints the window with a resource pack, players with the pack get no glass over your art: the other prizes clear out and yours pulses. Players without the pack see the glass.</p>
 <ul>
 <li><strong>Style:</strong> Horizontal item scroll</li>
-<li><strong>Duration:</strong> ~12 seconds</li>
+<li><strong>Duration:</strong> 11 to 13 seconds, longer for better rarities</li>
 <li><strong>Player feel:</strong> Suspenseful, rising tension as items slow down</li>
 <li><strong>Best for:</strong> General use, familiar and intuitive for all players</li>
 </ul>
@@ -200,10 +267,11 @@ world-animations:
 <blockquote>
 <p><em>"Place your bets — the wheel decides."</em></p>
 </blockquote>
-<p>The prizes are laid out around the edge of a 3-row menu. A light runs around the ring twice, slows down and stops on the winning prize, which then shows in the middle.</p>
+<p>The prizes are laid out around the edge of a 3-row menu. The ball runs around the ring at least twice: the prize it is on glows, and a lamp follows it inside the table with the colour of that prize's rarity. In the last hops yellow lights close in on the lamp, with a heartbeat between one hop and the next. When it stops, your prize jumps to the middle, the others clear away and waves of its rarity colour run across the window, one for common and uncommon up to four for legendary.</p>
+<p>A window painted by your <code>menu-title</code> gets no glass over it for players with the pack.</p>
 <ul>
 <li><strong>Style:</strong> Ring of prizes with a running light</li>
-<li><strong>Duration:</strong> ~12-17 seconds</li>
+<li><strong>Duration:</strong> 10 to 16 seconds, depending on where the prize sits and its rarity</li>
 <li><strong>Player feel:</strong> Casino atmosphere, suspenseful</li>
 <li><strong>Best for:</strong> Casino/gambling-themed servers</li>
 </ul>
@@ -211,14 +279,15 @@ world-animations:
 </code></pre>
 <h3 id="wheel">WHEEL</h3>
 <blockquote>
-<p><em>"The wheel turns, the middle decides."</em></p>
+<p><em>"The wheel turns, the pointer decides."</em></p>
 </blockquote>
-<p>The prizes rotate along a one-row menu around the middle slot, where the winning prize lands at the end.</p>
+<p>Twelve prizes turn in a circle in a 5-row menu, past a yellow pointer that does not move. The spokes inside the wheel show the rarity colour of the prizes as they go by. The wheel brakes, yellow lights close in from the edges with a heartbeat, and the prize under the pointer is yours: it jumps to the hub and waves of its rarity colour spread to the whole window.</p>
+<p>Before 2.0 this was a one-row menu. If your <code>menu-title</code> paints the window of a <code>WHEEL</code> crate, redraw it for 5 rows.</p>
 <ul>
-<li><strong>Style:</strong> Rotating row of prizes</li>
-<li><strong>Duration:</strong> ~6 seconds</li>
-<li><strong>Player feel:</strong> Quick and simple</li>
-<li><strong>Best for:</strong> Frequent crates</li>
+<li><strong>Style:</strong> Wheel of fortune with a fixed pointer</li>
+<li><strong>Duration:</strong> 8 to 10 seconds, longer for better rarities</li>
+<li><strong>Player feel:</strong> The prize you want goes by, slower and slower</li>
+<li><strong>Best for:</strong> Daily spins and crates that are opened often</li>
 </ul>
 <pre><code class="language-yaml">animation: WHEEL
 </code></pre>
@@ -337,7 +406,7 @@ world-animations:
 <tbody>
 <tr>
 <td>Any server on 1.19.4+</td>
-<td>ROLL3D, ORBIT, METEOR</td>
+<td>ROLL3D, ORBIT, METEOR, SUMMON, SPLIT, VORTEX, GIANT, STRIKE, FORGE, TREASURE, CARDS</td>
 </tr>
 <tr>
 <td>Survival / SMP</td>
@@ -357,14 +426,14 @@ world-animations:
 </tr>
 <tr>
 <td>Event / Holiday</td>
-<td>FIREWORKS, MYSTERY, METEOR</td>
+<td>FIREWORKS, MYSTERY, METEOR, SUMMON, SPLIT, VORTEX, GIANT, STRIKE, FORGE, TREASURE, CARDS</td>
 </tr>
 <tr>
 <td>Prestigious/Rare</td>
 <td>ROLL3D, ORBIT, COSMIC</td>
 </tr>
 </tbody>
-</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

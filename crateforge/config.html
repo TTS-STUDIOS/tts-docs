@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CrateForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="Sixteen reveal animations and keys that survive anything">
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 <li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
 </li>
 <li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
-<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> CrateForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>storage</code>, <code>cooldown</code>, <code>disabled-worlds</code>, <code>shop</code>, <code>mass-open</code>, <code>left-click-preview</code>, <code>broadcast</code>, <code>daily-bonus</code>, <code>key-upgrade</code>, <code>world-animations</code>, <code>holograms</code>, <code>ambient</code>.</p><pre class='config'><code># ============================================================================
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> CrateForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>chat-prefix</code>, <code>storage</code>, <code>network</code>, <code>queries</code>, <code>history</code>, <code>pending-keys</code>, <code>key-serials</code>, <code>command-prizes</code>, <code>cooldown</code>, <code>disabled-worlds</code>, <code>mob-drop-rules</code>, <code>shop</code>, <code>bedrock-forms</code>.</p><pre class='config'><code># ============================================================================
 # CrateForge — main configuration
 # ----------------------------------------------------------------------------
 # Free crate plugin for Paper and Spigot 1.19.4+. Every option below is annotated.
@@ -72,9 +72,12 @@
 
 # ===== Language =============================================================
 # Active language. ISO-639-1 two-letter code (lowercase).
-# Bundled out of the box: es (Spanish), en (English).
+# Bundled out of the box: en (English), es (Spanish), fr (French), pt (Portuguese).
 # Missing keys fall back to en automatically. Operators can drop extra
 # lang/&lt;code&gt;.yml files in plugins/CrateForge/lang/.
+# The sample crates and keys are written in this language. Change it and run /cf reload (or
+# restart), and the samples you have not edited are written again in the new one. Files you
+# edited and your own crates are never touched.
 language: en
 
 # Chat prefix in front of every message (MiniMessage). Empty keeps the built-in
@@ -85,8 +88,84 @@ chat-prefix: &quot;&quot;
 # Persistence backend for placed crates, key history, token balances, and the
 # top-winners leaderboard.
 storage:
-  type: sqlite       # Only sqlite is supported in v1.x. Reserved for future MySQL backend.
+  type: sqlite       # The local file of this server. For a shared MySQL/MariaDB see network below.
   file: crateforge.db   # File name (relative to plugins/CrateForge/) for the SQLite DB.
+
+# ===== Network: one database for several servers (2.0) ======================
+# Used only when &quot;network: true&quot; in modules.yml (then the server needs a restart).
+# Every server of the network points to the same MySQL or MariaDB database and
+# shares virtual keys, tokens, opening history, pity, daily bonus and prize
+# limits. Placed crates and prizes owed after a crash stay with their server.
+# server-id: a different short name on each server (lobby, survival...). Two
+#   servers with the same name would share their placed crates.
+# On the first start with the network on, this server&#x27;s crateforge.db is copied
+# into the shared database once (keys and tokens are added, never doubled).
+# If the database cannot be reached at start-up CrateForge stays off on that
+# server instead of using a local file, so no key is ever given or spent twice.
+# refresh-seconds: how often balances given on another server show up here.
+network:
+  host: 127.0.0.1
+  port: 3306
+  database: crateforge
+  user: crateforge
+  password: &quot;&quot;
+  ssl: false
+  pool-size: 6
+  server-id: &quot;&quot;
+  refresh-seconds: 10
+
+# ===== Read-only commands (2.0) =============================================
+# /cf top, /cf history and /cf balance read the database off the main thread.
+# wait-seconds: pause per player between two of these commands (admins skip it).
+# top-cache-seconds: the top list is counted again at most once every N seconds.
+queries:
+  wait-seconds: 3
+  top-cache-seconds: 60
+
+# ===== History pruning (2.0) ================================================
+# Crate openings older than keep-days are deleted (checked every hour). This
+# also lowers /cf top and %crateforge_opens%, which only count what is kept.
+# 0 keeps the history forever (the default for servers updating from 1.x).
+history:
+  keep-days: 180
+
+# ===== Keys for offline players (2.0) =======================================
+# /cf givekey to somebody who is offline stores the keys until they log in.
+# They are kept under the player&#x27;s UUID when the server knows it, so a new
+# owner of the same name never takes them. Delivery runs off the main thread.
+# expire-days: owed keys older than this are deleted (checked every hour).
+#   0 keeps them until the player logs in (the default for servers updating).
+pending-keys:
+  expire-days: 0
+
+# ===== Key serials (2.0.0) ===================================================
+# Keys with &quot;serial: true&quot; in keys/&lt;id&gt;.yml are handed out one per item, each
+# with its own number. Opening a crate marks that number as spent, so a copy
+# made in creative or by a dupe glitch opens nothing once the original is used.
+# Staff check a key with /cf verifykey (in hand) or /cf verifykey &lt;serial&gt;.
+# remove-copies: take the refused copy out of the player&#x27;s inventory.
+key-serials:
+  enabled: true
+  remove-copies: true
+
+# ===== Command prizes (2.0.0) ================================================
+# Placeholders in command prizes: {player} the winner, {uuid} their UUID,
+# {player_clean} the name without symbols (drops the Bedrock/Floodgate prefix).
+# unsafe-names: what {player} becomes when the name has anything other than
+#   letters, digits and _ (a leading dot, Floodgate&#x27;s own prefix, is fine). A
+#   prefix like * is read as &quot;everybody&quot; by some plugins:
+#   uuid   - the player&#x27;s UUID for plugin commands and the name in quotes for
+#            Minecraft&#x27;s own (/give, /xp, /title do not take a UUID) (default)
+#   raw    - the name as it is (the 1.x behaviour)
+#   refuse - do not run it; the prize is kept for the player like any failed prize
+# warn-dangerous: the in-game editor asks before saving a command that matches
+#   one of the &quot;dangerous&quot; patterns (regex, case-insensitive, checked without
+#   the leading slash and namespace). Leave the list out to use the built-in one:
+#   op, deop, stop/restart/reload, lp ... permission set *, lp parent set admin,
+#   execute ... run op, whitelist off.
+command-prizes:
+  unsafe-names: uuid
+  warn-dangerous: true
 
 # ===== Cooldown =============================================================
 # Per-player anti-spam cooldown between crate opens. Prevents double-clicks
@@ -99,6 +178,19 @@ cooldown:
 # Previews and key commands still work. Empty = crates open everywhere.
 disabled-worlds: []
 
+# ===== Mob key drops: farm rules (2.0) ======================================
+# The drop chances live in a mob-drops section (see the wiki, Mob Key Drops).
+# ignore-spawn-reasons: mobs born this way never drop keys. SPAWNER = mob
+#   spawners, SPAWNER_EGG / DISPENSE_EGG = spawn eggs, BREEDING = bred animals.
+#   Remove one to let it drop keys again ([] = every mob counts).
+# daily-cap: most keys of the same type one player gets from mobs per day
+#   (resets at midnight, server time). 0 = no cap.
+# log: write every key drop (and every capped one) to logs/drops.log.
+mob-drop-rules:
+  ignore-spawn-reasons: [SPAWNER, SPAWNER_EGG, DISPENSE_EGG, BREEDING]
+  daily-cap: 0
+  log: true
+
 # ===== Key shop (1.8.1) =====================================================
 # /cf shop sells every key with a SHOP obtain-method. false = the command only
 # answers &quot;not available&quot; and leaves tab-complete. Per player: crateforge.shop
@@ -106,9 +198,13 @@ disabled-worlds: []
 shop:
   enabled: true
 
-# ===== Broadcast ============================================================
-# Server-wide announcement when a player wins a high-rarity prize. Uses the
-# `crate.broadcast-win` key from lang/{es,en}.yml as the format.
+# ===== Bedrock forms (2.0.0) ================================================
+# Bedrock players (Geyser/Floodgate) see the prize preview and the key shop as
+# native forms, which read far better than a chest on a phone. false: they get
+# the chest menus like everyone else. Openings stay as they are.
+bedrock-forms:
+  enabled: true
+
 # ===== Mass open (1.6.0) ====================================================
 # Shift + right-click a crate with several keys opens up to `max` at once: no
 # animation, one summary in chat, the best prize revealed. Pity and prize limits
@@ -117,6 +213,281 @@ mass-open:
   enabled: true
   max: 64
   min-keys: 2
+  # Openings handed out per tick. A 64-key mass open is spread over several
+  # ticks (4 per tick = 16 ticks, under a second) so prizes never stall the
+  # server. Raise it for a faster summary, lower it on a busy server.
+  per-tick: 4
+
+# ===== Reroll (2.0.0) =======================================================
+# After an opening the player may refuse the prize and spin again. The refused
+# prize is never given. Needs `reroll: true` in modules.yml. Mass open (shift)
+# never offers it. If the player closes the menu, logs out or the time runs out,
+# the prize is kept.
+reroll:
+  # Rerolls per opening for players without any reroll permission.
+  default: 0
+  # crateforge.reroll.&lt;n&gt; gives n rerolls in every crate, and
+  # crateforge.reroll.&lt;crate&gt;.&lt;n&gt; only in that crate. The highest one wins.
+  # Ops only get them if the permission is set for them (no free rerolls for staff).
+  max: 10
+  # What one reroll costs. currency: none, vault, crate-tokens:&lt;type&gt;, xp-levels,
+  # coinsengine:&lt;id&gt;, playerpoints... (the same names as the key shop).
+  # multiplier: each extra reroll in the same opening costs amount x multiplier^n
+  # (1.0 = always the same).
+  cost:
+    currency: none
+    amount: 0
+    multiplier: 1.0
+  # Seconds to choose. When they run out the prize is kept.
+  decide-seconds: 20
+  # Crates where reroll is never offered.
+  disabled-crates: []
+  # Per-crate overrides of default and cost, for example:
+  # crates:
+  #   legendary:
+  #     default: 1
+  #     cost:
+  #       currency: vault
+  #       amount: 500
+  #       multiplier: 2.0
+  crates: {}
+
+# ===== Milestones (2.0.0) ===================================================
+# Module &quot;milestones&quot; in modules.yml. Every crate counts its openings per player;
+# when a player reaches a milestone they get an extra prize, once. Openings made
+# before 2.0 count too (read from the opening history).
+# Placeholders: %crateforge_milestone_progress_&lt;crate&gt;% (7/10),
+# %crateforge_milestone_opens_&lt;crate&gt;%, _next_, _left_ and _percent_.
+milestones:
+  # Show &quot;Milestone 7/10&quot; in the action bar after each opening.
+  progress-action-bar: true
+  # true = players who already passed a milestone before you set it get it on
+  # their next login. false = only milestones reached from now on pay.
+  reward-past-milestones: false
+  # at: one-time milestones (opening number: prize). every: a repeating one.
+  # A prize is either the id of a prize of that crate, or a full prize written
+  # like the ones in the crate files (display-name, material, rarity, rewards).
+  # Example:
+  # crates:
+  #   legendary:
+  #     at:
+  #       10: diamond_sword
+  #       50:
+  #         display-name: &quot;&lt;gold&gt;Legendary Veteran Bag&quot;
+  #         material: GOLD_BLOCK
+  #         rarity: LEGENDARY
+  #         rewards:
+  #           - type: MONEY
+  #             amount: 5000
+  #     every: 25
+  #     every-prize:
+  #       display-name: &quot;&lt;aqua&gt;Bonus Key&quot;
+  #       material: TRIPWIRE_HOOK
+  #       rewards:
+  #         - type: COMMAND
+  #           command: &quot;cf givekey {player} legendary_key 1&quot;
+  #           run-as-console: true
+  crates: {}
+
+# ===== Choice crates (2.0.0) ================================================
+# Module &quot;choice&quot; in modules.yml. The crates listed here do not spin: the player
+# sees the prizes (a chest menu in Java, a button form in Bedrock) and keeps the
+# one they pick. The key is only spent when a prize is picked; closing the menu,
+# logging out or running out of time spends nothing. Permissions and prize
+# limits still apply (a prize the player cannot get is not shown). Shift-click
+# opens the menu once (no mass open). Up to 28 prizes are shown.
+choice:
+  # Crate ids, for example: [choice, vip_pick]
+  crates: [choice]
+  # Seconds to pick before the menu closes on its own (10-300).
+  decide-seconds: 60
+
+# ===== Portable crates (2.0.0) =============================================
+# Module &quot;portable&quot; in modules.yml. The crates listed here can be handed out as
+# an item with /cf giveportable &lt;player&gt; &lt;crate&gt; [amount]. Right-click it in the
+# hand to open it, or place it on the ground to open it right there (world
+# animations play on that spot). The item is the key: it is spent once, with
+# the same crash-safe journal as keys, and each item has its own serial so a
+# copy is refused. The item can never be placed as a block, crafted, renamed
+# or burnt. If the player dies or is teleported away while it opens, the crate
+# closes on the spot and the prize is handed over at once.
+portable:
+  # Crate ids, for example: [portable, lootbox]
+  crates: [portable]
+  # Item the crate looks like in the inventory.
+  material: CHEST
+  # Optional item model from a resource pack (1.21.4+), for example &quot;myserver:lootbox&quot;.
+  item-model: &quot;&quot;
+  # true: placing it opens it on that spot. false: only right-click in the hand.
+  place-to-open: true
+  # A teleport longer than this (or to another world) closes the crate at once (2-64).
+  close-on-teleport-blocks: 8
+
+# ===== Pay to open (2.0.0) ==================================================
+# Module &quot;paytoopen&quot; in modules.yml. The crates listed here can also be opened
+# without a key: clicking them with no key shows a menu (a button form in
+# Bedrock) with the prices below, and the player picks how to pay. A key in the
+# inventory is still used first. The money is only taken when the opening is
+# safely saved; if the database fails, it is given back and nothing opens.
+# Currencies: vault, crate-tokens:&lt;type&gt;, playerpoints, xp-levels, xp-points.
+# wait-seconds: time a player waits between two paid openings of that crate
+# (0 = no wait). It survives restarts. crateforge.paytoopen.nowait skips it.
+pay-to-open:
+  crates: {}
+  # Example:
+  # crates:
+  #   mining:
+  #     prices:
+  #       - currency: vault
+  #         amount: 500
+  #       - currency: crate-tokens:premium
+  #         amount: 3
+  #     wait-seconds: 3600
+
+# ===== Chest rain (2.0.0) ===================================================
+# Turn it on with chestrain: true in modules.yml. At the set times, chests fall
+# on the points of a wave. Anyone with crateforge.rain clicks one to open it
+# with no key (the crate&#x27;s own animation and prizes). Each chest opens once;
+# the ones nobody opened vanish after expire-seconds. They are never saved
+# with the world, so a restart or a crash leaves nothing behind.
+# /cf rain start &lt;wave&gt; drops a wave now, /cf rain stop removes them all.
+chest-rain:
+  # Most rain chests out at the same time, all waves together (1-200).
+  max-alive: 20
+  # Seconds before an unopened chest vanishes (10-3600).
+  expire-seconds: 120
+  # Chests one player can open per wave (0 = no limit).
+  per-player: 1
+  # Time zone for &quot;times&quot;, for example Europe/Madrid. Empty = the server&#x27;s.
+  time-zone: &quot;&quot;
+  waves: {}
+  # Example:
+  # waves:
+  #   spawn:
+  #     crate: common
+  #     # &quot;world x y z&quot;, the block the chest sits on top of is below it.
+  #     points:
+  #       - &quot;world 10 65 4&quot;
+  #       - &quot;world -6 65 12&quot;
+  #       - &quot;world 0 66 -14&quot;
+  #     # How many points get a chest (0 = all of them, picked at random).
+  #     count: 0
+  #     # Clock times (HH:mm) and/or every N minutes from midnight.
+  #     times: [&quot;18:00&quot;, &quot;21:30&quot;]
+  #     every-minutes: 0
+  #     # Tell the players in that world in chat.
+  #     announce: true
+
+# ===== Keys from mining, woodcutting and fishing (2.0) ======================
+# Module &quot;gathering&quot; (modules.yml). A chance per key and per block or catch.
+# Blocks a player placed never give a key (also after a restart, and if pushed
+# with a piston); only natural ones do. Players in creative get nothing.
+# Chances go from 0 to 1 (0.02 = 2 %). Blocks by name (DIAMOND_ORE) or by
+# block tag with # (#logs, #diamond_ores). Fishing: the caught item (COD,
+# SALMON, ENCHANTED_BOOK...) or ANY for any catch.
+# daily-cap: most keys of the same type one player gets this way per day
+#   (all three together, resets at midnight). 0 = no cap.
+# grown-trees-count: false = trees grown from a sapling give no keys (stops
+#   tree farms), only the ones the world generated.
+# log: write every key found (and every capped one) to logs/gather.log.
+gather-keys:
+  daily-cap: 0
+  grown-trees-count: true
+  log: true
+  mining: {}
+  woodcutting: {}
+  fishing: {}
+  # Example:
+  # mining:
+  #   common_key:
+  #     &quot;#diamond_ores&quot;: 0.05
+  #     ANCIENT_DEBRIS: 0.2
+  # woodcutting:
+  #   common_key:
+  #     &quot;#logs&quot;: 0.002
+  # fishing:
+  #   common_key:
+  #     ANY: 0.01
+  #     PUFFERFISH: 0.05
+
+# ===== Key gifts (2.0) ======================================================
+# Module &quot;gift&quot; in modules.yml (off by default). /cf gift &lt;player&gt; &lt;key&gt; [amount]
+# gives keys to a player who is online. A menu (a button form in Bedrock) asks
+# to confirm first. Virtual keys go first; if the player has not enough, the
+# keys in the inventory are used (physical: false = virtual keys only). Keys
+# can&#x27;t be given while an opening is running. Every gift is logged in the
+# database: /cf gifts shows yours, /cf gifts &lt;player&gt; (admin) anyone&#x27;s.
+# crateforge.gift.nolimit skips the limits, the wait, the playtime and the IP check.
+gift:
+  # Keys a player can give away per day (0 = no limit).
+  daily-limit: 5
+  # Keys a player can receive as gifts per day (0 = no limit).
+  daily-receive-limit: 10
+  # Most keys in one gift.
+  max-per-gift: 5
+  # Seconds between two gifts of the same player (0 = no wait).
+  cooldown-seconds: 30
+  # Minutes a player must have played before giving keys (stops new alt accounts).
+  min-minutes-played: 60
+  # true = allow gifts between two players on the same IP address.
+  same-ip: false
+  # false = only virtual keys can be gifted.
+  physical: true
+  # Only these keys can be gifted. Empty = all of them.
+  keys: []
+  # Seconds the confirmation stays valid.
+  confirm-seconds: 30
+  # Time zone for the daily limit, for example Europe/Madrid. Empty = the server&#x27;s.
+  time-zone: &quot;&quot;
+
+# ===== Discord messages (2.0) ===============================================
+# Module &quot;discord&quot; in modules.yml (off by default). When a player wins a prize
+# of min-rarity or above, CrateForge posts it to a Discord channel. Nothing is
+# sent while webhook is &quot;&quot;. /cf discordtest sends a sample to check it works.
+# Get the address in Discord: channel settings &gt; Integrations &gt; Webhooks &gt;
+# New Webhook &gt; Copy Webhook URL, and paste it between the quotes.
+discord:
+  webhook: &quot;&quot;
+  # Name and picture of the messages in Discord. &quot;&quot; = the ones set on the webhook.
+  username: &quot;CrateForge&quot;
+  avatar: &quot;&quot;
+  # Written under every message, so you know which server sent it. &quot;&quot; = nothing.
+  server-name: &quot;&quot;
+  # Only prizes at this rarity or above: COMMON | UNCOMMON | RARE | EPIC | LEGENDARY
+  min-rarity: LEGENDARY
+  # Only these crates. Empty = all of them.
+  crates: []
+  # At most this many messages per minute; the rest are only written to the console.
+  per-minute: 10
+  # Small picture on the right. {uuid} and {player} are filled in. &quot;&quot; = none.
+  thumbnail: &quot;https://mc-heads.net/avatar/{uuid}/64&quot;
+  # Words in {braces} are filled in: {player} {crate} {prize} {rarity} {chance}
+  # {crate_id} {prize_id} {server}. Discord markdown works (**bold**).
+  title: &quot;{rarity} prize!&quot;
+  text: &quot;**{player}** opened **{crate}** and won **{prize}** (a {chance} chance).&quot;
+  # Name and bar colour of each rarity in the message.
+  rarities:
+    COMMON: {name: &quot;Common&quot;, color: &quot;#AAAAAA&quot;}
+    UNCOMMON: {name: &quot;Uncommon&quot;, color: &quot;#55FF55&quot;}
+    RARE: {name: &quot;Rare&quot;, color: &quot;#5599FF&quot;}
+    EPIC: {name: &quot;Epic&quot;, color: &quot;#AA00FF&quot;}
+    LEGENDARY: {name: &quot;Legendary&quot;, color: &quot;#FFAA00&quot;}
+
+# ===== Seasons (2.0) ========================================================
+# Module &quot;seasons&quot; (modules.yml). Between these dates a crate wears the look
+# under seasons: in its own file (crates/&lt;crate&gt;.yml): another animation,
+# hologram, aura or body. When the dates end it goes back by itself, and it
+# comes again every year. A crate with no seasons: in its file never changes.
+# Dates are month-day (MM-DD); a range can cross the new year (12-15 to 01-06).
+# Add your own seasons here and use the same name in the crate file.
+seasons:
+  # Time zone for the dates, for example Europe/Madrid. Empty = the server&#x27;s.
+  time-zone: &quot;&quot;
+  dates:
+    christmas: {from: &quot;12-15&quot;, to: &quot;01-06&quot;}
+    halloween: {from: &quot;10-25&quot;, to: &quot;11-08&quot;}
+    spring: {from: &quot;03-20&quot;, to: &quot;04-20&quot;}
+    summer: {from: &quot;06-21&quot;, to: &quot;08-31&quot;}
 
 # ===== Left-click preview (1.8.3) ===========================================
 # Left-click a placed crate to see its prizes (same menu as /cf preview); the
@@ -125,6 +496,9 @@ mass-open:
 left-click-preview:
   enabled: true
 
+# ===== Broadcast ============================================================
+# Server-wide announcement when a player wins a high-rarity prize. Uses the
+# `crate.broadcast-win` key from lang/{es,en}.yml as the format.
 broadcast:
   enabled: true            # Toggle the broadcast feature globally.
   min-rarity: RARE         # Only prizes at this rarity or above trigger a broadcast.
@@ -159,25 +533,25 @@ daily-bonus:
 # you add --subir: /cf givekey &lt;player&gt; &lt;key&gt; 1 --subir), the key shop and keys owed to
 # offline players are never rolled. Each key rolls on its own.
 # chance is a percentage (1 = 1 %). broadcast: true tells the whole server when the
-# roll reaches `to`. Off by default: turn it on and name your own key ids.
+# roll reaches `to`. Off by default: this ladder goes with the sample keys, set enabled to
+# true (and key-upgrade: true in modules.yml) to use it, or name your own key ids.
 key-upgrade:
   enabled: false
-  chain: {}
-  # chain:
-  #   vote_key:
-  #     to: rare_key
-  #     chance: 1
-  #   rare_key:
-  #     to: epic_key
-  #     chance: 0.5
-  #     broadcast: true
-  #   epic_key:
-  #     to: legendary_key
-  #     chance: 0.2
-  #     broadcast: true
+  chain:
+    vote_key:
+      to: rare_key
+      chance: 1
+    rare_key:
+      to: epic_key
+      chance: 0.5
+      broadcast: true
+    epic_key:
+      to: legendary_key
+      chance: 0.2
+      broadcast: true
 
 # ===== World animations (1.12.0) ============================================
-# ROLL3D, ORBIT and METEOR play in the world, over the crate, with display
+# ROLL3D, ORBIT, METEOR, SUMMON, SPLIT, VORTEX, GIANT, STRIKE, FORGE, TREASURE and CARDS play in the world, over the crate, with display
 # entities: everyone around sees the reel spin and the prize rise. Players whose
 # client cannot draw them (older than 1.19.4 through ViaVersion, or Bedrock
 # through Geyser) get the classic animation below instead, and so does an opening
@@ -188,6 +562,9 @@ world-animations:
   radius: 24               # Blocks, for `proximity`.
   min-protocol: 762        # Lowest client that sees the world version (762 = 1.19.4).
   fallback: CSGO           # Classic animation for everyone else.
+  pick-seconds: 8          # CARDS: seconds to pick a card before one is picked for you (3-20).
+  pack-previews: true      # /cf demo also shows 5 seconds of the paid pack animations (admins only).
+  warm-up: true            # Play each animation once out of sight right after the start, so the first opening is as light as the rest.
 
 # ===== Holograms ============================================================
 # Floating text displayed above placed physical crates (crate name + key hint).
@@ -197,6 +574,7 @@ holograms:
   adapter: vanilla         # Backend: vanilla = Paper TextDisplay entities.
                            #          decentholograms = use DecentHolograms (soft-dep).
                            #          cmiholograms = use CMI Holograms module (soft-dep).
+                           #          fancyholograms = use FancyHolograms 2.x (soft-dep).
 
 # ===== Living crates ========================================================
 # A placed crate is not a dead block: an item floats and spins above it, wrapped
@@ -263,7 +641,12 @@ economy:
 # Anonymous usage stats via bStats. Players themselves can opt out globally
 # via plugins/bStats/config.yml — this id is only the project identifier.
 bstats-id: 24002
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='animations.html'>Animations</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+# ===== Config version (2.0.0) ==============================================
+# A 1.x config.yml without this line is migrated once on start: backup and
+# report in backups/, crates and keys untouched. Do not change it by hand.
+config-version: 2
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='reroll.html'>Reroll</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrateForge — Reroll · TTS-Studio docs</title>
+<meta name="description" content="Eight crates ready to place and 24 ways to open them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class=' activo' href='../crateforge/index.html'>CrateForge</a>
+<ul class='nav-sub'><li><a href='../crateforge/commands.html'>Commands and permissions</a></li><li><a href='../crateforge/config.html'>Configuration reference</a></li><li><a href='../crateforge/animations.html'>Animations</a></li><li><a href='../crateforge/chest-rain.html'>Chest rain</a></li><li><a href='../crateforge/choice-crates.html'>Choice crates</a></li><li><a href='../crateforge/crate-format.html'>Crate format</a></li><li><a href='../crateforge/editor.html'>Editor</a></li><li><a href='../crateforge/gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='../crateforge/importing-and-updating.html'>Importing and updating</a></li><li><a href='../crateforge/key-format.html'>Key format</a></li><li><a href='../crateforge/milestones.html'>Milestones</a></li><li><a href='../crateforge/mob-key-drops.html'>Mob key drops</a></li><li><a href='../crateforge/modules.html'>Modules</a></li><li><a href='../crateforge/network-and-discord.html'>Network and Discord</a></li><li><a href='../crateforge/pay-to-open.html'>Pay to open</a></li><li><a href='../crateforge/pity-system.html'>Pity system</a></li><li><a href='../crateforge/placeholderapi.html'>PlaceholderAPI</a></li><li><a href='../crateforge/portable-crates.html'>Portable crates</a></li><li><a href='../crateforge/public-api.html'>Public API</a></li><li><a href='../crateforge/reroll.html'>Reroll</a></li><li><a href='../crateforge/seasons.html'>Seasons</a></li><li><a href='../crateforge/soft-dependencies.html'>Soft dependencies</a></li><li><a href='../crateforge/token-economy.html'>Token economy</a></li><li><a href='../crateforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>CrateForge</a></p><h1>Reroll</h1><p>After an opening, the player sees what they won and can keep it or spin again. The refused prize is lost: it is never given, does not count for prize limits and is not in the history.</p>
+<p>The module is on from the start but gives 0 rerolls, so nobody sees it until you hand some out.</p>
+<h2 id="giving-rerolls">Giving rerolls</h2>
+<p>By permission, which suits ranks:</p>
+<pre><code class="language-bash"># 1 reroll per opening in every crate
+/lp group vip permission set crateforge.reroll.1 true
+
+# 3 rerolls, only in the legendary crate
+/lp group mvp permission set crateforge.reroll.legendary.3 true
+</code></pre>
+<p>The highest number wins. Ops do not get rerolls for being op: the permission has to be set for them.</p>
+<p>Or for everyone, with <code>default</code>:</p>
+<pre><code class="language-yaml">reroll:
+  default: 0
+  max: 10
+  cost:
+    currency: none
+    amount: 0
+    multiplier: 1.0
+  decide-seconds: 20
+  disabled-crates: []
+  crates: {}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td><code>0</code></td>
+<td>Rerolls per opening for players without a reroll permission</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td><code>10</code></td>
+<td>Highest number of rerolls read from permissions (50 at most)</td>
+</tr>
+<tr>
+<td><code>cost.currency</code></td>
+<td><code>none</code></td>
+<td><code>none</code>, <code>vault</code>, <code>crate-tokens:&lt;type&gt;</code>, <code>xp-levels</code>, <code>coinsengine:&lt;id&gt;</code>, <code>playerpoints</code>…</td>
+</tr>
+<tr>
+<td><code>cost.amount</code></td>
+<td><code>0</code></td>
+<td>Price of the first reroll</td>
+</tr>
+<tr>
+<td><code>cost.multiplier</code></td>
+<td><code>1.0</code></td>
+<td>Each reroll in the same opening costs this many times the one before</td>
+</tr>
+<tr>
+<td><code>decide-seconds</code></td>
+<td><code>20</code></td>
+<td>Seconds to choose (5 to 120)</td>
+</tr>
+<tr>
+<td><code>disabled-crates</code></td>
+<td><code>[]</code></td>
+<td>Crates where it is never offered</td>
+</tr>
+<tr>
+<td><code>crates</code></td>
+<td><code>{}</code></td>
+<td><code>default</code> and <code>cost</code> for one crate</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-price-that-goes-up">A price that goes up</h2>
+<pre><code class="language-yaml">reroll:
+  crates:
+    legendary:
+      default: 3
+      cost:
+        currency: vault
+        amount: 500
+        multiplier: 2.0
+</code></pre>
+<p>The first reroll costs 500, the second 1,000 and the third 2,000. The next opening starts at 500 again.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Closing the menu, logging out or running out of time keeps the prize.</li>
+<li>If the server crashes in the middle, the player gets the last prize they were shown.</li>
+<li>Opening many at once (shift) never offers a reroll.</li>
+<li>Bedrock players get a form with two buttons.</li>
+<li>All of this can also be edited per crate in <code>/cf editor</code>.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='animations.html'>Animations</a></li><li><a href='chest-rain.html'>Chest rain</a></li><li><a href='choice-crates.html'>Choice crates</a></li><li><a href='crate-format.html'>Crate format</a></li><li><a href='editor.html'>Editor</a></li><li><a href='gathering-and-gifts.html'>Gathering and gifts</a></li><li><a href='importing-and-updating.html'>Importing and updating</a></li><li><a href='key-format.html'>Key format</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='mob-key-drops.html'>Mob key drops</a></li><li><a href='modules.html'>Modules</a></li><li><a href='network-and-discord.html'>Network and Discord</a></li><li><a href='pay-to-open.html'>Pay to open</a></li><li><a href='pity-system.html'>Pity system</a></li><li><a href='placeholderapi.html'>PlaceholderAPI</a></li><li><a href='portable-crates.html'>Portable crates</a></li><li><a href='public-api.html'>Public API</a></li><li><a href='seasons.html'>Seasons</a></li><li><a href='soft-dependencies.html'>Soft dependencies</a></li><li><a href='token-economy.html'>Token economy</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
