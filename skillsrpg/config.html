@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkillsRPG — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="Fifteen skills, 65 abilities and a reason to specialise">
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 <li><a class='' href='../dominionforge/index.html'>DominionForge</a>
 </li>
 <li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
-<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
@@ -62,11 +62,11 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SkillsRPG writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>storage</code>, <code>mana</code>, <code>perf</code>, <code>party</code>, <code>hud</code>, <code>notifications</code>, <code>autosave-minutes</code>, <code>audit-log</code>, <code>anti-abuse</code>, <code>integrations</code>, <code>leaderboards</code>, <code>player-level</code>.</p><pre class='config'><code># SkillsRPG configuration — TTS-Studio
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SkillsRPG writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>license-key</code>, <code>config-version</code>, <code>modules</code>, <code>cast-tools</code>, <code>storage</code>, <code>mana</code>, <code>abilities</code>, <code>demo</code>, <code>bedrock</code>, <code>perf</code>, <code>party</code>, <code>hud</code>, <code>notifications</code>.</p><pre class='config'><code># SkillsRPG configuration — TTS-Studio
 # Documentation: https://docs.tiamatmc.net/skillsrpg/
 
-# Active language. ISO-639-1 two-letter code (lowercase).
-# Bundled out of the box: es (Spanish), en (English).
+# Active language.
+# Bundled out of the box: en (English), es (Spanish), pt-br (Brazilian Portuguese), fr (French), de (German).
 # Missing keys fall back to en automatically. Operators can drop extra
 # lang/&lt;code&gt;.yml files in plugins/SkillsRPG/lang/.
 language: en
@@ -76,6 +76,58 @@ language: en
 # blank there. Checked in the background at startup and every six hours; if the
 # licence server cannot be reached, SkillsRPG keeps running.
 license-key: &quot;&quot;
+
+# Config format version. SkillsRPG upgrades older files by itself and keeps their behaviour.
+config-version: 3
+
+# Modules. Turn a module off and its menus, commands, placeholders and listeners are not loaded
+# (restart or /skills admin reload). Keys never touched keep their value from older configs.
+modules:
+  abilities: true
+  synergies: true
+  challenges: true
+  companions: true
+  prestige: true
+  trials: true
+  boosters: true
+  daily: true
+  profile: true
+  demo: true
+  own-skills: true
+  player-level: false
+  party: true
+  jobs: false
+  agility: true
+  unarmed: true
+  forge: true
+  leaderboards: true
+  respec: true
+  perf: true
+  placeholders: true
+
+# What a player holds to cast the active abilities of each skill (right click). &quot;*_SWORD&quot; = every sword,
+# HAND = empty hand (click a creature or a block), WAND = blaze rod or an item marked as a wand.
+cast-tools:
+  swords: [&quot;*_SWORD&quot;]
+  axes: [&quot;*_AXE&quot;]
+  archery: [BOW, CROSSBOW]
+  defense: [SHIELD]
+  unarmed: [HAND]
+  agility: [FEATHER]
+  spears: [&quot;*_SPEAR&quot;, TRIDENT]
+  bond: [BONE]
+  mining: [&quot;*_PICKAXE&quot;]
+  excavation: [&quot;*_SHOVEL&quot;]
+  smithing: [IRON_INGOT]
+  alchemy: [BLAZE_POWDER]
+  woodcutting: [&quot;*_AXE&quot;]
+  farming: [&quot;*_HOE&quot;]
+  fishing: [FISHING_ROD]
+  enchanting: [BOOK]
+  cooking: [BOWL]
+  endurance: [SUGAR]
+  sorcery: [WAND]
+  trading: [EMERALD]
 
 storage:
   # Options: sqlite | mysql
@@ -88,6 +140,11 @@ storage:
     database: skillsrpg
     user: skillsrpg
     password: changeme
+    # auto = TLS when host is not local; true | false to force
+    ssl: auto
+    # Networks: a player who switches server is loaded only when the previous server has finished saving.
+    # Longest wait, in ms. It normally takes a moment; XP earned while waiting is kept and added.
+    save-wait-ms: 15000
 
 mana:
   # max = base + per_total_level * total_skill_level (capped at max-cap)
@@ -96,6 +153,54 @@ mana:
   max-cap: 500
   regen-per-second: 5            # mana/s when not in combat
   combat-pauses-regen: true
+
+abilities:
+  # How far the abilities that launch you forward go. 1 = the blocks written as &quot;distance&quot; in abilities.yml.
+  # 3.4 = as in SkillsRPG 2.x; servers that update from 2.x get 3.4 on their own, so nothing changes for them.
+  # The menus always show the real blocks. No launch goes beyond what a Minecraft server accepts (32 blocks).
+  dash-reach: 1.0
+  # How many big drawn effects (Aegis, Duelist, Fire Arrow, Titan Strike...) are shown in full near each other. In a bigger fight the
+  # new ones are drawn lighter: the same shape with fewer layers, so the game stays smooth for players with a weak PC.
+  # Raise it if your players have good PCs, lower it if big fights stutter. 0 = always light.
+  full-effects: 4
+  # Prospector and Diamond Sense: how many ores one player can see glowing at the same time, nearest first.
+  # Lower it if you have big custom veins and many miners.
+  sense-ores: 24
+  # What the abilities do to players, compared with mobs: 0.6 = 60%. On top of the &quot;pvp-multiplier&quot; each ability may have.
+  damage-to-players: 1.0
+  # Seconds after a hit between players in which nobody can dash, blink or leap away. At the foe in front of you still works,
+  # except with the Agility ones. 0 = off.
+  no-escape-seconds: 0
+  # Only these abilities, by their id in abilities.yml: [swords.bleed, mining.veinminer]. Empty = all. Needs a restart.
+  only: []
+
+# /skills demo: practice dummies and a bar of nine abilities at their top rank, to see them before anybody has a level.
+# The player&#x27;s own items come back when it ends. It gives no XP and only hurts the dummies. Permission skillsrpg.demo (ops).
+# /skills demo &lt;skill&gt; shows the abilities of one skill, and F goes from one skill to the next.
+demo:
+  abilities:
+    - axes.titan_strike
+    - archery.fire_arrow
+    - sorcery.spark_chain
+    - unarmed.leaping_fist
+    - swords.shadow_step
+    - archery.multishot
+    - mining.quake_totem
+    - swords.death_blossom
+    - fishing.kraken_call
+  # It ends on its own after this long without casting.
+  idle-seconds: 180
+
+# Bedrock players (Geyser and Floodgate). They have no swap-hands key, so this is how they cast. The first ability of their
+# bar that is ready and goes with the tool in their hand is the one that goes off. All the menus are native forms.
+bedrock:
+  # Sneaking twice in a row: cast = casts it · menu = opens a form to choose which one · off = nothing
+  # On a touch screen the sneak button is a switch, so two taps are enough, whichever way it was.
+  sneak-twice: cast
+  # Longest time between the two, in ms.
+  sneak-window-ms: 800
+  # Using the tool in the air (right click, or a tap on a phone) casts too.
+  tap-the-air: true
 
 perf:
   enabled: true
@@ -122,6 +227,9 @@ audit-log: false
 
 anti-abuse:
   placed-block-tracker-ttl-minutes: 60
+  # Also store the &quot;a player placed this&quot; mark inside the world chunk, so it survives restarts and
+  # follows the block when a piston pushes it. false = old behaviour (memory only, expires after the TTL).
+  persist-placed-in-chunks: true
   # Blocks of these materials that a player placed (or a generator formed) NEVER pay XP, not even after
   # a restart. Stops silk-touch place-and-break loops on ores. &quot;*_ORE&quot; matches by suffix.
   permanent-placed-materials: [&quot;*_ORE&quot;, ANCIENT_DEBRIS, OBSIDIAN, CRYING_OBSIDIAN, GILDED_BLACKSTONE, AMETHYST_CLUSTER]
@@ -143,8 +251,58 @@ integrations:
     block-xp-when-afk: true
   chunkclaim:
     respect-pvp-flag: true
+  towny:
+    respect-pvp-flag: true
+  lands:
+    respect-pvp-flag: true
+  griefprevention:
+    respect-pvp-flag: true
+  residence:
+    respect-pvp-flag: true
   combatlogger:
     share-combat-state: true
+  # Mobs with a level give more XP: this much more for each level above 1, up to the maximum. 0 = the same XP at any level.
+  levelledmobs:
+    xp-percent-per-level: 2
+    max-xp-percent: 100
+  # Quests that ask for skill levels, casts or XP, and pay XP (QuestForge 3.0 or newer). Not in the Lite edition. See wiki/Integrations.md
+  questforge:
+    enabled: true
+  # The skill_level condition and the skill_xp action for item abilities (ItemForge 4.0 or newer). Not in the Lite edition. See wiki/Integrations.md
+  itemforge:
+    enabled: true
+  # Citizens NPCs that teach a skill: look at the NPC and write /skills admin trainer &lt;skill&gt;. A right click opens that skill.
+  # learn-only-from-trainers: true = abilities are only learned and improved next to a trainer of that skill (a skill with no trainer works as always).
+  # Not in the Lite edition. See wiki/Integrations.md
+  citizens:
+    enabled: true
+    learn-only-from-trainers: false
+  # DiscordSRV: a message when somebody reaches one of these levels, and when a skill is reborn. [] = none.
+  # channel: the name in the Channels of DiscordSRV. Empty = its main channel. Not in the Lite edition.
+  discordsrv:
+    levels: [100]
+    rebirths: true
+    channel: &quot;&quot;
+  # A warning on the console, and to operators when they join, if a plugin that does the same is running too (mcMMO, AuraSkills, EcoSkills, MMOCore, or Jobs with modules.jobs on).
+  warn-clashes: true
+  # MythicMobs bosses: the XP they pay is in combat-xp.yml, under &quot;bosses&quot;.
+
+# Items that ask for a skill level, or hit harder the higher it is. Not in the Lite edition.
+#   level                     below it the item does not hit, shoot, break blocks or cast. 0 = anybody can use it
+#   damage-percent-per-level  this much more damage for each level of the skill
+#   max-damage-percent        the most it can add (50 if you leave it out)
+#   damage-players            false = that extra damage only counts against mobs (true if you leave it out)
+# The item is itemforge:&lt;id&gt;, the id of ItemsAdder, Oraxen or MMOItems, or a normal item (NETHERITE_SWORD).
+item-skills: {}
+#  &quot;itemforge:fang_blade&quot;:
+#    skill: swords
+#    level: 20
+#    damage-percent-per-level: 0.5
+#    max-damage-percent: 40
+#    damage-players: true
+#  NETHERITE_PICKAXE:
+#    skill: mining
+#    level: 50
 
 # Leaderboards per skill and by total level: /skills top, the Leaderboards button in /skills,
 # and PlaceholderAPI (%skillsrpg_top_&lt;board&gt;_&lt;n&gt;_name%, ..._level%, ..._xp%,
@@ -262,7 +420,8 @@ unarmed:
     immunity-seconds: 10
 
 # Agility: the roll (sprint, then sneak), plus XP for damage you really avoid (light step, cat fall, roll).
-# The roll is off by default: turn it on only where it belongs (Survival). worlds: [] = every world.
+# The skill is on in new installations; one that was updated keeps what it had. To switch the whole skill off
+# and hide it from every menu: modules.agility: false. Only the roll: roll.enabled: false. worlds: [] = every world.
 # invulnerable-ticks: melee and projectile hits are ignored this long (shorter against players).
 # Not stopped: fall, fire, lava, poison, drowning, explosions, potions, boss «ground» attacks that use
 # other damage causes. Charges: 2, one back every recharge-seconds; +1 charge at bonus-charge-level,
@@ -270,7 +429,7 @@ unarmed:
 # ({player}), for an anti-cheat grace; other plugins can also listen to PlayerRollEvent.
 agility:
   roll:
-    enabled: false
+    enabled: true
     worlds: []
     distance-blocks: 3.5
     duration-ticks: 6
@@ -295,18 +454,98 @@ agility:
 # switch the effects off too. The trees themselves ship inside the jar (companions.yml).
 companions:
   disabled-worlds: []
+  # Active ability of the companion with the swap-hands key (F): riding, the one of the mount;
+  # sneaking on foot, the one of the pet. The key works as always while there is no ability to use.
+  # With false only /skills cast pet and /skills cast mount remain.
+  cast-key: true
   # Permission that means &quot;this player already owns the look&quot; ({id} = species id, e.g. &quot;pets.{id}&quot;).
   # Owned but not sealed yet: the menu says &quot;it&#x27;s yours, its tree opens like this&quot;. Empty = off.
   owned-permission: &quot;&quot;
+  # Mobs the Shadow Raven warns about (its Flock branch). MythicMobs mobs always count.
+  # CHARGED_CREEPER is a creeper hit by lightning. An empty list leaves only the MythicMobs ones.
+  rare-mobs: [WARDEN, ELDER_GUARDIAN, WITHER, ENDER_DRAGON, EVOKER, ILLUSIONER, PIGLIN_BRUTE, RAVAGER, WITCH,
+    BREEZE, CREAKING, WITHER_SKELETON, SKELETON_HORSE, CHARGED_CREEPER]
   # seal id -&gt; permissions that count as having won it (checked live, then the seal is stored).
   # Every seal can also be given with the permission skillsrpg.bond.seal.&lt;id&gt; or &quot;skills admin bond seal &lt;id&gt;&quot;.
   # Example: wolf: [myserver.boss.wolf.defeated]
   seal-permissions: {}
 
+# Rebirth (/skills prestige): a skill at the top level earns a star. The player loses nothing: level, abilities and
+# points stay. The next star asks for the XP of a whole climb again, from 1 to the top. XP earned beyond the top
+# level before you had this counts too.
+prestige:
+  max-stars: 10                # stars per skill
+  xp-percent-per-star: 2       # extra XP in that skill per star. 0 = only the star and the title
+  broadcast: true              # tell the server when somebody earns a star
+
+# Mastery trials (/skills trials): a fight in a room, one player at a time, that opens an ability on the spot.
+# The trials themselves are in trials.yml. Nothing shows up until there is a room: stand on flat ground and use
+#   /skills admin trial build            builds a small example arena there and uses it
+#   /skills admin trial room &lt;name&gt; [radius]   uses a room of yours: stand in its centre, looking where the enemy appears
+# More rooms = more players at the same time. They are saved in trial-rooms.yml.
+# Nobody loses items or levels in a trial, and it pays no XP: beating it again only improves the time.
+trials:
+  retry-seconds: 10            # wait after losing
+  broadcast: true              # tell the server the first time somebody passes a trial
+  # Commands a player can use in there, besides /skills. Players with skillsrpg.admin can use all of them.
+  allowed-commands: [msg, tell, r, reply, w]
+
+# XP boosters (/skills boost): more XP for a while, for everybody or for one player, in one skill or in all of them.
+# Made for events and for your store: they are only started from the console or by an admin.
+#   /skills admin boost global x2 1h                    everybody, every skill, one hour
+#   /skills admin boost global 50% 1d mining            everybody, only Mining, one day
+#   /skills admin boost global x2 1h all PLAYER         the same as the first, and the notice says who started it
+#   /skills admin boost player PLAYER x2 30m [skill]    one player; it only counts down while they are online,
+#                                                       and if they are offline it waits for them to join
+# The same booster twice adds its time. If somebody else paid for the second one, it waits in line and starts on its
+# own when the first ends, so both names are seen. Different ones add up: x2 and +50% are +150%.
+# A booster gives XP, never money: Jobs pay for the XP without it. It counts for anti-abuse.max-xp-per-day.
+boosters:
+  max-percent: 300             # the most extra XP all the boosters together can give. 300 = x4
+  bar: true                    # countdown at the top of the screen; players can hide theirs with /skills boost bar
+  announce: true               # tell the server when a booster for everybody starts and ends
+  # One bar for everything: texts of other plugins (PlaceholderAPI) that take turns with ours. Switch off their own bar.
+  # An empty text is skipped. percent, from 0 to 100, fills the bar, and it can be left out:
+  #   bar-also:
+  #     - text: &quot;&lt;gold&gt;Double sales &lt;gray&gt;· &lt;white&gt;%yourplugin_time%&quot;
+  #       percent: &quot;%yourplugin_percent%&quot;
+  bar-also: []
+
+# Profiles (/skills profile [player]) and /skills compare: levels, stars and equipped abilities, also of players who are
+# away. The button to share a profile puts one line in chat.
+profile:
+  # Show the abilities a player has equipped to the others. Everybody always sees their own.
+  show-equipped: true
+  # Seconds a player waits before sharing again.
+  share-cooldown: 60
+
+# Daily and weekly challenges (/skills daily): a few small goals that change at midnight, and a big one that changes on
+# Mondays. Each player gets their own. The challenges themselves are in daily.yml.
+# They pay XP and never money, unless you write it here or in one of them. The XP is a part of what the next level of
+# that skill asks for, so it is worth it at any level. Boosters, Jobs and the party do not multiply it.
+# What does not give XP does not count either: creative, AFK, anti-abuse.disabled-worlds, blocks placed by players.
+daily:
+  per-day: 3                   # from 0 to 7
+  per-week: 1                  # from 0 to 7
+  changes-per-day: 1           # how many of the day a player can swap for another one, without finishing it
+  timezone: &quot;&quot;                 # whose midnight. Empty = the one of the server. Example: Europe/Madrid
+  notice: true                 # one message with the new ones, when they come out or on the first join after that
+  notice-seconds: 8            # wait after joining, so that it does not get lost among other messages
+  reward:
+    xp: 25%                    # of what the next level asks for. A plain number is that much XP
+    money: 0                   # needs Vault
+    commands: []               # from the console: [&quot;give {player} diamond 1&quot;]. Also {uuid}, {challenge} and {skill}
+    text: &quot;&quot;                   # how the menu calls what the commands give: &quot;&lt;aqua&gt;1 diamond&quot;
+  weekly-reward:
+    xp: 100%
+    money: 0
+    commands: []
+    text: &quot;&quot;
+
 respec:
   base-cost: 1000
   scale-factor: 1.5
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

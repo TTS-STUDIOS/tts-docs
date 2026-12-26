@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkillsRPG — Commands and permissions · TTS-Studio docs</title>
-<meta name="description" content="Fifteen skills, 65 abilities and a reason to specialise">
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 <li><a class='' href='../dominionforge/index.html'>DominionForge</a>
 </li>
 <li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
-<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
@@ -72,19 +72,37 @@
 <tr><td><code>skillsrpg.equip</code></td><td>Edit own ability bar</td><td>everyone</td></tr>
 <tr><td><code>skillsrpg.respec</code></td><td>Respec own skills (Vault cost)</td><td>everyone</td></tr>
 <tr><td><code>skillsrpg.use.ability.*</code></td><td>Fire any unlocked ability (override per-ability via children)</td><td>everyone</td></tr>
+<tr><td><code>skillsrpg.trials</code></td><td>Enter the mastery trials</td><td>everyone</td></tr>
+<tr><td><code>skillsrpg.daily</code></td><td>Get daily and weekly challenges</td><td>everyone</td></tr>
+<tr><td><code>skillsrpg.profile</code></td><td>Open your own profile with /skills profile</td><td>everyone</td></tr>
+<tr><td><code>skillsrpg.profile.others</code></td><td>Open the profile of other players and compare</td><td>everyone</td></tr>
+<tr><td><code>skillsrpg.profile.share</code></td><td>Share your profile in chat</td><td>everyone</td></tr>
 <tr><td><code>skillsrpg.top</code></td><td>Open the leaderboards with /skills top</td><td>everyone</td></tr>
+<tr><td><code>skillsrpg.demo</code></td><td>Try the abilities on practice dummies with /skills demo</td><td>operators</td></tr>
 <tr><td><code>skillsrpg.jobs</code></td><td>Get paid for XP earned by playing (when jobs are on)</td><td>everyone</td></tr>
 <tr><td><code>skillsrpg.bypass.afk</code></td><td>Gain XP even while AfkGuard marks AFK</td><td>operators</td></tr>
 <tr><td><code>skillsrpg.admin</code></td><td>Umbrella for all admin commands</td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.reload</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.setlevel</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.addxp</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.import</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.nivel</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.reset</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.unlock</code></td><td></td><td>operators</td></tr>
-<tr><td><code>skillsrpg.admin.info.other</code></td><td></td><td>operators</td></tr>
-</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<tr><td><code>skillsrpg.admin.reload</code></td><td>Load the files again</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.setlevel</code></td><td>Set the level of a skill</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.addxp</code></td><td>Give XP in a skill</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.import</code></td><td>Bring levels over from another plugin</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.newcontent</code></td><td>Add the new content of an update</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.nivel</code></td><td>Change the player level</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.stars</code></td><td>Set the stars of a skill</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.trial</code></td><td>Make rooms for the mastery trials</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.boost</code></td><td>Start and stop XP boosters</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.daily</code></td><td>Give a player new daily challenges</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.editor</code></td><td>Change numbers from a menu</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.trainer</code></td><td>Make an NPC teach a skill</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.preset</code></td><td>Set the numbers for a kind of server</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.reset</code></td><td>Give a player their points back</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.unlock</code></td><td>Give an ability to a player</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.info.other</code></td><td>See the progress of another player</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.lock</code></td><td>Take an ability from a player</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.debug-bar</code></td><td>Show the ability bar of a player</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.bond</code></td><td>Seals and companions of a player</td><td>operators</td></tr>
+<tr><td><code>skillsrpg.admin.esquirla</code></td><td>Give player level shards</td><td>operators</td></tr>
+</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

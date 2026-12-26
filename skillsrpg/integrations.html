@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Integrations · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Integrations</h1><p>Install the plugin and it works. Nothing here is required.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What you get</th>
+<th>Lite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MythicMobs</td>
+<td>Bosses that pay their own XP, split by damage</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>LevelledMobs</td>
+<td>More XP from mobs with a higher level</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>QuestForge 3.0+</td>
+<td>Quests that ask for levels, casts or XP, and pay XP</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ItemForge 4.0+</td>
+<td>Items that need a skill level or hit harder with it</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Citizens</td>
+<td>NPCs that teach a skill</td>
+<td>No</td>
+</tr>
+<tr>
+<td>CrateForge 2.0+</td>
+<td>Abilities, XP boosters and XP as crate prizes</td>
+<td>XP only</td>
+</tr>
+<tr>
+<td>DiscordSRV</td>
+<td>A message on Discord when somebody reaches level 100</td>
+<td>No</td>
+</tr>
+<tr>
+<td>ItemsAdder, Oraxen, Nexo, MMOItems</td>
+<td>XP for custom blocks and tools, and items that go with a skill</td>
+<td>No</td>
+</tr>
+<tr>
+<td>HudForge</td>
+<td>The mana bar in your HUD</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mythicmobs-xp-for-a-boss">MythicMobs: XP for a boss</h2>
+<p>In <code>combat-xp.yml</code>, under <code>bosses</code>:</p>
+<pre><code class="language-yaml">  bosses:
+    mythic-tier-1: 1500
+    mythic-tier-2: 4000
+    message: true
+    mobs:
+      SkeletonKing: 2     # tier 2: 4000 XP
+      AngrySludge: 800    # 10 or more is the XP itself
+      Hydra: 100%         # 1 XP for each point of health it has
+      AncientDragon:
+        xp: 150%
+        name:             # optional, for the message
+          en: &quot;Ancient Dragon&quot;
+          es: &quot;Dragón Anciano&quot;
+</code></pre>
+<p>The name is the one in the <code>mobs/*.yml</code> of MythicMobs. A boss in the list pays nothing per hit. When it dies, its XP is split between everyone who hit it by share of damage, in the skill they hit with, and each player reads what they earned. The multiplier of each weapon counts too, the same as in any hit: an axe pays 1.2 times and a bow 1.5 (<code>per-melee-hit</code> and <code>per-projectile-hit</code> in <code>xp-sources.yml</code>, or <code>skills</code> in this file if it is enabled). The percentage is of the most health the boss has when it dies: use it for bosses that get tougher with more players or on harder settings.</p>
+<p>A boss that leaves without falling pays each player for the damage they did: take half its health and you earn half the XP. The same goes for a player who disconnects in the middle of the fight, and for a server that stops. If the boss comes back, it does not pay for the same damage twice.</p>
+<p>The message uses the name the boss has in MythicMobs. With <code>name</code> you write another, or one per language: each player reads the one of their game, or the one a PlaceholderAPI placeholder says if you put it in <code>bosses.language</code>. A language you did not write falls back to the <code>language</code> of config.yml.</p>
+<p>It works with <code>enabled: false</code> at the top of that file. The other MythicMobs mobs pay like any mob.</p>
+<h2 id="levelledmobs-xp-by-level">LevelledMobs: XP by level</h2>
+<pre><code class="language-yaml">integrations:
+  levelledmobs:
+    xp-percent-per-level: 2
+    max-xp-percent: 100
+</code></pre>
+<p>Each level above 1 adds that percentage to the XP of your hits and kills. With 2, a level 26 mob gives 50% more. <code>0</code> turns it off. After an update your config.yml does not have these lines, so nothing changes until you add them.</p>
+<h2 id="questforge-skill-quests">QuestForge: skill quests</h2>
+<pre><code class="language-yaml">id: sword_path
+name: &quot;The path of the sword&quot;
+description: &quot;Train, cast, come back.&quot;
+objectives:
+  - type: skillsrpg:skill_level
+    skill: swords
+    amount: 12
+  - type: skillsrpg:cast
+    ability: axes.titan_strike
+  - type: skillsrpg:earn_xp
+    skill: swords
+    amount: 200
+  - type: skillsrpg:total_level
+    amount: 60
+rewards:
+  custom:
+    - type: skillsrpg:xp
+      skill: mining
+      amount: 5000
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Objective</th>
+<th>Settings</th>
+<th>Counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skillsrpg:skill_level</code></td>
+<td><code>skill</code>, <code>amount</code></td>
+<td>The level of a skill. What the player already has counts</td>
+</tr>
+<tr>
+<td><code>skillsrpg:total_level</code></td>
+<td><code>amount</code></td>
+<td>The levels of all the skills together</td>
+</tr>
+<tr>
+<td><code>skillsrpg:cast</code></td>
+<td><code>ability</code> or <code>skill</code> (neither = any), <code>amount</code></td>
+<td>Abilities cast</td>
+</tr>
+<tr>
+<td><code>skillsrpg:earn_xp</code></td>
+<td><code>skill</code> (empty = any), <code>amount</code></td>
+<td>XP earned from that moment</td>
+</tr>
+</tbody>
+</table>
+<p>In a dialogue, <code>if: skillsrpg:level:swords:12</code> and <code>if: skillsrpg:total_level:60</code> show an option only to whoever has those levels. Put <code>"!skillsrpg:level:swords:12"</code> for the opposite.</p>
+<p>The lines players read come in the language of SkillsRPG (<code>link</code> in the lang file). A skill or ability that does not exist keeps that quest off, and the console says which.</p>
+<h2 id="items-that-go-with-a-skill">Items that go with a skill</h2>
+<p>In <code>config.yml</code>:</p>
+<pre><code class="language-yaml">item-skills:
+  &quot;itemforge:fang_blade&quot;:
+    skill: swords
+    level: 20
+    damage-percent-per-level: 0.5
+    max-damage-percent: 40
+    damage-players: false
+  NETHERITE_PICKAXE:
+    skill: mining
+    level: 50
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level</code></td>
+<td>Below it the item does not hit, shoot, break blocks or cast. <code>0</code> = anybody can use it</td>
+</tr>
+<tr>
+<td><code>damage-percent-per-level</code></td>
+<td>This much more damage for each level of the skill, arrows and the abilities cast with it included</td>
+</tr>
+<tr>
+<td><code>max-damage-percent</code></td>
+<td>The most it can add. 50 if you leave it out</td>
+</tr>
+<tr>
+<td><code>damage-players</code></td>
+<td><code>false</code> = that extra damage only counts against mobs. <code>true</code> if you leave it out</td>
+</tr>
+</tbody>
+</table>
+<p>The item is <code>itemforge:&lt;id&gt;</code>, the id of ItemsAdder, Oraxen, Nexo or MMOItems, or a normal item such as <code>NETHERITE_SWORD</code>. A normal item does not include the custom items made from it. An ItemForge item that has been upgraded also answers to the id it started with. Armor is not covered: it can be worn at any level. <code>/skills admin reload</code> applies the changes.</p>
+<h3 id="inside-an-itemforge-ability">Inside an ItemForge ability</h3>
+<pre><code class="language-yaml">conditions:
+  - { type: skill_level, skill: swords, level: 30 }
+actions:
+  - { type: skill_xp, skill: swords, amount: 40 }
+</code></pre>
+<p>Both are in the ItemForge ability editor too.</p>
+<h2 id="citizens-skill-trainers">Citizens: skill trainers</h2>
+<ol>
+<li>Look at an NPC from close up.</li>
+<li>Write <code>/skills admin trainer swords</code>. With <code>all</code>, it teaches every skill.</li>
+</ol>
+<p>A right click on that NPC opens the page of the skill, on Bedrock too. <code>/skills admin trainer off</code> takes it away and <code>/skills admin trainer list</code> shows them all with their place. It is kept with the NPC, so it survives a restart and moving it. From the console, choose the NPC first with <code>/npc select &lt;id&gt;</code>.</p>
+<pre><code class="language-yaml">integrations:
+  citizens:
+    enabled: true
+    learn-only-from-trainers: false
+</code></pre>
+<p>With <code>learn-only-from-trainers: true</code>, abilities are only learned and improved within 8 blocks of a trainer of that skill. Anywhere else, the button says who teaches it and how far away they are. A skill with no trainer is learned as always, so you can place them little by little.</p>
+<h2 id="crateforge-prizes">CrateForge: prizes</h2>
+<p>In the <code>rewards</code> of a prize:</p>
+<pre><code class="language-yaml">rewards:
+  - type: skill_ability          # learns it. If they have it, one rank more; at the top, a skill point
+    ability: swords.death_blossom
+  - type: skill_booster          # XP boost for that player
+    skill: mining                # leave it out for every skill
+    boost: x2                    # x2, x1.5 or 50%
+    time: 30m                    # it only runs while they are online
+  - type: SKILL_XP
+    skill: mining
+    amount: 500
+</code></pre>
+<p>A prize with a mistake is left out when the crate loads, and the console says what is wrong.</p>
+<h2 id="discordsrv-level-100-on-discord">DiscordSRV: level 100 on Discord</h2>
+<pre><code class="language-yaml">integrations:
+  discordsrv:
+    levels: [100]
+    rebirths: true
+    channel: &quot;&quot;
+</code></pre>
+<p><code>levels</code> are the levels that are announced, <code>[50, 100]</code> for two. <code>channel</code> is a name from the <code>Channels</code> of DiscordSRV; empty is its main channel. The text is in the lang file, <code>link.discord-level</code> and <code>link.discord-rebirth</code>; leave one empty and it is not sent. Levels given by an admin and vanished players are not announced. After an update your config.yml does not have these lines, so nothing is sent until you add them.</p>
+<h2 id="itemsadder-oraxen-nexo-and-mmoitems-blocks-and-tools">ItemsAdder, oraxen, nexo and MMOItems: blocks and tools</h2>
+<p>In <code>xp-sources.yml</code>, with the id of that plugin:</p>
+<pre><code class="language-yaml">custom:
+  enabled: true
+  blocks:
+    ruby_ore: { skill: mining, xp: 70 }
+  tools:
+    forest_pick: 1.5             # 50% more XP with that tool
+</code></pre>
+<p>The ids of Nexo and Oraxen are written alone (<code>ruby_ore</code>) and the ones of ItemsAdder with their namespace (<code>myitems:ruby_ore</code>).</p>
+<h2 id="mcmmo-auraskills-ecoskills-mmocore-and-jobs">McMMO, AuraSkills, EcoSkills, MMOCore and jobs</h2>
+<p>They do the same job as SkillsRPG, so with both on a block gives XP twice. If one is running, the console says so when the server starts, and operators read it when they join. It also gives the command that brings the levels over; for operators, one click writes it in the chat. Jobs is only mentioned when <code>modules.jobs</code> is on, because then both pay. To silence it, <code>integrations.warn-clashes: false</code>.</p>
+<h3 id="bringing-the-levels-over">Bringing the levels over</h3>
+<p><code>/skills admin import &lt;mcmmo|auraskills|ecoskills|mmocore&gt;</code> tells you what it found and changes nothing. Add <code>confirm</code> to do it. Levels only go up, a player who already has more here keeps it, and imported levels do not pay level rewards. If the old plugin went up to 1000, add <code>divide 10</code>. If it stops half way, <code>resume</code> goes on from there.</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>Where it reads</th>
+<th>What goes where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mcMMO</td>
+<td><code>mcMMO/flatfile/mcmmo.users</code></td>
+<td>Herbalism to Farming, Repair to Smithing, Acrobatics to Agility, Taming to Bond; the rest to the skill with the same name. Crossbows, Tridents and Maces stay out</td>
+</tr>
+<tr>
+<td>AuraSkills</td>
+<td><code>AuraSkills/userdata</code></td>
+<td>Foraging to Woodcutting, Fighting to Swords, Forging to Smithing; Healing stays out</td>
+</tr>
+<tr>
+<td>EcoSkills</td>
+<td><code>eco/data.db</code>, or <code>eco/data.yml</code> in older versions</td>
+<td>Combat to Swords, Armory to Defense, Exploration to Endurance. A skill of your own goes over if one here has the same id</td>
+</tr>
+<tr>
+<td>MMOCore</td>
+<td><code>MMOCore/userdata</code></td>
+<td>Smelting and Smithing to Smithing (the higher one). A profession of your own goes over if a skill here has the same id. The class level stays out</td>
+</tr>
+</tbody>
+</table>
+<p>Only what is on disk can be read. With mcMMO, AuraSkills or MMOCore on MySQL, move them to files first. With EcoSkills, write <code>data-handler: sqlite</code> in <code>eco/config.yml</code> and restart: eco brings its players over by itself.</p>
+<h2 id="hudforge-the-mana-bar">HudForge: the mana bar</h2>
+<p>HudForge 2.1 reads the mana by itself; the <code>mana</code> section of its config.yml has the placeholders. With a bar drawn in a resource pack, install PacketEvents too: without it, the bar hides for a few seconds each time a cast writes its line. To keep only that one, set <code>hud.mana-bossbar: false</code> in SkillsRPG.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

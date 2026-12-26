@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkillsRPG — Synergies · TTS-Studio docs</title>
-<meta name="description" content="Fifteen skills, 65 abilities and a reason to specialise">
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 <li><a class='' href='../dominionforge/index.html'>DominionForge</a>
 </li>
 <li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
-<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
@@ -62,101 +62,137 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Synergies</h1><p>Synergies are a special eighth layer of progression — <strong>8 powerful cross-skill abilities</strong> that reward players who invest across multiple skill trees instead of specializing in one.</p>
-<h2 id="how-synergies-work">How synergies work</h2>
-<p>A synergy unlocks <strong>automatically</strong> when a player reaches <strong>level 50 in both qualifying skills</strong>. No points required. No quest to complete. The plugin fires a <code>SkillLevelUpEvent</code> <code>SynergyGateCheck</code> — if both required skills are ≥ 50, the synergy ability is granted at rank 1 and the player receives a chat notification.</p>
-<p>Synergies:</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Synergies</h1><p>A synergy is a bonus that opens when a player has enough level in <strong>two or three skills</strong>. There are <strong>18</strong>, and all of them ask for level 50 in each skill.</p>
+<h2 id="how-they-work">How they work</h2>
 <ul>
-<li>Cannot be purchased or revoked manually (no admin command to remove them except <code>/skills admin lock</code>).</li>
-<li>Survive a respec — they depend on skill levels, not point allocations.</li>
-<li>Are equippable to the active ability bar like any other ability.</li>
-<li>Are lost if skill levels fall below 50 (e.g. via <code>/skills admin setlevel</code>).</li>
+<li>They open by themselves: when the last level is reached, on join if the player already had the levels, or after <code>/skills admin setlevel</code>. The player gets a message and a sound.</li>
+<li>They work on their own. There is nothing to buy, equip or cast, and they cost no mana.</li>
+<li>Once open, they stay open, also after a respec or if a level is lowered.</li>
+<li>Players see them in <code>/skills synergies</code>, with what each one asks for.</li>
+<li>Blocks placed by players do not count for the ones about mining, digging and logging.</li>
 </ul>
-<h2 id="the-8-synergies">The 8 synergies</h2>
+<h2 id="the-18-synergies">The 18 synergies</h2>
 <table>
 <thead>
 <tr>
 <th>Synergy</th>
-<th>Required Skills</th>
-<th>Mechanic</th>
+<th>Skills</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Riposte</strong></td>
 <td>Swords + Defense</td>
-<td>On block with a shield within 1s of a melee hit, deal 150% of the blocked damage back as a burst.</td>
+<td>Blocking with a shield returns 30% of the hit to the attacker.</td>
 </tr>
 <tr>
-<td><strong>BattleDance</strong></td>
+<td><strong>Battle Dance</strong></td>
 <td>Swords + Archery</td>
-<td>Alternating melee ranged melee hits each deal +20% damage, stackable up to 3× while the chain is unbroken.</td>
+<td>A hit with the sword less than 5 s after hitting with the bow in your hand (or the other way round) deals 20% more.</td>
 </tr>
 <tr>
 <td><strong>Stoneshield</strong></td>
 <td>Mining + Defense</td>
-<td>While holding a pickaxe, gain a passive damage-absorption shield that regenerates every 30s.</td>
+<td>Every 10 stone or ore blocks: Absorption I for 30 s.</td>
 </tr>
 <tr>
-<td><strong>ResourceSurge</strong></td>
+<td><strong>Resource Surge</strong></td>
 <td>Mining + Woodcutting</td>
-<td>Every 100th block broken triggers a 10s surge: +50% XP from all gather actions and a chance to double drops.</td>
+<td>5% chance of double drops on stone, ores and logs.</td>
 </tr>
 <tr>
-<td><strong>HuntersPatience</strong></td>
+<td><strong>Hunter's Patience</strong></td>
 <td>Archery + Farming</td>
-<td>After standing still for 3s, the next arrow deals +80% damage and applies a 3s root.</td>
+<td>Arrows that hit after you stood still for 2 s deal 15% more.</td>
 </tr>
 <tr>
-<td><strong>BerserkersEdge</strong></td>
+<td><strong>Berserker's Edge</strong></td>
 <td>Axes + Woodcutting</td>
-<td>Killing a mob with an axe while your health is below 50% grants a 5s damage buff (+30%) and restores 5 mana.</td>
+<td>Axe damage grows with hunger, up to 50% more with the bar empty.</td>
 </tr>
 <tr>
 <td><strong>Provider</strong></td>
 <td>Farming + Fishing</td>
-<td>Harvesting a crop or catching a fish has a 15% chance to generate a second identical drop and grant +10 mana.</td>
+<td>Every 5 s, Regeneration I for you and the players within 8 blocks.</td>
 </tr>
 <tr>
 <td><strong>Anchor</strong></td>
 <td>Defense + Fishing</td>
-<td>While fishing, damage taken is reduced by 25%. Hooking a fish immediately ends the damage-reduction window and deals AoE knockback to nearby mobs.</td>
+<td>30% less damage while in water or next to it.</td>
+</tr>
+<tr>
+<td><strong>Hot Forge</strong></td>
+<td>Mining + Smithing</td>
+<td>25% chance that an ore gives 8 durability back to your tool.</td>
+</tr>
+<tr>
+<td><strong>Herbalist</strong></td>
+<td>Alchemy + Farming</td>
+<td>10% chance that a ripe crop gives Speed, Haste or Regeneration for 15 s.</td>
+</tr>
+<tr>
+<td><strong>Harpooner</strong></td>
+<td>Spears + Fishing</td>
+<td>Spears and tridents, also thrown, deal 25% more to a target in the water.</td>
+</tr>
+<tr>
+<td><strong>Nimble Archer</strong></td>
+<td>Agility + Archery</td>
+<td>Arrows that hit within 3 s of sprinting deal 15% more.</td>
+</tr>
+<tr>
+<td><strong>Fist Dance</strong></td>
+<td>Unarmed + Agility</td>
+<td>Each punch in a row (less than 3 s apart) adds 5%, up to 25%.</td>
+</tr>
+<tr>
+<td><strong>Mole</strong></td>
+<td>Excavation + Mining</td>
+<td>Every 20 blocks of earth, stone or ore: Haste I for 10 s.</td>
+</tr>
+<tr>
+<td><strong>Pack Shield</strong></td>
+<td>Bond + Defense</td>
+<td>15% less damage with a tamed animal of yours within 10 blocks.</td>
+</tr>
+<tr>
+<td><strong>Venom Blade</strong></td>
+<td>Alchemy + Swords</td>
+<td>15% chance to poison with the sword, Poison I for 4 s.</td>
+</tr>
+<tr>
+<td><strong>Complete Warrior</strong></td>
+<td>Swords + Defense + Agility</td>
+<td>Every fourth sword hit deals 40% more and gives Speed I for 3 s.</td>
+</tr>
+<tr>
+<td><strong>Craftsman</strong></td>
+<td>Smithing + Mining + Woodcutting</td>
+<td>Every 40 blocks of stone, ore or log: 20 durability back and Haste II for 10 s.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="synergy-gate-check">Synergy gate check</h2>
-<p>The check runs every time a <code>SkillLevelUpEvent</code> fires. Logic:</p>
-<pre><code>for each Synergy S:
-  if player.skillLevel(S.skillA) &gt;= 50
-  and player.skillLevel(S.skillB) &gt;= 50
-  and not player.hasAbility(S.abilityId):
-      grantAbility(player, S.abilityId, rank=1)
-      notify(player)
+<h2 id="change-them-or-write-your-own">Change them or write your own</h2>
+<p>Everything is in <code>plugins/SkillsRPG/synergies.yml</code>: each synergy is a <strong>trigger</strong>, some <strong>conditions</strong> and some <strong>effects</strong>. Change a number, delete an entry or add a new one, then restart. The list of triggers, conditions and effects is at the top of the file.</p>
+<pre><code class="language-yaml">synergies:
+  night_miner:
+    requires: { mining: 30, defense: 20 }
+    name: &quot;&lt;#FF8A5C&gt;&lt;b&gt;Night Miner&quot;
+    description: &quot;&lt;gray&gt;Ores may give you Resistance.&quot;
+    trigger: break-block
+    conditions:
+      block: [&quot;*_ORE&quot;]
+      natural-block: true
+      chance: 20
+    effects:
+      potion: { type: RESISTANCE, seconds: 6, level: 1 }
 </code></pre>
-<p>The check is O(8) — trivially fast. It also runs on player join so levels set offline are reconciled immediately on next login.</p>
-<h2 id="synergy-yaml-schema">Synergy YAML schema</h2>
-<p>Synergy abilities use the same YAML schema as other abilities with <code>type: SYNERGY</code>. The engine enforces that synergy abilities are never rankable and cannot appear in the base ability purchase flow.</p>
-<pre><code class="language-yaml">abilities:
-  riposte:
-    id: riposte
-    skill: swords          # primary skill (determines which tree displays it)
-    type: SYNERGY
-    pattern: InstantDamage
-    pvp-enabled: true
-    max-rank: 1
-    rank-params:
-      1:
-        reflect-multiplier: 1.5
-        mana-cost: 0          # synergies often cost 0 mana to keep them feel passive
-        cooldown-seconds: 1
-    icon: SHIELD
-    name: &quot;&lt;gold&gt;Riposte&quot;
-    lore:
-      - &quot;&lt;gray&gt;Block a hit within 1s of taking melee damage&quot;
-      - &quot;&lt;gray&gt;to reflect &lt;b&gt;150%&lt;/b&gt; of the blocked amount.&quot;
-      - &quot;&quot;
-      - &quot;&lt;yellow&gt;Requires: &lt;white&gt;Swords 50 + Defense 50&quot;
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>An entry with a mistake is switched off and the console says which one and why. The rest keep working.</p>
+<ul>
+<li><strong>Coming from an older version:</strong> your file keeps working as it is. The new synergies are not added by themselves; see them with <code>/skills admin newcontent</code> and add them with <code>/skills admin newcontent confirm</code>.</li>
+<li><strong>Switch them all off:</strong> <code>modules.synergies: false</code> in config.yml.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Presets · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Presets</h1><p>A preset sets the numbers of the plugin for a kind of server in one go: <code>/skills admin preset &lt;name&gt;</code>, from the console or in the game. Permission <code>skillsrpg.admin.preset</code> (operators). The Lite edition does not have them.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>For</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>Whoever comes from mcMMO</td>
+<td>No mana. Each ability takes from 1 to 5 minutes to come back. Mobs pay XP by the health they lose, with the mcMMO table. Synergies, trials and daily challenges off</td>
+</tr>
+<tr>
+<td><code>rpg</code></td>
+<td>The one it ships with</td>
+<td>Mana, short waits and everything on</td>
+</tr>
+<tr>
+<td><code>survival</code></td>
+<td>Survival where nothing comes easy</td>
+<td>Rare ores pay from 2 to 6 times more. Abilities cost 25% more mana and take 50% longer. Mana comes back slower. Spawner mobs give no XP, and rebirth stars give no extra XP</td>
+</tr>
+<tr>
+<td><code>skyblock</code></td>
+<td>SkyBlock and OneBlock</td>
+<td>Ores pay little, because they come out of a generator. Crops and fish pay about half as much again. Spawner mobs give half the usual XP</td>
+</tr>
+<tr>
+<td><code>pvp</code></td>
+<td>PvP and Factions</td>
+<td>Abilities do 60% of their damage to players. For 10 seconds after a hit between players, nobody dashes, blinks or leaps away. Rolling does not make you invulnerable to players, and disarming is rarer. Trials off</td>
+</tr>
+<tr>
+<td><code>light</code></td>
+<td>A small server</td>
+<td>Two abilities per skill. Synergies, companions, rebirth, trials, boosters and daily challenges off</td>
+</tr>
+</tbody>
+</table>
+<p><code>/skills admin preset</code> on its own lists them and marks the one you have.</p>
+<h2 id="going-back">Going back</h2>
+<p><code>/skills admin preset undo</code> leaves your files exactly as they were, comments included. Every time you put a preset, the files it changes are copied first to <code>plugins/SkillsRPG/backups/preset-&lt;date&gt;/</code>. If you use <code>undo</code> again, you return to the preset.</p>
+<p>From one preset you can go straight to another: what the first one changed and the second does not name goes back to the shipped number.</p>
+<h2 id="what-it-touches">What it touches</h2>
+<p><code>config.yml</code>, <code>abilities.yml</code>, <code>combat-xp.yml</code> and <code>xp-sources.yml</code>, and in them only what the table says. <code>classic</code>, <code>rpg</code> and <code>survival</code> write the mana and the wait of every ability, over the ones you had changed. Everything else stays as you left it, and so do the levels of your players, the texts and the abilities you deleted. The abilities of <a href="your-own-skills.html">your own skills</a> are not changed.</p>
+<p>Almost everything works at once. If a preset switches parts of the plugin on or off, or limits the abilities, it asks you to restart.</p>
+<p>After that, change whatever you like with <code>/skills admin editor</code> or in the files.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

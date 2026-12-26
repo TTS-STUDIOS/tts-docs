@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — XP boosters · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>XP boosters</h1><p>A booster gives more XP for a while. It can be <strong>for everybody</strong>, for an event, or <strong>for one player</strong>, for your store. It covers every skill or only one. Players see it at the top of the screen with a countdown.</p>
+<h2 id="start-one">Start one</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/skills admin boost global x2 1h</code></td>
+<td>Double XP for everybody, in every skill, for one hour</td>
+</tr>
+<tr>
+<td><code>/skills admin boost global 50% 1d mining</code></td>
+<td>50% more XP in Mining for everybody, for one day</td>
+</tr>
+<tr>
+<td><code>/skills admin boost global x2 1h all Steve</code></td>
+<td>Double XP for everybody, with the name of Steve in the notice and in the bar</td>
+</tr>
+<tr>
+<td><code>/skills admin boost player Steve x2 30m</code></td>
+<td>Double XP for Steve, for 30 minutes</td>
+</tr>
+<tr>
+<td><code>/skills admin boost list [player]</code></td>
+<td>What is running and what waits in line</td>
+</tr>
+<tr>
+<td><code>/skills admin boost stop &lt;global\|player&gt;</code></td>
+<td>Stop the ones for everybody, with the ones in line, or all of a player</td>
+</tr>
+</tbody>
+</table>
+<p>Write the boost as <code>x2</code>, <code>x1.5</code> or <code>50%</code>, and the time as <code>30m</code>, <code>1h30m</code> or <code>2d</code>. The permission is <code>skillsrpg.admin.boost</code>, and all of them work from the console.</p>
+<h2 id="in-your-store">In your store</h2>
+<p>Put the command in the package, with the name of the buyer the way your store writes it. In Tebex:</p>
+<pre><code>skills admin boost player {username} x2 1h
+skills admin boost global x2 1h all {username}
+</code></pre>
+<ul>
+<li>A booster of a player <strong>only counts down while they are online</strong>. If they leave, the rest is there when they come back.</li>
+<li>If the buyer is not on the server, it is kept and starts when they join. Nothing is lost.</li>
+<li>On a network with MySQL, the booster of a player goes with them. One for everybody runs on the server where you start it, so send the command to each one. One that waits for a player waits on the server that got the command.</li>
+</ul>
+<h2 id="how-they-add-up">How they add up</h2>
+<ul>
+<li>The same booster again from the same person adds its time: two of <code>x2 1h</code> are two hours.</li>
+<li><strong>The same one from two people takes turns.</strong> Ana buys <code>x2 1h</code> and then Beto buys another: the server reads at once that Beto adds an hour and when it starts. When the hour of Ana ends, the one of Beto starts on its own, with its title and his name. The time of the ones in line does not run, not even with the server off.</li>
+<li>Different ones add their extra: <code>x2</code> for everybody and <code>50%</code> of your own are +150%.</li>
+<li><code>max-percent</code> is the most that all of them give together.</li>
+<li><strong>A booster gives XP, not money.</strong> <code>modules.jobs</code> pays for the XP you would have earned without it, and your party gets its share without your booster.</li>
+<li>Boosted XP counts for <code>anti-abuse.max-xp-per-day</code>. If you sell boosters, set that limit with room for them.</li>
+</ul>
+<h2 id="what-the-player-sees">What the player sees</h2>
+<p>The bar at the top, a notice when one starts or ends, and <code>/skills boost</code> with everything that is running. While there is a booster, <code>/skills</code> has a bottle with the same list. Each player can hide the bar with a click there or with <code>/skills boost bar</code>; the booster still works.</p>
+<h2 id="one-bar-for-everything">One bar for everything</h2>
+<p>If another plugin has a bar of its own, both are seen, one under the other. To leave only one, switch off the bar of the other plugin and add its text to ours; they take turns every 5 seconds. It needs PlaceholderAPI and a plugin with placeholders:</p>
+<pre><code class="language-yaml">boosters:
+  bar-also:
+    - text: &quot;%yourplugin_text%&quot;
+      percent: &quot;%yourplugin_percent%&quot;
+</code></pre>
+<p><code>text</code> takes MiniMessage colors, and it is skipped while it is empty. <code>percent</code>, from 0 to 100, fills the bar.</p>
+<h2 id="settings">Settings</h2>
+<pre><code class="language-yaml">modules:
+  boosters: true
+
+boosters:
+  max-percent: 300
+  bar: true
+  announce: true
+  bar-also: []
+</code></pre>
+<p>The boosters for everybody are kept in <code>boosters.yml</code> and go on after a restart. Their clock does not stop while the server is off.</p>
+<h2 id="for-developers">For developers</h2>
+<p><code>SkillsRpgApi.startGlobalBooster(skill, percent, time)</code>, <code>giveBooster(player, skill, percent, time)</code> and <code>xpBoost(player, skill)</code>. A <code>null</code> skill means all of them. The placeholders are in <a href="placeholders.html">Placeholders</a>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

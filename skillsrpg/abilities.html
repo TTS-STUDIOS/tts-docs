@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SkillsRPG — Abilities · TTS-Studio docs</title>
-<meta name="description" content="Fifteen skills, 65 abilities and a reason to specialise">
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 <li><a class='' href='../dominionforge/index.html'>DominionForge</a>
 </li>
 <li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
-<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../questforge/index.html'>QuestForge</a>
 </li>
@@ -62,148 +62,104 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Abilities</h1><p>SkillsRPG has <strong>65 abilities</strong> (33 base and 32 milestone), plus <strong>8 synergies</strong> on top. All abilities are defined in YAML under <code>plugins/SkillsRPG/abilities/</code>.</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Abilities</h1><p>SkillsRPG has <strong>173 abilities</strong> in 20 skills, plus <strong>18 <a href="synergies.html">synergies</a></strong> on top. All abilities are in <code>plugins/SkillsRPG/abilities.yml</code>, and your own skills bring theirs in <a href="your-own-skills.html"><code>skills/</code></a>.</p>
 <h2 id="ability-types">Ability types</h2>
 <table>
 <thead>
 <tr>
 <th>Type</th>
-<th>Count</th>
-<th>How unlocked</th>
+<th>How many</th>
+<th>How a player gets it</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>BASE</strong></td>
-<td>33 (4 per skill, 1 for Excavation)</td>
-<td>Spend ability points earned on level-up. Unlocked at levels 5 / 15 / 30 / 45 / 70 with at least 1 point invested. Rankable up to max-rank.</td>
+<td>137</td>
+<td>With the points of each level up, or as the reward of a challenge in 44 of them. Every point more is one rank more</td>
 </tr>
 <tr>
 <td><strong>MILESTONE</strong></td>
-<td>32 (4 per skill)</td>
-<td>Granted automatically when the player completes a milestone quest at skill tiers 25 / 50 / 75 / 100. Not rankable — granted at rank 1.</td>
-</tr>
-<tr>
-<td><strong>SYNERGY</strong></td>
-<td>8</td>
-<td>Auto-unlocked when a player reaches level 50 in both qualifying skills. See <a href="synergies.html">Synergies</a>.</td>
+<td>36</td>
+<td>Only by finishing a <a href="milestones.html">challenge</a>. They have one rank</td>
 </tr>
 </tbody>
 </table>
-<h2 id="the-12-ability-patterns">The 12 ability patterns</h2>
-<p>Every ability declares exactly one pattern. The pattern determines what happens when the ability fires.</p>
+<h2 id="the-tree">The tree</h2>
+<p><code>/skills</code>, then a skill, or <code>/skill &lt;name&gt;</code>. The trunk goes from left to right with the level of the skill, and every ability is a branch at the level where it opens.</p>
 <table>
 <thead>
 <tr>
-<th>Pattern</th>
-<th>Description</th>
+<th>Color of the branch</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>InstantDamage</code></td>
-<td>Deals a one-shot burst of damage to the target immediately.</td>
+<td>Green</td>
+<td>The player has it. The number on the icon is its rank</td>
 </tr>
 <tr>
-<td><code>AoeBurst</code></td>
-<td>Applies an effect (damage, knockback, debuff) to all entities within a radius.</td>
+<td>Yellow</td>
+<td>Within reach: it costs points</td>
 </tr>
 <tr>
-<td><code>Dot</code></td>
-<td>Applies a damage-over-time effect that ticks for a configured duration.</td>
+<td>Orange</td>
+<td>The level is there, and it is won in a challenge</td>
 </tr>
 <tr>
-<td><code>BuffSelf</code></td>
-<td>Grants a temporary positive status effect (speed, strength, resistance, etc.) to the caster.</td>
-</tr>
-<tr>
-<td><code>DebuffTarget</code></td>
-<td>Applies a temporary negative status effect (slowness, weakness, etc.) to the target.</td>
-</tr>
-<tr>
-<td><code>Dash</code></td>
-<td>Launches the caster in a direction (forward by default, or toward/away from target).</td>
-</tr>
-<tr>
-<td><code>ProjectileMod</code></td>
-<td>Modifies the next projectile the player fires (additional velocity, pierce, on-hit effect).</td>
-</tr>
-<tr>
-<td><code>BlockInteractMod</code></td>
-<td>Modifies the next block interaction (instant mine, area mine, ore fortune boost, etc.).</td>
-</tr>
-<tr>
-<td><code>PassiveTick</code></td>
-<td>Fires on a server-side tick interval when the ability is equipped, regardless of manual activation.</td>
-</tr>
-<tr>
-<td><code>HealSelf</code></td>
-<td>Restores a configured amount of health to the caster instantly.</td>
-</tr>
-<tr>
-<td><code>Shield</code></td>
-<td>Absorbs incoming damage up to a configured amount for a set duration.</td>
-</tr>
-<tr>
-<td><code>ResourceConvert</code></td>
-<td>Converts one resource into another on activation (e.g. mana health, XP items).</td>
+<td>Gray</td>
+<td>More levels needed</td>
 </tr>
 </tbody>
 </table>
-<h2 id="ability-yaml-schema">Ability YAML schema</h2>
-<p>Each ability is one entry in its skill's YAML file (or a standalone file if you prefer):</p>
-<pre><code class="language-yaml">abilities:
-  power_strike:
-    id: power_strike           # unique string id — used in /skills admin unlock
-    skill: swords              # which skill this ability belongs to
-    type: BASE                 # BASE | MILESTONE | SYNERGY
-    pattern: InstantDamage     # one of the 12 patterns listed above
-    unlock-level: 5            # player must reach this skill level before the ability appears
-    points-to-unlock: 1        # ability points required to purchase rank 1
-    max-rank: 3                # maximum rank players can invest to
-    pvp-enabled: true          # if false, ability is blocked by the WorldGuard/ChunkClaim PvP check
-
-    # rank-params defines values at each rank (must have max-rank entries)
-    rank-params:
-      1:
-        damage-multiplier: 1.5
-        mana-cost: 15
-        cooldown-seconds: 10
-      2:
-        damage-multiplier: 2.0
-        mana-cost: 18
-        cooldown-seconds: 9
-      3:
-        damage-multiplier: 2.75
-        mana-cost: 22
-        cooldown-seconds: 7
-
-    icon: IRON_SWORD            # material for the ability item in the GUI
-    name: &quot;&lt;gold&gt;Power Strike&quot;  # MiniMessage display name
-    lore:
-      - &quot;&lt;gray&gt;A devastating strike that deals&quot;
-      - &quot;&lt;gray&gt;&lt;b&gt;{damage-multiplier}x&lt;/b&gt; weapon damage.&quot;
-      - &quot;&quot;
-      - &quot;&lt;yellow&gt;Mana: &lt;white&gt;{mana-cost}&quot;
-      - &quot;&lt;yellow&gt;Cooldown: &lt;white&gt;{cooldown-seconds}s&quot;
-</code></pre>
-<h3 id="key-notes">Key notes</h3>
+<p>Hover an ability to see what it does at the next rank, next to what it does now. Nothing to configure: the tree is drawn from <code>skill</code>, <code>type</code> and <code>unlock-level</code> in your abilities.yml. Up to 16 abilities a skill have a branch each; from 17 to 32 they sit closer together. The texts are under <code>gui.tree</code> in lang.</p>
+<h2 id="patterns">Patterns</h2>
+<p>Every ability has one pattern, which is what it does when it is cast. There are 26. The table with all of them, and the numbers each one takes, is in <a href="your-own-skills.html#abilities">Your own skills</a>. Two notes:</p>
 <ul>
-<li><code>{damage-multiplier}</code>, <code>{mana-cost}</code>, <code>{cooldown-seconds}</code> — any key from <code>rank-params</code> can be referenced in lore with <code>{key-name}</code> — the engine substitutes the current rank's value at display time.</li>
-<li><code>pvp-enabled: false</code> means the ability will not fire against player targets in PvP-flagged regions (WorldGuard or ChunkClaim). It still fires against mobs.</li>
-<li>MILESTONE and SYNERGY abilities should omit <code>points-to-unlock</code> and set <code>max-rank: 1</code>. Milestone lore can omit mana-cost if it fires passively as a grant.</li>
+<li><code>DASH</code>: <code>distance</code> is the blocks they travel on flat ground, times <code>abilities.dash-reach</code> in config.yml (1 in a new installation, 3.4 on a server updated from 2.x, which is what 2.x did). No dash goes beyond 32 blocks. With <code>dig: true</code> and a pickaxe in hand it opens a tunnel one block wide and two high, always 12 blocks for Tunneler whatever the reach.</li>
+<li><code>PASSIVE_TICK</code> is the one for the abilities that work on their own once learned, like Prospector or Thorns. It only works in the ones that come with the plugin.</li>
 </ul>
-<h2 id="rank-scaling">Rank scaling</h2>
-<p>When a player spends points to increase an ability rank, SkillsRPG reads the <code>rank-params</code> block for the new rank and recalculates all derived values (damage, mana cost, cooldown, etc.). There is no interpolation — each rank's full param set is defined explicitly.</p>
-<p>Players can only increase ranks, not decrease them, except via the respec flow which resets all base-ability ranks to 0 and refunds points.</p>
+<p>Some abilities do more than their pattern: arrows in a fan, hits that build up, a blow that hurts more when the foe is about to fall. That is the <code>mechanic</code> section, explained at the top of abilities.yml.</p>
+<h2 id="how-an-ability-is-written">How an ability is written</h2>
+<pre><code class="language-yaml">abilities:
+  swords.bleed:                # the id: used in /skills admin unlock and in milestones.yml
+    pattern: DOT               # what it does, from the table of patterns
+    skill: swords
+    type: BASE                 # BASE, or MILESTONE if only a challenge gives it
+    unlock-level: 10
+    points-to-unlock: 1        # points for each rank
+    max-rank: 2
+    ranks:                     # one line per rank; cost is mana and cd the seconds until the next cast
+      1: { tick-damage: 1.0, duration: 4, tick-interval: 1, cost: 15, cd: 8 }
+      2: { tick-damage: 1.5, duration: 5, tick-interval: 1, cost: 15, cd: 8 }
+    icon: REDSTONE
+    name: &quot;&lt;red&gt;&lt;b&gt;Bleed&quot;
+    lore:
+      - &quot;&lt;gray&gt;Apply bleeding to target.&quot;
+    pvp-enabled: true          # false: it never affects players
+</code></pre>
+<ul>
+<li>The menu writes the numbers under the description by itself, in the language of your server. In <code>lore</code>, say only what it does.</li>
+<li><code>/skills admin editor</code> changes these numbers from a menu, without opening the file.</li>
+<li><code>target-range</code> in a rank is how far the target can be, in blocks.</li>
+</ul>
+<h2 id="damage-to-players">Damage to players</h2>
+<p><code>abilities.damage-to-players</code> in config.yml is what every ability does to players compared with creatures: <code>0.6</code> is 60%. <code>pvp-multiplier</code>, in the <code>mechanic</code> of one ability, is the same for that one, and both multiply.</p>
+<ul>
+<li>An arrow keeps the damage of the bow. Only what the ability adds to it is cut.</li>
+<li>Steel Arm, the passive of Unarmed, adds to the hits of the Unarmed abilities too, and is cut the same way.</li>
+<li><code>abilities.no-escape-seconds</code> stops dashes, blinks and leaps for a moment after a hit between players.</li>
+</ul>
 <h2 id="the-ability-bar">The ability bar</h2>
-<p>Players have a <strong>3-slot active ability bar</strong> (expands to 4 at total level 200+). To equip abilities:</p>
+<p>Players have a bar of <strong>3 abilities</strong>, and 4 from total level 200. To equip abilities:</p>
 <ol>
 <li>Open <code>/skills</code> <strong>Equip Abilities</strong>.</li>
-<li>Click an ability to assign it to the active slot.</li>
-<li>In-game: <strong>F</strong> (default swap-hand key) cycles the active slot. The active ability fires when swap-hand is pressed while already on that slot.</li>
+<li>Click an ability to put it in a free slot.</li>
+<li><strong>F</strong> (the swap-hands key) goes from one slot to the next. Right click with the tool of that skill in your hand casts the active one.</li>
 </ol>
-<p>MILESTONE and SYNERGY abilities can also be assigned to the bar. SYNERGY abilities are available as soon as both qualifying skills reach level 50.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>On Bedrock, press sneak twice in a row with the tool in your hand. On a touch screen two taps on the button are enough, whether you were sneaking or not. The first ability of the bar that is ready and goes with that tool goes off. <code>/skills cast</code> opens a form to choose. See <a href="config.html#bedrock"><code>bedrock</code></a>.</p>
+<p>MILESTONE abilities can also be assigned to the bar. Synergies work on their own and do not use a slot.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

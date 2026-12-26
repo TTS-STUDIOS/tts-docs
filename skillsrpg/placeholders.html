@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Placeholders · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Placeholders</h1><p>SkillsRPG has 53 placeholders for <a href="https://www.spigotmc.org/resources/6245/">PlaceholderAPI</a>, for your scoreboard, tab list, chat, menus or holograms. There is nothing to download with <code>/papi ecloud</code>: they are there as soon as both plugins are on the server. <code>modules.placeholders: false</code> in config.yml turns them off.</p>
+<p><code>&lt;skill&gt;</code> is the id of a skill: <code>swords</code>, <code>axes</code>, <code>archery</code>, <code>defense</code>, <code>unarmed</code>, <code>agility</code>, <code>spears</code>, <code>mining</code>, <code>woodcutting</code>, <code>excavation</code>, <code>smithing</code>, <code>alchemy</code>, <code>farming</code>, <code>fishing</code>, <code>bond</code>, <code>enchanting</code>, <code>cooking</code>, <code>endurance</code>, <code>sorcery</code> or <code>trading</code>. <code>&lt;board&gt;</code> is <code>total</code> or a skill.</p>
+<p>Try any of them in the game with <code>/papi parse me %skillsrpg_total_level%</code>.</p>
+<h2 id="skills">Skills</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_level_&lt;skill&gt;%</code></td>
+<td>Level in that skill</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_xp_&lt;skill&gt;%</code></td>
+<td>All the XP earned in it</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_xp_max_&lt;skill&gt;%</code></td>
+<td>XP the current level asks for</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_xp_pct_&lt;skill&gt;%</code></td>
+<td>Progress to the next level, 0-100</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_xp_left_&lt;skill&gt;%</code></td>
+<td>XP missing for the next level</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_name_&lt;skill&gt;%</code></td>
+<td>Name of the skill in the language of the server</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_total_level%</code></td>
+<td>All the levels added up</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_best_skill%</code></td>
+<td>The skill with the most XP. <code>-</code> if there is none</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_best_level%</code></td>
+<td>The level of that skill</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_unspent%</code></td>
+<td>Ability points not spent yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="xp-boosters">XP boosters</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_booster_&lt;skill&gt;%</code></td>
+<td>Extra XP the player has now in that skill from boosters, in percent. <code>0</code> if none</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_global%</code></td>
+<td>The strongest booster for everybody, in percent. <code>0</code> if none</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_global_skill%</code></td>
+<td>What it covers: a skill or "every skill"</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_global_time%</code></td>
+<td>Time left, like <code>59:32</code>. Empty if there is none</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_global_seconds%</code></td>
+<td>The same in seconds</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_global_by%</code></td>
+<td>Who paid for it. Empty if nobody is named</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_global_waiting%</code></td>
+<td>How many wait in line</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_own%</code></td>
+<td>The strongest booster of the player, in percent</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_own_skill%</code></td>
+<td>What it covers</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_own_time%</code></td>
+<td>Time left</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_booster_own_seconds%</code></td>
+<td>The same in seconds</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rebirth-trials-and-challenges">Rebirth, trials and challenges</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_stars_&lt;skill&gt;%</code></td>
+<td>Stars in that skill</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_stars_total%</code></td>
+<td>All the stars</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_title%</code></td>
+<td>The title they wear, with its stars. Empty if none</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_trials_passed%</code></td>
+<td>Trials passed</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_trials_total%</code></td>
+<td>Trials open on this server</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_trial_time_&lt;id&gt;%</code></td>
+<td>Best time in that trial, like <code>0:41.3</code>. <code>-</code> if not passed</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_challenges_active%</code></td>
+<td>Challenges in progress</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_challenges_done%</code></td>
+<td>Challenges finished</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_synergies%</code></td>
+<td>Synergies open</td>
+</tr>
+</tbody>
+</table>
+<h2 id="daily-and-weekly-challenges">Daily and weekly challenges</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_daily_done%</code></td>
+<td>Today: finished</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_total%</code></td>
+<td>Today: how many there are</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_time%</code></td>
+<td>Today: time left until the new ones, like <code>5 h 12 min</code></td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_&lt;n&gt;_name%</code></td>
+<td>Today: name of number <code>&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_&lt;n&gt;_progress%</code></td>
+<td>Today: what the player has done in it</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_&lt;n&gt;_goal%</code></td>
+<td>Today: what it asks for</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_weekly_done%</code></td>
+<td>This week: finished</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_weekly_total%</code></td>
+<td>This week: how many there are</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_weekly_time%</code></td>
+<td>This week: time left until the new ones, like <code>5 h 12 min</code></td>
+</tr>
+<tr>
+<td><code>%skillsrpg_weekly_&lt;n&gt;_name%</code></td>
+<td>This week: name of number <code>&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>%skillsrpg_weekly_&lt;n&gt;_progress%</code></td>
+<td>This week: what the player has done in it</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_weekly_&lt;n&gt;_goal%</code></td>
+<td>This week: what it asks for</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abilities">Abilities</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_mana%</code></td>
+<td>Mana now</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_mana_max%</code></td>
+<td>Most mana the player can have</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_mana_abilities%</code></td>
+<td>How many unlocked abilities spend mana</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_ability%</code></td>
+<td>The ability selected in the bar. Empty if none</td>
+</tr>
+</tbody>
+</table>
+<h2 id="leaderboards">Leaderboards</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_top_&lt;board&gt;_&lt;n&gt;_name%</code></td>
+<td>Name of the player in position <code>&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>%skillsrpg_top_&lt;board&gt;_&lt;n&gt;_level%</code></td>
+<td>Their level</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_top_&lt;board&gt;_&lt;n&gt;_xp%</code></td>
+<td>Their XP</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_rank_&lt;board&gt;%</code></td>
+<td>Position of the player, or <code>-</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="player-level-modulesplayer-level">Player level (<code>modules.player-level</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_nivel%</code></td>
+<td>Player level, 1-50</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_pl%</code></td>
+<td>Points of player level</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_pl_missing%</code></td>
+<td>Points missing for the next one</td>
+</tr>
+</tbody>
+</table>
+<p>The leaderboard ones and those of <code>booster_global</code> work without a player, so they are fine in a hologram.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

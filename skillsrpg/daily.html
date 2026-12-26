@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Daily and weekly challenges · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Daily and weekly challenges</h1><p>Every player gets <strong>three small challenges a day</strong> and <strong>one big one a week</strong>, each with their own: slay 20 mobs with a sword, cook 30 portions of food, run 2000 blocks. They come up at random among the skills of your server, and the first one is always from one of the five skills that player plays the most. Open them with <code>/skills daily</code>, from the hub of <code>/skills</code> or from the challenges menu.</p>
+<ul>
+<li>They change at midnight, and the weekly one on Mondays. What the player had half done is lost.</li>
+<li><strong>They pay XP and never money</strong>, unless you decide otherwise. The XP is a part of what the next level of that skill asks for (25% for one of the day, 100% for the one of the week), so it is worth it at level 5 and at level 90.</li>
+<li>The goal grows with the level of the player in that skill. It is set when the challenge comes up and does not move after that.</li>
+<li>Once a day a player can swap one they do not like for another.</li>
+<li>Boosters, Jobs and parties do not multiply the reward.</li>
+<li>What gives no XP does not count: creative, AFK, <code>anti-abuse.disabled-worlds</code>, blocks placed by players.</li>
+<li>A challenge nobody could finish on your server never comes up. The ones of Bond are only for players with a companion.</li>
+</ul>
+<p>They are not the challenges of <code>/skills challenges</code>: those are done once and open an ability. A fight can count for both.</p>
+<h2 id="settings">Settings</h2>
+<pre><code class="language-yaml">modules:
+  daily: true
+
+daily:
+  per-day: 3
+  per-week: 1
+  changes-per-day: 1
+  timezone: &quot;&quot;            # Europe/Madrid, for example. Empty = the one of the server
+  notice: true            # the message with the new ones
+  notice-seconds: 8
+  reward: { xp: 25%, money: 0, commands: [], text: &quot;&quot; }
+  weekly-reward: { xp: 100%, money: 0, commands: [], text: &quot;&quot; }
+</code></pre>
+<p><code>xp</code> can also be a plain number. <code>money</code> needs Vault. <code>commands</code> run from the console with <code>{player}</code>, <code>{uuid}</code>, <code>{challenge}</code> and <code>{skill}</code>, and <code>text</code> is how the menu calls what they give.</p>
+<h2 id="your-own-dailyyml">Your own: daily.yml</h2>
+<p>There are 37 for the day and 20 for the week. Delete the ones you do not want and add yours:</p>
+<pre><code class="language-yaml">daily:
+  mining.diamonds:
+    skill: mining
+    condition: block_break_count
+    params: { material: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE] }
+    goal: 3-12            # 3 at level 1 of Mining, 12 at level 100
+    level: 20             # only from Mining 20
+    icon: DIAMOND
+    name: &quot;&lt;aqua&gt;&lt;b&gt;Diamond Day&quot;
+    description: &quot;&lt;gray&gt;Mine {goal} diamond ores.&quot;
+    reward: { xp: 40%, commands: [&quot;give {player} diamond 2&quot;], text: &quot;&lt;aqua&gt;2 diamonds&quot; }
+</code></pre>
+<p>The conditions and their <code>params</code> are the 20 of the <a href="milestones.html">milestones</a>. <code>/skills admin reload</code> loads the changes. One with a mistake is skipped and the console says which one and why.</p>
+<h2 id="placeholders">Placeholders</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_daily_done%</code></td>
+<td>Challenges of the day finished</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_total%</code></td>
+<td>How many there are today</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_time%</code></td>
+<td>Time left until the new ones, like <code>5 h 12 min</code></td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_&lt;n&gt;_name%</code></td>
+<td>Name of number <code>&lt;n&gt;</code> of today</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_&lt;n&gt;_progress%</code></td>
+<td>What the player has done in it</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_daily_&lt;n&gt;_goal%</code></td>
+<td>What it asks for</td>
+</tr>
+</tbody>
+</table>
+<p>The same six exist with <code>weekly</code> instead of <code>daily</code>.</p>
+<h2 id="for-admins-and-developers">For admins and developers</h2>
+<ul>
+<li><code>skillsrpg.daily</code> (everybody by default): get challenges. <code>skillsrpg.admin.daily</code>: the command below.</li>
+<li><code>/skills admin daily new &lt;player&gt;</code>: new challenges for today and for the week.</li>
+<li><code>DailyDoneEvent</code> fires when one is finished, with the player, its id, the skill, whether it is the weekly one and whether it was the last one left.</li>
+<li>On a network with MySQL the challenges of a player go with them. Use the same <code>timezone</code> on every server.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

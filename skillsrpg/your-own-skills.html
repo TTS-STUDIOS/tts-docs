@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Your own skills · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Your own skills</h1><p>You can add skills of your own, as many as you like, without any code. Each <code>.yml</code> file in <code>plugins/SkillsRPG/skills/</code> is one skill, with its XP, its passives, its abilities, its challenges and its synergies. It shows in every menu, in the leaderboards, in the profile and in the placeholders like the ones that come with the plugin.</p>
+<blockquote>
+<p>Not in SkillsRPG Lite. To switch this off: <code>modules.own-skills: false</code>.</p>
+</blockquote>
+<h2 id="try-the-example">Try the example</h2>
+<ol>
+<li>Open <code>plugins/SkillsRPG/skills/archaeology.yml</code> and write <code>enabled: true</code>.</li>
+<li>Restart the server.</li>
+<li>Dig some gravel with a shovel and look at <code>/skill archaeology</code>.</li>
+</ol>
+<p>Archaeology earns XP by digging, brushing and opening loot chests. It has four abilities, two passives, two challenges and two synergies, and the file explains every line.</p>
+<h2 id="make-yours">Make yours</h2>
+<p>Copy a file with another name: <code>stone_cutting.yml</code> is the skill <code>stone_cutting</code>. Small letters, numbers and <code>_</code>. A short one that works as it is:</p>
+<pre><code class="language-yaml">enabled: true
+name: Stone Cutting
+description: Every wall starts with one good stone.
+icon: STONECUTTER
+cast-tools: [&quot;*_PICKAXE&quot;]
+xp:
+  break-block: { STONE: 1, &quot;*_ORE&quot;: 4 }
+  craft: { STONE_BRICKS: 1 }
+passives:
+  clean_cut:
+    name: Clean Cut
+    description: &quot;{value} chance of double drops.&quot;
+    icon: STONE_BRICKS
+    chance-per-level: 0.2
+    trigger: break-block
+    conditions: { block: [STONE, DEEPSLATE], natural-block: true }
+    effects: { extra-drops: 1 }
+abilities:
+  hammer:
+    pattern: AOE_BURST
+    name: &quot;&lt;gray&gt;&lt;b&gt;Hammer Blow&quot;
+    description: Hits everything around you.
+    icon: IRON_PICKAXE
+    unlock-level: 5
+    ranks:
+      1: { damage: 4, radius: 3, cost: 15, cd: 12 }
+      2: { damage: 6, radius: 3.5, cost: 17, cd: 11 }
+</code></pre>
+<p>The name and the description can be one text, or one per language: <code>name: { en: Archaeology, es: Arqueología }</code>.</p>
+<h2 id="where-the-xp-comes-from">Where the XP comes from</h2>
+<table>
+<thead>
+<tr>
+<th>In <code>xp:</code></th>
+<th>What to write</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>break-block</code></td>
+<td><code>{ BLOCK: xp }</code></td>
+<td>Blocks placed by players never count, and crops only when ripe</td>
+</tr>
+<tr>
+<td><code>kill</code></td>
+<td><code>{ CREATURE: xp }</code></td>
+<td>Creatures from spawners give what <code>combat-xp.yml</code> says. Players only if you write <code>PLAYER</code></td>
+</tr>
+<tr>
+<td><code>hit</code></td>
+<td>a number</td>
+<td>Per point of damage. Bosses that share their XP are left out</td>
+</tr>
+<tr>
+<td><code>brush</code></td>
+<td>a number</td>
+<td>Per suspicious block brushed (1.20 or newer)</td>
+</tr>
+<tr>
+<td><code>loot-chest</code></td>
+<td>a number</td>
+<td>The first time a loot chest is opened</td>
+</tr>
+<tr>
+<td><code>craft</code>, <code>smelt</code>, <code>fish</code>, <code>eat</code></td>
+<td><code>{ ITEM: xp }</code></td>
+<td>For each item</td>
+</tr>
+<tr>
+<td><code>brew</code></td>
+<td><code>{ INGREDIENT: xp }</code></td>
+<td>Per bottle</td>
+</tr>
+<tr>
+<td><code>enchant</code></td>
+<td>a number</td>
+<td>Per level the enchantment asks for</td>
+</tr>
+<tr>
+<td><code>trade</code></td>
+<td>a number</td>
+<td>Per trade with a villager</td>
+</tr>
+<tr>
+<td><code>breed</code>, <code>tame</code>, <code>shear</code></td>
+<td><code>{ CREATURE: xp }</code></td>
+<td>For each animal</td>
+</tr>
+<tr>
+<td><code>travel</code></td>
+<td><code>{ walk, sprint, swim, glide: blocks }</code></td>
+<td>How many blocks for 1 XP</td>
+</tr>
+</tbody>
+</table>
+<p><code>"*"</code> is everything else and <code>"*_ORE"</code> is every ore. A number alone counts for everything: <code>fish: 5</code>. With <code>held-item: ["*_SHOVEL"]</code>, breaking, killing and hitting only count with that in the hand. The rest of the rules are the ones of every skill: no XP in creative, in the worlds you switched off or while AFK, and the daily cap, the boosters and the party work too.</p>
+<p><code>levels: { base: 100, exponent: 2.0, max-level: 100 }</code> says how much XP each level asks for.</p>
+<h2 id="passives">Passives</h2>
+<p>A passive has a <strong>trigger</strong>, some <strong>conditions</strong> and some <strong>effects</strong>, the same as a <a href="synergies.html">synergy</a>. Two things are its own: <code>from-level</code>, where it opens, and <code>chance-per-level</code>, how much its chance grows with each level (<code>max-chance</code> stops it). Write <code>{value}</code> in the description to show the chance the player has now.</p>
+<p>The effect <code>find: { BONE: 40, FLINT: 10 }</code> drops one item of the list; the bigger the number, the more often it turns up. It works in synergies.yml too.</p>
+<h2 id="abilities">Abilities</h2>
+<p>They are written like the ones in <code>abilities.yml</code>. <code>cost</code> is the mana and <code>cd</code> the seconds until the next cast. The easy way is to copy the ranks of one that does what you want.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Numbers of each rank</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSTANT_DAMAGE</code></td>
+<td>damage</td>
+<td>One hard hit</td>
+</tr>
+<tr>
+<td><code>AOE_BURST</code></td>
+<td>damage, radius</td>
+<td>Hits everything around you</td>
+</tr>
+<tr>
+<td><code>DOT</code></td>
+<td>tick-damage, tick-interval, duration</td>
+<td>Damage little by little</td>
+</tr>
+<tr>
+<td><code>CHAIN</code></td>
+<td>damage, jumps, radius, falloff</td>
+<td>Jumps from one foe to the next</td>
+</tr>
+<tr>
+<td><code>HOOK</code></td>
+<td>damage, pull</td>
+<td>Pulls the target to you</td>
+</tr>
+<tr>
+<td><code>TRAP</code></td>
+<td>damage, radius, root, duration</td>
+<td>Waits on the ground for the first foe</td>
+</tr>
+<tr>
+<td><code>ZONE</code></td>
+<td>tick-damage, tick-heal, radius, duration</td>
+<td>An area that hurts foes or heals you</td>
+</tr>
+<tr>
+<td><code>COMBO</code></td>
+<td>hits, window, bonus-damage</td>
+<td>A bonus after several hits in a row</td>
+</tr>
+<tr>
+<td><code>MARK</code></td>
+<td>multiplier, duration</td>
+<td>The target takes more damage</td>
+</tr>
+<tr>
+<td><code>REFLECT</code></td>
+<td>fraction, duration</td>
+<td>Returns part of the damage</td>
+</tr>
+<tr>
+<td><code>DEBUFF_TARGET</code></td>
+<td>stat, magnitude, duration</td>
+<td>A potion effect on the target</td>
+</tr>
+<tr>
+<td><code>BUFF_SELF</code></td>
+<td>stat, magnitude, duration</td>
+<td>A potion effect on you</td>
+</tr>
+<tr>
+<td><code>STANCE</code></td>
+<td>effect, magnitude, mana-per-second</td>
+<td>An effect that spends mana while it is on</td>
+</tr>
+<tr>
+<td><code>SHIELD</code></td>
+<td>absorb-amount, duration</td>
+<td>Golden hearts</td>
+</tr>
+<tr>
+<td><code>HEAL_SELF</code></td>
+<td>hp-amount</td>
+<td>Heals you at once</td>
+</tr>
+<tr>
+<td><code>CHANNEL</code></td>
+<td>heal-per-second, duration</td>
+<td>Heals you while you stay still</td>
+</tr>
+<tr>
+<td><code>DASH</code></td>
+<td>distance</td>
+<td>Launches you forward</td>
+</tr>
+<tr>
+<td><code>BLINK</code></td>
+<td>distance, damage</td>
+<td>Teleports you a few blocks</td>
+</tr>
+<tr>
+<td><code>LEAP</code></td>
+<td>power, lift, damage</td>
+<td>A jump that hurts on landing</td>
+</tr>
+<tr>
+<td><code>SUMMON</code></td>
+<td>entity, count, health, duration</td>
+<td>Creatures on your side for a while</td>
+</tr>
+<tr>
+<td><code>PROJECTILE_MOD</code></td>
+<td>velocity-mult, gravity-mult, pierce, arrows</td>
+<td>Changes your next shot</td>
+</tr>
+<tr>
+<td><code>BLOCK_INTERACT_MOD</code></td>
+<td>range, max-blocks</td>
+<td>The next block takes the ones of its kind with it</td>
+</tr>
+<tr>
+<td><code>RESOURCE_CONVERT</code></td>
+<td>source-type, target-type, rate</td>
+<td>Turns one item into another</td>
+</tr>
+<tr>
+<td><code>SMELT_LOOT</code></td>
+<td>duration</td>
+<td>What you mine comes out smelted</td>
+</tr>
+<tr>
+<td><code>RIFT_CLAW</code></td>
+<td>duration</td>
+<td>Dig at once with the shovel</td>
+</tr>
+</tbody>
+</table>
+<p><code>stat</code>, <code>effect</code> and similar take the name of a potion effect, like <code>SPEED</code> or <code>NIGHT_VISION</code>.</p>
+<h2 id="challenges-and-synergies">Challenges and synergies</h2>
+<ul>
+<li><code>challenges:</code> the number is the level that starts it, and <code>reward</code> is one of the abilities of the skill. The conditions are in <a href="milestones.html">Milestones</a>.</li>
+<li><code>synergies:</code> the same as in <a href="synergies.html">Synergies</a>, and <code>requires</code> can name your skills.</li>
+</ul>
+<h2 id="change-it-later">Change it later</h2>
+<ul>
+<li><strong>Numbers</strong> of a skill that is running: <code>/skills admin editor</code>, or the file and <code>/skills admin reload</code>.</li>
+<li><strong>A new skill</strong>, a new passive, challenge or synergy, or switching one off: restart.</li>
+<li><strong>Players keep their level</strong> when a skill is off or its file is missing. It comes back with the file.</li>
+<li><strong>A mistake</strong> switches off only the part that has it. The console says which one and why.</li>
+<li><strong>On a network with one MySQL</strong>, a skill can be on some servers only. On the others its level, points and abilities are kept, and its slot on the bar says it is from another server.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

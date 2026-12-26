@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Mastery trials · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Mastery trials</h1><p>A trial is a fight on your own, in a room, with its own rules. Win and you open an ability on the spot, without waiting for the challenge that gives the same one. Open them with <code>/skills trials</code>, from the hub of <code>/skills</code>, or from the page of the skill.</p>
+<p>Nobody loses anything in a trial: items, levels, health and hunger come back as they were, and the player returns to the place they came from. If the server goes down in the middle, they return there when they join again.</p>
+<h2 id="set-it-up-in-one-minute">Set it up in one minute</h2>
+<p>Players see nothing until there is a room. Two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/skills admin trial build [name]</code></td>
+<td>Builds a small example arena where you stand and uses it. It needs flat ground with 31x31 free blocks, and it refuses to build if anything is in the way</td>
+</tr>
+<tr>
+<td><code>/skills admin trial room &lt;name&gt; [radius]</code></td>
+<td>Uses a room of yours. Stand in its centre, looking where the enemy should appear. Radius from 6 to 32, 12 if you leave it out</td>
+</tr>
+</tbody>
+</table>
+<p>One player per room at a time. The rest wait in line and get a message when it is their turn, so more rooms mean more players at once. <code>/skills admin trial list</code> shows them, <code>remove &lt;name&gt;</code> forgets one (its blocks stay).</p>
+<p>If the room is in a protected region, it has to allow mobs spawned by plugins, and the world cannot be in Peaceful.</p>
+<h2 id="the-three-examples">The three examples</h2>
+<table>
+<thead>
+<tr>
+<th>Trial</th>
+<th>Opens at</th>
+<th>Rules</th>
+<th>Ability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Duel</td>
+<td>Swords 50</td>
+<td>Beat the Blade Master in 90 s, only with the sword. Five hits and it is over</td>
+<td>Duelist</td>
+</tr>
+<tr>
+<td>The Shade</td>
+<td>Archery 100</td>
+<td>Beat the Wind Shade in 120 s, only with the bow. It never stays in one place, and eight arrows that hit nothing end it</td>
+<td>Rain of Arrows</td>
+</tr>
+<tr>
+<td>The Siege</td>
+<td>Defense 100</td>
+<td>Hold on for 60 s against five waves. Six hits and it is over; what the shield stops does not count</td>
+<td>Aegis</td>
+</tr>
+</tbody>
+</table>
+<p>Special attacks are always painted in red on the ground before they land, so a trial is about moving well and not about gear. <code>max-hit</code> limits how much health an enemy loses in one blow, so strong gear does not end the fight in two.</p>
+<p>If the player already has the ability, it goes up one rank for free; at the top rank they earn one skill point. A trial pays once. After that they can come back to beat their time. Its creatures give no XP, no drops and no progress in challenges.</p>
+<h2 id="your-own-trials-trialsyml">Your own trials: trials.yml</h2>
+<pre><code class="language-yaml">trials:
+  axes.butcher:
+    skill: axes
+    level: 50
+    reward-ability: axes.cleaver
+    commands: [&quot;give {player} diamond 5&quot;]
+    room: [crypt, tower]
+    goal: kill
+    seconds: 90
+    rules: { weapon: AXE, lives: 4, healing: false }
+    icon: IRON_AXE
+    name: &quot;&lt;red&gt;&lt;b&gt;The Butcher&quot;
+    enemy: &quot;&lt;red&gt;&lt;b&gt;Butcher&quot;
+    description: &quot;&lt;gray&gt;Four hits and you are on the menu.&quot;
+    waves:
+      - { type: PIGLIN_BRUTE, health: 160, damage: 9, max-hit: 12, hand: IRON_AXE, moves: { slam: 6, charge: 9 }, move-damage: 10 }
+      - { type: &quot;mythic:MyBoss&quot;, after: 40 }
+</code></pre>
+<p>The top of the file explains every key. <code>/skills admin reload</code> loads the changes. A trial with a mistake is skipped and the console says which one and why; the rest work.</p>
+<h2 id="settings">Settings</h2>
+<pre><code class="language-yaml">modules:
+  trials: true
+
+trials:
+  retry-seconds: 10
+  broadcast: true
+  allowed-commands: [msg, tell, r, reply, w]
+</code></pre>
+<h2 id="placeholders">Placeholders</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%skillsrpg_trials_passed%</code></td>
+<td>Trials the player has passed</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_trials_total%</code></td>
+<td>Trials open on this server</td>
+</tr>
+<tr>
+<td><code>%skillsrpg_trial_time_&lt;id&gt;%</code></td>
+<td>Their best time, like <code>0:41.3</code>. <code>-</code> if they have not passed it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="for-admins-and-developers">For admins and developers</h2>
+<ul>
+<li><code>skillsrpg.trials</code> (everybody by default): enter the trials. <code>skillsrpg.admin.trial</code>: the commands above.</li>
+<li><code>/skills admin trial reset &lt;player&gt; &lt;trial&gt;</code>: they can pass it again as if it was the first time.</li>
+<li><code>TrialEndEvent</code> fires when a trial ends, with the trial, whether it was won, whether it was the first time and the time.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='companions.html'>Companions</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

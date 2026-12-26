@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillsRPG — Companions · TTS-Studio docs</title>
+<meta name="description" content="Twenty skills, 173 abilities and a demo to try them">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class=' activo' href='../skillsrpg/index.html'>SkillsRPG</a>
+<ul class='nav-sub'><li><a href='../skillsrpg/commands.html'>Commands and permissions</a></li><li><a href='../skillsrpg/config.html'>Configuration reference</a></li><li><a href='../skillsrpg/abilities.html'>Abilities</a></li><li><a href='../skillsrpg/boosters.html'>XP boosters</a></li><li><a href='../skillsrpg/companions.html'>Companions</a></li><li><a href='../skillsrpg/daily.html'>Daily and weekly challenges</a></li><li><a href='../skillsrpg/demo.html'>Demo with practice dummies</a></li><li><a href='../skillsrpg/every-command.html'>Every command</a></li><li><a href='../skillsrpg/integrations.html'>Integrations</a></li><li><a href='../skillsrpg/milestones.html'>Milestones</a></li><li><a href='../skillsrpg/placeholders.html'>Placeholders</a></li><li><a href='../skillsrpg/presets.html'>Presets</a></li><li><a href='../skillsrpg/rebirth.html'>Rebirth</a></li><li><a href='../skillsrpg/synergies.html'>Synergies</a></li><li><a href='../skillsrpg/trials.html'>Mastery trials</a></li><li><a href='../skillsrpg/your-own-skills.html'>Your own skills</a></li><li><a href='../skillsrpg/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Companions</h1><p>Pets and mounts with their own level and a tree of upgrades. Players open them with <code>/skills bond</code>.</p>
+<h2 id="how-they-work">How they work</h2>
+<ul>
+<li><strong>Seal.</strong> A tree opens when the player has the seal of that companion. Give it with the permission <code>skillsrpg.bond.seal.&lt;seal&gt;</code>, with <code>/skills admin bond seal &lt;player&gt; &lt;seal&gt;</code>, or list your own permissions under <code>companions.seal-permissions</code> in config.yml.</li>
+<li><strong>Out.</strong> The upgrades work only while the companion is out. Your pet plugin tells SkillsRPG which one it is (see below); for tests, <code>/skills admin bond out &lt;player&gt; &lt;id&gt;</code> and <code>away</code>.</li>
+<li><strong>Level.</strong> A pet out earns all the XP of its affine skills and 25% of the rest. A mount earns 1 XP every 10 blocks, plus the XP of its affine skill. Each level gives 1 point. The level cap of pets is 10 plus 1 for every 5 levels of Bond, up to 30; mounts reach 20.</li>
+<li><strong>Nodes.</strong> They are bought in order: 1, 3 and 5 points in pets; 1, 2 and 4 in mounts. The first reset is free.</li>
+<li><strong>PvP.</strong> For 10 s after a hit between players, every number is halved and the nodes marked PvE only stop working.</li>
+<li>The same bonus from a pet and a mount does not add up: the higher one counts.</li>
+</ul>
+<h2 id="active-abilities">Active abilities</h2>
+<p>Every companion has one: the last node of one of its branches.</p>
+<ul>
+<li><strong>Key.</strong> On foot, sneak and press swap hands (F) for the ability of the pet. Riding, press F for the one of the mount. While there is no ability to use, F works as always. <code>companions.cast-key: false</code> in config.yml switches the key off.</li>
+<li><strong>Command.</strong> <code>/skills cast pet</code> and <code>/skills cast mount</code>. There is also a button in the tree. On Bedrock, <code>/skills cast</code> has them next to your abilities.</li>
+<li>Only hostile mobs are hit, never animals or villagers. The one that also works on players is Pin.</li>
+<li>Climb and Bloom ask ClaimsForge, WorldGuard, GriefPrevention, Towny, Lands and Residence, and do nothing where the player cannot build.</li>
+<li>Bosses take the damage, but are not slowed, pulled or distracted.</li>
+</ul>
+<h2 id="saddlebags">Saddlebags</h2>
+<p>The Bull and the Golden Gecko carry 9, 18 or 27 slots, each its own. They open with <code>/skills bag</code> or from the tree while that mount is out. The items are saved with the player's inventory, in the same file, so a server crash cannot duplicate or lose them. On a network each server has its own bags, like the inventory; if a plugin syncs inventories between servers, turn on its persistent data option and the bags travel too. They close when a player hits you and stay closed for 10 s. After a reset the items are still there: the bag opens only to take them out. If you remove SkillsRPG, what was inside stays in the player file and is there again when you put the plugin back.</p>
+<h2 id="pets">Pets</h2>
+<h3 id="wolf-pup">Wolf Pup</h3>
+<p>Id <code>wolf</code> · seal <code>wolf</code> · affine skills: Swords, Defense</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fang</strong></td>
+<td>6% chance your hit opens "Bite" (1 damage/s, 3 s)</td>
+<td>10% and 4 s</td>
+<td>14% and 5 s; with Swords 50, x1.25 (does not stack with Bleed)</td>
+</tr>
+<tr>
+<td><strong>Pack</strong></td>
+<td>With a party mate within 8 blocks, you both deal +2% damage to mobs</td>
+<td>+4%</td>
+<td>+6% and killing a mob heals you 1 heart (every 8 s)</td>
+</tr>
+<tr>
+<td><strong>Guardian</strong></td>
+<td>-3% damage from mobs</td>
+<td>-5%</td>
+<td>Active "Howl": mobs within 6 blocks target you and get Slowness I for 3 s; 45 s cooldown (PvE only)</td>
+</tr>
+<tr>
+<td><strong>Tracker</strong></td>
+<td>Sneak to see a trail to the nearest hostile mob within 60 blocks</td>
+<td>The strongest mob within 24 blocks glows for 5 s (every 30 s)</td>
+<td>It glows for 10 s and you get +5% Swords xp meanwhile</td>
+</tr>
+</tbody>
+</table>
+<h3 id="river-otter">River Otter</h3>
+<p>Id <code>otter</code> · seal <code>otter</code> · affine skills: Fishing, Defense</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Current</strong></td>
+<td>Swim 10% faster (1.21+) and +5 s of air</td>
+<td>20% and +15 s of air</td>
+<td>30% and +30 s of air</td>
+</tr>
+<tr>
+<td><strong>Net</strong></td>
+<td>+5% Fishing xp</td>
+<td>+1 level of Luck of the Sea (chance +2%)</td>
+<td>1 in 20 fish brings an extra treasure from the fishing table</td>
+</tr>
+<tr>
+<td><strong>Healing Tide</strong></td>
+<td>In water or rain, Regeneration I for 2 s every 20 s</td>
+<td>every 15 s</td>
+<td>every 10 s; nothing out of the water</td>
+</tr>
+<tr>
+<td><strong>Abyssal</strong></td>
+<td>+5% damage to water mobs (drowned, guardians)</td>
+<td>+10%</td>
+<td>Active "Bubble": in water, 8 s of underwater breathing and an upward push; 60 s cooldown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ember-salamander">Ember Salamander</h3>
+<p>Id <code>salamander</code> · seal <code>ember</code> · affine skills: Mining, Axes</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ember</strong></td>
+<td>4% chance to smelt ore when mining (if you have no Auto-Smelt)</td>
+<td>8%</td>
+<td>12% and the furnace xp</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>-5% fire damage</td>
+<td>-10%</td>
+<td>-15% and 2 s without burning after leaving lava (every 60 s); does not stack with Ember Boots</td>
+</tr>
+<tr>
+<td><strong>Breath</strong></td>
+<td>5% chance to ignite the mob for 2 s</td>
+<td>8% and 3 s</td>
+<td>Active "Flare": 4-block cone, 4 fire damage to mobs; 40 s cooldown (PvE only)</td>
+</tr>
+<tr>
+<td><strong>Nether Loot</strong></td>
+<td>+4% loot from Nether mobs</td>
+<td>+8%</td>
+<td>+12% (does not stack with Looting on the Raider Axe)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lion-cub">Lion Cub</h3>
+<p>Id <code>lion</code> · seal <code>lion</code> · affine skills: Axes, Agility</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lightning</strong></td>
+<td>+1% Critical Strike</td>
+<td>+2%</td>
+<td>+3%; doubled during a storm</td>
+</tr>
+<tr>
+<td><strong>Roar</strong></td>
+<td>Your Berserker ability lasts +1 s</td>
+<td>+2 s</td>
+<td>+3 s and its cooldown is 2 s shorter</td>
+</tr>
+<tr>
+<td><strong>Leap</strong></td>
+<td>No fall damage up to 4 blocks</td>
+<td>6 blocks</td>
+<td>8 blocks (does not stack with "Cat Fall": the best one counts)</td>
+</tr>
+<tr>
+<td><strong>Mane</strong></td>
+<td>Killing a mob grants Speed I for 2 s</td>
+<td>3 s</td>
+<td>Active "Thunder": a lightning bolt (no fire) deals 6 damage to the mob you look at; 60 s cooldown (PvE only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="desert-scorpion">Desert Scorpion</h3>
+<p>Id <code>scorpion</code> · seal <code>scorpion</code> · affine skills: Archery, Swords</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stinger</strong></td>
+<td>5% chance of Poison I for 2 s with arrows</td>
+<td>8% and 3 s</td>
+<td>12% and 4 s (does not stack with Poison Arrow)</td>
+</tr>
+<tr>
+<td><strong>Dusk</strong></td>
+<td>At night, +3% ranged damage to mobs</td>
+<td>+5%</td>
+<td>+8%</td>
+</tr>
+<tr>
+<td><strong>Carapace</strong></td>
+<td>-3% projectile damage</td>
+<td>-6%</td>
+<td>-9%</td>
+</tr>
+<tr>
+<td><strong>Pin</strong></td>
+<td>See the mob's level when aiming</td>
+<td>See its health</td>
+<td>Active "Pin": mark a target for 6 s: +12% of your damage against it (+6% if it is a player); 40 s cooldown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="bull-calf">Bull Calf</h3>
+<p>Id <code>bull</code> · seal <code>bull</code> · affine skills: Defense, Farming</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plow</strong></td>
+<td>+3% extra harvest</td>
+<td>+6%</td>
+<td>+9% (does not stack with Abundant Harvest: the highest +3)</td>
+</tr>
+<tr>
+<td><strong>Charge</strong></td>
+<td>5% chance to push the mob that hits you</td>
+<td>8%</td>
+<td>10% and +2 damage</td>
+</tr>
+<tr>
+<td><strong>Stubborn</strong></td>
+<td>+5% knockback resistance</td>
+<td>+10%</td>
+<td>+15%</td>
+</tr>
+<tr>
+<td><strong>Stomp</strong></td>
+<td>-2% damage from mobs</td>
+<td>-4%</td>
+<td>Active "Stomp": 3-block area, Slowness II for 2 s on mobs; 30 s cooldown (PvE only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="baby-kraken">Baby Kraken</h3>
+<p>Id <code>kraken</code> · seal <code>tide</code> · affine skills: Swords, Fishing</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spike</strong></td>
+<td>+3% damage with trident/spear</td>
+<td>+6%</td>
+<td>+9%</td>
+</tr>
+<tr>
+<td><strong>Surge</strong></td>
+<td>A trident with Loyalty returns 15% sooner</td>
+<td>30%</td>
+<td>45% and +5% trident damage in rain</td>
+</tr>
+<tr>
+<td><strong>Cold Current</strong></td>
+<td>In water, 5% chance of Slowness I for 2 s on the mob you hit</td>
+<td>8%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td><strong>Whirlpool</strong></td>
+<td>-4% damage in water</td>
+<td>-8% (does not stack with the Anchor synergy)</td>
+<td>Active "Whirlpool": pulls mobs within 5 blocks toward you; 35 s cooldown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="treasure-snake">Treasure Snake</h3>
+<p>Id <code>snake</code> · seal <code>hoard</code> · affine skills: Mining</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Greed</strong></td>
+<td>+2% job money (within the 1,500 $/h cap)</td>
+<td>+4%</td>
+<td>+6%</td>
+</tr>
+<tr>
+<td><strong>Gold Sense</strong></td>
+<td>Mining gold or emerald ore: 1% chance to reveal the ores around it</td>
+<td>2%</td>
+<td>3%</td>
+</tr>
+<tr>
+<td><strong>Glimmer</strong></td>
+<td>Loot chests nobody has opened glow within 8 blocks</td>
+<td>12 blocks</td>
+<td>Active "Glimmer": for 8 s you see gold ore and loot chests nobody has opened within 16 blocks, through walls; 120 s cooldown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shadow-raven">Shadow Raven</h3>
+<p>Id <code>raven</code> · seal <code>shade</code> · affine skills: Archery, Defense</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lookout</strong></td>
+<td>Whoever hits you glows for 2 s (works in PvP: it is information)</td>
+<td>3 s</td>
+<td>4 s and visible through walls within 16 blocks</td>
+</tr>
+<tr>
+<td><strong>Ink</strong></td>
+<td>4% chance of Blindness for 1 s on the mob you hit</td>
+<td>6%</td>
+<td>8% (PvE only)</td>
+</tr>
+<tr>
+<td><strong>Scavenger</strong></td>
+<td>+2% combat xp</td>
+<td>+4%</td>
+<td>+6%</td>
+</tr>
+<tr>
+<td><strong>Flock</strong></td>
+<td>Warns in the action bar if a rare mob is within 30 blocks</td>
+<td>and an arrow shows its direction</td>
+<td>Active "Flock": mobs within 5 blocks lose their target for 3 s; 50 s cooldown (PvE only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="breeze-bird">Breeze Bird</h3>
+<p>Id <code>bird</code> · seal <code>wind</code> · affine skills: Agility, Woodcutting</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Glide</strong></td>
+<td>Slow Falling for 1 s when you fall into the void (every 120 s)</td>
+<td>2 s</td>
+<td>3 s, and if you fall anyway you return to safe ground</td>
+</tr>
+<tr>
+<td><strong>Gust</strong></td>
+<td>Speed I for 5 s when you stop sprinting (after 2 s of sprint)</td>
+<td>8 s</td>
+<td>12 s</td>
+</tr>
+<tr>
+<td><strong>Feather</strong></td>
+<td>No fall damage up to 4 blocks</td>
+<td>8 blocks</td>
+<td>12 blocks</td>
+</tr>
+<tr>
+<td><strong>Gale</strong></td>
+<td>+3% Woodcutting xp</td>
+<td>+6%</td>
+<td>Active "Gale": a 6-block forward leap with no damage; 45 s cooldown</td>
+</tr>
+</tbody>
+</table>
+<h3 id="walking-sprout">Walking Sprout</h3>
+<p>Id <code>sprout</code> · seal <code>root</code> · affine skills: Farming, Woodcutting</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Roots</strong></td>
+<td>Crops within 6 blocks of the pet grow 5% faster</td>
+<td>8%</td>
+<td>12%</td>
+</tr>
+<tr>
+<td><strong>Pollen</strong></td>
+<td>+3% extra harvest</td>
+<td>+6%</td>
+<td>+9% (does not stack with Plow)</td>
+</tr>
+<tr>
+<td><strong>Sap</strong></td>
+<td>Your Regrowth ability gives +1 sapling</td>
+<td>+2</td>
+<td>+3</td>
+</tr>
+<tr>
+<td><strong>Bloom</strong></td>
+<td>Free bone meal every 10 min</td>
+<td>every 6 min</td>
+<td>Active "Bloom": bone meal for every crop and sapling within 4 blocks; 180 s cooldown (not in other players' claims)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eagle-chick">Eagle Chick</h3>
+<p>Id <code>eagle</code> · seal <code>eagle</code> · affine skills: Archery, Swords</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Talon</strong></td>
+<td>+3% damage to mobs</td>
+<td>+5%</td>
+<td>+8%</td>
+</tr>
+<tr>
+<td><strong>Sky</strong></td>
+<td>Projectiles drop -4%</td>
+<td>-8%</td>
+<td>-12%</td>
+</tr>
+<tr>
+<td><strong>Plunder</strong></td>
+<td>3% chance a mob drops its loot twice</td>
+<td>5%</td>
+<td>8%</td>
+</tr>
+<tr>
+<td><strong>Storm</strong></td>
+<td>Cosmetic lightning when you earn a seal or kill a boss</td>
+<td>+5% damage to flying mobs</td>
+<td>Active "Storm Bolt": 6 damage to the 3 nearest mobs within 8 blocks; 50 s cooldown</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mounts">Mounts</h2>
+<p>The speed upgrades change the movement speed of the animal the player rides. If your mounts do not move with that attribute, read the percentage with <code>mountSpeedPercent(player)</code>. The other mount upgrades also work on the animal itself; swimming and climbing need its attributes (1.20.5 or later for climbing blocks, 1.21 for swimming speed).</p>
+<h3 id="bull">Bull</h3>
+<p>Id <code>m_bull</code> · seal <code>bull</code> · affine skills: Defense</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Charge</strong></td>
+<td>Trampling pushes mobs away</td>
+<td>+2 damage when pushing</td>
+<td>Active "Charge": a 3 s run at 9 blocks/s that shoves mobs aside; 40 s cooldown</td>
+</tr>
+<tr>
+<td><strong>Saddlebags</strong></td>
+<td>9 storage slots</td>
+<td>18 slots</td>
+<td>27 slots (they close by themselves if a player hits you)</td>
+</tr>
+<tr>
+<td><strong>Stone</strong></td>
+<td>Climbs full blocks while walking and -20% fall damage when mounted</td>
+<td>-40%</td>
+<td>No fall damage when mounted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="lion">Lion</h3>
+<p>Id <code>m_lion</code> · seal <code>lion</code> · affine skills: Axes</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bound</strong></td>
+<td>Jump +0.05</td>
+<td>+0.1</td>
+<td>Active "Bound": a double jump in mid-air; 20 s cooldown</td>
+</tr>
+<tr>
+<td><strong>Prowl</strong></td>
+<td>+2% speed at night</td>
+<td>+4%</td>
+<td>+6%</td>
+</tr>
+<tr>
+<td><strong>Swipe</strong></td>
+<td>Leaving the mount mid-jump deals 3 damage to mobs within 2 blocks</td>
+<td>5 damage</td>
+<td>7 damage (PvE only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="swift-drake">Swift Drake</h3>
+<p>Id <code>m_drake</code> · seal <code>ember</code> · affine skills: Agility</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gallop</strong></td>
+<td>+2% speed</td>
+<td>+4%</td>
+<td>+6%</td>
+</tr>
+<tr>
+<td><strong>Breath</strong></td>
+<td>Immune to fire while mounted</td>
+<td>and to lava for 3 s</td>
+<td>Active "Trail": a cosmetic fire trail and +10% speed for 5 s; 60 s cooldown</td>
+</tr>
+<tr>
+<td><strong>Nerve</strong></td>
+<td>Speed I for 7 s after dismounting</td>
+<td>9 s</td>
+<td>12 s</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tide-seahorse">Tide Seahorse</h3>
+<p>Id <code>m_seahorse</code> · seal <code>tide</code> · affine skills: Fishing</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wave</strong></td>
+<td>Swims without sinking</td>
+<td>Swims at 6 blocks/s (1.21+)</td>
+<td>Active "Wave Gallop": 6 s running on water; 60 s cooldown</td>
+</tr>
+<tr>
+<td><strong>Mist</strong></td>
+<td>Underwater breathing while mounted</td>
+<td>and Night Vision underwater</td>
+<td>+10% Fishing xp for 60 s after dismounting</td>
+</tr>
+<tr>
+<td><strong>Salt</strong></td>
+<td>Rain: +3% speed</td>
+<td>+6%</td>
+<td>+9%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="golden-gecko">Golden Gecko</h3>
+<p>Id <code>m_gecko</code> · seal <code>hoard</code> · affine skills: Mining</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pouch</strong></td>
+<td>9 storage slots</td>
+<td>18</td>
+<td>27 slots (they close by themselves if a player hits you)</td>
+</tr>
+<tr>
+<td><strong>Climber</strong></td>
+<td>Climbs full blocks (1.20.5+)</td>
+<td>Climbs 2 blocks</td>
+<td>Active "Climb": 4 s of wall climbing; 45 s cooldown (never in other players' claims)</td>
+</tr>
+<tr>
+<td><strong>Gold</strong></td>
+<td>+2% Mining xp for 60 s after dismounting</td>
+<td>+4%</td>
+<td>+6%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shadow-steed">Shadow Steed</h3>
+<p>Id <code>m_shadow</code> · seal <code>shade</code> · affine skills: Archery</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shade</strong></td>
+<td>Mobs detect you at -10% distance while mounted</td>
+<td>-20%</td>
+<td>-30%</td>
+</tr>
+<tr>
+<td><strong>Midnight</strong></td>
+<td>+3% speed at night</td>
+<td>+6%</td>
+<td>+9%</td>
+</tr>
+<tr>
+<td><strong>Silent Step</strong></td>
+<td>No footstep sounds</td>
+<td>and sculk sensors and wardens do not hear it</td>
+<td>Active "Silent Step": 4 s of invisibility while mounted (breaks when you hit or get hit); 90 s cooldown; cannot be used in PvP</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings">Settings</h2>
+<ul>
+<li>Names, texts, icons and numbers are in <code>companions.yml</code>; the list of effect keys is at the top of the file. <code>effects: {}</code> switches a node off.</li>
+<li><code>companions.rare-mobs</code> in config.yml: which mobs the Shadow Raven warns about.</li>
+<li><code>companions.disabled-worlds</code>: worlds where the trees do nothing.</li>
+<li>After an update, <code>/skills admin newcontent confirm</code> turns on the nodes your file still has empty. Texts you wrote stay as they are.</li>
+</ul>
+<h2 id="for-pet-plugins">For pet plugins</h2>
+<pre><code class="language-java">CompanionApi bond = Bukkit.getServicesManager().load(CompanionApi.class);
+bond.petOut(player.getUniqueId(), &quot;wolf&quot;);
+bond.petAway(player.getUniqueId());
+bond.mountOut(player.getUniqueId(), &quot;m_bull&quot;);
+double percent = bond.mountSpeedPercent(player);
+bond.castPet(player);
+bond.openBags(player);
+</code></pre>
+<p><code>CompanionApi</code> is in <code>com.ttsstudio.skillsrpg.api</code>. <code>CompanionCastEvent</code> is called before an ability runs and can be cancelled: use it to play an animation of the model or to forbid an ability in an arena.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='abilities.html'>Abilities</a></li><li><a href='boosters.html'>XP boosters</a></li><li><a href='daily.html'>Daily and weekly challenges</a></li><li><a href='demo.html'>Demo with practice dummies</a></li><li><a href='every-command.html'>Every command</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='milestones.html'>Milestones</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='presets.html'>Presets</a></li><li><a href='rebirth.html'>Rebirth</a></li><li><a href='synergies.html'>Synergies</a></li><li><a href='trials.html'>Mastery trials</a></li><li><a href='your-own-skills.html'>Your own skills</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
