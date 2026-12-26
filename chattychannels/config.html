@@ -114,7 +114,8 @@ friends:
 
 # Rank preview: now and then a private chat line shows the player&#x27;s name with the NEXT rank of this server
 # (price in the server currency with an optional real-money equivalent, click opens the shop). Off by default; /avisos rangos off turns it off per player.
-# Example table; set url (shop link, empty = no link), hook and ranks for your own server.
+# Example table; set url (shop link, empty = no link), hook and ranks for your own server. group = the permission group of the rank.
+# To show what it costs in real money too, add  eur: &quot;your text&quot;  to a rank; without it that part of the line is left out.
 rank-preview:
   enabled: false
   first-delay-minutes: 10        # never in the first minutes after joining
@@ -125,11 +126,9 @@ rank-preview:
   url: &quot;&quot;                        # shop link shown under the line; empty = no link
   hook: &quot;plus more perks&quot;        # one short phrase after the preview
   ranks:
-    - { group: box_vip, name: &quot;VIP&quot;, color: &quot;#6FCF7E&quot;, price: 500, eur: &quot;4,99 €&quot; }
-    - { group: box_pro, name: &quot;Pro&quot;, color: &quot;#4FC3F7&quot;, price: 1100, eur: &quot;9,99 €&quot; }
-    - { group: box_mvp, name: &quot;MVP&quot;, color: &quot;#F2C14E&quot;, price: 2400, eur: &quot;19,99 €&quot; }
-    - { group: box_elite, name: &quot;Elite&quot;, color: &quot;#FF8A3D&quot;, price: 3500, eur: &quot;29,98 €&quot; }
-    - { group: box_immortal, name: &quot;Immortal&quot;, color: &quot;#E0533D&quot;, price: 6500, eur: &quot;49,99 €&quot; }
+    - { group: vip, name: &quot;VIP&quot;, color: &quot;#6FCF7E&quot;, price: 500 }
+    - { group: pro, name: &quot;Pro&quot;, color: &quot;#4FC3F7&quot;, price: 1000 }
+    - { group: mvp, name: &quot;MVP&quot;, color: &quot;#F2C14E&quot;, price: 2000 }
 
 # Discord bridge (off by default). Game chat of the listed channels goes to a Discord webhook (no pings, no links
 # unfurled, capped, rate-limited) and Discord messages come back through a local endpoint the bot posts to:
@@ -143,6 +142,7 @@ discord-bridge:
   out-per-minute: 60             # lines to Discord per channel; more are dropped, not queued
   in-per-minute: 30              # lines from Discord per channel
   in-per-user-per-minute: 6
+  ignore-name-prefixes: []       # lines from players whose name starts like this stay in the game, e.g. [&quot;Test&quot;]; capitals count
   format-in: &quot;&lt;gray&gt;[&lt;blue&gt;Discord&lt;/blue&gt;]&lt;/gray&gt; &lt;name&gt;: &lt;message&gt;&quot;
   avatar-url: &quot;https://mc-heads.net/avatar/&lt;uuid&gt;/64&quot;
   listen:

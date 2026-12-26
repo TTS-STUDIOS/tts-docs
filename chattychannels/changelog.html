@@ -62,7 +62,18 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-12-1'>1.12.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ChattyChannels</a></p><h1>Changelog</h1><h2 id='v1-13-2'>1.13.2 <small>2026-12-25</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li><code>rank-preview</code> in <code>config.yml</code>: the example table is now three plain ranks (vip, pro, mvp) with prices in the server currency only. It is still off by default, and an existing config is not touched.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>With MySQL on, joins and quits that happen while the database is down are saved when it is back. Before, the list of who is on which server stayed wrong, and the console got a full error per player; now it gets one line when the database goes and one when it returns.</li>
+<li>Rank preview: a rank without <code>eur</code> showed "(≈ null)" at the end of its line. The real-money part is now left out.</li>
+</ul><h2 id='v1-13-0'>1.13.0 <small>2026-12-25</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Discord bridge: <code>ignore-name-prefixes</code> under <code>discord-bridge</code> in <code>config.yml</code>. What a player writes stays in the game, and does not go to Discord, when their name starts with one of the listed prefixes (for example <code>["Test"]</code> for your test accounts). It covers every bridged channel, capitals count, and the list is empty by default. <code>/cc reload</code> applies it.</li>
+</ul><h2 id='v1-12-1'>1.12.1 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>A mistake in <code>config.yml</code> or <code>channels.yml</code> (a missing quote, a tab) no longer wipes your settings from memory. With a broken <code>channels.yml</code> the server was left without channels, blocked words or auto-mute; with a broken <code>config.yml</code>, without the MySQL link between servers. The plugin keeps running with the last copy of each file that worked (<code>backups/config-last-good.yml</code> and <code>backups/channels-last-good.yml</code>), and the console and <code>/cc reload</code> say which file and line to fix.</li>
 <li>First start with a broken file, before any copy exists: with <code>config.yml</code> the plugin stays off until it is fixed; with <code>channels.yml</code> it runs with the factory channels and filters, and says so.</li>
