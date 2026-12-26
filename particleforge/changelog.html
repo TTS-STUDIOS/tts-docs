@@ -62,7 +62,20 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-9-3'>1.9.3 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>ParticleForge</a></p><h1>Changelog</h1><h2 id='v1-10-1'>1.10.1 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>An aura given and put on by two commands in a row (a store that runs <code>lp user &lt;player&gt; permission set …</code> and then <code>/pf aura &lt;id&gt; &lt;player&gt;</code>) is always the one worn. Both changes reached LuckPerms at the same moment and the pick was sometimes lost, about one time in three.</li>
+</ul><h2 id='v1-10-0'>1.10.0 <small>2026-12-25</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Players with several auras pick the one they wear: <code>/pf aura &lt;id&gt;</code>, or <code>/pf aura &lt;id&gt; &lt;player&gt;</code> for staff and console. Before, only the first one in <code>auras:</code> was ever shown. Nothing changes for players with one aura, or until they pick.</li>
+<li>The pick, and <code>/pf aura off</code>, now follow the player to every server of the network when LuckPerms uses a shared database (stored as the meta <code>particleforge-aura</code>). Without LuckPerms they are kept on each server, as before. Auras already turned off stay off.</li>
+<li>PlaceholderAPI: <code>%particleforge_aura%</code> (the aura being worn, empty when none) and <code>%particleforge_auras%</code> (how many the player has).</li>
+<li>API: <code>aurasOf(player)</code>, <code>auraOf(player)</code> and <code>wearAura(player, id)</code>; a null id takes the aura off.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Running effects costs the server thread much less. Player positions are read once per tick instead of searching for nearby players again for every particle, and each player's particles go out together. Players are sent the same particles as before. On Folia nothing changes.</li>
+</ul><h2 id='v1-9-3'>1.9.3 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>Placed effects no longer switch each other off. With more than 64 of them near players, every new one stopped the oldest, so all of them kept restarting and flickering. They no longer count towards <code>global-max-active-effects</code>, which still limits effects started by commands and other plugins, and they leave it free for those.</li>
 <li>A placed effect with <code>pause: 0</code> starts again as soon as it ends. It used to stay off for up to half a second between plays.</li>

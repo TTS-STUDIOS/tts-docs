@@ -86,7 +86,8 @@ lod-multipliers:
 
 # Worn auras (1.7.0): a player with the permission carries the effect while online (hidden in spectator, when
 # invisible or vanished, and for players who ran /pf aura off).
-# First matching entry wins. Give the permission with your permissions plugin, e.g.
+# With several, the player picks one with /pf aura &lt;id&gt;; until then the first in this list is worn. The pick is
+# kept across restarts and, with LuckPerms on a shared database, on every server of the network. Give the permission with your permissions plugin, e.g.
 # /lp user &lt;player&gt; permission set particleforge.aura.dragon true
 auras:
   - id: dragon

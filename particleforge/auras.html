@@ -73,7 +73,24 @@ auras:
     permission: particleforge.aura.dragon
 </code></pre>
 <ul>
-<li><strong>First matching entry wins</strong>: list the most exclusive aura first.</li>
+<li>
+<p><strong>Players with several pick one</strong>: <code>/pf aura &lt;id&gt;</code> (tab completes only the ones they have). Until they pick, the
+first one in this list is worn, so list the most exclusive aura first. If the picked aura is lost, the first
+one left takes over.</p>
+</li>
+<li>
+<p>Staff and console can pick for an online player: <code>/pf aura &lt;id&gt; &lt;player&gt;</code>, or <code>/pf aura off &lt;player&gt;</code>. Handy as
+the second command of a store product, so buyers see what they just bought. It never gives an aura:
+if the player does not have it yet, it shows as soon as the permission arrives.</p>
+</li>
+<li>
+<p>The pick is kept across relogs and restarts. With LuckPerms on a shared database it follows the player to every
+server of the network (meta <code>particleforge-aura</code>); without it, each server keeps its own.</p>
+</li>
+<li>
+<p>For menus: <code>%particleforge_aura%</code> is the aura being worn (empty when none) and <code>%particleforge_auras%</code> how many
+the player has. From code: <code>aurasOf</code>, <code>auraOf</code> and <code>wearAura</code> in <code>ParticleForgeApi</code>.</p>
+</li>
 <li>
 <p>Aura permissions are <strong>nobody's by default</strong>, not even ops'. Give them with your permissions plugin:
 <code>/lp user &lt;player&gt; permission set particleforge.aura.dragon true</code> (or to a group).</p>
