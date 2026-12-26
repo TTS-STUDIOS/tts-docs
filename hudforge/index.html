@@ -62,49 +62,62 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>HudForge</h1><p class='linea'>Sidebar, TAB, name tags and boss bars from one file</p><p class='version'>Current version <strong>2.1.1</strong> (2026-12-25) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>HudForge writes the sidebar, the TAB list, the name above a player's head and the lines around it, the boss bar and the action bar from a single file. It is free, runs on Paper and Spigot from 1.20.4 to 26.x, and comes configured: drop it in and the scoreboard is already there.</p>
-<p>Animated gradients from one tag, frame animations, colours that change when a number crosses a line, a scoreboard that doesn't flicker because it is never rebuilt, and corner notifications with a tray so players see what is new for them.</p><figure class='clip'><img src='../media/hudforge/gif-sidebar.gif' alt='Live sidebar' loading='lazy' width='960' height='540'><figcaption>Live sidebar</figcaption></figure><h2>How it works in play</h2><ul>
-<li><strong>No flicker, at any refresh rate:</strong> the scoreboard is built once and only the line text is rewritten after that. A line that appears or disappears with <code>when:</code> keeps its slot, so nothing blinks. The default is four ticks, five repaints a second.</li>
-<li><strong>A moving gradient is one tag:</strong> <code>&lt;shine:#C879FF:#FFFFFF:1600&gt;TEXT&lt;/shine&gt;</code> and the light travels across the text. The last number is the cycle in milliseconds.</li>
-<li><strong>Everyone sees the same frame:</strong> animation frames come from the clock, not from a counter per player, so two players standing together see the same thing.</li>
-<li><strong>One file for five displays:</strong> sidebar, TAB header and footer, name tags, boss bars and the action bar are written in the same place, in the same syntax.</li>
-<li><strong>Profiles instead of a tree:</strong> the first profile that matches wins. Match by world, by permission, by a condition, or by nothing at all.</li>
-<li><strong>Each player picks what they see:</strong> <code>/hud toggle sidebar</code>, <code>tablist</code>, <code>bossbar</code>, <code>actionbar</code> or <code>all</code>. The replies follow the player's client language (Spanish or English).</li>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>HudForge</h1><p class='linea'>Sidebar, TAB, name tags and boss bars from one file</p><p class='version'>Current version <strong>2.1.1</strong> (2026-12-25) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>HudForge draws everything your players read on screen: the sidebar, the TAB list, name tags, boss bars, the action bar, titles and notices. It is free, needs no other plugin to start, and runs on Spigot, Paper and Folia from 1.17 to 26.x.</p>
+<p>Type <code>/hud setup</code> and pick one of nine finished HUDs. <code>/hud preview</code> shows it to you first, and your config is copied before anything changes.</p><h2>New in 2.x</h2><ul>
+<li><strong>Nine HUDs ready to use:</strong> minimal, survival, pvp, skyblock, lifesteal, lobby, box, factions and rpg. The last six also carry a sidebar for Bedrock players and one for clients older than 1.13.</li>
+<li><strong>A menu for players:</strong> with <code>/hud menu</code> each player hides the parts they don't want. It is a chest on Java and a form on Bedrock, and the choice is saved.</li>
+<li><strong>Drawn bars that move:</strong> health, mana and food painted in your own resource pack, all in one action bar line.</li>
+<li><strong>TAB in columns:</strong> up to four, by permission, with ping, health or level next to each name.</li>
+<li><strong>A library:</strong> 22 animations, 18 ready-made pieces and 40 icons you use by name.</li>
+<li><strong>Folia support,</strong> and hidden parts and notices shared between servers through MySQL or MariaDB.</li>
 </ul>
-<figure class='clip'><img src='../media/hudforge/gif-health.gif' alt='Health at a glance' loading='lazy' width='960' height='540'><figcaption>Health at a glance</figcaption></figure><figure class='clip'><img src='../media/hudforge/gif-tab.gif' alt='Styled TAB list' loading='lazy' width='960' height='540'><figcaption>Styled TAB list</figcaption></figure><h2>What you get</h2><ul>
-<li><strong>Sidebar:</strong> a title and lines of any length, with an optional intro where the lines appear one after another. A line past the scoreboard's limit is split where it doesn't break a colour tag.</li>
-<li><strong>TAB list:</strong> header, footer and the name each player is listed with. The order comes from the LuckPerms group weight, a list of groups (any permissions plugin behind Vault), each profile's <code>weight</code>, or stays alphabetical.</li>
-<li><strong>Name tags:</strong> a prefix and suffix around the name, plus lines floating over and under it (clan above, health below) with placeholders and <code>when:</code>. The floating lines need PacketEvents and are drawn for Java players.</li>
-<li><strong>Boss bars:</strong> as many as you like per profile, each with its own colour, style and fill. The fill can be a formula such as <code>%hud_health%/20</code>. Bars from a profile a player has left are taken down.</li>
-<li><strong>Action bar:</strong> the short line above the hotbar. With PacketEvents, other plugins' notices (combat timer, quests) are joined with it instead of wiping it.</li>
-<li><strong>Frame animations:</strong> <code>&lt;anim:name&gt;</code>, with the frames written in the config. Two are included: a dot of light running along a separator, and a breathing diamond.</li>
-<li><strong>Conditions:</strong> <code>%if:%hud_ping%&gt;150?&lt;red&gt;high:&lt;green&gt;good%</code>. Numbers compare as numbers, so 9 is not greater than 100. Named conditions go under <code>conditions:</code> and are used as <code>%cond:name%</code>.</li>
-<li><strong>Maths and bars:</strong> <code>&lt;math:expr&gt;</code> does arithmetic on placeholder values; <code>&lt;bar:value:max:width&gt;</code> draws a progress bar with characters.</li>
-<li><strong>Components:</strong> reusable pieces with parameters, written once under <code>components:</code> and used as <code>&lt;use:name:label=...&gt;</code>.</li>
-<li><strong>Pictures:</strong> every <code>.png</code> in <code>plugins/HudForge/images</code> becomes <code>&lt;img:name&gt;</code>. The plugin builds the resource pack and either serves it itself (added on top of your server pack on 1.20.3+) or writes it out for ItemsAdder, Nexo or Oraxen to merge. <code>/hud icons</code> writes four 9 px icons (heart, armour, food, mana).</li>
-<li><strong>PlaceholderAPI:</strong> when it's installed, anything another plugin publishes can go on the board. Its answers are cached per player (500 ms by default), and they are shown as text, so a clan name with a colour tag in it stays literal.</li>
-<li><strong>Colours:</strong> <code>&lt;gradient:#A:#B&gt;</code> and <code>&amp;b&amp;l</code> both work, so an old config can be pasted in as it is.</li>
-</ul><h2>Notifications</h2><ul>
-<li><strong>Corner popups:</strong> the game's own toast frame in the top-right corner, with any item as the icon and a sound. Bedrock players and servers without PacketEvents get a title and a chat line instead.</li>
-<li><strong>A tray:</strong> <code>/notifications</code> lists what each player has received, with "new" marks, mark-all-seen and a command to run on click.</li>
-<li><strong>A counter:</strong> <code>%hud_notif%</code> is how many notices the player hasn't seen, for any line of the HUD.</li>
-<li><strong>Who gets what:</strong> <code>notifications.yml</code> entries with a permission, a <code>when</code> condition, first join only, per-player placeholders and an expiry in days. Other plugins send their own through a Bukkit service.</li>
-<li><strong>Four languages:</strong> the tray and the toast heading are in English, Spanish, French and Polish.</li>
-</ul><h2>How to use it</h2><p>Drop the jar in <code>plugins/</code> and start the server: the default profile is already on screen. <code>config.yml</code> holds the refresh rate, the animations, the components and every profile, with a comment next to each key. Profiles are read in the order you write them and the first match wins, so put the specific ones first. <code>/hud reload</code> applies your changes and warns in the console about anything it can't use (an unknown world, boss bar colour or style, more than 15 sidebar lines).</p>
-<p>This is a complete profile. Anything you leave out isn't checked.</p>
+<figure class='clip'><img src='../media/hudforge/gif-sidebar.gif' alt='Live sidebar' loading='lazy' width='960' height='540'><figcaption>Live sidebar</figcaption></figure><h2>Sidebar</h2><ul>
+<li><strong>No flicker:</strong> the board is built once and only the text that changed is sent. By default it repaints five times a second.</li>
+<li><strong>Lines that come and go:</strong> put <code>when: "%hud_economy%"</code> on a line and it only shows while that is true. The lines below move up.</li>
+<li><strong>Pages:</strong> several boards that take turns every few seconds.</li>
+<li><strong>Profiles:</strong> a different HUD by world, permission or condition. The first one that matches wins. You can also show one for a few seconds after damage, a death, a respawn, a join or a world change.</li>
+<li><strong>Moving colours:</strong> <code>&lt;shine:#C879FF:#FFFFFF:1600&gt;TEXT&lt;/shine&gt;</code> sends a light across the text. There are tags to scroll, type, pulse and centre it too, and <code>&amp;b&amp;l</code> colour codes work as they are.</li>
+</ul>
+<figure class='clip'><img src='../media/hudforge/gif-health.gif' alt='Health at a glance' loading='lazy' width='960' height='540'><figcaption>Health at a glance</figcaption></figure><h2>Health, mana and food bars from your pack</h2>
+<p>You paint the frames and HudForge picks which one to show. The bar drains, leaves a trail after a hit and beats when life is low. It repaints the tick something changes, only for that player. Mana comes from SkillsRPG or from any plugin with placeholders.</p>
+<p>You need your own pictures and a resource pack that your server already sends. The guide has a small example pack to paint over: <a href="https://docs.tiamatmc.net/hudforge/drawn-bars.html">Drawn bars that move</a>.</p><h2>TAB list and names</h2><ul>
+<li><strong>Header, footer and listed name,</strong> written like the sidebar.</li>
+<li><strong>Order by rank:</strong> from the LuckPerms group weight, from a list of groups with any permissions plugin behind Vault, or from each profile.</li>
+<li><strong>Columns:</strong> up to four of 20 rows, the title included, each with its own permission. They need PacketEvents and a 1.19.3 or newer client, and are off until you turn them on.</li>
+<li><strong>Name tags:</strong> a prefix and suffix, and lines floating above and below the name, such as a clan and the health. The floating lines need PacketEvents and Minecraft 1.19.4 or newer. Bedrock players see the prefix and suffix.</li>
+<li><strong>Allies and enemies:</strong> with DominionForge, the colour of a name can depend on who is looking.</li>
+</ul>
+<figure class='clip'><img src='../media/hudforge/gif-tab.gif' alt='Styled TAB list' loading='lazy' width='960' height='540'><figcaption>Styled TAB list</figcaption></figure><h2>Boss bars, action bar and titles</h2><ul>
+<li><strong>Boss bars:</strong> as many as you want per profile, each with its colour, style and <code>when:</code>. The fill can be a formula such as <code>%hud_health%/20</code>.</li>
+<li><strong>Action bar:</strong> if the line is drawn with your pack and you have PacketEvents, messages from other plugins are joined with it instead of wiping it.</li>
+<li><strong>Events:</strong> <code>/hud countdown</code>, <code>/hud event</code> and <code>/hud open event *</code> put a countdown, a bar or a whole profile on everyone's screen.</li>
+<li><strong>Titles:</strong> a welcome title and titles on death, respawn and the like. Off until you turn them on.</li>
+</ul>
+<figure class='clip'><img src='../media/hudforge/gif-event.gif' alt='Event HUD' loading='lazy' width='960' height='540'><figcaption>Event HUD</figcaption></figure><h2>Notices</h2><ul>
+<li><strong>Corner popups:</strong> the game's own popup, with any item as its icon. Each player is told once. Popups need PacketEvents. Without it, and on Bedrock, players get one short chat line when they join with something unread.</li>
+<li><strong>A tray:</strong> <code>/notifications</code> keeps what each player has received, with pages and a command to run on click. On Bedrock it is a form.</li>
+<li><strong>Who gets what:</strong> each notice can have a permission, a condition, a time of day and an expiry in days. Players can mute a category.</li>
+<li><strong>Not in the way:</strong> with AuthMe or nLogin nothing pops up until the player has logged in, and you can leave new players alone for their first minutes.</li>
+<li><strong>For developers:</strong> other plugins can send notices and add placeholders and pictures through the API.</li>
+</ul><h2>Pictures, compass and icons</h2><p>Drop a <code>.png</code> in <code>plugins/HudForge/images</code> and write <code>&lt;img:name&gt;</code> in any line. HudForge builds the resource pack. It can send it to your players, use a link you host, or export it for ItemsAdder, Nexo or Oraxen to merge. <code>/hud icons</code> adds the 40 icons, and there is a compass and an arrow that points to your <code>/hud waypoint</code>. The pack is off until you set <code>resource-pack.mode</code>.</p><h2>How to use it</h2><ol>
+<li>Put the jar in <code>plugins</code> and restart. A default HUD is already on screen.</li>
+<li>Try a template with <code>/hud preview survival</code> and keep it with <code>/hud setup survival</code>.</li>
+<li>Change the texts in <code>config.yml</code> and run <code>/hud reload</code>. If the file has a mistake, nothing changes and you are told the line.</li>
+</ol>
+
+<p>A whole profile looks like this. Leave out what you don't need.</p>
 <pre><code>profiles:
   vip:
-    worlds: [survival]          # only in this world
-    permission: hudforge.vip    # only for this permission
+    worlds: [survival]
+    permission: hudforge.vip
 
     sidebar:
       title: "&lt;shine:#C879FF:#FFFFFF:1600&gt;&lt;bold&gt;MY SERVER&lt;/bold&gt;&lt;/shine&gt;"
       lines:
-        - "&lt;anim:separator&gt;"
         - "&lt;white&gt;%hud_player%"
         - "&lt;gray&gt;ping %if:%hud_ping%&gt;150?&lt;red&gt;%hud_ping%ms:&lt;green&gt;%hud_ping%ms%"
         - text: "&lt;gray&gt;money &lt;white&gt;%hud_balance%"
-          when: "%hud_economy%"     # only with a Vault economy
+          when: "%hud_economy%"
 
     tablist:
       header: ["", "&lt;white&gt;MY SERVER", ""]
@@ -118,23 +131,25 @@
       event:
         text: "&lt;white&gt;Double XP weekend"
         color: PURPLE
-        style: PROGRESS
-        progress: "1.0"</code></pre>
-<figure class='clip'><img src='../media/hudforge/gif-event.gif' alt='Event HUD' loading='lazy' width='960' height='540'><figcaption>Event HUD</figcaption></figure><h2>Commands and permissions</h2><ul>
-<li><code>/hud hide</code> and <code>/hud toggle &lt;sidebar|tablist|bossbar|actionbar|all&gt;</code>: hide or show parts of the HUD for yourself; <code>/hud toggle all on</code> hides everything and <code>all off</code> shows it again, for a "clean mode" button (<code>hudforge.hide</code>, everyone). Deny it to keep the HUD forced on.</li>
-<li><code>/notifications</code> (aliases <code>/notificaciones</code>, <code>/avisos</code>, <code>/notifs</code>): your tray (<code>hudforge.notifications</code>, everyone).</li>
-<li><code>/hud reload</code>, <code>/hud open &lt;profile&gt; [player|*] [seconds]</code> and <code>/hud close</code>: re-read the config, force a profile for a while and give the automatic choice back (<code>hudforge.admin</code>, operators).</li>
-<li><code>/hud bar</code> and <code>/hud actionbar &lt;player|*&gt; &lt;seconds&gt; &lt;text&gt;</code>: a timed boss bar or action bar line; <code>/hud notify &lt;player|*&gt; &lt;ITEM&gt; &lt;priority&gt; &lt;title&gt; | &lt;text&gt;</code> sends a notification (<code>hudforge.admin</code>).</li>
-<li><code>/hud cpu</code>, <code>/hud images</code> and <code>/hud icons</code>: time per placeholder over the last minute, the pictures found, and the four HUD icons (<code>hudforge.admin</code>).</li>
+        progress: "1.0"</code></pre><h2>Commands and permissions</h2><ul>
+<li>For everyone (<code>hudforge.use</code>, <code>hudforge.hide</code>): <code>/hud menu</code>, <code>/hud hide</code>, <code>/hud toggle &lt;sidebar|tablist|bossbar|actionbar|all&gt;</code> and <code>/hud waypoint</code>. Take <code>hudforge.hide</code> away to keep the HUD always on.</li>
+<li>For everyone (<code>hudforge.notifications</code>): <code>/notifications</code>.</li>
+<li>For operators (<code>hudforge.admin</code>): <code>/hud setup</code>, <code>preview</code>, <code>reload</code>, <code>open</code>, <code>close</code>, <code>bar</code>, <code>actionbar</code>, <code>event</code>, <code>countdown</code>, <code>notify</code>, <code>icons</code>, <code>images</code>.</li>
+<li>To find a problem: <code>/hud parse</code> shows how a text comes out, <code>/hud debug</code> which profile a player gets, and <code>/hud cpu</code> the time each part and placeholder takes.</li>
 </ul>
-<p><code>/hud</code> itself needs <code>hudforge.use</code>, which everyone has, and lists only the commands the player can run. Aliases: <code>/hudforge</code>, <code>/board</code>.</p><h2>Placeholders</h2><p>Built in, without PlaceholderAPI: <code>%hud_player%</code> <code>%hud_ping%</code> <code>%hud_tps%</code> <code>%hud_online%</code> <code>%hud_max%</code> <code>%hud_world%</code> <code>%hud_x%</code> <code>%hud_y%</code> <code>%hud_z%</code> <code>%hud_direction%</code> <code>%hud_time%</code> <code>%hud_gamemode%</code> <code>%hud_health%</code> <code>%hud_maxhealth%</code> <code>%hud_armor%</code> <code>%hud_food%</code> <code>%hud_saturation%</code> <code>%hud_air%</code> <code>%hud_level%</code> <code>%hud_xp%</code> <code>%hud_totalxp%</code> <code>%hud_item%</code> <code>%hud_playtime%</code> <code>%hud_balance%</code> <code>%hud_group%</code> <code>%hud_prefix%</code> <code>%hud_suffix%</code> <code>%hud_protocol%</code> <code>%hud_bedrock%</code> <code>%hud_pack%</code> <code>%hud_notif%</code>.</p>
-<p>For conditions: <code>%hud_economy%</code>, <code>%hud_ranks%</code> and <code>%hud_papi%</code> say whether Vault, a permissions plugin and PlaceholderAPI are there. For resource packs that draw their own bars: <code>%hud_heart_level%</code>, <code>%hud_heart_state%</code>, <code>%hud_armor_level%</code>, <code>%hud_food_level%</code>, <code>%hud_food_state%</code> and <code>%hud_mana_level%</code> (SkillsRPG mana).</p>
-<p>For other plugins, through PlaceholderAPI: <code>%hudforge_sidebar%</code>, <code>%hudforge_tablist%</code>, <code>%hudforge_bossbar%</code> and <code>%hudforge_actionbar%</code> are <code>true</code> when the player has that part shown, for an on/off button in a menu.</p><h2>Requirements</h2><p>Paper or Spigot from 1.20.4 to 26.x. Forks like Purpur work too. Java 17 is enough on older servers. Folia isn't supported yet.</p>
-<p>Optional: PlaceholderAPI, LuckPerms, Vault, PacketEvents (corner popups, floating name lines, joined action bar) and Floodgate (<code>%hud_bedrock%</code>).</p>
-<p>The plugin never refuses to start because an optional plugin is missing. On Spigot the red numbers on the sidebar stay, because hiding them needs Paper, and <code>%hud_tps%</code> reads 20. <code>metrics-id: 0</code> in config.yml turns off the anonymous bStats statistics.</p><h2>FAQ</h2><p><strong>Why from 1.20.4?</strong><br>The sidebar lines use the long team prefixes that came with that version.</p>
-<p><strong>Can I paste a config from another scoreboard plugin?</strong><br>Colour codes with <code>&amp;</code> work as they are. You'll need to move the lines into a profile.</p>
-<p><strong>Does it need PlaceholderAPI?</strong><br>No. The built-in values above work without it.</p>
-<p><strong>Another plugin shows its own scoreboard. Who wins?</strong><br>A board that belongs to another plugin is left alone, and logged once per player and hour with the player's name and world. If another plugin only moves the player back to the server's main board, HudForge takes them back on the next repaint.</p>
+<p>Each admin command has its own permission. <code>/hud placeholders</code> lists the built-in values: more than 100, for the player, the server, the region, real time, clans and money. With PlaceholderAPI you can use those of any plugin.</p><h2>Requirements</h2><ul>
+<li>Spigot, Paper, Purpur or Folia, from 1.17 to 26.x, with Java 17 or newer. This version was run on 1.17.1, 1.19.4, 1.20.4, 1.21.11, 26.1.2, 26.2 and 26.3 before release.</li>
+<li>Players can join from 1.8 through ViaVersion. Pictures and drawn bars need a client that loads your pack.</li>
+<li>Optional: PlaceholderAPI, LuckPerms, Vault, PacketEvents and Floodgate.</li>
+<li><strong>On Folia,</strong> the sidebar needs PacketEvents, and name tags, floating lines and the TAB order are off.</li>
+<li><strong>On Spigot,</strong> the red numbers on the sidebar stay, because hiding them needs Paper 1.20.4 or newer, and <code>%hud_tps%</code> always reads 20.</li>
+<li>Menus and messages come in English, Spanish, French, German, Polish, Brazilian Portuguese and Russian, by the language of each player's game.</li>
+</ul><h2>Coming from 1.x?</h2><p>Replace the jar and restart. Your config stays as it is, with a copy in <code>config-1.x.bak.yml</code>, and the new parts stay off until you use them. One thing does change: if TAB, CMI, FeatherBoard or AnimatedScoreboard is installed, HudForge now leaves them their parts (<code>coexist</code> in the config). Check that <code>config.yml</code> has no mistakes before that first start: with a broken file and no earlier copy, HudForge stays off and the console says the line.</p><h2>FAQ</h2><p><strong>I already use TAB, FeatherBoard, AnimatedScoreboard or CMI. Will they fight?</strong><br>HudForge leaves them the parts they own and keeps the rest. We ran it next to TAB. The other three we have not tested.</p>
+<p><strong>Can I paste a config from another scoreboard plugin?</strong><br>The colour codes work. You have to move the lines into a profile yourself.</p>
+<p><strong>Do I need a resource pack?</strong><br>No. Only pictures, icons, the compass and drawn bars use one.</p>
+<p><strong>Does it work with Bedrock players?</strong><br>Yes, through Geyser and Floodgate. We tested it with a Bedrock bot, not on a phone. The pictures don't show there.</p>
+<p><strong>Does it work with shaders?</strong><br>We ran it with Iris and Complementary and everything shows. That shader pack washes out names against a bright sky, the game's own included.</p>
+<p><strong>What have you not tested?</strong><br>FeatherBoard, AnimatedScoreboard, CMI, ItemsAdder, Nexo and Oraxen. If something looks wrong with them, tell us on Discord.</p>
 <p></p>
 <p></p>
 <p>For questions or bug reports, use the discussion tab on this page or our Discord.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='drawn-bars.html'>Drawn bars that move</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='markers-core.html'>Core markers</a></li><li><a href='markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='network.html'>Network</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='setup-templates.html'>Setup and templates</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='text-tags.html'>Text tags</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
