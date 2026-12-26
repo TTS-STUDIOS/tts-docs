@@ -1140,9 +1140,29 @@ for the limits. The rest of the faction is told who bought what.</p>
 <td>Value of a valuable block entity (beacons, chests…).</td>
 </tr>
 <tr>
+<td><code>base_value.plain_blocks</code></td>
+<td><code>{}</code></td>
+<td>Prices of plain blocks, for example <code>{DIAMOND_BLOCK: 2500.0}</code>. Empty = plain blocks are not read. With any price the whole chunk is counted, outside the server thread.</td>
+</tr>
+<tr>
 <td><code>base_value.items.&lt;MATERIAL&gt;</code></td>
 <td>—</td>
 <td>Value per item stored in containers (chests, barrels, shulkers…); counted under blocks. Empty = containers not read. Shipped: <code>DIAMOND</code>, <code>NETHERITE_INGOT</code>, <code>EMERALD</code>, <code>GOLD_INGOT</code>.</td>
+</tr>
+<tr>
+<td><code>base_value.statement</code></td>
+<td><code>true</code></td>
+<td>Keep who placed, broke or blew up each spawner and valuable block. It is in the menu of <code>/df value</code> and in <code>/df value log</code>.</td>
+</tr>
+<tr>
+<td><code>base_value.statement_days</code></td>
+<td><code>30</code></td>
+<td>Days a movement is kept.</td>
+</tr>
+<tr>
+<td><code>base_value.history_days</code></td>
+<td><code>90</code></td>
+<td>Days the value of each day is kept.</td>
 </tr>
 </tbody>
 </table>
@@ -1150,8 +1170,13 @@ for the limits. The rest of the faction is told who bought what.</p>
   spawners: {PIG: 10000.0, COW: 15000.0, ZOMBIE: 20000.0, SKELETON: 25000.0, CREEPER: 50000.0, BLAZE: 75000.0, IRON_GOLEM: 150000.0}
   blocks: {BEACON: 100000.0, ENCHANTING_TABLE: 5000.0}
 </code></pre>
-<p>Only the chunk's block entities are read — spawners and the like — never all of its blocks, so a
-recalculation does not show on the tick. <code>/df value</code> shows the breakdown: spawners by mob and blocks.</p>
+<p>Only the chunk's block entities are read — spawners and the like — so a recalculation does not show on
+the tick. All of its blocks are read only with prices in <code>plain_blocks</code>, and outside the server thread.
+<code>/df value</code> shows the breakdown: spawners by mob and blocks.</p>
+<p><strong>The statement.</strong> Ranks with <code>AUDIT_VIEW</code> read it. The same thing done by the same player in a few seconds is one
+line. What is stored in chests counts in the total and is not in the list: <code>/df audit vault</code> is for that. What nobody
+was seen doing (a spawner plugin that takes part of a stack, a block removed by the staff) comes out on the next count of
+that chunk, with no name.</p>
 <h2 id="spawnerchunks-strikes-season"><code>Spawnerchunks</code>, <code>strikes</code>, <code>season</code></h2>
 <table>
 <thead>

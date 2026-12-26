@@ -62,7 +62,21 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-26</small></h2><p>A server ready from four menus, a menu for everything, and new things to fight for: conquest, outposts, seasons with prizes,
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v3-1-0'>3.1.0 <small>2026-12-26</small></h2><p>Who placed, broke or blew up every spawner and valuable block of your base, with its price. And if you come from FTopForge, its history comes with you.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong><code>/df value</code> is a menu with a statement.</strong> On top, what the base is worth, in spawners and in blocks, and how it has changed since yesterday, three days, a week, two weeks and a month ago. Below, every spawner and valuable block that went in or out: who did it, how much it was worth, when, where, and in red if they are not from the faction. Twelve spawners broken in a row are one line. Ranks that may read <code>/df audit</code> see it; the others only see the value. On Bedrock it is a form.</li>
+<li><strong>What nobody saw is told too.</strong> A stack taken down by a spawner plugin or a block removed by the staff comes out on the next count, with no name.</li>
+<li><strong><code>/df value log [tag] [page]</code></strong>: the same list in the chat. Staff can read the one of any faction, also from the console.</li>
+<li><strong>Base value in the main menu</strong> (<code>/df gui</code>), when it is turned on.</li>
+<li><strong><code>base_value.plain_blocks</code></strong>: prices for plain blocks, such as diamond or emerald blocks. They are counted outside the server thread. Empty from the factory: nothing changes until you add a price.</li>
+<li><strong><code>/df import ftopforge</code></strong> brings what FTopForge saved: who placed and broke each block, the value of each day and the prices of <code>items.yml</code>. It shows first what would come and writes nothing until <code>confirm</code>. Doing it twice does not repeat anything. If you already set your own prices in <code>base_value</code>, they stay.</li>
+<li><code>base_value.statement</code>, <code>base_value.statement_days</code> (30) and <code>base_value.history_days</code> (90).</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><code>/df value</code> with no words opens the menu for players. With a tag it answers in the chat as before.</li>
+</ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-26</small></h2><p>A server ready from four menus, a menu for everything, and new things to fight for: conquest, outposts, seasons with prizes,
 HCF classes and rules. Free if you already have DominionForge. How to update, step by step: <a href="updating.html">Updating to 3.0</a>.</p>
 <h3 id="read-before-updating">Read before updating</h3>
 <ul>

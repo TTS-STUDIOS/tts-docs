@@ -225,7 +225,7 @@ menus only take plain text. On Paper they follow each player's language.</p>
 </tr>
 <tr>
 <td>FTopForge</td>
-<td>It needs the Factions plugin and does not load with this one. Use <code>/df top</code></td>
+<td>It needs the Factions plugin and does not load with this one. <code>/df value</code> and <code>/df top</code> do its job, and <code>/df import ftopforge</code> brings its data</td>
 </tr>
 </tbody>
 </table>
@@ -1392,7 +1392,11 @@ season. If it cannot be delivered, the points go back.</p>
 </tr>
 <tr>
 <td><code>/df value [tag]</code></td>
-<td>What a base is worth: spawners by mob and valuable blocks (<code>/df worth</code>); <code>/df value recalc</code> for staff</td>
+<td>What your base is worth, how it has changed and who placed, broke or blew up each spawner and valuable block, in a menu (<code>/df worth</code>). With a tag, the value of that faction in the chat; <code>/df value recalc</code> for staff</td>
+</tr>
+<tr>
+<td><code>/df value log [tag] [page]</code></td>
+<td>The same list in the chat. Staff read the one of any faction, also from the console</td>
 </tr>
 <tr>
 <td><code>/df setup</code></td>
@@ -1648,6 +1652,13 @@ that allows it becomes warzone, and the higher priority wins where two overlap. 
 least half of it is inside. Regions with owners or members are a player's and are left alone, and so are
 regions without a pvp flag. Your regions are not touched and still decide inside themselves;
 <code>/df doctor</code> tells you when a faction has claimed land under one.</p>
+</li>
+<li>
+<p><strong>FTopForge</strong> (<code>ftopforge</code>). Import your factions first: its rows go to the faction they came from, or to the one
+with the same tag. It brings who placed and broke each block, the value of each day and the prices of <code>items.yml</code>, which go
+to <code>base_value</code> unless you already have your own. It reads SQLite and MySQL, and FTopForge does not have to be running.
+The weekly payouts, the holograms, its Discord messages and the money of each member are not brought: here there are prizes by
+season (<code>/df season</code>), <a href="placeholders.html">placeholders</a> for any hologram plugin, the <code>discord</code> section and the faction bank.</p>
 </li>
 </ul>
 <p>Every run writes a report to <code>plugins/DominionForge/imports/</code>, faction by faction: what comes, what does
