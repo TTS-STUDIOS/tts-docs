@@ -62,7 +62,10 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Changelog</h1><h2 id='v1-8-3'>1.8.3 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AfkGuard</a></p><h1>Changelog</h1><h2 id='v1-8-4'>1.8.4 <small>2026-12-26</small></h2><h3 id="changed">Changed</h3>
+<ul>
+<li>The AFK zone knows who is fighting with CombatLogger, CombatLogX, PvPManager or DeluxeCombat, without PlaceholderAPI. Before, it only asked CombatLogger, and only with PlaceholderAPI installed too. Nothing to set up: <code>afk.zone.combat-block-seconds</code> keeps working on its own as well.</li>
+</ul><h2 id='v1-8-3'>1.8.3 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>A mistake in <code>config.yml</code> could wipe it.</strong> With a typo in the file, <code>/afk setspawn</code> rewrote it almost empty. A <code>config.yml</code> that cannot be read
 is now never written: the chat and the console say the line of the mistake, and everything stays as it was.</li>
