@@ -57,12 +57,124 @@
 <li><a class='' href='../afkguard/index.html'>AfkGuard</a>
 </li>
 <li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
-<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/drawn-bars.html'>Drawn bars that move</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/integrations.html'>Integrations</a></li><li><a href='../hudforge/markers-core.html'>Core markers</a></li><li><a href='../hudforge/markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='../hudforge/markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='../hudforge/migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='../hudforge/modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='../hudforge/network.html'>Network</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/setup-templates.html'>Setup and templates</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/text-tags.html'>Text tags</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Changelog</h1><h2 id='v1-11-1'>1.11.1 <small>2026-12-15</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Changelog</h1><h2 id='v2-1-1'>2.1.1 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Network storage (<code>network.enabled</code>): <code>/hud reload</code> no longer stops the server when the database does not answer.</li>
+<li>Hidden parts and notices changed while the database is down are saved when it comes back, without a reload.</li>
+<li>A database that is down at start-up is used as soon as it answers, without a restart.</li>
+</ul><h2 id='v2-1-0'>2.1.0 <small>2026-12-24</small></h2><h3 id="added">Added</h3>
+<ul>
+<li>Drawn health, mana and food bars that move. <code>&lt;glyph:...&gt;</code>, <code>&lt;digits:...&gt;</code> and <code>&lt;space:...&gt;</code> pick the frame of your resource pack with a formula, so one action-bar line draws the whole bar as plain characters. They work on every client that loads your pack, 1.20.1 included.</li>
+<li>Markers for those bars: life, mana and food in as many steps as you want (<code>%hud_heart_level_30%</code>), what was just lost (<code>%hud_heart_trail_30%</code>), ticks since a hit, a heal, mana spent, full or missing, a heartbeat that speeds up when life is low, golden hearts, poison, wither and hunger as numbers, and <code>%hud_mana_shown%</code> to hide the mana from players without abilities that use it.</li>
+<li>A line with those markers repaints on its own the tick something changes, only the action bar and only for that player. At rest it stays on <code>refresh-ticks</code>.</li>
+<li><code>mana-source</code>: read mana from any plugin with placeholders. With SkillsRPG, casting without enough mana shows in <code>%hud_mana_denied%</code>.</li>
+<li><code>actionbar-shadow: false</code> sends the action bar without the text shadow (1.21.4+ clients).</li>
+<li><code>actionbar-merge-glyph-widths</code> also takes characters: <code>U+E900-EFFF=61</code>, for every font or for one.</li>
+</ul>
+<p>An existing config.yml keeps working: the new keys are optional and nothing changes until you use the new tags.</p><h2 id='v2-0-1'>2.0.1 <small>2026-12-24</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Pieces that other plugins mount on a player (model cosmetics such as shoulder pads, pets on the shoulder, custom mounts) no longer stay behind, floating, when that player comes back into view. The name lines from <code>nametag.above</code> and <code>nametag.below</code> sent a passenger list without them.</li>
+</ul><h2 id='v2-0-0'>2.0.0 <small>2026-12-22</small></h2><h3 id="added">Added</h3>
+<ul>
+<li><code>/hud setup</code>, <code>/hud preview</code>, <code>/hud parse</code> and <code>/hud debug</code>: nine templates (minimal, survival, pvp, skyblock, lifesteal, lobby, box, factions, rpg) with Bedrock and older-client variants. Your config is copied before one is applied.</li>
+<li><code>/hud menu</code>: players choose which parts they see and a theme (chest on Java, form on Bedrock). The choice is saved.</li>
+<li>A library with 22 animations and 18 components, plus 40 icons installed by <code>/hud icons</code>.</li>
+<li>7 effect tags (scroll, type, pulse, rainbow, center, space, caps) and 13 format tags (number, compact, roman, percent, time, clock, countdown, since, page, random, rel, sub, trunc).</li>
+<li>48 new <code>%hud_*%</code> markers and 32 for the other TTS plugins. <code>/hud placeholders</code> lists them.</li>
+<li>TAB grid with up to 4 columns by permission, per-world list, and ping, health or level next to each name.</li>
+<li>Sidebar pages that rotate, and profiles shown for a few seconds on damage, death, respawn, join or world change.</li>
+<li>Welcome titles, titles on events, <code>/hud countdown</code> and <code>/hud event</code>.</li>
+<li>Notices at a fixed time every day, and categories players can mute.</li>
+<li>Compass, target arrow and attack cooldown ring drawn with the images pack; <code>/hud waypoint</code>.</li>
+<li><code>network</code>: hidden parts and notices shared between servers through MySQL or MariaDB, and <code>%hud_network_online%</code>.</li>
+<li><code>modules</code>: switch any part off for the whole server or per world. <code>coexist</code>: names and TAB step aside when TAB, CMI, FeatherBoard or AnimatedScoreboard is installed.</li>
+<li>Folia support. The sidebar needs PacketEvents there; without it the console says so and the rest of the HUD works.</li>
+<li><code>HudForgeApi</code>: markers, pieces, notices, action bar messages, images and hiding a floating name for one viewer.</li>
+<li>German, French, Brazilian Portuguese and Russian.</li>
+<li><code>%itemforge_*</code> is trusted by default, and the config shows how to put an ItemForge ability wait in the HUD.</li>
+<li><code>notifications.new-player-grace-minutes</code> (0 = off, the default): notices wait in the tray, without popup, for players with less time played than that.</li>
+<li>With AuthMe or nLogin, notices wait until the player has logged in.</li>
+<li>A tray click runs the commands you wrote as <code>action:</code> in <code>notifications.yml</code>. For notices from other plugins, the command has to be in <code>notifications.allowed-commands</code>; if not, it is blocked and the console says so.</li>
+<li>The Bedrock tray has pages of ten notices.</li>
+<li>Notices sent by other plugins and with <code>/hud notify</code> keep colours and styles, as in 1.x. Any other tag is shown as text.</li>
+</ul>
+<h3 id="upgrading">Upgrading</h3>
+<ul>
+<li>Your 1.x <code>config.yml</code> is kept as it is. A copy goes to <code>config-1.x.bak.yml</code> and <code>config-version: 2</code> is added.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Notices from plugins that use a dot in the key (ProfileForge titles and frames) turned into one blank entry in the tray after a restart. They are kept now.</li>
+<li><strong>A mistake in <code>config.yml</code> never wipes it.</strong> <code>/hud setup</code> and <code>/hud reload</code> refuse to write a file they cannot read and say the line of the mistake; hand edits not reloaded yet and your comments are kept.</li>
+<li>After a restart with a mistake in <code>config.yml</code>, HudForge keeps showing your last working HUD instead of the factory one. The copy is <code>backups/config-last-good.yml</code>. If there is no copy yet, the plugin stays off and the console says the line.</li>
+<li><strong>The same notices popped up every 30 seconds</strong> when <code>notifications.yml</code> had more entries than <code>max-per-player</code>: the ones that did not fit were forgotten and sent again as new. A notice also came back once its <code>expires-days</code> ran out. Each player is now told once, and that is remembered in <code>notifications-told.yml</code>.</li>
+<li><code>max-per-player</code> is now 200 by default (it was 50), and the console warns when <code>notifications.yml</code> has more notices than that. The tray has pages past 45 notices; the rest used to be invisible.</li>
+<li><code>/hud reload</code> applies changes to <code>notifications.max-per-player</code> and <code>keep-seen-days</code>.</li>
+<li>Floating name lines did not come back after <code>/hud reload</code> for players between 48 blocks and the tracking range.</li>
+<li>Pack glyphs (compass, icons) show in boss bars.</li>
+<li>Plugins that load after HudForge (CombatLogger, Essentials, TAB, an economy…) are now detected when the server finishes loading, without a <code>/hud reload</code>.</li>
+<li><code>%hud_countdown%</code> and <code>%hud_network_online%</code> work without the network module.</li>
+<li>Markers registered through the API survive <code>/hud reload</code>.</li>
+<li><code>/hud reload</code> no longer sends the images pack again when it has not changed.</li>
+<li>Turning notifications off no longer turns off <code>/hud menu</code>, the API and the network module.</li>
+<li>Health under the name and in the TAB showed 0 until the player was hurt.</li>
+<li><code>/notifications categories</code> printed colour tags as text.</li>
+<li>The TAB grid (<code>tablist-grid</code>) never appeared and filled the console with errors. It now draws its columns, hides vanished players, and with <code>per-world</code> leaves out players from other worlds.</li>
+<li>On Folia, and with <code>packet-mode: true</code>, the sidebar was left with only its title after <code>/hud reload</code>, and lines with <code>when</code> never went away once shown.</li>
+<li><code>packet-mode</code> used several times more main-thread time than the normal sidebar. Its packets are now built on their own thread and repeated texts are reused.</li>
+<li>Three slow connections could stop everyone else from downloading the images pack, and a big pack on a slow line was cut after 10 seconds. The pack server now handles them all at once and only closes connections that stop moving.</li>
+<li>Clients on 1.21.9 or newer wrote an error in their log about the images pack.</li>
+<li>
+<p><code>/hud reload</code> could fail to reopen the images pack port ("Address already in use") and leave players without pictures.</p>
+</li>
+<li>
+<p><code>/hud parse</code> works from the console (<code>hud parse &lt;player&gt; &lt;text&gt;</code>), and <code>/hud preview</code> no longer answers with a message about the notification tray there.</p>
+</li>
+<li>Templates hide the island level, hearts, clan and zone lines when the plugin behind them is missing instead of printing the raw placeholder; the integration markers are empty (or <code>false</code>) without their plugin.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The console lists every integration in use (21 known plugins) with its count.</li>
+<li><code>%hud_online%</code> leaves out players the viewer cannot see, such as vanished staff.</li>
+<li>Secondary texts of the default profile and the templates use a lighter purple that can be read over grass and at night.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li>About a third of the previous main thread time with 100 players and the default config: animated text is worked out once per tick for everybody, plain coloured lines skip MiniMessage, and floating lines only look at players whose text changed.</li>
+<li>The action bar is sent when its text changes, or once a second.</li>
+<li>Painting the HUD costs a little over half the CPU it did: rendered lines are reused between players and repaints, unchanged lines are skipped before being parsed, and optional plugins are looked up once. The sidebar sends one packet per changed line instead of two.</li>
+<li>Vault balances are asked at most once a second per player.</li>
+</ul><h2 id='v1-11-7'>1.11.7 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Players who cannot see the popup (Bedrock, or a server without PacketEvents) no longer get a title on screen and the full text of every notice in the chat. They get one short line per join, and only with something unread. The text is <code>notifications.no-toast-line</code>; leave it empty for nothing.</li>
+<li><code>notifications.popups: false</code> now means no popups for anyone. It used to send the title and the chat text to every player.</li>
+</ul><h2 id='v1-11-6'>1.11.6 <small>2026-12-22</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Boss bars froze after they were first shown: text, colour and progress never moved again. They now update live.</li>
+<li><code>notifications-data.yml</code> is written off the main thread. A large file used to stop the server for around half a second on every save. New notices are now saved right away instead of every 30 seconds, so a crash no longer loses them.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Much lighter on the main thread: with 20 players on a full HUD, HudForge went from about 3 ms to under 1 ms per tick. Texts that did not change are no longer rebuilt, and several repaints in the same tick become one.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>shared-placeholders</code>: placeholders with the same answer for every player are asked once per interval for the whole server. Filled in with the BungeeCord and VotePartyForge ones. An existing config.yml keeps working without this key.</li>
+<li><code>notifications.quiet-first-visit</code> (off by default): on a first visit, notices land in the tray already read and with no popups.</li>
+</ul><h2 id='v1-11-5'>1.11.5 <small>2026-12-21</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Spigot 1.17: the sidebar scoreboard failed on join (empty objective name became null). Now created with a blank title.</li>
+</ul><h2 id='v1-11-4'>1.11.4 <small>2026-12-18</small></h2><ul>
+<li>Sidebar: <code>sidebar-frame-px</code> + <code>sidebar-frame-match</code> clip lines to the title frame width (ending in "…") so a long line no longer widens the sidebar and pushes the frame to the middle (T688). Off by default.</li>
+</ul><h2 id='v1-11-2'>1.11.2 <small>2026-12-17</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>Players no longer drop with "Network Protocol Error" (1.20.5+ clients) when someone leaves or changes nametag team while another plugin holds that name in its own team, for example a Citizens NPC with the same name as a player and a hidden nameplate. HudForge never sends the "remove player from team" packet any more: it removes the whole team instead, and a team shared with other names is rebuilt without the player.</li>
+</ul><h2 id='v1-11-1'>1.11.1 <small>2026-12-15</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>The <code>/notifications</code> tray no longer cuts words in half when a notice text runs over several lines: it wraps between words, and colour tags no longer count towards the line length.</li>
 </ul><h2 id='v1-11-0'>1.11.0 <small>2026-12-14</small></h2><h3 id="added">Added</h3>
@@ -291,7 +403,7 @@ the sidebar forced on.</li>
 <ul>
 <li><strong>Runs on Paper and Spigot, from 1.20.4 to 26.x.</strong> It used to need Paper 1.21 and Java 21; now Java 17 is enough on old servers. The floor is 1.20.4: the sidebar lines need the long team prefixes that came with that version.</li>
 <li>On Spigot the red numbers on the sidebar stay (hiding them needs Paper) and <code>%hud_tps%</code> reads 20.</li>
-</ul><h2 id='v1-0-4'>1.0.4 <small>2026-09-26</small></h2><p>First release.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li></ul></main>
+</ul><h2 id='v1-0-4'>1.0.4 <small>2026-09-26</small></h2><p>First release.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='drawn-bars.html'>Drawn bars that move</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='markers-core.html'>Core markers</a></li><li><a href='markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='network.html'>Network</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='setup-templates.html'>Setup and templates</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='text-tags.html'>Text tags</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

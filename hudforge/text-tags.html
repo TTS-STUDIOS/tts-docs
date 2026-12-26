@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HudForge — Text tags · TTS-Studio docs</title>
+<meta name="description" content="Sidebar, TAB, name tags and boss bars from one file">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/drawn-bars.html'>Drawn bars that move</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/integrations.html'>Integrations</a></li><li><a href='../hudforge/markers-core.html'>Core markers</a></li><li><a href='../hudforge/markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='../hudforge/markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='../hudforge/migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='../hudforge/modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='../hudforge/network.html'>Network</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/setup-templates.html'>Setup and templates</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/text-tags.html'>Text tags</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Text tags</h1><p>All tags work in every HudForge text (sidebar, tablist, bars, action bar, nametags). Values from placeholders are resolved first, so <code>&lt;number:%hud_online%&gt;</code> works.</p>
+<h2 id="colour-and-animation-13">Colour and animation (13)</h2>
+<p><code>&lt;gradient&gt;</code> <code>&lt;shine&gt;</code> <code>&lt;anim&gt;</code> <code>&lt;bar&gt;</code> <code>&lt;img&gt;</code> <code>&lt;math&gt;</code> <code>&lt;use&gt;</code> <code>&lt;lang_or&gt;</code> <code>&lt;font&gt;</code> <code>&lt;scroll&gt;</code> <code>&lt;type&gt;</code> <code>&lt;pulse&gt;</code> <code>&lt;rainbow&gt;</code></p>
+<h2 id="layout-3">Layout (3)</h2>
+<p><code>&lt;center:W&gt;</code> <code>&lt;space:PX&gt;</code> <code>&lt;caps&gt;</code></p>
+<h2 id="formats-13">Formats (13)</h2>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;number:V[:D]&gt;</code></td>
+<td><code>&lt;number:1234567&gt;</code></td>
+<td>1,234,567</td>
+</tr>
+<tr>
+<td><code>&lt;compact:V&gt;</code></td>
+<td><code>&lt;compact:1234&gt;</code></td>
+<td>1.2K</td>
+</tr>
+<tr>
+<td><code>&lt;roman:N&gt;</code></td>
+<td><code>&lt;roman:14&gt;</code></td>
+<td>XIV</td>
+</tr>
+<tr>
+<td><code>&lt;percent:F[:D]&gt;</code></td>
+<td><code>&lt;percent:0.256:1&gt;</code></td>
+<td>25.6%</td>
+</tr>
+<tr>
+<td><code>&lt;time:S&gt;</code></td>
+<td><code>&lt;time:3725&gt;</code></td>
+<td>1h 2m 5s</td>
+</tr>
+<tr>
+<td><code>&lt;clock:S&gt;</code></td>
+<td><code>&lt;clock:3725&gt;</code></td>
+<td>1:02:05</td>
+</tr>
+<tr>
+<td><code>&lt;countdown:T&gt;</code></td>
+<td><code>&lt;countdown:1767225600&gt;</code></td>
+<td>time left (epoch seconds, ms or ISO)</td>
+</tr>
+<tr>
+<td><code>&lt;since:T&gt;</code></td>
+<td><code>&lt;since:1767225600&gt;</code></td>
+<td>time elapsed</td>
+</tr>
+<tr>
+<td><code>&lt;page[:MS]&gt;a\|b&lt;/page&gt;</code></td>
+<td></td>
+<td>rotates in order</td>
+</tr>
+<tr>
+<td><code>&lt;random[:MS]&gt;a\|b&lt;/random&gt;</code></td>
+<td></td>
+<td>picks one, stable during the interval</td>
+</tr>
+<tr>
+<td><code>&lt;rel:A:op:B&gt;yes\|no&lt;/rel&gt;</code></td>
+<td><code>&lt;rel:5:gt:3&gt;…</code></td>
+<td>op: eq ne gt ge lt le</td>
+</tr>
+<tr>
+<td><code>&lt;sub[:k=v,…]&gt;x&lt;/sub&gt;</code></td>
+<td><code>&lt;sub&gt;true&lt;/sub&gt;</code></td>
+<td>(default true/false/yes/no/on/off)</td>
+</tr>
+<tr>
+<td><code>&lt;trunc:N&gt;text&lt;/trunc&gt;</code></td>
+<td></td>
+<td>cut with …</td>
+</tr>
+</tbody>
+</table>
+<h2 id="drawn-bars-2">Drawn bars (2)</h2>
+<p><code>&lt;glyph:CODE:formula:last&gt;</code> <code>&lt;digits:CODE:width:box:formula&gt;</code>, and <code>&lt;space:formula&gt;</code> also takes a formula. They are explained in <a href="drawn-bars.html">Drawn bars that move</a>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='drawn-bars.html'>Drawn bars that move</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='markers-core.html'>Core markers</a></li><li><a href='markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='network.html'>Network</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='setup-templates.html'>Setup and templates</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

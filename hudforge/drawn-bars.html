@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HudForge — Drawn bars that move · TTS-Studio docs</title>
+<meta name="description" content="Sidebar, TAB, name tags and boss bars from one file">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/drawn-bars.html'>Drawn bars that move</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/integrations.html'>Integrations</a></li><li><a href='../hudforge/markers-core.html'>Core markers</a></li><li><a href='../hudforge/markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='../hudforge/markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='../hudforge/migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='../hudforge/modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='../hudforge/network.html'>Network</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/setup-templates.html'>Setup and templates</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/text-tags.html'>Text tags</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Drawn bars that move</h1><p>For health, mana and food bars painted in your own resource pack. One action-bar line holds the whole drawing, and HudForge picks which character goes in each place.</p>
+<p><img alt="A life bar and a mana bar above the hotbar, drawn with the example pack" src="https://docs.tiamatmc.net/media/hudforge/drawn-bars.gif" /></p>
+<h2 id="start-from-the-example">Start from the example</h2>
+<p><a href="https://docs.tiamatmc.net/media/hudforge/drawn-bars-example.zip">Download the example pack</a>. It has a life bar and a mana bar in 20 steps, plus the digits. Paint over the pictures and keep their size.</p>
+<ol>
+<li>Copy its <code>assets</code> folder into the resource pack your server sends.</li>
+<li>Put this in <code>config.yml</code> and run <code>/hud reload</code>:</li>
+</ol>
+<pre><code class="language-yaml">actionbar-shadow: false
+actionbar-merge-glyph-widths:
+  - &quot;minecraft:hud_bars:U+E900-E974=81&quot;
+  - &quot;minecraft:hud_bars:U+E980-E989=8&quot;
+
+profiles:
+  default:
+    actionbar: &quot;&lt;font:minecraft:hud_bars&gt;&lt;white&gt;&lt;glyph:E900:%hud_heart_trail_20%:20&gt;&lt;space:-81&gt;&lt;glyph:E920:%hud_heart_level_20%:20&gt;&lt;space:-81&gt;&lt;digits:E980:6:80:%hud_health%&gt;&lt;space:1&gt;&lt;space:20*%hud_mana_shown%&gt;&lt;glyph:E940:%hud_mana_shown%*(1+%hud_mana_trail_20%)-1:20&gt;&lt;space:-81*%hud_mana_shown%&gt;&lt;glyph:E960:%hud_mana_shown%*(1+%hud_mana_level_20%)-1:20&gt;&lt;/font&gt;&quot;
+</code></pre>
+<p>How that line is built:</p>
+<table>
+<thead>
+<tr>
+<th>Characters</th>
+<th>Picture</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>E900</code> to <code>E914</code></td>
+<td><code>life_trail.png</code></td>
+<td>The dark background and the pale trail, 21 frames (0 to 20)</td>
+</tr>
+<tr>
+<td><code>E920</code> to <code>E934</code></td>
+<td><code>life.png</code></td>
+<td>The border and the red life, on top of the trail</td>
+</tr>
+<tr>
+<td><code>E940</code> to <code>E954</code>, <code>E960</code> to <code>E974</code></td>
+<td><code>mana_trail.png</code>, <code>mana.png</code></td>
+<td>The same for the mana</td>
+</tr>
+<tr>
+<td><code>E980</code> to <code>E989</code></td>
+<td><code>digits.png</code></td>
+<td>0 to 9</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Each bar is 80 px wide and the game adds 1, so <code>&lt;space:-81&gt;</code> goes back to its start to draw the next layer on top.</li>
+<li>The mana formulas give -1 when <code>%hud_mana_shown%</code> is 0. Nothing is drawn, the spaces become 0 and the life bar stays alone in the center.</li>
+<li>Keep the outer columns of every picture painted. The game measures a picture up to its last painted column, and a frame that ends earlier moves everything after it.</li>
+</ul>
+<h2 id="the-three-tags">The three tags</h2>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>What it draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;glyph:E900:formula:123&gt;</code></td>
+<td>The character <code>E900</code> + the result of the formula, never past frame 123. A negative result draws nothing.</td>
+</tr>
+<tr>
+<td><code>&lt;digits:EC79:7:24:formula&gt;</code></td>
+<td>A number with the ten characters that start at <code>EC79</code> (0 to 9). Each digit takes 7 px and the number is centered in a 24 px box, so the line never moves. Paint every digit 1 px wider than that (8 px here), outline included. The first code also takes a formula: <code>EC79+10*%hud_mana_shown%</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;space:formula&gt;</code></td>
+<td>Moves the pen that many pixels, forwards or backwards.</td>
+</tr>
+</tbody>
+</table>
+<p>Spaces use the characters <code>E780</code> to <code>E788</code> (-1, -2, -4 ... -256) and <code>E790</code> to <code>E798</code> (1, 2, 4 ... 256). Your font needs a <code>space</code> provider with them; <code>digits</code> uses them too.</p>
+<p>A formula takes placeholders, numbers, <code>+ - * / %</code>, parentheses, <code>min max floor ceil round abs</code>. If a tag is written wrong it draws nothing and the console says which one.</p>
+<pre><code class="language-yaml">actionbar: &quot;&lt;font:minecraft:hud_mine&gt;&lt;white&gt;&lt;glyph:E900:%hud_heart_level_30%*4+%hud_wave%:123&gt;&lt;digits:EC79:7:24:%hud_health%&gt;&lt;/font&gt;&quot;
+</code></pre>
+<h2 id="markers">Markers</h2>
+<p><code>N</code> is the number of steps you drew, 1 to 100. A level is never 0 while something is left.</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%hud_heart_level_N%</code>, <code>%hud_mana_level_N%</code>, <code>%hud_food_level_N%</code></td>
+<td>How full, 0 to N</td>
+</tr>
+<tr>
+<td><code>%hud_heart_trail_N%</code>, <code>%hud_mana_trail_N%</code></td>
+<td>What was just lost: it waits a moment and drains down to the level</td>
+</tr>
+<tr>
+<td><code>%hud_heart_state_id%</code></td>
+<td>0 normal, 1 golden hearts, 2 frozen, 3 poison, 4 wither</td>
+</tr>
+<tr>
+<td><code>%hud_absorption%</code></td>
+<td>Golden hearts, in points</td>
+</tr>
+<tr>
+<td><code>%hud_heart_hit%</code> / <code>%hud_heart_heal%</code></td>
+<td>Ticks since a hit (1 to 10) or a heal (1 to 12), 0 = nothing</td>
+</tr>
+<tr>
+<td><code>%hud_heart_beat%</code></td>
+<td>Heartbeat frame, 0 to 3. Set when it starts and how fast in <code>heart-beat</code></td>
+</tr>
+<tr>
+<td><code>%hud_mana%</code>, <code>%hud_mana_max%</code></td>
+<td>Mana and its cap</td>
+</tr>
+<tr>
+<td><code>%hud_mana_spend%</code>, <code>%hud_mana_full%</code>, <code>%hud_mana_denied%</code></td>
+<td>Ticks since mana was spent, filled up, or was not enough to cast (1 to 10)</td>
+</tr>
+<tr>
+<td><code>%hud_mana_shown%</code></td>
+<td>1 if the player has an ability that uses mana</td>
+</tr>
+<tr>
+<td><code>%hud_mana_unlock%</code></td>
+<td>Ticks since the first ability of their life, 1 to 30</td>
+</tr>
+<tr>
+<td><code>%hud_food_low%</code></td>
+<td>0 or 1, alternating every 10 ticks at 6 food or less</td>
+</tr>
+<tr>
+<td><code>%hud_food_state_id%</code></td>
+<td>1 with the hunger effect</td>
+</tr>
+<tr>
+<td><code>%hud_offhand%</code></td>
+<td>0 empty, 1 the off-hand slot is on the left, 2 on the right</td>
+</tr>
+<tr>
+<td><code>%hud_wave%</code></td>
+<td>0 to 3, one step every <code>refresh-ticks</code>, the same for everyone</td>
+</tr>
+</tbody>
+</table>
+<p>A line with these markers repaints by itself the tick something changes. The sidebar and the TAB are left alone.</p>
+<h2 id="mana">Mana</h2>
+<p>It is read from SkillsRPG. <code>%hud_mana_denied%</code> and <code>%hud_mana_shown%</code> need a SkillsRPG version with <code>%skillsrpg_mana_abilities%</code>. SkillsRPG 2.0.3 and older do not have it: there the mana always shows and the "not enough" value stays at 0. For another plugin, put its placeholders in <code>mana-source</code>:</p>
+<pre><code class="language-yaml">mana-source:
+  value: &quot;%otherplugin_mana%&quot;
+  max: &quot;%otherplugin_max_mana%&quot;
+  abilities: &quot;1&quot;       # 0 or false hides the mana; a placeholder works too
+</code></pre>
+<h2 id="notices-from-other-plugins">Notices from other plugins</h2>
+<p>With PacketEvents, notices are joined with the line and both stay centered. For that, the name of your font has to start with <code>minecraft:hud</code>, like <code>minecraft:hud_bars</code>. With any other name the line steps aside while the notice shows. Tell HudForge how wide your characters are:</p>
+<pre><code class="language-yaml">actionbar-merge-glyph-widths:
+  - &quot;minecraft:hud_mine:U+E600-F8FF=0&quot;   # this line comes back to where it started
+</code></pre>
+<p><code>actionbar-shadow: false</code> removes the text shadow under the drawing on 1.21.4 and newer clients.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='markers-core.html'>Core markers</a></li><li><a href='markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='network.html'>Network</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='setup-templates.html'>Setup and templates</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='text-tags.html'>Text tags</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

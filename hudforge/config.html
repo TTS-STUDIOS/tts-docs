@@ -57,16 +57,29 @@
 <li><a class='' href='../afkguard/index.html'>AfkGuard</a>
 </li>
 <li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
-<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/drawn-bars.html'>Drawn bars that move</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/integrations.html'>Integrations</a></li><li><a href='../hudforge/markers-core.html'>Core markers</a></li><li><a href='../hudforge/markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='../hudforge/markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='../hudforge/migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='../hudforge/modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='../hudforge/network.html'>Network</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/setup-templates.html'>Setup and templates</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/text-tags.html'>Text tags</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> HudForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>refresh-ticks</code>, <code>escape-placeholder-values</code>, <code>trusted-placeholders</code>, <code>spread-refresh</code>, <code>placeholder-intervals</code>, <code>actionbar-yield-notice-ms</code>, <code>actionbar-yield-item-ms</code>, <code>actionbar-merge</code>, <code>actionbar-merge-ms</code>, <code>actionbar-merge-glyph-widths</code>, <code>nametag-refresh-ticks</code>, <code>floating-nametags</code>, <code>tablist-sort</code>, <code>default-profile</code>.</p><pre class='config'><code># HudForge — sidebar, tablist, nametags and bars, all in one file.
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> HudForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>refresh-ticks</code>, <code>escape-placeholder-values</code>, <code>trusted-placeholders</code>, <code>spread-refresh</code>, <code>placeholder-intervals</code>, <code>shared-placeholders</code>, <code>actionbar-yield-notice-ms</code>, <code>actionbar-yield-item-ms</code>, <code>actionbar-merge</code>, <code>actionbar-merge-ms</code>, <code>actionbar-merge-glyph-widths</code>, <code>actionbar-shadow</code>, <code>heart-beat</code>, <code>mana-source</code>.</p><pre class='config'><code># HudForge — sidebar, tablist, nametags and bars, all in one file.
 #
 # Everything you write here accepts:
 #   · Gradients         &lt;gradient:#C879FF:#7A4DFF&gt;TEXT&lt;/gradient&gt;
 #   · ANIMATED gradient &lt;shine:#C879FF:#FFFFFF:1800&gt;TEXT&lt;/shine&gt;   (third number = cycle in ms)
+#   · Scroll window     &lt;scroll:12:200&gt;LONG TEXT&lt;/scroll&gt;          (width in letters, step in ms)
+#   · Typewriter        &lt;type:100:1500&gt;TEXT&lt;/type&gt;                  (ms per letter, pause at the end)
+#   · Pulse             &lt;pulse:#FF0000:#FFFFFF:2000&gt;TEXT&lt;/pulse&gt;   (cycle in ms)
+#   · Rainbow           &lt;rainbow:4000&gt;TEXT&lt;/rainbow&gt;
+#   · Center            &lt;center:120&gt;TEXT&lt;/center&gt;                   (width in pixels)
+#   · Exact space       &lt;space:7&gt;                                   (pixels)
+#   · Small caps        &lt;caps&gt;text&lt;/caps&gt;
+#   · Number            &lt;number:1234567&gt; &lt;number:1234.5:2&gt;  · &lt;compact:1234&gt; (1.2K) · &lt;roman:14&gt; · &lt;percent:0.25:1&gt;
+#   · Time              &lt;time:3725&gt; (1h 2m 5s) · &lt;clock:3725&gt; (1:02:05) · &lt;countdown:EPOCH|ISO&gt; · &lt;since:EPOCH|ISO&gt;
+#   · Rotating text     &lt;page:3000&gt;a|b|c&lt;/page&gt; (in order) · &lt;random:1000&gt;a|b|c&lt;/random&gt;
+#   · Compare           &lt;rel:%hud_health%:lt:6&gt;low|ok&lt;/rel&gt;   (eq ne gt ge lt le)
+#   · Replace           &lt;sub&gt;true&lt;/sub&gt; -&gt; ✔   &lt;sub:1=ON,0=OFF&gt;1&lt;/sub&gt;
+#   · Cut               &lt;trunc:12&gt;long text&lt;/trunc&gt;
 #   · Legacy colours    &amp;b&amp;lTEXT
 #   · Built-in values   %hud_player% %hud_ping% %hud_tps% %hud_online% %hud_max%
 #                       %hud_world% %hud_x% %hud_y% %hud_z% %hud_health%
@@ -88,11 +101,18 @@
 #   · Money             %hud_balance%   (needs a Vault economy)
 #   · Switches          %hud_economy% %hud_ranks% %hud_papi%   (true/false: is that plugin there?)
 #   · Anything from any plugin, when PlaceholderAPI is installed
+#   · ItemForge         %itemforge_cooldown_&lt;group&gt;% (seconds of wait left, 0 = ready; ItemForge 4.0)
+#                       e.g. when: &quot;%itemforge_cooldown_blink%&gt;0&quot;  text: &quot;Blink %itemforge_cooldown_blink%s&quot;
 #   · Conditions        %if:%hud_ping%&gt;150?&lt;red&gt;high:&lt;green&gt;good%
 #   · Math              &lt;math:%hud_health%*5&gt;   &lt;math:(660/100)*%player_level_percent%:1&gt;
 #                       + - * / % ( ) min max round floor ceil abs; the last number = decimals
 #   · Bars              &lt;bar:%hud_health%:20:10&gt;   value : max : width [: filled : empty
 #                       : colour-on : colour-off]  →  ▰▰▰▰▰▰▰▱▱▱, the width following the value
+#   · Drawn bars        &lt;glyph:E900:%hud_heart_level_30%*4+%hud_wave%:123&gt;   one character of your pack: first
+#                       code, formula (the frame), last frame allowed. A negative frame draws nothing.
+#                       &lt;digits:EC79:7:24:%hud_health%&gt;   a number drawn with your pack&#x27;s 0-9 (first code : width of
+#                       a digit : width of the box, centered). &lt;space:-12&gt;   moves the pen, needs the space glyphs.
+#                       The formula takes any placeholder, + - * / % ( ) min max floor ceil round abs. See wiki.
 #   · Components        &lt;use:stat:label=Kills:value=%df_kills%&gt;   (defined under components:)
 #   · Frame animations  &lt;anim:name&gt;   (defined below, frame by frame)
 #
@@ -109,7 +129,7 @@ refresh-ticks: 4
 # A placeholder&#x27;s answer is text: &quot;&lt;red&gt;&quot; in it stays literal and it cannot open a %if%. Only
 # these answers may carry formatting (exact, or a prefix ending in *), such as rank prefixes.
 escape-placeholder-values: true
-trusted-placeholders: [&quot;%hud_*&quot;, &quot;%luckperms_*&quot;, &quot;%vault_prefix%&quot;, &quot;%vault_suffix%&quot;, &quot;%tts*&quot;]
+trusted-placeholders: [&quot;%hud_*&quot;, &quot;%luckperms_*&quot;, &quot;%vault_prefix%&quot;, &quot;%vault_suffix%&quot;, &quot;%afkguard_*&quot;, &quot;%bdm_*&quot;, &quot;%chatchannels_*&quot;, &quot;%claimsforge_*&quot;, &quot;%coinsforge_*&quot;, &quot;%combatlogger_*&quot;, &quot;%crateforge_*&quot;, &quot;%customenchants_*&quot;, &quot;%df_*&quot;, &quot;%ftopforge_*&quot;, &quot;%holidayforge_*&quot;, &quot;%itemforge_*&quot;, &quot;%particleforge_*&quot;, &quot;%profileforge_*&quot;, &quot;%questforge_*&quot;, &quot;%safertp_*&quot;, &quot;%shopforge_*&quot;, &quot;%skillsrpg_*&quot;, &quot;%smarthomes_*&quot;, &quot;%tradeforge_*&quot;, &quot;%ttsstudio_*&quot;, &quot;%votepartyforge_*&quot;]
 
 # Named conditions, used as %cond:name% in any line. The condition is resolved on its own, so the
 # text it picks can hold &#x27;:&#x27; and &#x27;%&#x27; freely:
@@ -133,6 +153,12 @@ placeholder-intervals:
   &quot;%bungee_total%&quot;: 5000
   &quot;%luckperms_meta_*&quot;: 2000
 
+# Placeholders whose answer is the same for every player. They are asked once per interval for the whole
+# server instead of once per player (some of them read a database). Exact name or a prefix ending in *.
+shared-placeholders:
+  - &quot;%bungee_*&quot;
+  - &quot;%votepartyforge_votes_*&quot;
+
 # The action-bar line steps aside for a while when another plugin writes to the bar (needs that
 # plugin on TTS SDK 0.17+) and right after a hotbar slot change, when vanilla shows the item
 # name. Milliseconds; 0 = never step aside. Keep the item-name one at 0 if the line is drawn
@@ -150,6 +176,46 @@ actionbar-merge-ms: 3000
 # key prefix: &quot;prefix=width in px&quot; (a bitmap glyph is its scaled width + 1). Empty: none.
 # Example for a pack whose 60 px orbs use keys &quot;mypack.orb.*&quot;:  - &quot;mypack.orb.=61&quot;
 actionbar-merge-glyph-widths: []
+
+# Glyphs can also be measured by character, &quot;U+first-last=width&quot;, for every font or only for one:
+#   - &quot;U+E900-EFFF=61&quot;        - &quot;minecraft:hud3:U+E600-F8FF=0&quot;   (0: the line already comes back to its start)
+
+# false = the action-bar line is sent without the text shadow (1.21.4+ clients; older ones keep it).
+# For lines drawn with the pack, where the shadow doubles every picture.
+actionbar-shadow: true
+
+# %hud_heart_beat% (frames 0-3): how low life has to be to beat, and one beat every how many ticks.
+heart-beat:
+  low-percent: 30
+  low-ticks: 20
+  critical-percent: 15
+  critical-ticks: 10
+
+# Where the %hud_mana...% values are read. Any placeholders work; abilities is a number (0 = hide
+# the mana: %hud_mana_shown% is 0) or true/false.
+mana-source:
+  value: &quot;%skillsrpg_mana%&quot;
+  max: &quot;%skillsrpg_mana_max%&quot;
+  abilities: &quot;%skillsrpg_mana_abilities%&quot;
+
+# Sidebar with a fixed-width frame drawn by the title (resource pack glyph): the sidebar is as wide as its
+# longest line, so a line wider than the frame pushes the frame to the middle and the text out of it.
+# sidebar-frame-px = frame width in px; sidebar-frame-match = text in the title JSON (glyph or lang key, e.g. &quot;myserver.hud.panel&quot;) that means &quot;frame drawn&quot;
+# (only then are lines clipped to it, ending in &quot;…&quot;). 0 / empty: never clip.
+sidebar-frame-px: 0
+sidebar-frame-match: &quot;&quot;
+
+# true: the sidebar starts hidden for everyone; a player turns it on with /hud toggle sidebar.
+sidebar-hidden-by-default: false
+
+# Switch a player to another profile for a few seconds when something happens. event: damage, death, respawn, join, world-change.
+# A profile forced by hand (/hud profile) is never replaced. Uncomment to use; the profile &quot;combat&quot; has to exist.
+# sidebar-triggers:
+#   - { event: damage, profile: combat, seconds: 5 }
+
+# Draw the sidebar with packets (needs PacketEvents) instead of a Bukkit scoreboard per player: less server work, same look.
+# Off by default; a reload does not change boards already shown, rejoin or restart to apply.
+packet-mode: false
 
 # How often the name above the head and the TAB order are rewritten. It is separate from
 # refresh-ticks and much slower on purpose: that team has to be written into EVERY player&#x27;s
@@ -185,6 +251,42 @@ tablist-sort:
   by: weight
   groups: [owner, admin, mod, helper, builder, vip, default]
 
+# Relational name colours and a number under the name. colors: the colour of a player&#x27;s name as seen by the viewer, by
+# DominionForge relation (ally/truce/enemy/neutral, self = own name; empty = leave as is). Clanmates count as ally.
+# below-name.objective: health | ping | level | none; label is the text after the number (hearts for health).
+nametag-relations:
+  enabled: false
+  colors:
+    self: &quot;&quot;
+    ally: green
+    truce: yellow
+    neutral: &quot;&quot;
+    enemy: red
+  below-name:
+    objective: none
+    label: &quot;&amp;c\u2764&quot;
+
+# TAB as a grid (needs PacketEvents, clients 1.19.3+): each column is a group of players, the
+# first column whose permission the player has takes them (a column without permission takes the
+# rest, so list it last). The real players are hidden from the list and rows are drawn instead:
+# 4 columns of 20 rows at most, the top row is the column title. Off by default.
+# per-world: only list players of the viewer&#x27;s world. objective: ping | health | level | none, a number or hearts shown beside each name. Spectators see the normal list so the spectator menu works.
+tablist-grid:
+  enabled: false
+  per-world: false
+  objective: none
+  name: &quot;%hud_player%&quot;
+  columns:
+    - title: &quot;&lt;red&gt;&lt;bold&gt;STAFF&quot;
+      permission: hudforge.tab.staff
+      more: &quot;&lt;gray&gt;+%d more&quot;
+    - title: &quot;&lt;gold&gt;&lt;bold&gt;VIP&quot;
+      permission: hudforge.tab.vip
+      more: &quot;&lt;gray&gt;+%d more&quot;
+    - title: &quot;&lt;green&gt;&lt;bold&gt;PLAYERS&quot;
+      permission: &quot;&quot;
+      more: &quot;&lt;gray&gt;+%d more&quot;
+
 default-profile: default
 
 # Anonymous usage statistics (bStats): how many servers run this plugin and on what version.
@@ -214,6 +316,17 @@ resource-pack:
   mode: off
   host: &quot;&quot;
   port: 8140
+  # Address the pack server listens on (&quot;&quot; = all). A connection that does not move for
+  # max-connection-ms is closed; max-per-ip = simultaneous downloads per address.
+  bind: &quot;&quot;
+  max-connection-ms: 10000
+  max-per-ip: 4
+  # A pack you host yourself (mode self-host or external; external opens no port, for hosts with one
+  # port): upload resourcepack/hudforge-pack.zip there; players are sent this URL (?hash is added).
+  external-url: &quot;&quot;
+  # Clients older than 1.20.3 cannot keep two packs: sending ours would replace the server&#x27;s.
+  # true = skip them (use mode: export to merge); false = send anyway.
+  keep-server-pack: true
   prompt: &quot;&quot;
   required: false
   export-to: &quot;&quot;
@@ -224,7 +337,7 @@ images: {}
 # are split on &quot;:&quot;, so a value with a colon in it (a condition) belongs in the component itself.
 components:
   stat: &quot;&lt;#C879FF&gt;❙ &lt;white&gt;{label}&quot;
-  value: &quot;&lt;#5B3A6E&gt;   &lt;white&gt;{value}&lt;#5B3A6E&gt; {unit=}&quot;
+  value: &quot;&lt;#A58BB8&gt;   &lt;white&gt;{value}&lt;#A58BB8&gt; {unit=}&quot;
 
 # Frame animations, for what a plain gradient cannot do. The frame is picked from the clock, so
 # every player sees the same frame at the same time.
@@ -234,28 +347,28 @@ animations:
   separator:
     interval-ms: 120
     frames:
-      - &quot;&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱&quot;
-      - &quot;&lt;#5B3A6E&gt;▱&lt;#C879FF&gt;▰&lt;#5B3A6E&gt;▱▱▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱&quot;
+      - &quot;&lt;#A58BB8&gt;▱&lt;#C879FF&gt;▰&lt;#A58BB8&gt;▱▱▱▱▱▱▱▱▱▱&quot;
 
   # The studio diamond, breathing.
   diamond:
@@ -276,6 +389,11 @@ profiles:
     weight: 500                     # tablist order with tablist-sort.by: profile (lower goes higher)
 
     sidebar:
+      # Rotating pages: with `pages` the sidebar cycles through them every page-seconds and `lines` is ignored.
+      # page-seconds: 8
+      # pages:
+      #   - { title: &quot;Stats&quot;, lines: [&quot;&lt;white&gt;%hud_player%&quot;, &quot;&lt;white&gt;%hud_health%/20&quot;] }
+      #   - { title: &quot;Server&quot;, lines: [&quot;&lt;white&gt;%hud_world%&quot;] }
       title: &quot;&lt;anim:diamond&gt; &lt;shine:#C879FF:#FFFFFF:1600&gt;&lt;bold&gt;TTS-STUDIO&lt;/bold&gt;&lt;/shine&gt; &lt;anim:diamond&gt;&quot;
       # How the sidebar comes in when a player joins: reveal = the lines appear one after
       # another over duration-ms, after delay-ticks. Remove the section to show it at once.
@@ -286,18 +404,18 @@ profiles:
       lines:
         - &quot;&lt;anim:separator&gt;&quot;
         - &quot;&lt;use:stat:label=%hud_player%&gt;&quot;
-        - &quot;&lt;#5B3A6E&gt;   %hud_world% &lt;#3D2A4A&gt;· &lt;#5B3A6E&gt;%hud_x%, %hud_y%, %hud_z%&quot;
+        - &quot;&lt;#A58BB8&gt;   %hud_world% &lt;#3D2A4A&gt;· &lt;#A58BB8&gt;%hud_x%, %hud_y%, %hud_z%&quot;
         - &quot;&quot;
         - &quot;&lt;use:stat:label=Health&gt;&quot;
-        - &quot;&lt;#5B3A6E&gt;   &lt;bar:%hud_health%:20:10:▰:▱:#6BFF9E:#5B3A6E&gt; &lt;white&gt;%hud_health%&lt;#5B3A6E&gt;/20&quot;
+        - &quot;&lt;#A58BB8&gt;   &lt;bar:%hud_health%:20:10:▰:▱:#6BFF9E:#5B3A6E&gt; &lt;white&gt;%hud_health%&lt;#A58BB8&gt;/20&quot;
         - &quot;&quot;
         - &quot;&lt;use:stat:label=Online&gt;&quot;
-        - &quot;&lt;#5B3A6E&gt;   &lt;white&gt;%hud_online%&lt;#5B3A6E&gt;/%hud_max% players&quot;
+        - &quot;&lt;#A58BB8&gt;   &lt;white&gt;%hud_online%&lt;#A58BB8&gt;/%hud_max% players&quot;
         - &quot;&quot;
         - &quot;&lt;use:stat:label=Connection&gt;&quot;
-        - &quot;&lt;#5B3A6E&gt;   ping %if:%hud_ping%&gt;150?&lt;#FF6B6B&gt;%hud_ping%ms:&lt;#6BFF9E&gt;%hud_ping%ms%&lt;#5B3A6E&gt;  ·  tps &lt;white&gt;%hud_tps%&quot;
+        - &quot;&lt;#A58BB8&gt;   ping %if:%hud_ping%&gt;150?&lt;#FF6B6B&gt;%hud_ping%ms:&lt;#6BFF9E&gt;%hud_ping%ms%&lt;#A58BB8&gt;  ·  tps &lt;white&gt;%hud_tps%&quot;
         # Only for players with a Vault economy behind them: no plugin, no line.
-        - text: &quot;&lt;#5B3A6E&gt;   money &lt;white&gt;%hud_balance%&quot;
+        - text: &quot;&lt;#A58BB8&gt;   money &lt;white&gt;%hud_balance%&quot;
           when: &quot;%hud_economy%&quot;
         - &quot;&lt;anim:separator&gt;&quot;
         - &quot;&lt;shine:#7A4DFF:#C879FF:2400&gt;docs.tiamatmc.net&lt;/shine&gt;&quot;
@@ -308,11 +426,11 @@ profiles:
       header:
         - &quot;&quot;
         - &quot;&lt;anim:diamond&gt;  &lt;shine:#C879FF:#FFFFFF:1600&gt;&lt;bold&gt;T T S - S T U D I O&lt;/bold&gt;&lt;/shine&gt;  &lt;anim:diamond&gt;&quot;
-        - &quot;&lt;#5B3A6E&gt;the plugin suite, live&quot;
+        - &quot;&lt;#A58BB8&gt;the plugin suite, live&quot;
         - &quot;&quot;
       footer:
         - &quot;&quot;
-        - &quot;&lt;#5B3A6E&gt;tps &lt;white&gt;%hud_tps%&lt;#5B3A6E&gt;   ·   your ping &lt;white&gt;%hud_ping%ms&lt;#5B3A6E&gt;   ·   %hud_online% online&quot;
+        - &quot;&lt;#A58BB8&gt;tps &lt;white&gt;%hud_tps%&lt;#A58BB8&gt;   ·   your ping &lt;white&gt;%hud_ping%ms&lt;#A58BB8&gt;   ·   %hud_online% online&quot;
         - &quot;&lt;shine:#7A4DFF:#C879FF:2400&gt;docs.tiamatmc.net/discord&lt;/shine&gt;&quot;
         - &quot;&quot;
 
@@ -333,7 +451,7 @@ profiles:
     # An RPG readout of small icons: run /hud icons, turn the resource-pack on, then use
     #   actionbar: &quot;&lt;white&gt;&lt;img:hud_heart&gt; &lt;#ff5566&gt;%hud_health%   &lt;white&gt;&lt;img:hud_armor&gt; &lt;#c6d2e0&gt;%hud_armor%   &lt;white&gt;&lt;img:hud_food&gt; &lt;#e8934a&gt;%hud_food%   &lt;white&gt;&lt;img:hud_mana&gt; &lt;#5aa0ff&gt;%skillsrpg_mana%&quot;
     # The &lt;white&gt; before each icon matters: a picture takes the colour that is active where it sits.
-    actionbar: &quot;&lt;#5B3A6E&gt;♥ &lt;white&gt;%hud_health%&lt;#5B3A6E&gt;   ·   tps &lt;white&gt;%hud_tps%&lt;#5B3A6E&gt;   ·   &lt;white&gt;%hud_online%&lt;#5B3A6E&gt; online&quot;
+    actionbar: &quot;&lt;#A58BB8&gt;♥ &lt;white&gt;%hud_health%&lt;#A58BB8&gt;   ·   tps &lt;white&gt;%hud_tps%&lt;#A58BB8&gt;   ·   &lt;white&gt;%hud_online%&lt;#A58BB8&gt; online&quot;
 
     # Boss bars. One entry per bar; the key is its id, and reusing the id updates that same bar
     # instead of stacking a new one. Leave the section out and no bar is shown.
@@ -343,7 +461,7 @@ profiles:
     #   when: a condition; the bar only shows while it holds (optional)
     bossbars:
       welcome:
-        text: &quot;&lt;shine:#C879FF:#FFFFFF:1600&gt;TTS-STUDIO&lt;/shine&gt; &lt;#5B3A6E&gt;· &lt;white&gt;20 plugins, live&quot;
+        text: &quot;&lt;shine:#C879FF:#FFFFFF:1600&gt;TTS-STUDIO&lt;/shine&gt; &lt;#A58BB8&gt;· &lt;white&gt;20 plugins, live&quot;
         color: PURPLE
         style: PROGRESS
         progress: &quot;1.0&quot;
@@ -362,20 +480,121 @@ instant-repaint: true
 notifications:
   enabled: true
   # popup = the game&#x27;s own toast in the top-right corner (Java, needs PacketEvents);
-  # Bedrock and servers without PacketEvents get a title and a chat line instead.
+  # false = no popups for anyone: every notice goes to the tray in silence.
   popups: true
+  # Players who cannot see the popup (Bedrock, or no PacketEvents) get this one chat line instead: once per join, and
+  # only with something unread. auto = the built-in line in the player&#x27;s language; &quot;&quot; = nothing. Your own text works too.
+  no-toast-line: auto
   max-popups-per-join: 2      # the most important first; the rest wait in the tray
   popup-gap-ticks: 80         # time between two popups for the same player
+  max-popup-queue: 10         # popups waiting per player; extra ones go to the tray only
+  # Commands a tray click may run (first word only). The ones you write as action: in notifications.yml always work;
+  # this list is for notices sent by other plugins or by hand. Anything else is blocked and logged.
+  allowed-commands: [menu, menus, help, ayuda, hud, notif, notifications, warp, warps, spawn, misiones, quests, perfil, profile, card]
+  api-per-plugin-per-minute: 30  # notifications one plugin may send to one player through the API per minute
   join-delay-ticks: 60        # wait after joining so the pack and the HUD are up
+  # true = on a player&#x27;s very first visit, notifications land in the tray already read and never pop up:
+  # news is about what changed, and a newcomer saw nothing change. New ones published later arrive as usual.
+  quiet-first-visit: false
+  # A player with less than this many minutes played on this server gets every notice in the tray, with no popup and no
+  # chat line: nothing is news to someone who has just arrived. 0 = off.
+  # 20 is a good value for a server people play on. On a lobby leave 0 and use quiet-first-visit: true instead, because
+  # almost nobody stays there that long. Still shown to them: notices with first-join: true
+  # and the ones you send by hand with /hud notify.
+  # With AuthMe or nLogin installed, nobody gets a popup until they have logged in, whatever you set here.
+  new-player-grace-minutes: 0
+  # Scheduled notices (at: &quot;20:00&quot; in notifications.yml) use this zone (empty = the server&#x27;s) and arrive to anyone
+  # online from that time until this many minutes later; one per day.
+  schedule-zone: &quot;&quot;
+  schedule-window-minutes: 120
   check-seconds: 30           # how often conditions (when:) are looked at again
   # With the pack on, the toast&#x27;s heading says &quot;Notice&quot; instead of &quot;Challenge complete!&quot;
   toast-headers: true
-  max-per-player: 50
+  max-per-player: 200         # notices kept in each player&#x27;s tray; past that, the oldest read ones leave it
   keep-seen-days: 30
   # The permanent indicator: put it in any line (action bar, sidebar, boss bar):
   #   &quot;%if:%hud_notif%&gt;0?&lt;white&gt;&lt;img:hud_bell&gt; &lt;yellow&gt;%hud_notif%:%&quot;
   # %hud_notif% is how many notices the player has not seen. Needs /hud icons and the pack.
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+# Coexistence: when another plugin owns a piece of the screen, HudForge leaves that piece alone (no flicker).
+# mode: auto = look at the installed plugins; off = never step aside.
+# Pieces: names (name tags and TAB order), list (tab header, footer and name), sidebar.
+# A plugin that takes the scoreboard 3 times in one minute also makes the sidebar step aside until /hud reload.
+coexist:
+  mode: auto
+  plugins:
+    TAB: [names, list]
+    FeatherBoard: [sidebar]
+    AnimatedScoreboard: [sidebar]
+    CMI: [names, list, sidebar]
+
+# Modules: switch a piece off for the whole server (enabled: false) or only in some worlds (disabled-worlds).
+# /hud cpu shows the time each module used in the last 60 s. A short form also works: &quot;sidebar: false&quot;.
+# Modules: core, sidebar, tablist, nametags, floating, bars, actionbar, titles, notifications, pack-hud, integrations, network.
+# Network: share what a player hides and their notices between servers through one database.
+# jdbc-url examples: jdbc:mysql://host:3306/hudforge  or  jdbc:mariadb://host:3306/hudforge
+network:
+  enabled: false
+  jdbc-url: &quot;&quot;
+  user: &quot;&quot;
+  password: &quot;&quot;
+  server-id: &quot;server&quot;
+  heartbeat-seconds: 10
+
+# Titles on screen: a welcome title, titles on events and /hud countdown &lt;seconds&gt; (title + event bar + %hud_countdown%).
+# Texts accept placeholders and colours; in the countdown {n} is the seconds left. Off by default.
+titles:
+  enabled: false
+  welcome:
+    title: &quot;&amp;6Welcome, %hud_player%&quot;
+    subtitle: &quot;&amp;7Enjoy your stay&quot;
+    fade-in: 10
+    stay: 60
+    fade-out: 20
+    delay-ticks: 40
+  triggers: {}
+  #  death: { title: &quot;&amp;cYou died&quot;, subtitle: &quot;&quot;, stay: 40 }
+  countdown:
+    title: &quot;&amp;e{n}&quot;
+    subtitle: &quot;&quot;
+    end-title: &quot;&amp;aGO!&quot;
+    bar: &quot;&amp;cStarting in {n} s&quot;
+    bar-color: RED
+
+modules:
+  sidebar:
+    enabled: true
+    disabled-worlds: []
+  tablist:
+    enabled: true
+    disabled-worlds: []
+  nametags:
+    enabled: true
+  bars:
+    enabled: true
+    disabled-worlds: []
+  actionbar:
+    enabled: true
+    disabled-worlds: []
+
+# /hud menu: chest menu for Java, form for Bedrock. Players toggle parts and pick a theme (saved).
+# themes: profile names players may pick; a profile with a permission only shows to those who have it.
+player-menu:
+  enabled: true
+  themes: []
+
+# pack-hud compass: a strip of N/E/S/W and dots drawn with the pack font, in %hud_compass_pack%.
+# Needs resource-pack.mode other than off. Players without the pack see boxes: gate on %hud_pack%.
+pack-hud:
+  compass:
+    enabled: true
+# pack-hud target arrow and cooldown icon (same pack font, needs the pack):
+#   %hud_target_arrow_pack%  arrow to the player&#x27;s waypoint (/hud waypoint &lt;x y z|here|clear&gt;), empty without one
+#   %hud_target_distance%    blocks to it, &quot;-&quot; without one
+#   %hud_cooldown_pack%      attack cooldown ring, 9 steps
+
+config-version: 2
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='drawn-bars.html'>Drawn bars that move</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='markers-core.html'>Core markers</a></li><li><a href='markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='network.html'>Network</a></li><li><a href='notifications.html'>Notifications</a></li><li><a href='setup-templates.html'>Setup and templates</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='text-tags.html'>Text tags</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

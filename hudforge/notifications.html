@@ -57,7 +57,7 @@
 <li><a class='' href='../afkguard/index.html'>AfkGuard</a>
 </li>
 <li><a class=' activo' href='../hudforge/index.html'>HudForge</a>
-<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../hudforge/commands.html'>Commands and permissions</a></li><li><a href='../hudforge/config.html'>Configuration reference</a></li><li><a href='../hudforge/components-intro-commands.html'>Components, intro and commands</a></li><li><a href='../hudforge/conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='../hudforge/drawn-bars.html'>Drawn bars that move</a></li><li><a href='../hudforge/floating-nametags.html'>Floating name tags</a></li><li><a href='../hudforge/images.html'>Pictures in the HUD</a></li><li><a href='../hudforge/integrations.html'>Integrations</a></li><li><a href='../hudforge/markers-core.html'>Core markers</a></li><li><a href='../hudforge/markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='../hudforge/markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='../hudforge/migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='../hudforge/modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='../hudforge/network.html'>Network</a></li><li><a href='../hudforge/notifications.html'>Notifications</a></li><li><a href='../hudforge/setup-templates.html'>Setup and templates</a></li><li><a href='../hudforge/tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='../hudforge/text-tags.html'>Text tags</a></li><li><a href='../hudforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
@@ -67,11 +67,16 @@
 <ul>
 <li>
 <p><strong>Popup:</strong> the game's own toast in the top-right corner, with the item icon, a title and the heading «Notice» (with the pack).
-Bedrock and servers without PacketEvents get a title and a chat line instead.</p>
+Bedrock and servers without PacketEvents get one short chat line per join instead (<code>no-toast-line</code>), and only with something unread.</p>
 </li>
 <li>
-<p><strong>Indicator:</strong> a bell with a number while something is unseen. Put it in any line:</p>
+<p><strong>New players:</strong> until they have played <code>new-player-grace-minutes</code> on this server (default 0 = off; 20 suits a server people play on, and on a lobby use <code>quiet-first-visit: true</code> instead) notices go to the tray
+without a popup. Notices with <code>first-join: true</code> and <code>/hud notify</code> still show.</p>
 </li>
+<li>
+<p><strong>Login plugins:</strong> with AuthMe or nLogin, nothing pops up until the player has logged in.</p>
+</li>
+<li><strong>Indicator:</strong> a bell with a number while something is unseen. Put it in any line:</li>
 </ul>
 <pre><code class="language-yaml">- &quot;%if:%hud_notif%&gt;0?&lt;white&gt;&lt;img:hud_bell&gt; &lt;yellow&gt;%hud_notif%:%&quot;
 </code></pre>
@@ -81,7 +86,7 @@ one as seen and runs its action; «mark all» clears the rest. Permission <code>
 </ul>
 <p>Tray, messages and popup headings come in English, Spanish, French and Polish (<code>%idioma_lang%</code> when PlaceholderAPI has it, else the client locale).</p>
 <h2 id="defining-notices-in-yaml">Defining notices in YAML</h2>
-<p><code>notifications.yml</code>, one entry per id. A player is told once per id; if the text changes, they are told again.</p>
+<p><code>notifications.yml</code>, one entry per id. A player is told once per id, even after the notice leaves the tray; if the text changes, they are told again. What each one has been told is kept in <code>notifications-told.yml</code>.</p>
 <pre><code class="language-yaml">notices:
   new-codex:
     title: &quot;&lt;gold&gt;New: the Codex&quot;
@@ -125,7 +130,7 @@ one as seen and runs its action; «mark all» clears the rest. Permission <code>
 </tr>
 <tr>
 <td>action</td>
-<td>command run when clicked in the tray</td>
+<td>command run when clicked in the tray; what you write here always works</td>
 </tr>
 <tr>
 <td>expires-days</td>
@@ -137,6 +142,8 @@ one as seen and runs its action; «mark all» clears the rest. Permission <code>
 </tr>
 </tbody>
 </table>
+<p>Notices sent by other plugins or by hand can only run the commands in <code>notifications.allowed-commands</code> (first word). Anything else is blocked and the console says which one.</p>
+<p><code>max-per-player</code> (default 200) is how many notices each tray keeps; past that the oldest read ones leave it and are not sent again. The console warns when the file has more notices than that. <code>/hud reload</code> applies a new value.</p>
 <p><code>max-popups-per-join</code> (default 2) caps popups per login: the most important first, the rest wait in the tray.</p>
 <h2 id="from-another-plugin">From another plugin</h2>
 <pre><code class="language-java">Avisos avisos = Bukkit.getServicesManager().load(com.ttsstudio.hudforge.api.Avisos.class);
@@ -147,7 +154,13 @@ avisos.quita(uuid, &quot;my-key&quot;);
 <h2 id="command">Command</h2>
 <p><code>/hud notify &lt;player|*&gt; &lt;ITEM&gt; &lt;priority&gt; &lt;title&gt; | &lt;text&gt;</code> sends one by hand.</p>
 <h2 id="cost">Cost</h2>
-<p>20 players, 600 notices in 30 s: average tick 10.4 ms against about 9 ms idle.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>20 players, 600 notices in 30 s: average tick 10.4 ms against about 9 ms idle.</p>
+<h2 id="categories-scheduled-notices-and-the-bedrock-tray-t27">Categories, scheduled notices and the bedrock tray (T27)</h2>
+<ul>
+<li><code>category:</code> in notifications.yml groups notices (default <code>general</code>). A player runs <code>/notifications mute &lt;category&gt;</code>: its popups stop, the notices still land in the tray and the indicator. <code>/notifications unmute &lt;category&gt;</code> and <code>/notifications categories</code> list or undo it. Saved in notifications-muted.yml.</li>
+<li><code>at: "20:00"</code> makes a daily notice. It arrives to every player online from that time until <code>notifications.schedule-window-minutes</code> later (default 120), once per day (the tray key gets the date). <code>zone:</code> overrides <code>notifications.schedule-zone</code> (empty = the server's zone). Scheduled notices expire after 2 days unless <code>expires-days</code> says otherwise.</li>
+<li>Bedrock players (Floodgate) get <code>/notifications</code> as a form: ten notices per page, one button per notice (opens its action), arrows to change page, "Mark all as seen" and "Close". Without Floodgate's form API it falls back to the chest tray.</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='components-intro-commands.html'>Components, intro and commands</a></li><li><a href='conditions-math-bars.html'>Conditions, math and bars</a></li><li><a href='drawn-bars.html'>Drawn bars that move</a></li><li><a href='floating-nametags.html'>Floating name tags</a></li><li><a href='images.html'>Pictures in the HUD</a></li><li><a href='integrations.html'>Integrations</a></li><li><a href='markers-core.html'>Core markers</a></li><li><a href='markers-part1.html'>New markers, part 1 (48)</a></li><li><a href='markers-part2.html'>New markers, part 2: the suite (32)</a></li><li><a href='migration-1x-to-2.html'>Upgrading from 1.x to 2.0</a></li><li><a href='modules-folia.html'>Modules, packet mode and folia</a></li><li><a href='network.html'>Network</a></li><li><a href='setup-templates.html'>Setup and templates</a></li><li><a href='tablist-order-and-icons.html'>TAB order and small icons</a></li><li><a href='text-tags.html'>Text tags</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">
