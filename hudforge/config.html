@@ -382,6 +382,68 @@ animations:
 # screen, a countdown); /hud close puts the automatic choice back.
 profiles:
 
+  # What 1.8-1.12 clients see (they join through ViaVersion). Their sidebar cuts a line at about
+  # 30 characters, colours included, so this one uses shorter lines. Everything else is the same
+  # as in `default` below: if you change one, change the other, or delete this whole profile.
+  legacy:
+    worlds: []
+    permission: &quot;&quot;
+    condition: &quot;%hud_protocol%&lt;393&quot;
+    weight: 500
+    sidebar:
+      title: &quot;&lt;anim:diamond&gt; &lt;shine:#C879FF:#FFFFFF:1600&gt;&lt;bold&gt;TTS-STUDIO&lt;/bold&gt;&lt;/shine&gt; &lt;anim:diamond&gt;&quot;
+      intro:
+        effect: reveal
+        duration-ms: 900
+        delay-ticks: 10
+      lines:
+        - &quot;&lt;anim:separator&gt;&quot;
+        - &quot;&lt;use:stat:label=%hud_player%&gt;&quot;
+        - &quot;&lt;#A58BB8&gt;   %hud_world%&quot;
+        - &quot;&lt;#A58BB8&gt;   %hud_x%, %hud_y%, %hud_z%&quot;
+        - &quot;&quot;
+        - &quot;&lt;use:stat:label=Health&gt;&quot;
+        - &quot;&lt;#A58BB8&gt;   &lt;bar:%hud_health%:20:10:▰:▱:#6BFF9E:#5B3A6E&gt; &lt;white&gt;%hud_health%&lt;#A58BB8&gt;/20&quot;
+        - &quot;&quot;
+        - &quot;&lt;use:stat:label=Online&gt;&quot;
+        - &quot;&lt;#A58BB8&gt;   &lt;white&gt;%hud_online%&lt;#A58BB8&gt;/%hud_max% players&quot;
+        - &quot;&quot;
+        - &quot;&lt;use:stat:label=Connection&gt;&quot;
+        - &quot;&lt;#A58BB8&gt;   ping %if:%hud_ping%&gt;150?&lt;#FF6B6B&gt;%hud_ping%ms:&lt;#6BFF9E&gt;%hud_ping%ms%&lt;#A58BB8&gt; tps %hud_tps%&quot;
+        - text: &quot;&lt;#A58BB8&gt;   money &lt;white&gt;%hud_balance%&quot;
+          when: &quot;%hud_economy%&quot;
+        - &quot;&lt;shine:#7A4DFF:#C879FF:2400&gt;docs.tiamatmc.net&lt;/shine&gt;&quot;
+    tablist:
+      name: &quot;&lt;#C879FF&gt;◈ &lt;white&gt;%hud_player%&quot;
+      header:
+        - &quot;&quot;
+        - &quot;&lt;anim:diamond&gt;  &lt;shine:#C879FF:#FFFFFF:1600&gt;&lt;bold&gt;T T S - S T U D I O&lt;/bold&gt;&lt;/shine&gt;  &lt;anim:diamond&gt;&quot;
+        - &quot;&lt;#A58BB8&gt;the plugin suite, live&quot;
+        - &quot;&quot;
+      footer:
+        - &quot;&quot;
+        - &quot;&lt;#A58BB8&gt;tps &lt;white&gt;%hud_tps%&lt;#A58BB8&gt;   ·   your ping &lt;white&gt;%hud_ping%ms&lt;#A58BB8&gt;   ·   %hud_online% online&quot;
+        - &quot;&lt;shine:#7A4DFF:#C879FF:2400&gt;docs.tiamatmc.net/discord&lt;/shine&gt;&quot;
+        - &quot;&quot;
+    nametag:
+      prefix: &quot;&lt;#C879FF&gt;◈ &lt;white&gt;&quot;
+      suffix: &quot;&quot;
+      below:
+        - &quot;&lt;#ff5566&gt;%hud_health% &lt;red&gt;\u2764&quot;
+    actionbar: &quot;&lt;#A58BB8&gt;♥ &lt;white&gt;%hud_health%&lt;#A58BB8&gt;   ·   tps &lt;white&gt;%hud_tps%&lt;#A58BB8&gt;   ·   &lt;white&gt;%hud_online%&lt;#A58BB8&gt; online&quot;
+    bossbars:
+      welcome:
+        text: &quot;&lt;shine:#C879FF:#FFFFFF:1600&gt;TTS-STUDIO&lt;/shine&gt; &lt;#A58BB8&gt;· &lt;white&gt;20 plugins, live&quot;
+        color: PURPLE
+        style: PROGRESS
+        progress: &quot;1.0&quot;
+      low-health:
+        text: &quot;&lt;red&gt;&lt;bold&gt;Low health!&lt;/bold&gt; &lt;white&gt;%hud_health%/20&quot;
+        color: RED
+        style: NOTCHED_10
+        progress: &quot;%hud_health%/20&quot;
+        when: &quot;%hud_health%&lt;=6&quot;
+
   default:
     worlds: []
     permission: &quot;&quot;

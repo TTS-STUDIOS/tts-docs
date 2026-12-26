@@ -65,6 +65,8 @@
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>HudForge</a></p><h1>Setup and templates</h1><p><code>/hud setup [template]</code> copies a ready-made profile into your config. Permission: <code>hudforge.admin.setup</code>.</p>
 <p>Templates: <code>minimal</code>, <code>survival</code>, <code>pvp</code>, <code>skyblock</code>, <code>lifesteal</code>, <code>lobby</code>, <code>box</code>, <code>factions</code>, <code>rpg</code>.
 <code>skyblock</code>, <code>lifesteal</code>, <code>lobby</code>, <code>box</code>, <code>factions</code> and <code>rpg</code> also have a sidebar for Bedrock and another for older clients.</p>
+<h2 id="players-on-18-112-clients">Players on 1.8-1.12 clients</h2>
+<p>Their sidebar cuts a line at about 30 characters, colours included. The factory config has a <code>legacy</code> profile with shorter lines for them; it is first in the list and its condition is <code>"%hud_protocol%&lt;393"</code>. An update never adds it to a config you already have. To use it, copy the <code>legacy</code> profile from a fresh <code>config.yml</code> (move yours away, start the server, take the new one) and paste it above your <code>default</code>.</p>
 <ul>
 <li><code>/hud preview &lt;template&gt;</code> shows a template to you before you apply it.</li>
 <li><code>/hud parse &lt;text&gt;</code> shows how a text with tags and placeholders is rendered.</li>
