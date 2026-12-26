@@ -62,7 +62,24 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-26</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2026-12-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>XP lost while the database could not be used. It happened with SQLite when another program (a backup, for example) kept the file locked for more than three seconds, and with MySQL while it was down:</li>
+<li>A player who joined, or left, at that moment lost the XP of that visit with SQLite.</li>
+<li>A player who joined and left again before it was back lost it with both.</li>
+<li>Stopping the server at that moment lost the progress of everybody online since the last autosave.
+Now the XP is kept and added as soon as the database is back, also if the player has already left or the server restarts in between. It is kept in small files in <code>plugins/SkillsRPG/waiting</code>, which go away on their own once it is saved. Leave that folder alone. The player is told in chat, and the console says it once.</li>
+<li>Lite, updating from 2.x: the abilities that launch you forward went up to 3.4 times too far. If you already updated to 3.0.0, set <code>abilities.dash-reach: 1</code> in config.yml.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Lite: <code>storage.type: mysql</code> is gone from config.yml. The Lite edition has always saved in SQLite, whatever that line said, and now the console tells you if you have it. Nothing moves and no data is lost.</li>
+<li>Lite: the MySQL driver is no longer inside, so the jar is 1.3 MB smaller.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li>Anti-cheats: tested with Vulcan 2.9.7, all 173 abilities, with nothing to exempt.</li>
+</ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-26</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><strong>Three more languages: Brazilian Portuguese, French and German.</strong> Menus, messages, abilities, challenges, companions and the names of blocks and items. <code>language: pt-br</code>, <code>fr</code> or <code>de</code> in config.yml. Texts you wrote yourself stay as they are.</li>
 <li><code>/skills admin reload</code> also changes the names and texts of challenges, synergies and companions, so a new <code>language</code> shows everywhere at once.</li>
