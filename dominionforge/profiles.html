@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — Setup and the six profiles · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Setup and the six profiles</h1><p>A new server is ready in four menus, without opening a file or restarting.</p>
+<ol>
+<li>Join as op and type <code>/df setup</code>. It needs <code>dominionforge.admin</code> and works on Java and Bedrock.</li>
+<li><strong>Kind of server.</strong> Pick one of the six profiles below.</li>
+<li><strong>Prices.</strong> How much money an active player has on your server: <em>A little</em>, <em>Normal</em> or <em>A lot</em>.</li>
+<li><strong>Zones and chat.</strong> Where nobody can fight, and whether tags in chat take the color of the relation.</li>
+<li><strong>Summary.</strong> What is going to be turned on and off. Nothing changes until you press <strong>Apply</strong>, and then everything
+works at once.</li>
+</ol>
+<p>Not what you wanted? <code>/df setup undo</code> puts it back, also after a restart.</p>
+<p>From the console, or if you already know which one you want: <code>/df preset &lt;profile&gt;</code>. It applies only the profile, without
+prices or zones. If the server already has factions or settings of its own, it shows what will change and asks first
+(<code>/df preset &lt;profile&gt; confirm</code> from the console).</p>
+<h2 id="which-one-to-pick">Which one to pick</h2>
+<ul>
+<li><strong><code>classic</code></strong>: TNT cannons, obsidian that breaks, 1.8 PvP, shields, upgrades and missions. A faction that loses power loses land.</li>
+<li><strong><code>hcf</code></strong>: armor classes, lives, deathbans and KOTH. Too many deaths and the base opens.</li>
+<li><strong><code>kitmap</code></strong>: classes, kill streaks and KOTH. Dying has no penalty and bases cannot be raided. It needs a kits plugin.</li>
+<li><strong><code>war</code></strong>: a base can only be attacked during a declared war, with its own time and target.</li>
+<li><strong><code>peaceful</code></strong>: land, allies, missions and flight in your own land. No wars and no raids.</li>
+<li><strong><code>vanilla</code></strong>: factions and protected land. Everything else is off.</li>
+</ul>
+<h2 id="what-each-one-turns-on">What each one turns on</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>classic</code></th>
+<th><code>hcf</code></th>
+<th><code>kitmap</code></th>
+<th><code>war</code></th>
+<th><code>peaceful</code></th>
+<th><code>vanilla</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How a base is attacked</td>
+<td>DTR, cannons and overclaiming</td>
+<td>DTR</td>
+<td>It is not</td>
+<td>Only in a declared war</td>
+<td>It is not</td>
+<td>It is not</td>
+</tr>
+<tr>
+<td><code>dtr.enabled</code></td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>claims.overclaim.enabled</code></td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>protection.building</code>, <code>containers</code>, <code>explosions</code></td>
+<td>deny</td>
+<td>deny</td>
+<td>deny</td>
+<td>war_only</td>
+<td>deny</td>
+<td>deny</td>
+</tr>
+<tr>
+<td><code>wars.enabled</code></td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
+<td>on</td>
+<td>off</td>
+<td>on</td>
+</tr>
+<tr>
+<td><code>hcf_classes</code></td>
+<td>off</td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>hcf_rules</code> (lives, deathbans, timer, crowbar)</td>
+<td>off</td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>streaks</code></td>
+<td>off</td>
+<td>off</td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>fly</code></td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>off</td>
+<td>on</td>
+<td>off</td>
+</tr>
+<tr>
+<td>Missions and shop</td>
+<td>on</td>
+<td>on</td>
+<td>on</td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
+</tr>
+<tr>
+<td>Upgrades and base value</td>
+<td>on</td>
+<td>off</td>
+<td>off</td>
+<td>on</td>
+<td>on</td>
+<td>off</td>
+</tr>
+<tr>
+<td>On the <code>1.8-classic</code> profile</td>
+<td>combat, block-health, fluids, explosion, pearl, raidguard, cannon, chunkbuster, events, territory</td>
+<td>combat, raidguard, events</td>
+<td>combat, raidguard, events</td>
+<td>cannon, raidguard, chunkbuster, events</td>
+<td>chunkbuster</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>KOTH, conquest and outposts need a place on the map. After the setup, go to flat land outside the safezone and type
+<code>/df arena</code>: it builds one, ready to play.</p>
+<h2 id="missions-and-shop-items">Missions and shop items</h2>
+<p>Each profile picks the ones that make sense there: a peaceful server does not ask for kills, and HCF does not sell power
+or shields. The rest stay in <code>config.yml</code> with <code>enabled: false</code>; delete that line or set it to <code>true</code> to bring one back.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Missions out of 20</th>
+<th>Left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>18</td>
+<td><code>conquerors</code>, <code>sentinels</code></td>
+</tr>
+<tr>
+<td><code>hcf</code></td>
+<td>15</td>
+<td><code>powder</code>, <code>builders</code>, <code>conquerors</code>, <code>sentinels</code>, <code>architects</code></td>
+</tr>
+<tr>
+<td><code>kitmap</code></td>
+<td>7</td>
+<td>Everything but <code>hunters</code>, <code>enchanters</code>, <code>company</code>, <code>king</code>, <code>warlords</code>, <code>squad</code> and <code>season_hunt</code></td>
+</tr>
+<tr>
+<td><code>war</code></td>
+<td>18</td>
+<td><code>fishing</code>, <code>ranchers</code></td>
+</tr>
+<tr>
+<td><code>peaceful</code></td>
+<td>13</td>
+<td><code>hunters</code>, <code>powder</code>, <code>king</code>, <code>warlords</code>, <code>conquerors</code>, <code>sentinels</code>, <code>season_hunt</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Shop items out of 12</th>
+<th>Left out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>classic</code></td>
+<td>12</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>hcf</code></td>
+<td>5</td>
+<td>Everything but <code>gapples</code>, <code>obsidian</code>, <code>treasury</code>, <code>vault</code> and <code>rename</code></td>
+</tr>
+<tr>
+<td><code>kitmap</code></td>
+<td>4</td>
+<td>Everything but <code>gapples</code>, <code>treasury</code>, <code>vault</code> and <code>rename</code></td>
+</tr>
+<tr>
+<td><code>war</code></td>
+<td>11</td>
+<td><code>shield</code></td>
+</tr>
+<tr>
+<td><code>peaceful</code></td>
+<td>8</td>
+<td><code>tnt</code>, <code>shield</code>, <code>sandbot</code>, <code>pardon</code></td>
+</tr>
+</tbody>
+</table>
+<p>Some amounts change too. On KitMap <em>Hunters</em> asks for 30 kills instead of 10, and on a peaceful server <em>Harvest</em> asks for
+2,000 crops instead of 1,000.</p>
+<h2 id="prices">Prices</h2>
+<p><em>A little</em>, <em>Normal</em> and <em>A lot</em> multiply the shipped prices by 0.1, 1 and 10: upgrades, vault rows, streak bounties,
+upkeep, season prizes and the money in missions and shop. A price you changed by hand is left alone, and the summary
+says how many there are.</p>
+<p>Without Vault and an economy plugin the bank and the upgrades wait. You can install them later.</p>
+<h2 id="zones">Zones</h2>
+<p>If WorldGuard is installed, its regions without PvP become Safezone and the ones with PvP become Warzone, as in
+<code>/df import worldguard-zones</code>. You can also make a Safezone where you stand, with a ring of Warzone around it. Land that
+belongs to a faction is skipped.</p>
+<h2 id="on-a-server-that-is-already-running">On a server that is already running</h2>
+<ul>
+<li>Factions, land, banks and members are not touched. Only the rules change.</li>
+<li>
+<p>Coming from 2.x, pick <strong>As it is, plus what is new</strong>: it adds the upgrades, missions, shop items and season prizes your
+<code>config.yml</code> does not have, and leaves your rules alone. See <a href="updating.html">Updating to 3.0</a>.</p>
+</li>
+<li>
+<p>A profile sets every line of the table above. If you had tuned one of them, it is in the summary before you apply.</p>
+</li>
+<li>
+<p><code>/df setup undo</code> puts back the lines and the zones of the last setup or preset. What you changed by hand afterwards stays.
+A copy of the file from before is in <code>backups/config-before-setup.yml</code>.</p>
+</li>
+<li>
+<p>Staff with <code>dominionforge.admin</code> get a notice when they join until somebody applies a profile or types <code>/df setup skip</code>.</p>
+</li>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

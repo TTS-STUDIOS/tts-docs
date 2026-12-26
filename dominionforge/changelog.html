@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DominionForge — Changelog · TTS-Studio docs</title>
-<meta name="description" content="Factions, wars and 1.8 raiding physics, 1.20.4 to 26.x">
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
 </li></ul>
 <p class='nav-grupo'>Paid</p><ul class='nav-lista'>
 <li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
-<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
 </li>
@@ -62,7 +62,138 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v2-0-5'>2.0.5 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-26</small></h2><p>A server ready from four menus, a menu for everything, and new things to fight for: conquest, outposts, seasons with prizes,
+HCF classes and rules. Free if you already have DominionForge. How to update, step by step: <a href="updating.html">Updating to 3.0</a>.</p>
+<h3 id="read-before-updating">Read before updating</h3>
+<ul>
+<li><strong>Your factions, rules and prices stay as they are.</strong> The new upgrades, missions, shop items and season prizes wait until you add them: <code>/df setup</code>, option <strong>As it is, plus what is new</strong>.</li>
+<li><strong>On from the first start:</strong> the new menus, the siege panel, the waits against abuse (<code>antiabuse</code>), zones and <code>/df trust</code>. Each one can be turned off.</li>
+<li><strong>With MySQL, dump the database first.</strong> On SQLite the plugin makes the copy, in <code>backups/</code>.</li>
+<li><strong><code>/df preset</code> applies the whole profile</strong>, not only the raid rules: missions, shop items and features too. On a server that already has factions or settings of its own it shows what is turned on and off and waits for a yes (from the console, <code>/df preset &lt;name&gt; confirm</code>). <code>/df setup undo</code> takes it back.</li>
+<li><strong>FTopForge is no longer listed as compatible.</strong> It needs the Factions plugin and never loaded with this one. Use <code>/df top</code>.</li>
+<li><strong>A server older than 1.20.4 is told so.</strong> One line in the console, the plugin turns itself off and your data is left alone.</li>
+</ul>
+<h3 id="added-setting-up-the-server">Added: setting up the server</h3>
+<ul>
+<li><strong><code>/df setup</code>: a server ready in minutes, without opening a file.</strong> Four menus: the kind of server, how much money there is, where the safezone goes and a summary. Six profiles: Classic factions, HCF, KitMap, War, Peaceful and Vanilla, each with its own missions and shop items. It reads your WorldGuard regions, works at once without a restart, and <code>/df setup undo</code> puts everything back. On Bedrock it is a form.</li>
+<li><strong>Two arenas ready to play, built by us.</strong> <code>/df arena</code> builds The Crown (KOTH, 53×53) or The Four Realms (conquest with five zones, 89×89) where you stand. Lights show where it goes before you say yes, the ground is leveled, the zones are written in the config and the land becomes Warzone. <code>/df arena undo</code> puts back every block as it was. WorldEdit is not needed.</li>
+<li><strong><code>modules.yml</code></strong>: 21 parts of the plugin can be turned off one by one. A part that is off loads no listeners, timers or commands, and its saved data stays in the database. A part that fails to start is left off without stopping the plugin.</li>
+<li><strong><code>/df doctor</code></strong> looks at the version, <code>config.yml</code>, Java, plugins that clash, prices, permissions and the database, says how to fix each problem and writes <code>doctor.txt</code> for a support ticket, with no passwords or addresses (<code>dominionforge.admin.doctor</code>, also from the console).</li>
+<li><strong><code>/df adminconfig</code> explains its options in your language</strong>, in lines that fit the screen. Pages and options have a readable name too, with the <code>config.yml</code> one underneath.</li>
+<li><strong><code>enabled: false</code> inside a mission or a shop item</strong> takes it out without deleting its line, and <code>wars.enabled: false</code> closes <code>/df war declare</code>.</li>
+<li><strong>Endless money warning</strong>: at startup, on <code>/df reload</code> and in <code>/df doctor</code>, a red line when the sell wand pays more than the shop charges.</li>
+<li><strong><code>build.sellwand-price-source: shop</code></strong>: the sell wand pays what ShopForge, ShopGUI+ or EconomyShopGUI pay. With <code>own</code>, the console warns about every item that is paid differently, only when the wand is on.</li>
+</ul>
+<h3 id="added-menus">Added: menus</h3>
+<ul>
+<li><strong>A new main menu.</strong> <code>/df gui</code> opens with the head of the leader, the power, the bank and the war going on, and a button for everything your server has turned on. It says your rank and what the next one could do. A player with no faction sees who has invited them and which factions are open, and can found one there.</li>
+<li><strong>Members, invites, and home and warps</strong>: <code>/df members</code> promotes, demotes, gives a title, kicks (it asks first) or hands over the faction; <code>/df invites</code> shows the invites still out and the players online with no faction, one click each; <code>/df warp</code> takes you, makes a warp where you stand and deletes them.</li>
+<li><strong>Eight more</strong>: bank (<code>/df bank</code>), wars (<code>/df war</code>), top factions (<code>/df top</code>), settings and notices (<code>/df settings</code>, new), bans (<code>/df banlist</code>), KOTH (<code>/df koth</code>), bounties (<code>/df bounty</code>) and coalitions (<code>/df coalition</code>). An offer of alliance or truce is accepted or declined from the page of that faction. With words after them, the commands still answer in the chat.</li>
+<li>Each player only sees what their rank may do, and on Bedrock every one of these menus is a form.</li>
+<li><strong>The land map moves.</strong> <code>/df mapgui</code> has four arrows and a way back to where you are, says the relation on each chunk, and a click on somebody's land opens the page of that faction. On Bedrock it is drawn in colors.</li>
+</ul>
+<h3 id="added-things-to-fight-for">Added: things to fight for</h3>
+<ul>
+<li><strong><code>/df conquest</code>: three to five zones that score at the same time.</strong> The first faction to reach the goal wins the prize. Set it up from inside the game, start it by hand or on a schedule.</li>
+<li><strong><code>/df outpost</code>: outposts with a daily bonus.</strong> Places on the map that a faction takes by holding them alone for two minutes. Every day at the hour you choose, whoever holds each one gets points, money or your commands, once. The owners are told when somebody attacks, and everybody is told an hour and ten minutes before the bonus.</li>
+<li><strong>Seasons with an end, prizes and a hall of fame.</strong> Give a season a number of days or a date. When it ends, the top 3 get money, items and your commands (a rank for a month, for example), once per player, even if they were offline or their inventory was full. <code>/df hall</code> keeps the podium of every season and <code>/df season</code> shows the time left, who leads and the prizes. Recruits of the last days and alts get nothing.</li>
+<li><strong>Base of the season.</strong> Leaders enter their base during the season and nobody sees where it is. When the season ends everybody can visit them, without hurting or being hurt, and vote. The most voted wins its own prize and a place in the hall.</li>
+<li><strong>HCF classes: Bard, Archer, Rogue and Miner.</strong> Gold armor gives effects to the whole team; leather marks the enemy each arrow hits, who takes 20% more damage; chainmail and a golden sword take 3 hearts from the back through any armor; iron hides you from enemies below height 20. <code>/df classes</code> shows what each item does. Every item, effect, cost and wait is in <code>hcf_classes</code>. Off unless you turn it on.</li>
+<li><strong>HCF rules: PvP timer, deathbans, lives, crowbar, and a start and an end of the map.</strong> A new player cannot hurt or be hurt for 30 minutes of play. Whoever dies is out for an hour, and a life brings them back: their own, or a friend's with <code>/df lives revive</code>. The crowbar takes out a spawner with its mob, or an End portal frame. <code>/df sotw start</code> opens the map with no fights and no losses; <code>/df eotw start</code> closes it with every base open. Off unless you turn it on.</li>
+<li><strong>The prize of a KOTH is set in the game.</strong> <code>/df koth prize &lt;name&gt;</code> puts in the item you are holding, enchanted or from another plugin, and <code>/df conquest prize</code> changes the points and the money.</li>
+</ul>
+<h3 id="added-your-base">Added: your base</h3>
+<ul>
+<li><strong>Siege panel.</strong> When TNT breaks a faction's walls, every member gets a title, a horn and a bar with the blocks lost and an arrow that turns with them and points at the cannon, with its distance. When it is over the faction reads how much it lost, where it came from and who did it. Your own TNT on your own land does not set it off. Each player can mute it with <code>/df notices siege</code>.</li>
+<li><strong><code>/df audit raid</code> is a window</strong>: one banner per attack, with who did it, what it broke, for how long and where the cannon was. In <code>/df audit</code> an attack is one line and the rest shows on hover.</li>
+<li><strong><code>/df zone</code>: zones inside your land.</strong> Paint an area with a wand and choose which ranks and allies may build, break, open chests or use doors and buttons there: a treasure room for officers, a workshop for allies. Hoppers and the faction's own TNT cannot get around it, and it does not stop raids or wars.</li>
+<li><strong><code>/df trust</code>: let one player in by name</strong>, from the faction or from outside it, with only the doors, only the chests, or whatever you pick. An enemy loses access while they are one, and a member who leaves drops off the list.</li>
+<li><strong>40 rank permissions, up from 26.</strong> New: furnaces and tables, frames and stands, boats and minecarts, animals, villagers, spawners, taking TNT from the bank, shield hours, buying upgrades, buying in the shop, bans, titles, reading the log and trusting players. Ranks you already have keep everything they could do.</li>
+</ul>
+<h3 id="added-upgrades-missions-and-shop">Added: upgrades, missions and shop</h3>
+<ul>
+<li><strong>Nine new upgrades, 16 in total</strong>: more power per member, a shorter wait for <code>/df home</code>, more mob loot, extra shield hours, a bigger TNT bank, armor that lasts longer, more healing from food, faster mining and the vault rows.</li>
+<li><strong><code>/df upgrade</code> is now a tree</strong> with four branches: land, farm, defense and faction. Each upgrade shows what it does now, what the next level does, its price and how much the bank is short. Above <code>upgrades.confirm_above</code> (100,000) it asks for a second click.</li>
+<li><strong><code>vault.row_cost_growth</code></strong>: each vault row can cost more than the previous one. Without it, all rows cost the same, as before.</li>
+<li><strong>Seven new types of mission, 14 in total, and 20 ready-made missions instead of 8.</strong> Craft, enchant, breed animals, win a war, hold off a siege, raise the value of the base and play together. Crafting back and forth, standing still or beating the same faction twice does not count.</li>
+<li><strong>Season missions</strong>: one big mission a week, in the order you write them, that starts again with <code>/df season reset</code>. Missions can also give <strong>items</strong>, to whoever finished it or to every member online.</li>
+<li><strong>A finished mission is a moment for the whole faction</strong>: a title and a sound for every member online, and fireworks for season missions. Settings in <code>missions.celebrate</code>.</li>
+<li><strong>The faction shop goes from 4 items to 12</strong>: a shield for a few hours, sand bots, chunk busters, extra power for a day, a voucher that pays for upgrades, one more vault row, a name change without waiting and getting back the power lost by dying. Each item can have a <strong>limit per week and per season</strong>. A shield is not sold while the faction has a war or right after an attack, and no war can start while it lasts.</li>
+<li><strong>New menus for missions and shop</strong>, with the progress, the prizes, how many are left this week and why something cannot be bought now. The faction is told who bought what.</li>
+<li><strong>Stacked spawners count one by one in the base value.</strong> With WildStacker, RoseStacker or SmartSpawner, a stack of 50 spawners is worth 50, not one.</li>
+</ul>
+<h3 id="added-languages-chat-maps-and-discord">Added: languages, chat, maps and Discord</h3>
+<ul>
+<li><strong>Brazilian Portuguese and German, complete</strong>, next to English and Spanish. Set <code>language: pt-br</code> or <code>language: de</code>: menus, chat, setup, <code>/df doctor</code> and the import preview, with subcommands you can type in that language. Your own <code>messages-&lt;code&gt;.yml</code> still wins.</li>
+<li><strong>Spanish from end to end.</strong> Ranks, relations, treaties, bank movements, the audit log, chat channels and yes/no no longer come out in English. The four starting ranks read Líder, Oficial, Miembro and Recluta, and <code>/df rank</code> and <code>/df promote</code> take either name; a rank you renamed stays as you wrote it. Block and item names in chat follow the language of each player.</li>
+<li><strong>Name your worlds</strong>: <code>world-name.&lt;folder&gt;</code> in the messages file is what players read in the attack notices, instead of the folder name.</li>
+<li><strong>Friend or enemy at a glance.</strong> In the tab list and above the head, each player sees the others in the color of their relation: <code>%rel_df_relation_color%</code> and <code>%rel_df_relation_tag%</code> work in TAB and in any plugin with relational placeholders. The public chat can do the same with the faction tag (<code>relation_chat</code>, off by default).</li>
+<li><strong>22 more placeholders</strong>: leader, bank, allies, enemies, war, title, the land under your feet and the ones between two players. <code>%df_player_rank_name%</code> is the rank in the language of the server; <code>%df_player_rank%</code> keeps returning the stored name, so your conditions still work.</li>
+<li><strong>Permissions that only count on some land</strong>: LuckPerms gets the contexts <code>df-in-own-land</code> and <code>df-relation</code>.</li>
+<li><strong>The territory also shows on squaremap and Pl3xMap</strong>, next to Dynmap and BlueMap. All four draw a faction at war with a red border and the name of its enemy, and show the outposts with their owner.</li>
+<li><strong>A role and a private voice channel in your Discord for the three best factions</strong>, always up to date. Accounts come from DiscordSRV or EssentialsX Discord Link. Off by default: <code>discord.top</code>.</li>
+<li><strong>Weekly season report on Discord</strong>: the three best factions, what each has gained and the time left. When you update, add <code>season-week</code> to <code>discord.events</code>.</li>
+<li><strong>A mistyped subcommand gets a suggestion</strong>: <code>/f reclmar</code> answers "Did you mean /f reclamar?", and clicking it writes the command.</li>
+</ul>
+<h3 id="added-against-abuse">Added: against abuse</h3>
+<ul>
+<li><strong><code>antiabuse</code></strong>: waits and hourly limits per player for creating, disbanding, inviting, renaming and claiming, and an hourly limit on the messages to the whole server that one player can cause.</li>
+<li><strong><code>/df audit abuse</code></strong>: staff see who keeps hitting those limits, with what and how many times, from the game or the console (<code>dominionforge.admin.abuse</code>).</li>
+</ul>
+<h3 id="added-for-other-plugins">Added: for other plugins</h3>
+<ul>
+<li><strong>28 new events, 30 in total.</strong> Factions, invites, ranks, land, relations, wars, sieges, bank, upgrades, missions, KOTH, conquest, outposts and seasons. 15 of them can be cancelled, and the player is told why nothing happened.</li>
+<li><strong>The read service goes from 6 functions to 53</strong>: members, ranks, land, build access, relations, wars, DTR, upgrades, missions, seasons and more. The whole list is in <strong>Developer API</strong>, in the docs.</li>
+<li><strong>Add your own pieces.</strong> <code>extensions()</code> adds subcommands, upgrades, rank permissions, mission types, shop items, map markers and placeholders. They show up in the menus next to ours, go away with the plugin that added them, and if one fails the console says whose it was.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>More going on, about the same cost.</strong> Recently updated, with 200 factions, 20,000 chunks and 100 players, it uses 0.32 ms of each tick; 2.0 used 0.30. With every part on and a siege, a conquest and a KOTH at once, 0.93 ms. A tick has 50 ms.</li>
+<li><code>/df gui &lt;tag&gt;</code> no longer shows the bank and the chest of somebody else's faction.</li>
+<li>Numbers written by the plugin follow the language of the server: 25,000 in English, 25.000 in Spanish.</li>
+<li>The name of a faction is not repeated when it is the same as its tag.</li>
+<li>When your own rank is what stops you in your faction's land, the message says so instead of blaming another faction.</li>
+<li>A mistake in <code>config.yml</code> is reported with the exact line to fix, unclosed quotes included.</li>
+<li>An upgrade whose feature is off on the server (member limit, <code>/df fly</code>) is no longer sold, so nobody pays for something that does nothing.</li>
+<li><strong><code>/df season reset</code> makes a backup on MySQL too</strong>, waits for pending writes before copying, and closes the season with its prizes if it was still open. If the backup fails, nothing is touched.</li>
+<li>The main Discord webhook sends 30 messages a minute at most, waits when Discord asks it to and no longer turns itself off because of that.</li>
+<li>Messages about a name or tag that is not allowed state the rule, without an internal code. The invite message carries the tag to type.</li>
+<li><strong>Knockback</strong> listens to Paper's own event where the server has it, so the console no longer warns about a deprecated listener at startup. Spigot and older Paper keep the Bukkit event. The push of every hit is the same as before.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>A season prize that could not be paid because MySQL went down</strong> arrives by itself, once, when the database is back.</li>
+<li><strong><code>/df doctor</code> answers with the database down</strong>, which is when you need it, and counts the changes waiting to be saved.</li>
+<li><strong>Folia: pearls obey the raid rules.</strong> A pearl could enter somebody else's land, land on the nether roof and had no cooldown, because Folia never tells plugins about that teleport. It is now stopped when it lands, and handed back.</li>
+<li><strong>Folia: teleports work again with the raid anti-cheat on.</strong> <code>/f home</code>, <code>/spawn</code> or a staff <code>/tp</code> put the player back where they were, as if they had gone through a wall. It happened with <code>raidguard</code> on <code>1.8-classic</code> and never to operators.</li>
+<li><strong>Spigot: TNT lit on your own land breaks your own blocks</strong>, as on Paper. Spigot does not say where a TNT was lit, so the plugin now remembers it.</li>
+<li>Spigot: no more <code>ServerBuildInfo</code> error in the console at startup.</li>
+<li><strong>Officers, members and recruits can open the land map and see the borders.</strong> Only the leader could, while a player with no faction could too. Ranks of factions you already have get it once, when you update; take it away in <code>/df rank perms</code>.</li>
+<li><strong>Updating from 1.31 or older no longer deletes warps.</strong> A warp outside the faction's land was removed the next time someone used it. Now it stays saved and works again once the faction owns that land.</li>
+<li><strong>WildStacker</strong>: killing one mob of a stack counted twice for missions, and could pay the extra loot and experience of the upgrades twice.</li>
+<li><strong>Wind charges are not an attack.</strong> One thrown at a door or a button in somebody's land told the faction there were explosions.</li>
+<li><strong>Land in the middle of a territory that belongs to nobody, or to somebody else, is left empty on the web map.</strong> It used to be painted twice, as if it were part of the faction around it.</li>
+<li><strong>The territory layer of the web map is named in your language</strong> (<code>map-claims</code> in the messages file), and five Spanish claim messages that were half in English are fixed.</li>
+<li>"Player not found" says which player: <code>/df bounty</code>, <code>/df rep</code>, <code>/df power</code> and the commands that give items showed <code>&lt;name&gt;</code>.</li>
+<li><code>/df version</code> on Minecraft 26 shows "26.1.2", without the build number.</li>
+<li>A KOTH written with capital letters in <code>config.yml</code> gives its prize again, and a KOTH mission no longer comes up on a server with no KOTH.</li>
+<li>The diplomacy menu listed the safe zone and the war zone as if they were factions.</li>
+<li>Nobody can create a second rank called like one of the four starting ones in the language of the server.</li>
+<li>A restart no longer lets the same rival, or the same spawner spot, count again for a mission.</li>
+<li>Answering an alliance or truce with <code>/df ally</code> or <code>/df truce</code> already accepted it, but the message said a new proposal had been sent.</li>
+<li><code>/df warp list</code> counts the warps bought with <code>/df upgrade warps</code> in the limit it shows.</li>
+<li>Spanish: every message says "facción" and "coalición"; 93 still used the English word.</li>
+<li>A double click no longer goes through a confirm screen: claiming a radius, emptying chunks and taking back a sand bot keep the button grey for the first second and a half.</li>
+<li>Menu icons no longer show attack damage and speed, and the close button of <code>/df gui</code> is in your language.</li>
+<li>When a shop item could not be delivered, the reason was lost. It is now in the console.</li>
+<li>Faction names, tags and player text are always shown as plain text; <code>&lt;!italic&gt;</code> is no longer accepted in a name.</li>
+<li><code>%df_at_chunk_faction%</code> says "Tierra de nadie" in Spanish if you never changed <code>papi.wilderness_label</code>.</li>
+</ul><h2 id='v2-0-6'>2.0.6 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>MySQL going down no longer freezes the server.</strong> Every command, claim or menu that touched the database stopped the whole server for five seconds or more, over and over. Now it is one second and a half at most, once, and nobody waits again until the database is back.</li>
+<li><strong>What changes while the database is down is kept and saved, in order, when it is back</strong>: power, vault contents, bank movements. A bank movement cut halfway is checked first, so it is saved once and the money adds up. Land stays protected all the time. Only stopping the server before the database is back loses what was waiting, and the console says how much.</li>
+<li>Commands and menus say that factions are paused instead of "An unexpected error occurred".</li>
+</ul><h2 id='v2-0-5'>2.0.5 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li><strong>The war bar moves again.</strong> The time left, the bar and the siege percentage at the top of the screen stayed as they were when the bar first appeared: a war about to start kept saying so until it was over. They now change every <code>wars.tick_seconds</code>.</li>
 <li><strong>Players who leave and come back during a war see the bar again.</strong> Before, it stayed hidden for them until that war ended.</li>
@@ -2004,7 +2135,7 @@ for both sides, and PvP governed by relations.</li>
 <li>Configurable ranks with a permission matrix.</li>
 <li>Chat channels and the faction overview menu.</li>
 <li>Claim system, service layer, storage layer and project scaffold.</li>
-</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li></ul></main>
+</ul><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

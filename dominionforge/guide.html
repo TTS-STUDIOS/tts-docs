@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — DominionForge guide · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>DominionForge guide</h1><p>A factions core for <strong>Paper, Spigot and Folia, 1.20.4 to 26.x</strong>, built around one idea: a faction's territory should be
+something you <em>hold</em>, not something you <em>log in for</em>.</p>
+<h2 id="what-makes-it-different">What makes it different</h2>
+<table>
+<thead>
+<tr>
+<th>Most factions plugins</th>
+<th>DominionForge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power is a counter that only goes up</td>
+<td>Power is a <strong>formula</strong>: base + hours played <em>this week</em> + reputation − recent deaths − inactivity (<code>/df power</code> shows every term)</td>
+</tr>
+<tr>
+<td>"Declare enemy" and raid them while they sleep</td>
+<td><strong>Wars are scheduled</strong>: the attacker must declare in advance, the defender gets time to organize, and the attacker wins only by <strong>holding</strong> a named objective chunk long enough — with a defender in it, the siege goes backwards</td>
+</tr>
+<tr>
+<td><code>/f home</code> is an escape button</td>
+<td>Home and warps have a <strong>warm-up</strong> that breaks if you move or get hit, plus a combat tag that stops the teleport before it starts</td>
+</tr>
+<tr>
+<td>The map is a grid of little squares</td>
+<td>The territory is drawn as its <strong>outline</strong> — one polygon per connected piece, holes included</td>
+</tr>
+<tr>
+<td>The faction chest duplicates items when two members open it</td>
+<td>One shared inventory instance while anyone is looking, saved by diff when the last viewer closes</td>
+</tr>
+<tr>
+<td>A balance number nobody can audit</td>
+<td>The bank balance <strong>is</strong> the ledger: every movement has who, how much and why (<code>/df bank log</code>)</td>
+</tr>
+<tr>
+<td>The spawn is wilderness like anywhere else</td>
+<td><strong>Safezone and warzone</strong> are real territory: nobody builds in either, nobody fights in the safezone, everybody fights in the warzone — and the importer brings them over instead of dropping them</td>
+</tr>
+<tr>
+<td>The config is a YAML file you edit over FTP and a restart</td>
+<td><strong><code>/df adminconfig</code></strong> — the settings as a menu, changes applied the moment you click</td>
+</tr>
+<tr>
+<td>Raided while you sleep, and that is that</td>
+<td><strong>Shields</strong>: no members online, or outside the raiding hours, and the land cannot be touched</td>
+</tr>
+<tr>
+<td>The bank is a number you look at</td>
+<td><code>/df upgrade claims</code> spends it on territory, each step dearer than the last</td>
+</tr>
+<tr>
+<td><code>/f top</code> sorted by a number nobody explains</td>
+<td>The value is a <strong>formula with weights you set</strong> — bank, chunks, power, members — and any term can be switched off</td>
+</tr>
+<tr>
+<td>Obsidian never breaks, so there is nothing to raid</td>
+<td><strong>Obsidian a cannon can open</strong> — every hardened material holds a number of charges, a stick of TNT at the door does nothing and a real charge gets through. Measured against a 1.8 server: same cannon, same wall, same hole</td>
+</tr>
+<tr>
+<td>Modern PvP on a factions server, take it or leave it</td>
+<td><strong>The 1.8 knockback, per world, in one click</strong> — <code>combat.default.profile: 1.8-classic</code> and hits lift a player in the air again, sprinting stops resetting on every swing, Strength goes back to +1.3 a level and potions drop like they used to. On <code>vanilla</code>, the default, nothing runs</td>
+</tr>
+<tr>
+<td>"Protected" means nobody can break a block by hand, and lava, TNT and hoppers walk straight in</td>
+<td><strong>Twenty ways in, all of them checked</strong> — explosions, pistons, liquids, fire, buckets, hoppers, item frames, armor stands, animals, vehicles, mob griefing, trampling, tree growth, portals and dispensers — each with its own line in the config</td>
+</tr>
+</tbody>
+</table>
+<h2 id="folia">Folia</h2>
+<p>Supported on 1.21.11. Every timer, delayed step and teleport runs on the thread that owns what it touches.
+Four things work differently there:</p>
+<ul>
+<li>The conquest scoreboard is not shown (<code>conquest.sidebar</code>): Folia has no scoreboards. The boss bar is.</li>
+<li>Base value counts only the land that is loaded at that moment.</li>
+<li>
+<p>Ender pearls obey the raid rules, but <code>raidguard.pearl.correct-teleport</code> does nothing there, and chorus fruit is not stopped at
+somebody else's border: Folia does not tell plugins about either.</p>
+</li>
+<li>
+<p>You need an economy plugin made for Folia, with VaultUnlocked instead of Vault, for the bank to work.</p>
+</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Minecraft</th>
+<th>Servers</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.20.4 – 1.20.6</td>
+<td>Paper, Purpur, Spigot</td>
+<td>17 or 21</td>
+</tr>
+<tr>
+<td>1.21 – 1.21.11</td>
+<td>Paper, Purpur, Spigot, Folia</td>
+<td>21</td>
+</tr>
+<tr>
+<td>26.1 – 26.3</td>
+<td>Paper, Purpur</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<p>Before 1.20.4 it does not run: it says so in the console, turns itself off and leaves your data alone.
+Players on older clients can join through ViaVersion and ViaBackwards, and Bedrock players through Geyser.</p>
+<ul>
+<li>Optional: <strong>Vault</strong> + any economy plugin (enables the bank), <strong>PlaceholderAPI</strong>,
+<strong>BlueMap</strong>, <strong>Dynmap</strong>, <strong>squaremap</strong> or <strong>Pl3xMap</strong> (draws territory), <strong>LuckPerms</strong>, <strong>WorldGuard</strong></li>
+</ul>
+<p><strong>Web maps.</strong> Territory drawing is verified on live servers against all four: BlueMap 5.16,
+squaremap 1.3.12 and Pl3xMap 1.21.11-544 on Paper 1.21.11, and Dynmap 3.7-beta-8 on Paper 1.21.4
+(the newest Paper build Dynmap has). A faction at war gets a red border and the name of its enemy. One outline per
+faction, in the faction's color, only on the maps of the world it belongs to; it follows claims and
+unclaims, and the plugin removes its own markers when it shuts down.</p>
+<p><strong>On Spigot</strong>, item names inside a menu's text (the KOTH prize, for one) can show in English, because Spigot
+menus only take plain text. On Paper they follow each player's language.</p>
+<p><strong>On 1.8 to 1.17 clients</strong> nothing below height 0 is drawn. That comes from ViaBackwards, not from this plugin.</p>
+<p><strong>Alongside other plugins.</strong> Tried with each of them running:</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WorldGuard</td>
+<td>It rules inside its regions. Our safezone stays safe even if the region allows PvP</td>
+</tr>
+<tr>
+<td>mcMMO</td>
+<td>Its abilities cannot break blocks in somebody else's land, and faction mates still cannot hurt each other</td>
+</tr>
+<tr>
+<td>Grim</td>
+<td>The 1.8 knockback and a refused pearl raise no flags of their own</td>
+</tr>
+<tr>
+<td>PlayerVaultsX, EssentialsX</td>
+<td><code>/pv</code> and <code>/ec</code> stay closed in printer mode, so nobody stores blocks they did not pay for</td>
+</tr>
+<tr>
+<td>EconomyShopGUI</td>
+<td><code>/df doctor</code> warns when the shop and the sell wand pay different prices, or when buying in one and selling in the other makes money</td>
+</tr>
+<tr>
+<td>WildStacker, RoseStacker, SmartSpawner</td>
+<td>A stack of spawners counts one by one in the base value</td>
+</tr>
+<tr>
+<td>ClaimsForge</td>
+<td>Two owners for the same land. <code>/df doctor</code> says so: keep one per world</td>
+</tr>
+<tr>
+<td>FTopForge</td>
+<td>It needs the Factions plugin and does not load with this one. Use <code>/df top</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nothing here is mandatory. Without Vault the bank switches itself off and says so; without
+PlaceholderAPI the placeholders simply are not registered. The plugin never invents money and
+never fails to start because an optional plugin is missing.</p>
+<h2 id="install">Install</h2>
+<ol>
+<li>Drop the jar in <code>plugins/</code> and start the server.</li>
+<li>
+<p>Join as op and type <code>/df setup</code>. Pick a kind of server (Classic factions, HCF, KitMap, War, Peaceful or
+Vanilla), how much money there is and where the safezone goes, and apply. No restart and no files.
+<code>/df setup undo</code> puts it back.</p>
+</li>
+<li>
+<p>If you prefer files, open <code>plugins/DominionForge/config.yml</code>. The defaults are sane; the ones worth a look are
+<code>language</code> (<code>en</code> by default; <code>es</code>, <code>pt-br</code> and <code>de</code> also ship), <code>database.type</code> (sqlite by default, mysql for
+large servers — see the note in <a href="settings.html#database">CONFIG</a>) and <code>power.*</code>.</p>
+</li>
+<li>
+<p>If you bought it on BuiltByBit, paste your key into <code>license-key</code>.</p>
+</li>
+</ol>
+<p>Coming from DominionForge 2.x? See <strong><a href="updating.html">Updating to 3.0</a></strong>.</p>
+<p>Coming from another plugin? See <strong><a href="#migrating-from-another-plugin">Migrating</a></strong> below —
+do not delete the old plugin's data until the import has run.</p>
+<h2 id="commands">Commands</h2>
+<p>Root command: <code>/dominion</code>, aliases <code>/df</code>, <code>/faction</code>, <code>/factions</code>, <code>/dominionforge</code>.</p>
+<h3 id="faction-basics">Faction basics</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df help</code></td>
+<td>Every command, with its usage line</td>
+</tr>
+<tr>
+<td><code>/df create &lt;tag&gt; [name]</code></td>
+<td>Found a faction (you become Leader)</td>
+</tr>
+<tr>
+<td><code>/df gui</code> · <code>/df menu</code></td>
+<td>Your faction's menu: leader, power, bank, the war going on, and a button for everything else. With no faction it shows who invited you, which factions are open, and lets you found one</td>
+</tr>
+<tr>
+<td><code>/df info [tag]</code> · <code>/df gui &lt;tag&gt;</code></td>
+<td>The sheet of a faction, in chat or as a menu. From the menu you can also offer an alliance or a truce</td>
+</tr>
+<tr>
+<td><code>/df members</code></td>
+<td>Who is in the faction. Click somebody to promote, demote, give a title, kick or hand over the faction, if your rank may</td>
+</tr>
+<tr>
+<td><code>/df invite &lt;player&gt;</code> · <code>/df join &lt;tag&gt;</code> · <code>/df leave</code></td>
+<td>Membership</td>
+</tr>
+<tr>
+<td><code>/df promote</code> · <code>/df demote</code> · <code>/df rank</code></td>
+<td>Ranks and their permission matrix</td>
+</tr>
+<tr>
+<td><code>/df kick &lt;player&gt;</code></td>
+<td>Remove a member (needs the <code>KICK</code> rank permission)</td>
+</tr>
+<tr>
+<td><code>/df transfer &lt;player&gt;</code></td>
+<td>Hand the lead to another member. Leader only</td>
+</tr>
+<tr>
+<td><code>/df disband confirm</code></td>
+<td>Leader only. Everything cascades, vault included; the bank is paid to the Leader first (if the economy refuses, nothing is disbanded). Without <code>confirm</code> it only warns</td>
+</tr>
+<tr>
+<td><code>/df chat [faction\|ally\|public]</code></td>
+<td>Switch which channel you talk in</td>
+</tr>
+<tr>
+<td><code>/df rep</code></td>
+<td>Your reputation, and what moves it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="territory">Territory</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df claim</code> · <code>/df unclaim</code></td>
+<td>The chunk you are standing in</td>
+</tr>
+<tr>
+<td><code>/df claimradius &lt;n&gt;</code></td>
+<td>Claims a square, with a confirmation menu showing the real cost</td>
+</tr>
+<tr>
+<td><code>/df autoclaim</code></td>
+<td>Claims as you walk</td>
+</tr>
+<tr>
+<td><code>/df map</code> · <code>/df mapgui</code> · <code>/df border</code></td>
+<td>ASCII map, clickable minimap, particle border</td>
+</tr>
+<tr>
+<td><code>/df power [player]</code></td>
+<td>Where every point of power comes from</td>
+</tr>
+</tbody>
+</table>
+<h3 id="protecting-the-territory">Protecting the territory</h3>
+<p>A claim is not only safe from hands. Every other way into it has its own line in
+<code>config.yml</code> under <code>protection:</code>, and each takes one of three values:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deny</code></td>
+<td>Never. This is the default for all of them.</td>
+</tr>
+<tr>
+<td><code>war_only</code></td>
+<td>Only while a war is active — <strong>this is the siege window</strong>. Turn a line to <code>war_only</code> and that is how raiding gets into your server.</td>
+</tr>
+<tr>
+<td><code>allow</code></td>
+<td>No check at all, for servers that want the old free-for-all.</td>
+</tr>
+</tbody>
+</table>
+<p>The families are <code>building</code> (breaking and placing by hand), <code>containers</code> (chests, doors, buttons,
+redstone), <code>explosions</code>, <code>pistons</code>, <code>liquids</code>, <code>fire</code>, <code>buckets</code>, <code>hoppers</code>, <code>hanging</code> (item frames
+and paintings), <code>armor_stands</code>, <code>animals</code>, <code>vehicles</code>, <code>mob_griefing</code>, <code>trample</code>, <code>tree_growth</code>,
+<code>portals</code> and <code>dispensers</code>.</p>
+<p><strong>If you want raiding on your server, this is where it lives.</strong> Set <code>building</code> — and <code>containers</code>
+if you want the chests looted too — to <code>war_only</code>, and an attacker can break into the defender's
+land for as long as the war is active, and only theirs.</p>
+<p>A faction is never restricted inside its own land, wilderness is never restricted at all, and
+<code>dominionforge.admin.bypass</code> skips the lot. Anything that pushes blocks from one chunk into
+another — a piston, flowing lava, a dispenser, a tree growing — is checked at both ends.</p>
+<h3 id="pvp-the-18-feel-where-you-want-it">PvP: the 1.8 feel, where you want it</h3>
+<p>A raid is decided by the knockback, and Minecraft changed it in 1.9. <code>combat</code> puts it back — 36
+settings, two profiles and <strong>one per world</strong>, so the war map can fight like an old factions server
+while the lobby next door does not:</p>
+<pre><code class="language-yaml">combat:
+  default:
+    profile: vanilla         # what Paper does. This is the default and it costs nothing
+  worlds:
+    warzone:
+      profile: 1.8-classic   # hits lift you in the air, sprint never resets, Strength is +1.3
+</code></pre>
+<p>In game: <code>/df adminconfig</code>, pages <code>combat</code> and <code>knockback</code>. The menu edits <strong>the world you are
+standing in</strong> and every value says whether it is that world's own or where it is inherited from.
+Applies on <code>/df reload</code>.</p>
+<p>The <code>1.8-classic</code> numbers were taken off a 1.8 factions server that is running today and checked
+against that server's own code, not copied from a forum post. The whole table, and the handful of
+places where the old setting names lie about what they do, is in
+<a href="settings.html#combat-how-pvp-feels"><code>CONFIG.md</code></a>.</p>
+<h3 id="raiding-obsidian-that-gives-way-to-a-cannon">Raiding: obsidian that gives way to a cannon</h3>
+<pre><code class="language-yaml">block-health:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic   # obsidian 4 charges, bedrock 50, only TNT chips them
+</code></pre>
+<p>Every hardened material holds a number of <strong>charges</strong>; one that gets through takes one off it, a
+big one takes several, and the block falls when it runs out. Whether a charge gets through is
+worked out with the arithmetic of the old servers, so distance, what stands in the way and water
+all count — which is why a stick of TNT left at the door does nothing and a cannon does.</p>
+<p>Right-click a hardened block with a potato and it tells you what it has left. <code>/df adminconfig</code>,
+page <code>block-health</code>, edits the world you are standing in. Details in
+<a href="settings.html#block-health-obsidian-a-cannon-can-open"><code>CONFIG.md</code></a>.</p>
+<h3 id="water-and-lava-the-way-a-raid-uses-them">Water and lava, the way a raid uses them</h3>
+<pre><code class="language-yaml">fluids:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic   # sponges that empty a cube, water that respects your wiring
+</code></pre>
+<p>In a raid the liquids are the defense: whoever is inside floods the corridor, whoever is coming in
+brings sponges. On a modern server none of that works the way a factions player expects — the
+sponge gets wet and stops, the water takes half a minute to drain, and it washes away the redstone
+your own cannon is built on. Details in <a href="settings.html#fluids-water-and-lava-the-way-a-raid-uses-them"><code>CONFIG.md</code></a>.</p>
+<h3 id="the-four-ways-a-siege-gets-won-without-a-cannon">The four ways a siege gets won without a cannon</h3>
+<pre><code class="language-yaml">anticheat:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic
+</code></pre>
+<p>A raid lasts hours and moves a faction's whole bank, so it is exactly where people cheat, and none
+of these are stopped by a modern server:</p>
+<ul>
+<li>
+<p><strong>A cap on blocks broken in one tick.</strong> A player with a pickaxe never reaches two; a tocked
+client opens a wall inside a single tick. Over the limit the block goes back where it was, and
+staff — and only staff — get told.</p>
+</li>
+<li>
+<p><strong>Roof cannons.</strong> TNT flying <strong>sideways</strong> above the ceiling cannot be seen, cannot be crossed and
+cannot be answered from inside a base. TNT going straight up is a tower and is left alone.</p>
+</li>
+<li>
+<p><strong>A pearl landing inside its own thrower is dropped</strong> — the old trick for walking through a wall.</p>
+</li>
+<li><strong>A blown-up dispenser drops what it held except the TNT.</strong> Blowing up their cannon should not
+also pay you its ammunition.</li>
+</ul>
+<p>Plus two for whoever is defending: stacked TNT drawn once instead of sixty times (the physics does
+not change), and invisibility boxes by coordinates, with no region plugin required. Details in
+<a href="settings.html#anticheat-the-four-ways-a-siege-gets-won-without-a-cannon"><code>CONFIG.md</code></a>.</p>
+<h3 id="explosions-and-pearls">Explosions and pearls</h3>
+<p><code>explosion</code> stops a cannon shot from seeding the floor with rubble and from taking half the health
+off whoever is holding the breach — <strong>while still pushing them</strong>, which is a different setting.</p>
+<p><code>pearl</code> gives back the entry that half of all raids use: in 1.8 a pearl goes <strong>through</strong> slabs,
+stairs, chests, anvils and daylight detectors, so the gap of a stair is a door. The list takes
+block <strong>tags</strong>, so it does not age the way a list of twenty-two names from 2014 does.</p>
+<h3 id="loading-the-cannon-banking-it-and-the-bot-that-builds-its-sand">Loading the cannon, banking it, and the bot that builds its sand</h3>
+<pre><code class="language-yaml">cannon:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic
+</code></pre>
+<p>Building a cannon on a 1.8 server needs three plugins that nobody remembers installing until they
+are missing. They are all in here, and they share the ammunition:</p>
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df tntfill &lt;amount&gt; [radius]</code> (<code>/df fill</code>)</td>
+<td>Loads <strong>every dispenser around you</strong> with that much TNT each.</td>
+</tr>
+<tr>
+<td><code>/df tnt [add\|take &lt;amount&gt;]</code></td>
+<td>The faction's TNT bank: what it holds, in and out.</td>
+</tr>
+<tr>
+<td><code>/df tntwand [player]</code></td>
+<td>Hands out the wand that empties a chest's TNT into the bank.</td>
+</tr>
+<tr>
+<td><code>/df sandbot [player] [amount]</code></td>
+<td>Hands out sand bots. Place one, mark blocks near it, and it keeps sand under every one of them.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong><code>/df tntfill</code> asks the world how tall it is.</strong> The plugin this comes from clamps its sweep to
+<code>0…256</code> by hand, so on a 1.21 map a cannon at y=−10 simply cannot be loaded — and the command
+says "0 dispensers" rather than saying why.</p>
+</li>
+<li>
+<p><strong>You are charged for the TNT that went in.</strong> The original charges from a separate estimate and
+throws away whatever <code>addItem</code> could not fit without reading it. The estimate happens to be
+exact for a normal dispenser — and stops being exact the moment one slot holds a stack that is
+not capped at 64.</p>
+</li>
+<li>
+<p><strong>The wand looks before it empties the chest.</strong> Over the bank ceiling, what does not fit stays
+in the chest instead of vanishing from both places.</p>
+</li>
+<li>
+<p><strong>A sand bot is a bot, not a shield.</strong> Turning on <code>sandbot.explosion-destroy</code> breaks the bot;
+in the original it cancelled the whole explosion within ten blocks.</p>
+</li>
+</ul>
+<p>Details in <a href="settings.html#cannon-loading-it-banking-it-and-the-bot-that-builds-its-sand"><code>CONFIG.md</code></a>.</p>
+<h3 id="flattening-your-own-land-chunk-by-chunk">Flattening your own land, chunk by chunk</h3>
+<pre><code class="language-yaml">chunkbuster:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic
+</code></pre>
+<p>The most boring problem on a factions server is <em>preparing the ground</em>: a base starts with
+levelling what is underneath it, and by pickaxe that is hours. A chunkbuster is an item you place
+on your own land. It asks whether you are sure, and then clears every block in the chunks around
+it, top to bottom.</p>
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df chunkbuster &lt;area&gt; [player] [amount]</code> (<code>/df cb</code>)</td>
+<td>Hands out chunkbusters. The area is odd — 1, 3, 5 — and is the square of chunks it clears.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>It clears the whole world, not 0 to 255.</strong> The plugin this comes from ships <code>maximum-y: 255</code>
+with a comment saying that means the whole chunk. On a 1.21 map it leaves <strong>128 blocks of height
+standing</strong>: the 64 below zero and the 64 above 255. A base at y=−40 survives it whole.</p>
+</li>
+<li>
+<p><strong><code>blocks-per-tick</code> is the server's budget, not each buster's.</strong> The original gives every
+chunkbuster placed its own full allowance, so ten at once is ten times the number in the file.</p>
+</li>
+<li>
+<p><strong>Nothing is built up front.</strong> The original collects the entire area into a list before removing
+anything — nearly 900,000 blocks for a 3×3 — in the tick you click "yes".</p>
+</li>
+<li>
+<p><strong>Water is kept out for a minute, then let back in.</strong> The original blocks it for ever and ships a
+command its own help calls <code>[DEBUG]</code> to lift it by hand, one chunk at a time.</p>
+</li>
+<li>
+<p><strong>The menu has one yes and one no</strong>, and dying or logging off during the warmup gives the item
+back.</p>
+</li>
+</ul>
+<p>Details in <a href="settings.html#chunkbuster-flattening-your-own-land-chunk-by-chunk"><code>CONFIG.md</code></a>.</p>
+<h3 id="building-and-farming-the-printer-the-wand-and-the-hopper">Building and farming: the printer, the wand and the hopper</h3>
+<pre><code class="language-yaml">build:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic
+</code></pre>
+<p>The other half of a factions server — what a faction does on the days nobody is
+attacking it. Four plugins nobody remembers installing until they are missing,
+and they all move the same thing: the faction's money.</p>
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df printer [on\|off]</code></td>
+<td>Build from an infinite palette and pay for every block you place. Break what you placed and you get the money back.</td>
+</tr>
+<tr>
+<td><code>/df sellwand [player] [uses]</code></td>
+<td>Hands out the wand that sells a whole container with one click.</td>
+</tr>
+<tr>
+<td><code>/df crophopper [player] [amount]</code></td>
+<td>Hands out hoppers that catch their chunk's harvest, wherever it grows.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Your inventory is written to the database, not held in memory.</strong> The plugin
+this comes from keeps it in a field on an object: a crash — or a plain
+<code>/reload</code> — while somebody is printing loses everything they were carrying,
+with no copy and no record. Here a session left open is handed back when the
+player next joins.</p>
+</li>
+<li>
+<p><strong>Each block is paid for as it is placed.</strong> The original only charges when you
+switch off, so the same crash that ate the inventory also hands over the base
+for free.</p>
+</li>
+<li>
+<p><strong>The wand pays before it empties the chest.</strong> If the payment does not go
+through, the chest is left exactly as it was. The original empties it first
+and writes a line in the console when the payment fails.</p>
+</li>
+<li>
+<p><strong>One price list for both halves.</strong> What a block costs to place and what it
+pays to sell come from the same numbers, with one multiplier between them —
+instead of two files that can quietly cross and turn printing into profit.</p>
+</li>
+<li>
+<p><strong>A crop hopper's chunk is a chunk.</strong> The original glues the two coordinates
+into a string, so chunk (1, 23) and chunk (12, 3) share a hopper.</p>
+</li>
+<li>
+<p><strong>And a full hopper drops the harvest instead of deleting it.</strong></p>
+</li>
+</ul>
+<p>Details in <a href="settings.html#build-building-and-farming"><code>CONFIG.md</code></a>.</p>
+<h3 id="events-and-money-the-koth-bounties-and-the-coin">Events and money: the KOTH, bounties and the coin</h3>
+<pre><code class="language-yaml">events:
+  default:
+    profile: vanilla         # nothing happens. This is the default
+  worlds:
+    warzone:
+      profile: 1.8-classic
+</code></pre>
+<p>What makes a factions server worth logging into on a Tuesday. Three plugins, and
+all three are the same problem: <strong>money changing hands between players</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>what it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df classes</code></td>
+<td>The HCF classes: what each set of armor does and what each item gives (<code>hcf_classes</code>, off by default)</td>
+</tr>
+<tr>
+<td><code>/df hcf</code></td>
+<td>Your protection, your lives, what the crowbar does and how the map is going (<code>hcf_rules</code>, off by default)</td>
+</tr>
+<tr>
+<td><code>/df pvp</code> · <code>/df pvp on</code></td>
+<td>How long nobody can hurt you, and how to end it and fight. Staff: <code>/df pvp give &lt;player&gt; &lt;minutes&gt;</code>, <code>clear &lt;player&gt;</code></td>
+</tr>
+<tr>
+<td><code>/df lives</code> · <code>send &lt;player&gt; [amount]</code> · <code>revive &lt;player&gt;</code></td>
+<td>A life brings back somebody who died. Staff: <code>give</code>, <code>take</code>, <code>set</code>, and <code>lift &lt;player&gt;</code> to end a deathban for free</td>
+</tr>
+<tr>
+<td><code>/df crowbar [player] [amount]</code></td>
+<td>Staff: hands out crowbars, which take out spawners with their mob and End portal frames</td>
+</tr>
+<tr>
+<td><code>/df sotw [start [minutes]\|stop]</code></td>
+<td>Start of the map: nobody can be hurt and dying costs nothing</td>
+</tr>
+<tr>
+<td><code>/df eotw [start\|stop]</code></td>
+<td>End of the map: every base can be raided and whoever dies stays out</td>
+</tr>
+<tr>
+<td><code>/df conquest</code></td>
+<td>Three to five zones that score at the same time: who holds each one, the ranking and when the next one is.</td>
+</tr>
+<tr>
+<td><code>/df conquest start &lt;arena&gt;</code> · <code>stop</code> · <code>list</code></td>
+<td>Starts or calls off a conquest (admin). It can also start on its own: <code>conquest.schedule</code>.</td>
+</tr>
+<tr>
+<td><code>/df conquest addzone &lt;arena&gt; &lt;zone&gt; [blocks] [name]</code> · <code>delzone &lt;arena&gt; &lt;zone&gt;</code></td>
+<td>Sets an arena up from inside the game: the zone goes where you stand (admin).</td>
+</tr>
+<tr>
+<td><code>/df season</code></td>
+<td>The season: when it ends, who leads, the prizes and the base contest. <code>/df season prize</code> collects a prize that was waiting.</td>
+</tr>
+<tr>
+<td><code>/df hall [season]</code> (or <code>/df halloffame</code>)</td>
+<td>Hall of fame: the top 3 and the base of each season.</td>
+</tr>
+<tr>
+<td><code>/df season base</code> · <code>set</code> · <code>remove</code> · <code>back</code></td>
+<td>Base contest: visit and vote; the leader enters or withdraws the base; go back where you were.</td>
+</tr>
+<tr>
+<td><code>/df season ends &lt;date&gt; [hour]\|off</code> · <code>end confirm</code> · <code>vote close</code> · <code>reset confirm</code></td>
+<td>Sets the date, ends the season and pays, closes the vote, or starts the next season (admin).</td>
+</tr>
+<tr>
+<td><code>/df arena</code></td>
+<td>Builds a KOTH or conquest arena where you stand, ready to play (admin). See <a href="settings.html#ready-made-arenas">Ready-made arenas</a>.</td>
+</tr>
+<tr>
+<td><code>/df arena paste &lt;koth\|conquest&gt; [name]</code> · <code>undo &lt;name&gt;</code> · <code>list</code></td>
+<td>The same without the menu. <code>undo</code> puts the land back as it was, also after a restart (admin).</td>
+</tr>
+<tr>
+<td><code>/df outpost</code> (or <code>/df outposts</code>)</td>
+<td>The outposts on the map: who holds each one, its daily bonus and when it comes.</td>
+</tr>
+<tr>
+<td><code>/df outpost add &lt;name&gt; [blocks] [title]</code> · <code>remove &lt;name&gt;</code> · <code>list</code></td>
+<td>Puts an outpost where you stand, or takes it away (admin).</td>
+</tr>
+<tr>
+<td><code>/df koth [list\|start\|stop] &lt;name&gt; [seconds]</code></td>
+<td>A box on the map you capture by standing in it. On its own it opens a menu: where each one is, who holds it and what it gives. <code>/df arena</code> builds one, or set the box in <code>config.yml</code>.</td>
+</tr>
+<tr>
+<td><code>/df koth prize &lt;name&gt;</code> · <code>/df conquest prize</code></td>
+<td>What the winner gets, from a menu: put in the item you are holding, or change the points and the money (admin)</td>
+</tr>
+<tr>
+<td><code>/df bounty [list\|place\|accept\|abandon\|cancel\|locate]</code></td>
+<td>Put a price on somebody's head, take the contract, collect it by killing them. On its own it opens a menu with everything but the killing.</td>
+</tr>
+<tr>
+<td><code>/df coinflip [amount] [heads\|tails]</code> (<code>/df cf</code>)</td>
+<td>Bet against another player. No arguments opens the table.</td>
+</tr>
+<tr>
+<td><code>/df streak [top]</code> (<code>/df racha</code>)</td>
+<td>Your kill streak and what your head is worth; <code>top</code> lists the longest streaks online. Staff: <code>event &lt;seconds&gt;</code>, <code>stop</code>, <code>reset &lt;player&gt;</code>. Needs <code>streaks.enabled</code>.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>A restart does not take the KOTH with it.</strong> The plugin this comes from keeps
+running koths in a list in memory and writes nothing: a crash, or the ordinary
+nightly restart, erases the event, how long each player had held it and the
+reward that was about to be handed out. Here the clock is on disk and comes
+back where it was.</p>
+</li>
+<li>
+<p><strong>And a koth always ends.</strong> In the original the capture time is read as a
+decimal and the end is checked with <code>== 0.0</code>: ask for 2.5 seconds and it counts
+0.5, then −0.5, and that koth never finishes. Here the seconds are whole
+numbers and a decimal is refused with a reason.</p>
+</li>
+<li>
+<p><strong>Two players cannot be charged for the same bet.</strong> Its menu is open to the
+whole server and two clicks in the same tick both go through — only one plays.</p>
+</li>
+<li>
+<p><strong>And a bet can be taken with exactly enough.</strong> In the original, putting one up
+and taking one use different comparisons: with a thousand you can post a
+thousand bet and cannot accept one.</p>
+</li>
+<li>
+<p><strong>Money in the air is written down.</strong> Everything withdrawn is held as an
+escrow with its owner and its reason, saved before the economy is touched. A
+bet that never got played is refunded when the server comes back; in the
+original, the pot simply vanishes.</p>
+</li>
+<li>
+<p><strong>The death penalty reaches somebody.</strong> The two fees are fees — the server
+keeps them here as well — but what the dead player loses is not a fee, and in
+the original it arrives nowhere. Here the hunter takes it.</p>
+</li>
+</ul>
+<p>Details in <a href="settings.html#events-the-koth-bounties-and-the-coin"><code>CONFIG.md</code></a>.</p>
+<h3 id="command-rules">Command rules</h3>
+<p>What a player may type, what it costs and what it turns into. Two plugins that
+answer the same question twice — and keeping them apart is what opens the hole.</p>
+<ul>
+<li>
+<p><strong>Being hit cancels a warmup.</strong> In the plugin this comes from the permission
+check is inverted, so <code>warmup-cancel-on-damage: true</code> does nothing for a normal
+player: you can walk out of a fist fight by typing a command.</p>
+</li>
+<li>
+<p><strong>A warmed-up command cannot skip the blocker.</strong> The original re-runs it in a
+way that fires no event, so nothing watching commands ever hears about it — the
+blocker installed right next to it included.</p>
+</li>
+<li>
+<p><strong>What you cannot use is not suggested to you.</strong> There the blocked list and the
+tab list never speak, so a blocked command is still offered.</p>
+</li>
+<li>
+<p><strong>Nothing is charged before the command is known to exist</strong>, a price can never
+be negative, and a warmup that never runs is refunded.</p>
+</li>
+<li>
+<p><strong>A typo in the config cannot take tab-completion down</strong>, which runs on every
+keystroke.</p>
+</li>
+</ul>
+<p>Details in <a href="settings.html#commands-what-may-be-typed-what-it-costs-what-it-becomes"><code>CONFIG.md</code></a>.</p>
+<h3 id="items">Items</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df stack</code></td>
+<td>Piles up what can be piled up (<code>/df pot</code>, <code>/df potion</code>, <code>/df apilar</code>)</td>
+</tr>
+<tr>
+<td><code>/df rename &lt;text&gt;</code></td>
+<td>Names the item in your hand (<code>/df renombrar</code>)</td>
+</tr>
+<tr>
+<td><code>/df expire &lt;hours&gt; [player]</code></td>
+<td>Gives that item a deadline; <code>0</code> clears it (<code>/df caducar</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Potions stack because the item says so, not because a command rebuilt them.</strong>
+The plugin this replaces collects your potions, deletes them and drops fresh
+ones — losing the name, the lore and the enchantments — and only for whatever
+was in your own inventory at that moment. Here the slot limit travels with the
+item, into chests and onto the ground.</p>
+</li>
+<li>
+<p><strong>A name has a length limit, and color is not the same permission as format.</strong>
+There, anyone who may color a name may also use the scrambled format, or bold
+to imitate a staff item, and no name is ever too long.</p>
+</li>
+<li>
+<p><strong>An item with a deadline actually expires.</strong> There the date is a line of lore
+that nothing ever reads.</p>
+</li>
+<li>
+<p><strong>The deadline is in the item's data</strong>, and the lore line is repainted from it,
+so editing the text by hand changes nothing.</p>
+</li>
+<li>
+<p><strong><code>fixes.blazes-dont-drown</code> is off out of the box</strong>, including in the 1.8
+profile, because measuring it did not show anything to protect against: with
+the original plugin removed, a blaze dropped into water was still alive twelve
+seconds later.</p>
+</li>
+</ul>
+<h3 id="the-admin-menu">The admin menu</h3>
+<p><code>/df adminconfig [section]</code> opens every setting in game. A section that does not
+fit one screen is <strong>split into numbered screens</strong> (<code>combat (2/3)</code>) and the arrows
+walk through them; the command lands on the section's first screen.</p>
+<p>Nothing is ever hidden: until 1.15.1 a section was one screen and everything past
+slot 28 was silently not drawn — which is how two settings served by TTSCore
+became invisible without a single warning.</p>
+<h3 id="spawners">Spawners</h3>
+<p>A factions farm lives on its spawners, and on the 1.8 servers this replaces their
+rhythm is <strong>not</strong> stored in the block: the server keeps one clock for all of them.
+Turn <code>spawner.persist-configurable-data</code> off and this plugin reproduces that —
+delay, batch size and player range come from the config and are written onto
+every spawner as it loads.</p>
+<ul>
+<li>
+<p><strong>Vanilla out of the box</strong>, and turning the section on is not enough on its
+own: each block keeps its own clock until you say otherwise.</p>
+</li>
+<li>
+<p><strong><code>disable-max-nearby-entity-check</code></strong> is what lets a stacked farm keep running
+instead of stalling once the room fills up.</p>
+</li>
+<li>
+<p><strong><code>disable-mob-sounds</code></strong> silences spawner-born mobs — necessary in a room with
+hundreds of them.</p>
+</li>
+</ul>
+<p>Details in <a href="settings.html"><code>CONFIG.md</code></a>, including the three settings of the original
+that are <strong>not</strong> here and why (one of them does nothing on a server at all).</p>
+<h3 id="the-gatekeepers-the-gatekeepers">The gatekeepers### The gatekeepers</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df safepromote &lt;player&gt; &lt;old-rank&gt; &lt;new-rank&gt; [order]</code></td>
+<td>Hands a rank over, checking the old one. Works with the player away</td>
+</tr>
+<tr>
+<td><code>/df promotions [n]</code></td>
+<td>The last promotions and what happened to each (<code>/df ascensos</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Three plugins that share a job rather than any code: they stand between the
+player and the door.</p>
+<ul>
+<li>
+<p><strong>The map downloader is caught without a version list.</strong> The plugin this
+replaces carries its supported versions as text ending at <code>1.20</code> and tests
+them with <code>contains</code>: on 1.21.10 it passes <em>by accident</em>, and on 1.21.4 it
+would switch itself off and leave the server unprotected in silence. Its
+bypass node also ships as <code>op</code>, so every operator could download the map.</p>
+</li>
+<li>
+<p><strong>A kick filter that does not rescue banned players.</strong> The original compares
+the pattern against the reason the wrong way round — and with an empty reason,
+<code>contains("")</code> is always true, so it cancels <em>every</em> kick on the server, bans
+included. Here the five causes Paper marks as bans, whitelist, shutdown and
+duplicate login are never cancelled.</p>
+</li>
+<li>
+<p><strong>A rank bought while you were offline still arrives.</strong> The original only works
+on a connected player: a purchase made at three in the morning answers "cannot
+find the player" and the rank is never handed over — no queue, no retry, and
+the shop believes it was delivered. Here it waits in the database and lands the
+moment you join, once per order number, run as the console.</p>
+</li>
+<li>
+<p><strong>And it promotes exactly who you named.</strong> With autocomplete on, the original
+takes the first partial match by login time: <code>Cris</code> could promote
+<code>CrisTheDestroyer</code>. With money on the line.</p>
+</li>
+</ul>
+<h3 id="the-base">The base</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df enderchest [player]</code></td>
+<td>Your ender chest; with a name, somebody else's (<code>/df ec</code>, <code>/df cofre</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Rows come from a permission ladder (<code>dominionforge.enderchest.rows.1</code> … <code>.6</code>),
+and elevators are <code>[Elevator]</code> signs: <code>up</code> or <code>down</code> on the second line, floors
+on the third.</p>
+<ul>
+<li>
+<p><strong>Losing a rank does not lose the items.</strong> The plugin this replaces copies the
+slots that still fit and leaves the rest behind, then rewrites the saved size
+to today's — so the next load never reads them again, with no warning and
+nothing dropped. Here what no longer fits goes back into your hands.</p>
+</li>
+<li>
+<p><strong>The chest is saved while it is open</strong>, not only when it closes. There, a
+crash with the chest open loses what was inside; the plugin even warns anyone
+who types <code>/reload</code>.</p>
+</li>
+<li>
+<p><strong>An admin opens the same chest, not a copy of it</strong> — and by default cannot
+take from it. There, admin and owner get two inventories with the same items
+in them and whoever closes last wins.</p>
+</li>
+<li>
+<p><strong>A sign cannot ask for more floors than <code>elevator.max-floors</code>.</strong> There the
+third line goes through <code>parseInt</code> with no ceiling and every missing floor
+walks the whole column again: <code>999999</code> is a right click that stops the server.</p>
+</li>
+<li>
+<p><strong>Elevators go below y=1</strong> and ask the block whether it can be walked through,
+rather than asking whether its name contains <code>DOOR</code>.</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df shield</code></td>
+<td>Opens the 24-hour menu (<code>/df shields</code>, <code>/df escudo</code>)</td>
+</tr>
+<tr>
+<td><code>/df shield info</code></td>
+<td>Lists the faction's protected hours</td>
+</tr>
+<tr>
+<td><code>/df wild</code></td>
+<td>Drops you far from every claim (<code>/df wilderness</code>, <code>/df rtp</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The shield.</strong> Each faction picks a handful of hours of the day when its claims
+cannot be blown up, from a 24-hour menu. Separate from the server-wide <code>shield:</code>
+above, and both can run at once.</p>
+<ul>
+<li>
+<p><strong>The shield protects the blocks, not the chunk the charge sits in.</strong> The
+plugin this replaces asks who owns the spot the TNT is standing on — so a
+charge going off in the unclaimed chunk next door goes straight through a base
+with every hour ticked. Measured against the real server: the same 28 blocks
+as with no shield at all.</p>
+</li>
+<li>
+<p><strong>A charge created by another plugin cannot take the shield down.</strong> There, TNT
+born from <code>world.spawn</code> — chunkbusters, cannon fillers — carries no origin,
+and the check crashes on it: the explosion carries on and the log fills up.</p>
+</li>
+<li>
+<p><strong>Hours belong to a faction, not to a number.</strong> There the file is keyed by the
+Factions id, which is reused when a faction disbands: the next faction inherits
+the previous one's protected hours. Disbanding clears them here.</p>
+</li>
+<li>
+<p><strong>You cannot stop a raid in flight.</strong> An hour you tick starts protecting on the
+next hour, so the menu is a schedule and not a panic button.</p>
+</li>
+<li>
+<p><strong>Whoever is attacking is told why nothing is breaking</strong>, instead of firing at
+a wall all night wondering whether the cannon is broken.</p>
+</li>
+</ul>
+<p><strong>The map (<code>/df wild</code>).</strong> Drops a player somewhere far from every claim.</p>
+<ul>
+<li>
+<p><strong>The chunk is loaded off the main thread.</strong> The original calls
+<code>getHighestBlockYAt</code> on a spot nobody has visited, which generates the terrain
+there and then, once a tick, up to a hundred times per command.</p>
+</li>
+<li>
+<p><strong>One search per player.</strong> There each <code>/df wild</code> starts a new timer without
+cancelling the last, so five in a row are five live searches and five
+teleports.</p>
+</li>
+<li>
+<p><strong>A world with no range set says so</strong> instead of throwing once a tick until it
+runs out of attempts — a hundred stack traces, and then a reply blaming the
+world for having no free spot.</p>
+</li>
+<li>
+<p><strong><code>range</code> means distance from the center</strong>, which is what the original's own
+file says it means and not what it computes.</p>
+</li>
+</ul>
+<p>Details in <a href="settings.html#territory-the-shield-and-the-map"><code>CONFIG.md</code></a>.</p>
+<h3 id="server-zones">Server zones</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df adminzone safe</code></td>
+<td>Turns the chunk you are standing in into the <strong>safezone</strong>: no building, no breaking, no PvP. This is your spawn.</td>
+</tr>
+<tr>
+<td><code>/df adminzone war</code></td>
+<td>Turns it into the <strong>warzone</strong>: no building, but PvP is always on, whoever you are.</td>
+</tr>
+<tr>
+<td><code>/df adminzone none</code></td>
+<td>Gives the chunk back to the wilderness.</td>
+</tr>
+</tbody>
+</table>
+<p>Staff only (<code>dominionforge.admin</code>). A chunk a faction already holds is not taken from them by
+surprise — take it off them first. <code>dominionforge.admin.bypass</code> is what lets you build the spawn.</p>
+<h3 id="leaderboard">Leaderboard</h3>
+<p><code>/df top</code> — a menu with the richest factions and the place of yours; <code>/df top &lt;n&gt;</code> prints them in the chat. What "richest"
+means is up to you: see <code>top.weight_*</code> in <a href="settings.html">CONFIG</a>. The two server zones never appear.</p>
+<h3 id="staff">Staff</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df adminconfig [section]</code></td>
+<td>The config as a menu. Left click up, right click down, shift ×10; stances cycle. Saves and applies straight away.</td>
+</tr>
+<tr>
+<td><code>/df adminzone safe\|war\|none</code></td>
+<td>Server zones, see above.</td>
+</tr>
+<tr>
+<td><code>/df adminpower &lt;player&gt; reset\|rep &lt;n&gt;</code></td>
+<td>Forgive deaths, adjust reputation.</td>
+</tr>
+<tr>
+<td><code>/f reclamar</code>, <code>/f casa</code>…</td>
+<td>The same subcommands in your language (<code>command-words</code> in the messages file).</td>
+</tr>
+<tr>
+<td><code>/df import [plugin] [confirm]</code></td>
+<td>Migrate from another factions plugin. All or nothing.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-everyday-commands-from-factionsuuid">The everyday commands from FactionsUUID</h3>
+<p>Coming from FactionsUUID, these are the ones your players type without thinking. They all work
+under <code>/f</code> too, and the old names that mean something else here still do what they used to:
+<code>/f show</code> and <code>/f who</code> are <code>/df info</code>, <code>/f setwarp</code> is <code>/df warp set</code>, <code>/f money</code> is <code>/df bank</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df list [page]</code></td>
+<td>The factions on the server, the most players online first</td>
+</tr>
+<tr>
+<td><code>/df desc &lt;text\|clear&gt;</code></td>
+<td>The line shown under your faction's name, and in the title when someone walks in</td>
+</tr>
+<tr>
+<td><code>/df open [on\|off]</code></td>
+<td>Anyone may join with <code>/df join</code>, no invite needed</td>
+</tr>
+<tr>
+<td><code>/df tag &lt;new&gt;</code></td>
+<td>Renames the faction's tag</td>
+</tr>
+<tr>
+<td><code>/df title &lt;player&gt; [title]</code></td>
+<td>A member's title, shown in <code>/df info</code>, <code>/df status</code> and the faction chat</td>
+</tr>
+<tr>
+<td><code>/df invites</code> · <code>/df deinvite &lt;player&gt;</code></td>
+<td>A menu with the invites still out, to take one back, and the players online with no faction, to invite them with a click</td>
+</tr>
+<tr>
+<td><code>/df ban &lt;player&gt;</code> · <code>/df unban</code> · <code>/df banlist</code></td>
+<td>Keeps a player out: no joining, no invites. A member is removed first. <code>/df banlist</code> is a menu that also bans and lifts bans</td>
+</tr>
+<tr>
+<td><code>/df settings</code></td>
+<td>A menu with the faction settings (open or closed, description, tag, announcement, member tax, bans) and your own notices</td>
+</tr>
+<tr>
+<td><code>/df stuck</code></td>
+<td>Out of someone else's land to the nearest free chunk, after the <code>/df home</code> warm-up</td>
+</tr>
+<tr>
+<td><code>/df near</code></td>
+<td>Your faction-mates within 200 blocks</td>
+</tr>
+<tr>
+<td><code>/df coords</code></td>
+<td>Tells your faction where you are</td>
+</tr>
+<tr>
+<td><code>/df listclaims [tag]</code></td>
+<td>Your chunks, per world</td>
+</tr>
+<tr>
+<td><code>/df status [tag]</code></td>
+<td>Every member: online, or how long ago, and their power</td>
+</tr>
+<tr>
+<td><code>/df announce &lt;text\|clear&gt;</code></td>
+<td>A message for every member — now, and to the rest when they next join</td>
+</tr>
+<tr>
+<td><code>/df notices [logins\|land\|siege] [on\|off]</code></td>
+<td>Mute the notices below, or the siege panel, for yourself</td>
+</tr>
+<tr>
+<td><code>/df perms</code> · <code>/df description</code> · <code>/df showinvites</code> · <code>/df logins</code></td>
+<td>Other names for <code>/df perm</code>, <code>/df desc</code>, <code>/df invites</code> and <code>/df notices</code></td>
+</tr>
+<tr>
+<td><code>/df unclaim all confirm</code></td>
+<td>Lets go of all your land at once</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Whose land you walked into.</strong> Crossing into another faction's land, a server zone or back
+to the wilderness shows a title with the name, colored by your relation — set by
+<code>notices.land</code>. A faction-mate joining or leaving is told to the rest (<code>notices.logins</code>).</p>
+</li>
+<li>
+<p><strong>What other factions may do in your land.</strong> <code>/df perm</code> opens a menu with one row per relation
+— ally, truce, neutral, enemy — and one column per action: build, break, doors, buttons,
+redstone, containers. Everything starts denied. Your allies opening your doors is one click.</p>
+</li>
+<li>
+<p><strong>A description is plain text.</strong> Color and click tags are refused, as with faction names: it
+is shown to everyone who walks into your land.</p>
+</li>
+</ul>
+<p><strong>Staff:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df chatspy</code></td>
+<td>Read every faction and ally chat until you turn it off or log off</td>
+</tr>
+<tr>
+<td><code>/df ahome &lt;player&gt;</code></td>
+<td>Send an online player to their faction home, now</td>
+</tr>
+<tr>
+<td><code>/df peaceful &lt;tag&gt; [on\|off]</code></td>
+<td>No PvP with its members or on its land, nothing explodes there, no wars</td>
+</tr>
+<tr>
+<td><code>/df permanent &lt;tag&gt; [on\|off]</code></td>
+<td>The faction stays when its last member leaves</td>
+</tr>
+<tr>
+<td><code>/df powerboost &lt;faction\|player&gt; &lt;name&gt; &lt;amount&gt;</code></td>
+<td>Extra power on top of the formula; 0 removes it. <code>/df power</code> shows it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flight-upgrades-the-audit-log-and-your-own-discord">Flight, upgrades, the audit log and your own Discord</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df fly [on\|off]</code></td>
+<td>Fly inside your own land (<code>fly.enabled</code>, off by default)</td>
+</tr>
+<tr>
+<td><code>/df upgrade</code></td>
+<td>A tree with the 16 upgrades the bank can buy, in four branches: land, farm, defense and faction</td>
+</tr>
+<tr>
+<td><code>/df trust</code></td>
+<td>Players let in by name, from the faction or outside it, each with their own permissions</td>
+</tr>
+<tr>
+<td><code>/df trust &lt;player&gt; &lt;action&gt; &lt;allow\|deny&gt;</code> · <code>remove &lt;player&gt;</code></td>
+<td>The same from chat. Actions: build, break, doors, buttons, redstone, containers</td>
+</tr>
+<tr>
+<td><code>/df zone</code></td>
+<td>Zones inside your land with their own access: a treasure room for officers, a workshop for allies. The menu gives you a wand to paint them</td>
+</tr>
+<tr>
+<td><code>/df zone create &lt;treasure\|workshop\|blank&gt; [name]</code> · <code>paint</code> · <code>open</code> · <code>delete</code> <code>&lt;name&gt;</code> · <code>done</code></td>
+<td>The same from chat</td>
+</tr>
+<tr>
+<td><code>/df zone pos1</code> · <code>pos2</code> <code>[name]</code></td>
+<td>Marks a corner where you stand, without the wand. On Bedrock the zone form has the same two buttons</td>
+</tr>
+<tr>
+<td><code>/df audit [player] [kind] [page]</code></td>
+<td>Who did what: joins, kicks, bans, ranks, land, the vault, the bank, the TNT bank, settings, upgrades (<code>/df log</code>)</td>
+</tr>
+<tr>
+<td><code>/df audit raid [page]</code></td>
+<td>A window with every attack on your land: the banner of who did it, blocks lost, explosions, how long and where the cannon was</td>
+</tr>
+<tr>
+<td><code>/df audit abuse [player] [page]</code></td>
+<td>Staff: who keeps hitting the abuse limits, with what and how many times (<code>dominionforge.admin.abuse</code>, works from the console)</td>
+</tr>
+<tr>
+<td><code>/df discord &lt;webhook\|off\|test&gt;</code></td>
+<td>Your faction's own Discord channel</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Flight that cannot be abused in a raid.</strong> It only exists inside your land, and it ends when you
+leave it, change world, are hit by anything, or an enemy — or anyone from a faction you are at
+war with — comes within <code>fly.enemy_radius</code>. The fall after it is cut does not hurt. Flight
+this plugin did not turn on (creative, another plugin) is never touched.</p>
+</li>
+<li>
+<p><strong>Upgrades with a reason to keep playing.</strong> Each ladder has its own levels and price in the
+config, each level dearer than the last; <code>fly.requires_upgrade</code> turns flight into one of them.
+Crops, spawners, experience, mob loot, armor, healing and mining only improve in the land of the
+faction that paid for them. <code>CONFIG.md</code> has a table with how long each one takes to complete.</p>
+</li>
+<li>
+<p><strong>The audit log names who.</strong> The vault is logged per visit — what each member put in or took
+out — and a visit shared with someone else says so. Lines are kept <code>audit.retention_days</code>.</p>
+</li>
+<li>
+<p><strong>Your faction hears about its land.</strong> Explosions or someone from outside breaking blocks in
+your land, a war declared on you, a member kicked or banned, a large withdrawal: to your members
+online and to your Discord, at most once a minute per kind. Only Discord webhook addresses are
+accepted.</p>
+</li>
+</ul>
+<h3 id="points-missions-and-the-faction-shop">Points, missions and the faction shop</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df missions</code></td>
+<td>Today's and this week's faction missions, with progress (<code>/df quests</code>)</td>
+</tr>
+<tr>
+<td><code>/df shop</code> · <code>/df shop buy &lt;item&gt;</code></td>
+<td>What faction points buy</td>
+</tr>
+<tr>
+<td><code>/df points [tag]</code></td>
+<td>A faction's points</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>Points cannot be bought.</strong> Missions, KOTHs and wars won earn them; a war lost costs some. The
+shop is the only thing that spends them.</p>
+</li>
+<li>
+<p><strong>Missions are the same for everyone and change with the date</strong> — a restart does not reshuffle
+them. Progress is shared by the faction: whoever is online moves it. There are 14 types: kill
+players or mobs, mine, harvest, fish, place spawners, hold a KOTH, craft, enchant, breed, win
+wars, hold off sieges, raise the value of the base and play together. The pool, the amounts and
+the rewards (points, money into the bank, items, console commands) are in the config.</p>
+</li>
+<li>
+<p><strong>Season missions</strong>: a big one each week, in order. <code>/df season reset</code> starts them again.</p>
+</li>
+<li>
+<p><strong>Missions cannot be farmed.</strong> A block you placed, a faction-mate, the same rival twice, ingots
+into a block and back, or two members standing still do not count.</p>
+</li>
+<li>
+<p><strong>The shop has 12 kinds of things</strong>: items, TNT for the bank, money, console commands, a shield for
+a few hours, sand bots, chunk busters, extra power for a day, an upgrade voucher, a vault row, a
+name change and getting back the power lost by dying. Each one can have a limit per week and per
+season. If it cannot be delivered, the points go back.</p>
+</li>
+<li>
+<p><strong>A bought shield is no escape from a raid</strong>: it is not sold with a war on or right after an attack.</p>
+</li>
+<li>Off by default (<code>missions.enabled</code>, <code>shop.enabled</code>); <code>top.weight_points</code> adds points to <code>/df top</code>.</li>
+</ul>
+<h3 id="the-raid-server-kit">The raid server kit</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df checks [done\|on [minutes]\|off]</code></td>
+<td>Wall checks: a reminder every interval, <code>done</code> when checked, an alarm (chat and Discord) when nobody has for twice the interval (<code>/df wallcheck</code>)</td>
+</tr>
+<tr>
+<td><code>/df value [tag]</code></td>
+<td>What a base is worth: spawners by mob and valuable blocks (<code>/df worth</code>); <code>/df value recalc</code> for staff</td>
+</tr>
+<tr>
+<td><code>/df setup</code></td>
+<td>Staff: gets the server ready from menus, in four steps: kind of server, prices, zones, summary. See <a href="profiles.html">Profiles</a></td>
+</tr>
+<tr>
+<td><code>/df setup undo</code> · <code>/df setup skip</code></td>
+<td>Staff: puts back what the last setup or preset changed · stops the notice when staff join</td>
+</tr>
+<tr>
+<td><code>/df preset &lt;classic\|hcf\|kitmap\|war\|peaceful\|vanilla&gt;</code></td>
+<td>Staff: applies one of the six profiles in one command, also from the console. On a server with its own settings it shows the summary and asks first</td>
+</tr>
+<tr>
+<td><code>/df spawnerchunk</code></td>
+<td>Marks the chunk you stand in as one of your spawner chunks (<code>/df sc</code>)</td>
+</tr>
+<tr>
+<td><code>/df focus &lt;player&gt;\|clear</code></td>
+<td>Marks an enemy for the whole faction: members near them see who and how far</td>
+</tr>
+<tr>
+<td><code>/df alt invite\|kick &lt;player&gt;</code> · <code>/df alt list</code> · <code>/df alt join &lt;tag&gt;</code></td>
+<td>Second accounts that watch the base: the Alt rank, no power, not counted in <code>members.max</code></td>
+</tr>
+<tr>
+<td><code>/df strike list [tag]</code></td>
+<td>A faction's strikes (also <code>/df strikes</code>)</td>
+</tr>
+<tr>
+<td><code>/df alts</code></td>
+<td>Same as <code>/df alt list</code></td>
+</tr>
+<tr>
+<td><code>/df grace</code></td>
+<td>How long no TNT explodes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Staff:</strong> <code>/df strike add &lt;tag&gt; &lt;reason&gt;</code> · <code>/df strike clear &lt;tag&gt;</code> · <code>/df grace &lt;hours&gt;\|off</code> ·
+<code>/df reserve &lt;tag&gt; &lt;player&gt;</code> · <code>/df reserve remove &lt;tag&gt;</code> · <code>/df reserve list</code> · <code>/df season reset confirm</code></p>
+<ul>
+<li>
+<p><strong>The top by what a base is worth.</strong> Spawners and valuable blocks in a faction's land, read in the
+background a few chunks a second, block entities only. <code>top.weight_base</code> puts it in <code>/df top</code>.</p>
+</li>
+<li>
+<p><strong>Spawner chunks</strong> keep a base from being carpeted in spawners and make the farm a clear target:
+with <code>spawnerchunks.enabled</code>, spawners only go down in chunks the faction marked.</p>
+</li>
+<li>
+<p><strong>Strikes</strong> cost power for as long as they stand, points when given, and run <code>strikes.on_max</code> at
+the limit.</p>
+</li>
+<li>
+<p><strong>Seasons.</strong> When a season ends, by date or with <code>/df season end confirm</code>, the top 3 of <code>/df top</code> get
+their prizes once and go up in <code>/df hall</code>. Then everybody can visit the bases that were entered and
+vote for the best one, without being hurt or hurting anybody there.</p>
+</li>
+<li>
+<p><strong>Next season.</strong> <code>/df season reset confirm</code> closes the season if it was still open, backs up the
+database (a file you can restore, on MySQL too), disbands every faction and starts
+the grace period; reserved names stay with whoever they were kept for.</p>
+</li>
+</ul>
+<h3 id="dtr-the-hcf-way-to-open-a-base-dtrenabled">DTR: the HCF way to open a base (<code>dtr.enabled</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df dtr [tag]</code></td>
+<td>A faction's DTR, its maximum, whether it is frozen, regenerating or <strong>raidable</strong>, and how long until full</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Staff:</strong> <code>/df dtr set &lt;tag&gt; &lt;value&gt;</code> · <code>/df dtr freeze &lt;tag&gt; &lt;minutes&gt;</code> · <code>/df dtr reset &lt;tag&gt;</code></p>
+<p>Every member death takes <code>dtr.death_cost</code> off the faction. At 0 or below the faction is
+<strong>raidable</strong>: the protection lines in <code>dtr.opens</code> (building, chests, TNT, pistons… by default) stop
+protecting its land from anyone outside it — no war needed. After a death the value is frozen for
+<code>dtr.freeze_minutes</code>, then it grows back until the maximum, <code>base + per_member × members</code> up to <code>max</code>.
+While frozen nobody can join the faction, and while raidable it cannot claim. The whole server is told
+when a faction becomes raidable and when it recovers. Power still decides how much land a faction holds.</p>
+<h3 id="taxes-and-upkeep-taxes">Taxes and upkeep (<code>taxes.*</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df tax</code></td>
+<td>What your land costs a day, the member tax and any debt (also <code>/df taxes</code>, <code>/df upkeep</code>)</td>
+</tr>
+<tr>
+<td><code>/df tax set &lt;amount&gt;</code></td>
+<td>The daily member tax, paid by everyone but the leader into the faction bank (needs the manage-faction permission; <code>0</code> removes it)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Staff:</strong> <code>/df tax run</code> collects now.</p>
+<ul>
+<li>
+<p><strong>Upkeep</strong> (<code>taxes.upkeep</code>): land costs <code>per_chunk</code> a day from the faction bank, after <code>free_chunks</code>;
+lone chunks cost <code>outpost_multiplier</code> times more. A faction that cannot pay goes into debt and after
+<code>grace_days</code> starts losing <code>release_per_day</code> chunks a day: lone chunks first, then the farthest from home.</p>
+</li>
+<li>
+<p><strong>Member tax</strong> (<code>taxes.members</code>): capped at <code>max</code>; <code>kick_after_unpaid_days</code> removes a member who keeps
+not paying (0 = never).</p>
+</li>
+<li>
+<p>Collected once a day at <code>taxes.hour</code>, server time. Needs Vault and an economy plugin.</p>
+</li>
+</ul>
+<h3 id="diplomacy-and-war">Diplomacy and war</h3>
+<p><code>/df ally</code> · <code>/df truce</code> · <code>/df enemy</code> · <code>/df neutral</code> · <code>/df treaty</code> · <code>/df coalition</code> ·
+<code>/df relations</code> · <code>/df war declare|cancel|list|info|objective</code></p>
+<p><code>/df war</code> and <code>/df coalition</code> on their own open menus: declare a war choosing when it starts, set its objective or call
+it off; create a coalition, bring allies in or leave it.</p>
+<h3 id="economy-and-logistics">Economy and logistics</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df vault</code></td>
+<td>The shared chest</td>
+</tr>
+<tr>
+<td><code>/df vault upgrade</code></td>
+<td>One more row, paid from the faction bank</td>
+</tr>
+<tr>
+<td><code>/df bank [deposit\|withdraw &lt;amount&gt;\|balance\|log]</code></td>
+<td>On its own, a menu to put money in, take it out and see the last movements. The rest works in the chat</td>
+</tr>
+<tr>
+<td><code>/df upgrade [name]</code></td>
+<td>Spends the bank on permanent faction upgrades (off by default) — no name opens the menu</td>
+</tr>
+<tr>
+<td><code>/df warp [name] [password]</code> · <code>/df warp set\|del\|list</code></td>
+<td>Faction warps, password optional. With no name it opens a menu with the home and the warps</td>
+</tr>
+<tr>
+<td><code>/df sethome [clear]</code> (alias <code>/df homeset</code>) · <code>/df home</code></td>
+<td>One home per faction</td>
+</tr>
+</tbody>
+</table>
+<h3 id="admin">Admin</h3>
+<p><code>/df reload</code> · <code>/df mapsync</code> · <code>/df bench</code> · <code>/df version</code></p>
+<p><strong>Something wrong? <code>/df doctor</code> first.</strong> It checks the server and plugin versions, <code>config.yml</code>, Java,
+plugins that clash, the sell wand's prices against the shop's, staff permissions given to every player
+and the health of the database. Each problem comes with what to do about it. It also writes
+<code>plugins/DominionForge/doctor.txt</code>: attach it to your ticket. It carries no passwords, addresses or
+player names. Works from the console (<code>dominionforge.admin.doctor</code>).</p>
+<table>
+<thead>
+<tr>
+<th>It warns in red about</th>
+<th>It warns in yellow about</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two DominionForge jars, or data from a newer version</td>
+<td>A server older than 1.20.4 or newer than the tested ones</td>
+</tr>
+<tr>
+<td>A mistake in <code>config.yml</code>, a module that did not start</td>
+<td>A Java with six months of fixes, or OpenJ9</td>
+</tr>
+<tr>
+<td>Another factions plugin</td>
+<td>Another land plugin, <code>/df</code> or <code>/f</code> taken by someone else</td>
+</tr>
+<tr>
+<td>A sell wand that pays more than ShopForge, ShopGUI+ or EconomyShopGUI charge</td>
+<td>A sell wand that pays differently from the shop</td>
+</tr>
+<tr>
+<td></td>
+<td>A faction that claimed land inside a WorldGuard region</td>
+</tr>
+<tr>
+<td>Staff permissions in the <code>default</code> group (needs Vault) or in <code>permissions.yml</code></td>
+<td></td>
+</tr>
+<tr>
+<td>A database that is damaged, shared, down, not saving or out of disk</td>
+<td>A slow database, or MySQL filled in and not in use</td>
+</tr>
+</tbody>
+</table>
+<h2 id="migrating-from-another-plugin">Migrating from another plugin</h2>
+<pre><code>/df import                      # what can be read from your plugins folder
+/df import factionsuuid         # shows exactly what WOULD be imported, writes nothing
+/df import factionsuuid confirm # backs up the database, then writes
+</code></pre>
+<p>Supported: <strong>FactionsUUID</strong>, <strong>SaberFactions</strong>, <strong>ClaimsForge</strong> (<code>claimsforge</code>), <strong>Towny</strong>
+(<code>towny</code>, flatfile), <strong>GriefPrevention</strong> (<code>griefprevention</code>, file mode), <strong>Lands</strong> (<code>lands</code>), <strong>KingdomsX</strong> (<code>kingdomsx</code>),
+<strong>Medieval Factions</strong> (<code>medievalfactions</code>) and the safe and war zones of <strong>WorldGuard</strong>
+(<code>worldguard-zones</code>).</p>
+<ul>
+<li>
+<p><strong>ClaimsForge factions.</strong> Each claim owner leads a faction named after them, with every chunk they
+had. Whoever they trusted with <code>ALL</code> becomes an officer, with <code>BUILD</code> a member, with the rest a recruit.</p>
+</li>
+<li>
+<p><strong>Towny.</strong> Each town becomes a faction: the mayor leads, assistants are officers, residents members,
+the town blocks its land and the town spawn its home. Nations are not brought.</p>
+</li>
+<li>
+<p><strong>GriefPrevention.</strong> Each claim owner leads a faction named after them; managers are officers, builders
+members, container and access trust recruits. Claims are rectangles and factions hold chunks: every
+chunk a claim touches is taken, so nothing protected stops being so. Admin claims stay out — mark them
+with <code>/df adminzone</code>.</p>
+</li>
+<li>
+<p><strong>Lands.</strong> Read through Lands' own API, so Lands must be running when you import (any storage it
+uses). Each land becomes a faction: the owner leads, members promoted above the land's entry role are
+officers, the rest members; its chunks are its land and its spawn its home. A player trusted in
+several lands keeps the one they own, or the first. Admin lands stay out and are named in the dry run,
+so you can mark them with <code>/df adminzone</code>. Nations, relations, sub-area tenants and the land bank are
+not brought; the dry run counts each.</p>
+</li>
+<li>
+<p><strong>KingdomsX.</strong> Read from the plugin itself, so it must be running (any storage it uses). Each kingdom
+becomes a faction with its king, land, home, lore, tag, pacifist and open settings, its alliances, truces
+and enemies, and its bank money if you have an economy plugin. A rank that can kick becomes officer, the
+rest members. Nations, resource points, turrets, structures and upgrades have no equal here and stay behind.</p>
+</li>
+<li>
+<p><strong>Medieval Factions</strong> (5 or newer). It must be running too. Each faction keeps its owner, land, home,
+description, prefix as tag, neutrality, allies and wars. A role that can kick becomes officer. Vassals,
+laws, gates and locked blocks stay behind.</p>
+</li>
+<li>
+<p><strong>WorldGuard zones.</strong> Reads <code>regions.yml</code> and marks land: a region that denies pvp becomes safezone, one
+that allows it becomes warzone, and the higher priority wins where two overlap. A chunk counts when at
+least half of it is inside. Regions with owners or members are a player's and are left alone, and so are
+regions without a pvp flag. Your regions are not touched and still decide inside themselves;
+<code>/df doctor</code> tells you when a faction has claimed land under one.</p>
+</li>
+</ul>
+<p>Every run writes a report to <code>plugins/DominionForge/imports/</code>, faction by faction: what comes, what does
+not and why. A second run skips what an earlier one brought, even if the faction has a new leader or tag
+since. A faction you disbanded here can be brought again.</p>
+<p>A tag made from a player or town name that is already taken here gets a number (<code>Carla1</code>) instead of
+being skipped; an owner who is already in a faction here keeps it and their land is left as it is.</p>
+<p>The dry run is not a formality. It lists what gets skipped and why: factions whose tag already
+exists here, chunks that already have an owner, worlds that no longer exist, and anything in the
+dump that could not be read. Nothing is ever overwritten — what is already on your server wins.</p>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><strong><a href="profiles.html">PROFILES.md</a></strong> — <code>/df setup</code>, and what each of the six profiles turns on</li>
+<li><strong><a href="updating.html">UPDATING.md</a></strong> — from 2.x to 3.0, step by step</li>
+<li><strong><a href="modules.html">MODULES.md</a></strong> — turning off the parts you do not want</li>
+<li><strong><a href="settings.html">CONFIG.md</a></strong> — every key in <code>config.yml</code> and what it changes</li>
+<li><strong><a href="permissions.html">PERMISSIONS.md</a></strong> — server permissions and what each rank may do</li>
+<li><strong><a href="placeholders.html">PLACEHOLDERS.md</a></strong> — the PlaceholderAPI expansion</li>
+<li><strong><a href="api.html">API.md</a></strong> — the events and the read service for other plugins</li>
+<li><strong><a href="changelog.html">CHANGELOG.md</a></strong> — version history</li>
+</ul>
+<h2 id="support">Support</h2>
+<p>Use the discussion thread on the resource page. The repository is private, so GitHub issues are
+not the right channel.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

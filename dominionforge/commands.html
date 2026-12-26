@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DominionForge — Commands and permissions · TTS-Studio docs</title>
-<meta name="description" content="Factions, wars and 1.8 raiding physics, 1.20.4 to 26.x">
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
 </li></ul>
 <p class='nav-grupo'>Paid</p><ul class='nav-lista'>
 <li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
-<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
 </li>
@@ -68,7 +68,7 @@
 <h2>Permissions</h2><p>Every node below is declared in the plugin itself, so your permissions plugin lists them without you typing them by hand.</p><table><thead><tr><th>Node</th><th>Grants</th><th>Default</th></tr></thead><tbody>
 <tr><td><code>dominionforge.use</code></td><td>Use the basic DominionForge commands (/df info, /df gui, /df chat, ...).</td><td>everyone</td></tr>
 <tr><td><code>dominionforge.create</code></td><td>Found a faction with /df create.</td><td>everyone</td></tr>
-<tr><td><code>dominionforge.admin</code></td><td>Admin commands (/df reload, /df adminconfig, /df adminzone, /df adminpower, /df import, /df mapsync, /df bench).</td><td>operators</td></tr>
+<tr><td><code>dominionforge.admin</code></td><td>Admin commands (/df setup, /df preset, /df reload, /df adminconfig, /df adminzone, /df adminpower, /df import, /df mapsync, /df bench).</td><td>operators</td></tr>
 <tr><td><code>dominionforge.admin.bypass</code></td><td>Bypass claim, build and protection restrictions.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.anticheat.notify</code></td><td>Be told when someone goes over the block-break limit of a raid.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.anticheat.seeinvis</code></td><td>Keep seeing players who are inside an invisibility region.</td><td>operators</td></tr>
@@ -85,6 +85,9 @@
 <tr><td><code>dominionforge.printer.bypass</code></td><td>Use the printer outside your own faction&#x27;s land.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.streak.admin</code></td><td>Start a bounty hunt and reset streaks (/df streak event|stop|reset).</td><td>operators</td></tr>
 <tr><td><code>dominionforge.koth.admin</code></td><td>Start and stop KOTH events (/df koth start, /df koth stop).</td><td>operators</td></tr>
+<tr><td><code>dominionforge.conquest.admin</code></td><td>Set up, start and stop conquests (/df conquest start, stop, addzone, delzone).</td><td>operators</td></tr>
+<tr><td><code>dominionforge.arena.admin</code></td><td>Build and remove the ready-made arenas (/df arena).</td><td>operators</td></tr>
+<tr><td><code>dominionforge.outpost.admin</code></td><td>Set up and remove outposts (/df outpost add, /df outpost remove).</td><td>operators</td></tr>
 <tr><td><code>dominionforge.admin.expire</code></td><td>Give an item a deadline with /df expire.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.rename.protected</code></td><td>Rename the materials listed in items.rename-protected.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.commands.bypass</code></td><td>Ignore the blocked-command list and the command modifiers.</td><td>operators</td></tr>
@@ -109,11 +112,16 @@
 <tr><td><code>dominionforge.admin.permanent</code></td><td>Make a faction permanent with /df permanent.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.admin.powerboost</code></td><td>Give a faction or a player extra power with /df powerboost.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.admin.strike</code></td><td>Add and clear faction strikes with /df strike.</td><td>operators</td></tr>
-<tr><td><code>dominionforge.admin.season</code></td><td>Season tools - /df season reset, /df grace &lt;hours&gt;, /df reserve.</td><td>operators</td></tr>
+<tr><td><code>dominionforge.admin.season</code></td><td>Season tools - /df season end, ends, vote and reset, /df grace &lt;hours&gt;, /df reserve.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.admin.dtr</code></td><td>Set, freeze or reset a faction&#x27;s DTR with /df dtr.</td><td>operators</td></tr>
+<tr><td><code>dominionforge.admin.hcf</code></td><td>Staff side of the HCF rules - /df sotw and /df eotw start and stop, /df lives give, take, set and lift, /df pvp give and clear.</td><td>operators</td></tr>
+<tr><td><code>dominionforge.crowbar.give</code></td><td>Hand out crowbars with /df crowbar.</td><td>operators</td></tr>
+<tr><td><code>dominionforge.deathban.bypass</code></td><td>Dying never keeps this player out of the server.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.admin.tax</code></td><td>Run the daily tax collection now with /df tax run.</td><td>operators</td></tr>
+<tr><td><code>dominionforge.admin.abuse</code></td><td>See who keeps hitting the abuse limits with /df audit abuse.</td><td>operators</td></tr>
+<tr><td><code>dominionforge.admin.doctor</code></td><td>Look for problems and write a support report with /df doctor.</td><td>operators</td></tr>
 <tr><td><code>dominionforge.fly</code></td><td>Use /df fly inside your own land (when fly.enabled is on).</td><td>everyone</td></tr>
-</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</tbody></table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

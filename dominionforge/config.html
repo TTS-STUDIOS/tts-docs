@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DominionForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="Factions, wars and 1.8 raiding physics, 1.20.4 to 26.x">
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,7 +21,7 @@
 </li></ul>
 <p class='nav-grupo'>Paid</p><ul class='nav-lista'>
 <li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
-<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
 </li>
@@ -69,10 +69,11 @@
 # =============================================================================
 
 # -- Language --------------------------------------------------------------
-# `en` and `es` ship inside the jar and are copied to
+# en (English), es (Spanish), pt-br (Brazilian Portuguese) and de (German) ship
+# inside the jar, complete. The one you choose is copied to
 # plugins/DominionForge/messages-&lt;language&gt;.yml on first start.
 #
-# To translate: copy messages-en.yml, rename it to messages-&lt;code&gt;.yml and put
+# Any other language: copy messages-en.yml, rename it to messages-&lt;code&gt;.yml and put
 # that code here. Anything missing from your file falls back to English rather
 # than breaking.
 #
@@ -80,11 +81,11 @@
 # loaded on top of the language file and wins.
 language: en
 
-# -- Licence ---------------------------------------------------------------
-# Your licence key, from the store where you bought DominionForge. Required:
+# -- License ---------------------------------------------------------------
+# Your license key, from the store where you bought DominionForge. Required:
 # without it DominionForge switches itself off. BuiltByBit downloads already
 # carry theirs, so leave it blank there. Checked in the background at startup
-# and every six hours; if the licence server cannot be reached, DominionForge
+# and every six hours; if the license server cannot be reached, DominionForge
 # keeps running.
 license-key: &quot;&quot;
 
@@ -144,10 +145,16 @@ brand:
 aliases:
   allow_f_alias: true
 
+  # Subcommands in your language: with language: es, /f reclamar does what /f claim
+  # does. They always work, and so do the English names. true also writes them in the
+  # help, the messages and the menus instead of the English ones. The words are in
+  # command-words, at the end of the messages file: change them there.
+  show_translated_commands: false
+
 # ── Claims ───────────────────────────────────────────────────────────
 claims:
-  # Extra power for every chunk with no neighbour of your own (an outpost),
-  # counted against the claim limit for as long as it stays an outpost. Without
+  # Extra power for every chunk with no neighbor of your own (a lone chunk),
+  # counted against the claim limit for as long as it stays alone. Without
   # this, a faction sprinkles single chunks across the map to block everyone.
   outpost_cost_extra: 5.0
   # Overclaim: land a faction holds beyond what its power allows (members left, idle
@@ -183,7 +190,7 @@ protection:
   containers:   deny      # opening someone else&#x27;s chests, doors, buttons and redstone
 
   explosions:   deny      # TNT, creepers, beds in the Nether, end crystals
-  pistons:      deny      # pushing or pulling a neighbour&#x27;s blocks
+  pistons:      deny      # pushing or pulling a neighbor&#x27;s blocks
   liquids:      deny      # lava and water flowing in from outside
   fire:         deny      # flint and steel, spread and burning
   buckets:      deny      # emptying or filling a bucket in someone&#x27;s land
@@ -227,19 +234,34 @@ upgrades:
   claims_cost_growth: 1.5
   claims_bonus_power: 5.0
   claims_max_steps: 10
+  # In the menu, an upgrade that costs more than this asks for a second click
+  # before the bank pays. 0 = never ask.
+  confirm_above: 100000.0
   # The other ladders. Each level costs the previous one times cost_growth;
-  # per_level is what one level is worth, in the unit after the #.
+  # per_level is what one level is worth, in the unit after the #. An upgrade
+  # whose feature is off on this server is not sold: nobody pays for nothing.
   crops:      {enabled: true, max_level: 5, cost: 20000.0, cost_growth: 1.6, per_level: 10.0}   # % chance of an extra growth stage
   spawners:   {enabled: true, max_level: 5, cost: 30000.0, cost_growth: 1.6, per_level: 8.0}    # % shorter wait between spawns
   exp:        {enabled: true, max_level: 5, cost: 15000.0, cost_growth: 1.5, per_level: 20.0}   # % more experience from mobs
   members:    {enabled: true, max_level: 5, cost: 20000.0, cost_growth: 1.5, per_level: 2.0}    # extra member slots (needs members.max)
   warps:      {enabled: true, max_level: 3, cost: 10000.0, cost_growth: 1.5, per_level: 1.0}    # extra warps
   fly:        {enabled: true, max_level: 1, cost: 100000.0, cost_growth: 1.0, per_level: 1.0}   # unlocks /df fly (needs fly.requires_upgrade)
+  power:      {enabled: true, max_level: 5, cost: 30000.0, cost_growth: 1.6, per_level: 1.0}    # more power each member can reach by playing
+  home:       {enabled: true, max_level: 3, cost: 10000.0, cost_growth: 1.5, per_level: 1.0}    # seconds less for /df home (never below 1)
+  drops:      {enabled: true, max_level: 5, cost: 30000.0, cost_growth: 1.6, per_level: 10.0}   # % more loot from mobs killed on your land
+  shield:     {enabled: true, max_level: 3, cost: 75000.0, cost_growth: 2.0, per_level: 1.0}    # extra shield hours a day (needs territory shield)
+  tnt:        {enabled: true, max_level: 5, cost: 15000.0, cost_growth: 1.5, per_level: 20.0}   # % more room in the TNT bank (needs a bank.limit)
+  armor:      {enabled: true, max_level: 5, cost: 25000.0, cost_growth: 1.6, per_level: 10.0}   # % less armor wear on your land
+  regen:      {enabled: true, max_level: 3, cost: 40000.0, cost_growth: 1.75, per_level: 15.0}  # % more health from food on your land, out of combat
+  haste:      {enabled: true, max_level: 2, cost: 60000.0, cost_growth: 2.0, per_level: 1.0}    # Haste level while mining your land
+  # The vault rows of /df vault upgrade, also sold in the menu. Price and
+  # maximum are vault.row_cost, vault.row_cost_growth and vault.rows_max.
+  vault:      {enabled: true}
 
 # ── Rank names ───────────────────────────────────────────────────────
 # What the four ranks of a NEW faction are called. Factions that already exist
 # keep theirs (a leader can rename the other three with /df rank rename). The
-# leader is recognised both by this name and by &quot;Leader&quot;, the out-of-the-box one, so
+# leader is recognized both by this name and by &quot;Leader&quot;, the out-of-the-box one, so
 # changing it never strips a leader of their faction.
 ranks:
   names:
@@ -281,34 +303,119 @@ points:
 
 # ── Missions ─────────────────────────────────────────────────────────
 # /df missions: every day `daily` missions from the pool are active, every week
-# `weekly` — the same for every faction, progress shared by the whole faction.
-# type: kill_player, kill_mob, mine, harvest, fish, place_spawner, koth_capture.
-# targets: entity or block names that count (empty = any). Rewards: points,
-# money into the faction bank, console commands (%faction%, %player%).
+# `weekly`, plus `season` season missions. The same for every faction, and the
+# whole faction adds to the same progress.
+#
+# type, and what counts:
+#   kill_player    players of other factions, each one once
+#   kill_mob       mobs (a WildStacker stack counts one per kill)
+#   mine           blocks nobody placed
+#   harvest        fully grown crops
+#   fish           fish caught with a rod
+#   place_spawner  spawners, each spot once
+#   koth_capture   KOTHs. Never comes up with no KOTH in `events`.
+#   craft          items made by hand. Ingots into a block and back do not count.
+#   enchant        the last option of the enchanting table
+#   breed          animals bred. The same mother waits 4 minutes to count again.
+#   war_win        wars won with a fight on the objective, each rival once.
+#                  targets: ATTACKER or DEFENDER for one side only.
+#   siege_defend   wars won defending, with somebody of yours on the objective
+#   base_value     how much the base goes up in value, in money. What chests hold
+#                  does not count. Never comes up with base_value.enabled: false.
+#   playtime       minutes with at least `members` members playing at once. Standing
+#                  still, or several accounts from one address, does not count.
+#
+# period: daily, weekly or season. Season missions come in the order written
+# here, a new one each week, and /df season reset starts again from the first.
+# targets: entity, block or item names that count (empty = any).
+# name: what players read. Without it, mission-name.&lt;key&gt; of the messages file.
+# Rewards: reward_points, reward_money (into the faction bank), commands (console:
+# %faction%, %player%) and items (material, amount, name, lore). Items and
+# %player% go to whoever finished it. When nobody did it alone (wars, playtime,
+# base value) they go to the highest rank online, or to the first member who
+# joins. With items_to: everyone, each member online gets the items.
+# enabled: false inside a mission leaves it out without deleting its line.
 missions:
   enabled: false
   daily: 3
   weekly: 2
+  season: 1
+  # What every member online gets when a mission is finished.
+  celebrate:
+    chat: true
+    title: true
+    # Sound names; empty = none.
+    sound: &quot;entity.player.levelup&quot;
+    season_sound: &quot;ui.toast.challenge_complete&quot;
+    # never, season (only season missions) or always. They hurt nobody, and players
+    # who are fighting, invisible or vanished get none.
+    fireworks: season
   pool:
-    hunters:   {type: kill_player, amount: 10, period: daily, name: &quot;Hunters&quot;, reward_points: 20}
-    undead:    {type: kill_mob, targets: [ZOMBIE, SKELETON, CREEPER, SPIDER], amount: 150, period: daily, name: &quot;Night watch&quot;, reward_points: 10}
-    diamonds:  {type: mine, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE], amount: 64, period: daily, name: &quot;Diamond rush&quot;, reward_points: 15}
-    harvest:   {type: harvest, targets: [WHEAT, CARROTS, POTATOES, NETHER_WART], amount: 1000, period: daily, name: &quot;Harvest&quot;, reward_points: 10}
-    fishing:   {type: fish, amount: 50, period: daily, name: &quot;Fishing trip&quot;, reward_points: 8}
-    builders:  {type: place_spawner, amount: 10, period: weekly, name: &quot;Farm builders&quot;, reward_points: 40}
-    king:      {type: koth_capture, amount: 2, period: weekly, name: &quot;King of the hill&quot;, reward_points: 60, reward_money: 50000.0}
-    warlords:  {type: kill_player, amount: 100, period: weekly, name: &quot;Warlords&quot;, reward_points: 80}
+    hunters:    {type: kill_player, amount: 10, period: daily, reward_points: 20}
+    undead:     {type: kill_mob, targets: [ZOMBIE, SKELETON, CREEPER, SPIDER], amount: 150, period: daily, reward_points: 10}
+    diamonds:   {type: mine, targets: [DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE], amount: 64, period: daily, reward_points: 15}
+    harvest:    {type: harvest, targets: [WHEAT, CARROTS, POTATOES, NETHER_WART], amount: 1000, period: daily, reward_points: 10}
+    fishing:    {type: fish, amount: 50, period: daily, reward_points: 8}
+    powder:     {type: craft, targets: [TNT], amount: 128, period: daily, reward_points: 12}
+    enchanters: {type: enchant, amount: 15, period: daily, reward_points: 12, items: [{material: EXPERIENCE_BOTTLE, amount: 16}]}
+    ranchers:   {type: breed, targets: [COW, SHEEP, PIG, CHICKEN], amount: 40, period: daily, reward_points: 8}
+    company:    {type: playtime, members: 2, amount: 90, period: daily, reward_points: 10}
+    builders:   {type: place_spawner, amount: 10, period: weekly, reward_points: 40}
+    king:       {type: koth_capture, amount: 2, period: weekly, reward_points: 60, reward_money: 50000.0}
+    warlords:   {type: kill_player, amount: 100, period: weekly, reward_points: 80}
+    conquerors: {type: war_win, amount: 2, period: weekly, reward_points: 80, items: [{material: NETHERITE_INGOT, amount: 2}]}
+    sentinels:  {type: siege_defend, amount: 1, period: weekly, reward_points: 60, items: [{material: OBSIDIAN, amount: 64}]}
+    architects: {type: base_value, amount: 500000, period: weekly, reward_points: 60}
+    squad:      {type: playtime, members: 3, amount: 600, period: weekly, reward_points: 50}
+    season_supplies: {type: craft, targets: [GOLDEN_APPLE], amount: 64, period: season, reward_points: 100, items: [{material: ENCHANTED_GOLDEN_APPLE, amount: 2}]}
+    season_nether:   {type: kill_mob, targets: [BLAZE, WITHER_SKELETON, PIGLIN_BRUTE], amount: 400, period: season, reward_points: 100, items: [{material: NETHERITE_INGOT, amount: 3}]}
+    season_library:  {type: enchant, amount: 120, period: season, reward_points: 100, items: [{material: BEACON, amount: 1}]}
+    season_hunt:     {type: kill_player, amount: 60, period: season, reward_points: 150, items: [{material: TOTEM_OF_UNDYING, amount: 1}], items_to: everyone}
 
 # ── Faction shop ─────────────────────────────────────────────────────
-# /df shop: what faction points buy. type: item (to the buyer), tnt (into the
-# TNT bank), money (into the faction bank) or command (console; %faction%, %player%).
+# /df shop: what faction points buy. type, and what it needs:
+#   item         material, amount: to the buyer
+#   tnt          amount: into the TNT bank
+#   money        money: into the faction bank
+#   command      commands: console, with %faction% and %player%
+#   shield       hours: no explosions or overclaiming on the faction&#x27;s land, and no
+#                war can start while it lasts. More hours add up. Not sold during a
+#                war or right after an attack.
+#   sandbot      amount: sand bots, to the buyer
+#   chunkbuster  area, amount: chunk busters, to the buyer
+#   power        power, hours: extra power for the faction for a while. Land
+#                claimed with it can be lost when it ends.
+#   upgrade      money: a voucher that pays for /df upgrade before the bank does
+#   vault_row    one more row for /df vault, up to vault.rows_max
+#   rename       one /df tag without waiting
+#   pardon       gives back the power the members lost by dying
+#
+# cost: points. per_week, per_season: how many times a faction can buy it. Weeks
+# start on Monday, the season with /df season reset. Leave them out for no limit.
+# icon, name: optional. Without a name, players read it in their language file.
+# An item whose feature is off on this server is not shown; the console says which.
+# enabled: false inside an item takes it off the shelf without deleting its line.
 shop:
   enabled: false
+  # An item that costs this much or more asks for a second click. 0 = never.
+  confirm_above: 50
+  # A faction whose land was hit less than this many minutes ago cannot buy a shield.
+  shield_wait_minutes: 15
+  # On: /df tag only works with a name change bought here.
+  rename_needs_shop: false
   items:
-    tnt:       {type: tnt, amount: 640, cost: 40, icon: TNT, name: &quot;640 TNT for the bank&quot;}
-    gapples:   {type: item, material: GOLDEN_APPLE, amount: 16, cost: 25, icon: GOLDEN_APPLE, name: &quot;16 golden apples&quot;}
-    obsidian:  {type: item, material: OBSIDIAN, amount: 128, cost: 30, icon: OBSIDIAN, name: &quot;128 obsidian&quot;}
-    treasury:  {type: money, money: 25000.0, cost: 60, icon: GOLD_INGOT, name: &quot;25,000 into the bank&quot;}
+    tnt:         {type: tnt, amount: 640, cost: 40}
+    gapples:     {type: item, material: GOLDEN_APPLE, amount: 16, cost: 25, icon: GOLDEN_APPLE}
+    obsidian:    {type: item, material: OBSIDIAN, amount: 128, cost: 30, icon: OBSIDIAN}
+    treasury:    {type: money, money: 25000.0, cost: 60}
+    shield:      {type: shield, hours: 2, cost: 80, per_week: 2, per_season: 10}
+    sandbot:     {type: sandbot, amount: 1, cost: 50, per_week: 3}
+    chunkbuster: {type: chunkbuster, area: 1, amount: 1, cost: 70, per_week: 2}
+    power:       {type: power, power: 10, hours: 24, cost: 60, per_week: 2}
+    upgrade:     {type: upgrade, money: 50000.0, cost: 100, per_week: 1, per_season: 6}
+    vault:       {type: vault_row, cost: 120, per_season: 2}
+    rename:      {type: rename, cost: 40, per_season: 2}
+    pardon:      {type: pardon, cost: 45, per_week: 2}
 
 # ── Base value ───────────────────────────────────────────────────────
 # What a base is worth: the spawners and valuable blocks standing in a
@@ -321,6 +428,7 @@ base_value:
   chunks_per_second: 20
   # Read land that is not loaded (loading it for the read). Off: only loaded land counts.
   load_unloaded_chunks: false
+  # Stacked spawners count one by one with WildStacker, RoseStacker and SmartSpawner.
   # A spawner whose mob is not listed below.
   spawner_default: 25000.0
   spawners:
@@ -370,10 +478,57 @@ strikes:
   on_max: []
 
 # ── Season ───────────────────────────────────────────────────────────
-# /df season reset confirm, /df grace, /df reserve.
+# The top 3 of /df top when the season ends get the prizes, once each, and stay in
+# /df hall. After that, /df season reset confirm makes a backup, disbands every
+# faction and starts the next season.
 season:
   # No TNT explodes for this long after a season reset. 0 = no grace.
   grace_hours: 48.0
+  # How many days a season lasts, and the hour it ends (server time). 0 = no date:
+  # it ends with /df season end, or give this one a date: /df season ends 2027-03-01
+  days: 0
+  ends_at: &quot;20:00&quot;
+  # Tell everybody 7 days, a day, an hour, ten minutes and one minute before, and
+  # count down the last ten seconds.
+  announce: true
+  # money: shared between the members of the faction, straight to each player.
+  # items: to every member. commands: console, once per member, with %player%,
+  # %faction%, %place% and %season%; a rank for a month, for example:
+  #   commands: [&quot;lp user %player% parent addtemp champion 30d&quot;]
+  # Whoever is offline gets it on joining. Alts (/df alt) get nothing.
+  prizes:
+    # end = as soon as the season ends. reset = when the next one starts, for
+    # servers that wipe inventories in between.
+    when: end
+    # Only members who had been in the faction for this many days.
+    min_days: 3
+    first:
+      money: 1000000.0
+      items: [{material: NETHERITE_INGOT, amount: 8}, {material: ENCHANTED_GOLDEN_APPLE, amount: 4}]
+      commands: []
+    second:
+      money: 500000.0
+      items: [{material: NETHERITE_INGOT, amount: 4}, {material: ENCHANTED_GOLDEN_APPLE, amount: 2}]
+      commands: []
+    third:
+      money: 250000.0
+      items: [{material: NETHERITE_INGOT, amount: 2}, {material: ENCHANTED_GOLDEN_APPLE, amount: 1}]
+      commands: []
+    # The faction that wins the base contest below.
+    base:
+      money: 250000.0
+      items: [{material: BEACON, amount: 1}]
+      commands: []
+  # Base of the season. While the season lasts, leaders enter their base with
+  # /df season base set; nobody can see where the bases are. When it ends, everybody can visit
+  # them and vote. It needs at least two bases.
+  contest:
+    enabled: true
+    vote_hours: 48
+    # Hours a player must have played on the server to vote.
+    min_played_hours: 5
+    # No TNT explodes while the vote is open.
+    truce: true
 
 # ── Audit log ────────────────────────────────────────────────────────
 # /df audit: who did what in a faction — joins and kicks, land, ranks, the
@@ -382,6 +537,30 @@ audit:
   enabled: true
   # Lines older than this are removed at startup.
   retention_days: 30
+
+# ── Siege panel ──────────────────────────────────────────────────────
+# When TNT breaks blocks in a faction&#x27;s land, its members get a title, a horn and
+# a bar with the blocks lost and an arrow to the cannon. The bar empties while
+# nothing explodes; when it is empty the attack is over and a report stays in
+# /df audit raid. Each player can mute it with /df notices siege.
+# To turn it off: siegehud: false in modules.yml.
+siege_hud:
+  bossbar: true
+  title: true
+  # Any Minecraft sound. &quot;&quot; = none.
+  sound: &quot;event.raid.horn&quot;
+  # Where the cannon is: the arrow, the distance and north, south...
+  direction: true
+  # The report in chat when it ends.
+  summary: true
+  # Blocks hit before the alarm goes off.
+  min_blocks: 3
+  # Seconds without explosions until the attack is over.
+  quiet_seconds: 60
+  # true = a creeper sets the alarm off too. Otherwise it only adds up during an attack.
+  creepers: false
+  # How often the bar is refreshed, in ticks. 10 is the fastest.
+  refresh_ticks: 10
 
 # ── Leaderboard ──────────────────────────────────────────────────────
 # What a faction is worth, for `/df top`. Every term has its own weight and any
@@ -424,10 +603,12 @@ power:
   recalc_minutes: 60
 
 # ── Wars ─────────────────────────────────────────────────────────────
-# Wars are declared IN ADVANCE: the defender has to be able to organise. The
+# Wars are declared IN ADVANCE: the defender has to be able to organize. The
 # attacker wins by claiming the objective chunk before time runs out; if they
-# fail, the defence wins.
+# fail, the defense wins.
 wars:
+  # false: nobody can declare a war with /df war. The ones already running go on.
+  enabled: true
   # Minimum and maximum notice when declaring, in minutes.
   min_delay_minutes: 10
   max_delay_minutes: 4320
@@ -480,7 +661,7 @@ dtr:
 # Two pieces, both off by default. Both need Vault and an economy plugin.
 #   upkeep   land costs money every day, paid from the faction bank. A faction
 #            that cannot pay goes into debt and, after `grace_days`, starts
-#            losing `release_per_day` chunks a day: outposts first, then the
+#            losing `release_per_day` chunks a day: lone chunks first, then the
 #            chunks farthest from its home.
 #   members  each faction sets a daily tax (/df tax set &lt;amount&gt;) that every
 #            member but the leader pays into the faction bank.
@@ -491,7 +672,7 @@ taxes:
     enabled: false
     per_chunk: 10.0
     free_chunks: 4
-    # An outpost (a chunk with no neighbour of your own) costs this many times more.
+    # A lone chunk (one with no neighbor of your own) costs this many times more.
     outpost_multiplier: 2.0
     grace_days: 3
     release_per_day: 1
@@ -508,8 +689,10 @@ taxes:
 vault:
   # Maximum rows a vault can reach. Hard cap in code: 6.
   rows_max: 6
-  # Cost of each extra row, paid from the faction bank (/df vault upgrade).
+  # Cost of the first extra row, paid from the faction bank (/df vault upgrade).
   row_cost: 5000.0
+  # Each row costs the previous one times this. 1.0 = all the same.
+  row_cost_growth: 1.5
 
 # The bank needs Vault plus an economy plugin. Without them it disables itself
 # and says so; it never invents money.
@@ -518,8 +701,8 @@ bank: {}
 warps:
   # Warps per faction. A server with unlimited warps has no geography.
   max_per_faction: 5
-  # If true, a warp can only be set inside your own territory, and a warp whose
-  # land is no longer yours is deleted the next time someone uses it.
+  # If true, a warp can only be set inside your own territory, and a warp
+  # outside it stays saved but takes nobody there until that land is yours.
   require_own_claim: true
 
 home:
@@ -528,13 +711,13 @@ home:
 
 # Teleports with a warm-up — shared by /df home and /df warp.
 teleport:
-  # Seconds before travelling. 0 = instant (not recommended with PvP on).
+  # Seconds before traveling. 0 = instant (not recommended with PvP on).
   warmup_seconds: 5
   # How long the combat tag lasts. Tagged players cannot travel at all.
   combat_tag_seconds: 10
 
 # ── Combat ───────────────────────────────────────────────────────────
-# How PvP feels: the push of a hit, how fast armour wears out, how far a potion
+# How PvP feels: the push of a hit, how fast armor wears out, how far a potion
 # flies. A factions server lives or dies by this — a raid is decided by whether
 # the defender can be knocked off his wall.
 #
@@ -612,7 +795,7 @@ block-health:
   #     ancient_debris: { durability: 8, resistance: 30.0 }
   custom: {}
 
-# ── Water and lava: the defence, and how you take it down ─────────────
+# ── Water and lava: the defense, and how you take it down ─────────────
 # In a raid the liquids are not scenery. Whoever is inside floods the corridor
 # and pours lava down the shaft; whoever is coming in brings sponges to dry it.
 # On a modern server none of that works the way a factions player expects: the
@@ -630,7 +813,7 @@ block-health:
 #                            plugs your breach from the roof with one bucket.
 #   fast-drain.*             cut the source and what hung off it is gone now.
 #
-# `1.8-classic` reproduces the flow behaviour of a 1.8 factions server.
+# `1.8-classic` reproduces the flow behavior of a 1.8 factions server.
 #
 # One honest limit: a plugin can DELAY a liquid, never hurry it. The three
 # flow-speed settings start at what Paper already does (30, 10 and 5 ticks) and
@@ -850,7 +1033,7 @@ cannon:
   # The wand that empties a chest&#x27;s TNT into the faction bank. Modern material
   # name — the 1.8 spelling (GOLD_HOE) does not exist in 1.21.
   wand-material: GOLDEN_HOE
-  # What you place to get a bot. An armour stand is what the bot actually is.
+  # What you place to get a bot. An armor stand is what the bot actually is.
   bot-material: ARMOR_STAND
 
 # ── The chunkbuster ──────────────────────────────────────────────────
@@ -948,6 +1131,10 @@ build:
   # this material: change it whenever you like and the wands already in players&#x27;
   # hands stay wands.
   sellwand-material: DIAMOND_HOE
+  # own = the wand pays the prices above. shop = it pays what ShopForge, ShopGUI+ or
+  # EconomyShopGUI pay for the same item (read from their shop files). With own, a
+  # warning is logged at startup for every item the wand pays differently.
+  sellwand-price-source: own
   # The harvest hopper.
   crophopper-material: HOPPER
   # What the hopper collects. Any crop material works — add wheat, melons or
@@ -990,7 +1177,8 @@ events:
       world: world
       p1: -342/88/-373
       p2: -335/83/-380
-      # What the winner takes home. Whatever does not fit in their inventory
+      # What the winner takes home. Easier from the game: /df koth prize inferno,
+      # with the item in your hand. Whatever does not fit in their inventory
       # drops at their feet rather than being lost.
       rewards:
         - material: NETHER_STAR
@@ -1001,6 +1189,299 @@ events:
             - &quot;&lt;dark_gray&gt;Click a Koth Crate!&quot;
       # Commands the console runs on a win. %player% and %koth%.
       commands: []
+
+
+# ── Conquest ─────────────────────────────────────────────────────────
+# Three to five zones on the map that score at the same time. A faction takes a
+# zone by standing in it with no other faction inside, and every zone it holds
+# is worth one point per second. The first one to points_to_win takes the prize.
+#
+# Setting one up takes a minute. Stand where each zone goes and type:
+#   /df conquest addzone castle north 5
+#   /df conquest addzone castle south 5
+#   /df conquest addzone castle keep 7 The Keep
+# The number is how many blocks it reaches to each side of you. With three zones
+# it is ready: /df conquest start castle. Safezone or Warzone land around it
+# keeps anybody from building there.
+# To turn it off: conquest: false in modules.yml.
+conquest:
+  # With 3 zones held all the time, 1000 points take about 6 minutes.
+  points_to_win: 1000
+  # Seconds alone in a zone to take it.
+  capture_seconds: 20
+  # A zone keeps scoring for its owner when nobody is inside. false = it only
+  # scores while the owner has somebody in it.
+  empty_zones_score: true
+  # Points a faction loses when another player kills one of its members near a zone.
+  death_penalty: 25
+  # When time runs out whoever is first wins. 0 = no limit.
+  max_minutes: 45
+  # How close to a zone a player sees the scoreboard and the bar, in blocks.
+  near_blocks: 64
+  # The scoreboard on the right. It takes the place of yours while the player is
+  # near, and yours comes back after. If you would rather put the score in your
+  # own, set it to false and use the %df_conquest_...% placeholders. Folia has no
+  # scoreboards: there you only get the bar.
+  sidebar: true
+  bossbar: true
+  # The lit outline of every zone, in the color of whoever holds it.
+  outlines: true
+  reward:
+    # Faction points, spent in /df shop.
+    points: 100
+    # Money into the winner&#x27;s faction bank. Needs Vault.
+    money: 0.0
+    # Commands run by the console. With %player% they run once for every member
+    # who fought; without it, once. %faction% and %arena% work too.
+    #   - &quot;crate give %player% conquest 1&quot;
+    commands: []
+    # Seconds a member must have spent in the zones to get the commands with
+    # %player%, so nobody joins the winners at the last minute. 0 = every member online.
+    min_seconds: 30
+  # When it starts on its own, in server time: day (or DAILY), hour and arena.
+  #   - &quot;SATURDAY 20:00 castle&quot;
+  schedule: []
+  # Minutes before a scheduled one when everybody is told.
+  warn_minutes: [15, 5, 1]
+  # Filled in by /df conquest addzone. Each zone has p1 and p2 as x/y/z, and a
+  # name if you want one. Give the arena a name with &quot;name:&quot; next to &quot;world:&quot;.
+  arenas: {}
+
+# ── HCF classes ──────────────────────────────────────────────────────
+# A full set of armor makes the player a class. The Bard (gold) gives effects to
+# the team; the Archer (leather) marks whoever its arrows hit, and marked players
+# take more damage; the Rogue (chainmail) stabs in the back; the Miner (iron)
+# cannot be seen deep underground. Players see it all in /df classes.
+# Off unless you turn it on here or use the HCF profile: /df setup.
+hcf_classes:
+  enabled: false
+  # Seconds with the full set on before the class starts.
+  warmup_seconds: 5
+  # Allied factions count as the team.
+  allies: true
+  # How far the effects reach, in blocks.
+  radius: 25
+  # A right click uses up one item.
+  consume_items: true
+  # Worlds with classes. Empty = all of them.
+  #   - &quot;world&quot;
+  worlds: []
+  # Effects are written as name and level: &quot;strength 2&quot; is Strength II.
+  bard:
+    enabled: true
+    # Bards a faction can have at once. 0 = no limit.
+    max_per_faction: 0
+    max_energy: 100
+    energy_per_second: 1.0
+    # The bar with the energy.
+    bossbar: true
+    # What the Bard always has.
+    passive: [&quot;speed 2&quot;, &quot;resistance 2&quot;, &quot;regeneration 1&quot;]
+    # hold: while it is in the hand. click: on right click, for that many seconds.
+    # energy: what the click costs. cooldown: seconds until the same item works again.
+    # to: team, enemies or self. You can add other items.
+    items:
+      sugar:
+        hold: &quot;speed 2&quot;
+        click: &quot;speed 3&quot;
+        seconds: 5
+        energy: 20
+        cooldown: 10
+      blaze_powder:
+        hold: &quot;strength 1&quot;
+        click: &quot;strength 2&quot;
+        seconds: 5
+        energy: 45
+        cooldown: 10
+      iron_ingot:
+        hold: &quot;resistance 1&quot;
+        click: &quot;resistance 3&quot;
+        seconds: 5
+        energy: 40
+        cooldown: 10
+      ghast_tear:
+        hold: &quot;regeneration 1&quot;
+        click: &quot;regeneration 3&quot;
+        seconds: 5
+        energy: 40
+        cooldown: 10
+      feather:
+        hold: &quot;jump_boost 2&quot;
+        click: &quot;jump_boost 5&quot;
+        seconds: 5
+        energy: 25
+        cooldown: 10
+      magma_cream:
+        hold: &quot;fire_resistance 1&quot;
+        click: &quot;fire_resistance 1&quot;
+        seconds: 45
+        energy: 35
+        cooldown: 10
+      spider_eye:
+        click: &quot;wither 2&quot;
+        seconds: 5
+        energy: 35
+        cooldown: 10
+        to: enemies
+  archer:
+    enabled: true
+    # Archers a faction can have at once. 0 = no limit.
+    max_per_faction: 0
+    # Seconds the mark lasts. Another arrow starts it again. 0 = no marks.
+    mark_seconds: 10
+    # Extra damage a marked player takes from any other player, in %.
+    mark_damage_percent: 20
+    # Marked players glow, so everybody sees them.
+    mark_glow: true
+    passive: [&quot;speed 2&quot;, &quot;resistance 1&quot;]
+    items:
+      sugar:
+        click: &quot;speed 4&quot;
+        seconds: 8
+        cooldown: 40
+        to: self
+      feather:
+        click: &quot;jump_boost 5&quot;
+        seconds: 5
+        cooldown: 40
+        to: self
+  rogue:
+    enabled: true
+    # Rogues a faction can have at once. 0 = no limit.
+    max_per_faction: 0
+    # Hitting an enemy in the back with this item takes that many hearts, and
+    # armor does not reduce them. 0 = no backstab.
+    backstab_item: golden_sword
+    backstab_hearts: 3.0
+    # How wide the back is, in degrees. 120 = the third behind them.
+    backstab_angle: 120
+    # Seconds until the next one.
+    backstab_cooldown: 5
+    # Each backstab uses up the item.
+    backstab_breaks_item: true
+    # Chainmail cannot be crafted: sell it, put it in a kit or in your crates.
+    passive: [&quot;speed 3&quot;, &quot;jump_boost 2&quot;, &quot;resistance 1&quot;]
+    items:
+      sugar:
+        click: &quot;speed 5&quot;
+        seconds: 5
+        cooldown: 40
+        to: self
+      feather:
+        click: &quot;jump_boost 7&quot;
+        seconds: 5
+        cooldown: 40
+        to: self
+  miner:
+    enabled: true
+    # Miners a faction can have at once. 0 = no limit.
+    max_per_faction: 0
+    # Enemies cannot see a Miner below this height. The team always can tell
+    # where they are by their armor.
+    invisible: true
+    invisible_below_y: 20
+    # Hide the armor and what they hold too. false = only the body.
+    hide_armor: true
+    # Seconds they can be seen after hitting a player or being hit by one.
+    seen_after_fight_seconds: 10
+    passive: [&quot;haste 2&quot;, &quot;night_vision 1&quot;, &quot;fire_resistance 1&quot;]
+    items: {}
+
+# ── HCF rules ────────────────────────────────────────────────────────
+# What an HCF server needs besides DTR and classes: new players start protected,
+# dying keeps you out for a while, lives bring you back, a crowbar moves spawners,
+# and the map has a start and an end. Players see it all in /df hcf.
+# Off unless you turn it on here or use the HCF profile: /df setup.
+hcf_rules:
+  enabled: false
+  # The bar at the top with the time left.
+  bossbar: true
+  # Nobody can hurt a protected player, and they cannot hurt anybody or take a
+  # KOTH, a conquest or an outpost. It only counts down while they play outside
+  # the safezone. /df pvp on ends it early.
+  pvp_timer:
+    # Minutes for somebody who joins for the first time. 0 = none.
+    minutes: 30
+    # Minutes for somebody who comes back from a deathban. 0 = none.
+    after_deathban_minutes: 15
+    # While protected they cannot walk into the land of other factions.
+    blocks_enemy_land: true
+  # Whoever dies cannot join for a while. dominionforge.deathban.bypass skips it.
+  deathban:
+    enabled: true
+    minutes: 60
+    # Shorter for some ranks: a permission and its minutes. The shortest one wins.
+    #   - &quot;deathban.vip 30&quot;
+    ranks: []
+    # Seconds between dying and leaving the server.
+    kick_after_seconds: 5
+  # A life ends a deathban: your own by joining twice in a minute, a friend&#x27;s with
+  # /df lives revive. Sell them or give them with /df lives give.
+  lives:
+    # Lives a new player starts with.
+    start: 0
+    use_on_join: true
+    # Players can give theirs with /df lives send.
+    send: true
+  # Takes out a spawner, with its mob, or an End portal frame, in the wilderness
+  # or on the land of the player&#x27;s faction. Give it with /df crowbar.
+  crowbar:
+    enabled: true
+    item: golden_hoe
+    # Blocks each one takes out. 0 = it never breaks.
+    uses: 5
+    spawners: true
+    portal_frames: true
+    # On: it also works on the land of a faction that can be raided.
+    enemy_land: false
+  # Start of the map: nobody can be hurt unless they ask to fight, and dying costs
+  # nothing. /df sotw start [minutes].
+  sotw:
+    minutes: 120
+    # When it starts on its own, in server time: &quot;2027-03-01 20:00&quot;. Empty = never.
+    start_at: &quot;&quot;
+    # Start one after /df season reset.
+    after_season_reset: true
+  # End of the map: every base can be raided, nobody can claim, and whoever dies
+  # stays out until it is over. /df eotw start, /df eotw stop.
+  eotw:
+    start_at: &quot;&quot;
+
+# ── Outposts ─────────────────────────────────────────────────────────
+# Places on the map that a faction takes and keeps. Once a day, at bonus_at,
+# whoever holds each one gets its bonus. Stand where you want one and type
+# /df outpost add &lt;name&gt;. They show on the web map.
+outposts:
+  # Seconds alone inside to take one.
+  capture_seconds: 120
+  # When the bonus is given, in server time.
+  bonus_at: &quot;20:00&quot;
+  # Minutes a faction must have held it by then, so nobody takes it at the last
+  # second. If they have not, that day nobody gets it. 0 = no minimum.
+  min_hold_minutes: 30
+  # Hours at which outposts can be taken, like &quot;17:00-23:00&quot;, so nobody loses
+  # one while asleep. Empty = always.
+  attack_hours: &quot;&quot;
+  # Minutes before the bonus when everybody is told who holds each one.
+  warn_minutes: [60, 10]
+  # How close a player sees the bar, in blocks.
+  near_blocks: 48
+  bossbar: true
+  # The lit outline and the name, in the color of whoever holds it.
+  outlines: true
+  bonus:
+    # Faction points, spent in /df shop.
+    points: 50
+    # Money into the faction bank. Needs Vault.
+    money: 0.0
+    # Commands run by the console. With %player% they run once for every member
+    # online; without it, once. %faction% and %outpost% work too.
+    #   - &quot;crate give %player% outpost 1&quot;
+    commands: []
+  # Filled in by /df outpost add. An outpost can have its own &quot;bonus:&quot; with the
+  # same three lines as above.
+  posts: {}
+
 
 
 # ── Kill streaks ─────────────────────────────────────────────────────
@@ -1165,9 +1646,9 @@ territory:
 #   1. Stacking potions uses the 1.21 per-slot stack limit rather than rebuilding
 #      the items, so name, lore and enchantments survive, and the limit travels
 #      with the stack into a chest or onto the floor.
-#   2. Renaming checks length, and tells colour apart from format: `&amp;k` (which
+#   2. Renaming checks length, and tells color apart from format: `&amp;k` (which
 #      leaves an unreadable name) and `&amp;l` (which imitates a staff item) are
-#      separate permissions from plain colour.
+#      separate permissions from plain color.
 #   3. A deadline written onto an item is really enforced — the item goes when
 #      the date passes, it is not just printed in the lore.
 items:
@@ -1316,6 +1797,38 @@ notices:
   # &quot;&lt;name&gt; joined.&quot; / &quot;&lt;name&gt; left.&quot; to the rest of the faction.
   logins: true
 
+# ── Friend or enemy at a glance ──────────────────────────────────────
+# The color of each relation, seen from whoever is looking. The chat below and
+# the %df_at_chunk_color% and %rel_df_relation_color% placeholders use them.
+# A name (red, dark_aqua…) or a code (#FF5555).
+relation_colors:
+  own: green
+  ally: aqua
+  truce: yellow
+  enemy: red
+  neutral: white
+  # Players without a faction.
+  none: gray
+
+# The public chat shows the faction of whoever writes, in the color it has for
+# each reader: your allies in one color, your enemies in another.
+relation_chat:
+  enabled: false
+  # Goes before the line of your chat plugin, which stays as it is.
+  # &lt;relation&gt;…&lt;/relation&gt; takes the color and &lt;tag&gt; is the faction.
+  tag: &quot;&lt;relation&gt;[&lt;tag&gt;]&lt;/relation&gt; &quot;
+  # On: DominionForge writes the whole line, for servers without a chat plugin.
+  # Ranks and colors of a chat plugin are lost, so leave it off if you have one.
+  own_format: false
+  # &lt;faction&gt; is the &quot;tag&quot; from above, and empty for players without a faction.
+  format: &quot;&lt;faction&gt;&lt;gray&gt;&lt;name&gt;&lt;/gray&gt;&lt;dark_gray&gt;:&lt;/dark_gray&gt; &lt;white&gt;&lt;message&gt;&lt;/white&gt;&quot;
+
+# LuckPerms can give a permission only on some land, with two contexts:
+# df-in-own-land=true and df-relation=enemy (own, ally, truce, enemy, neutral,
+# wilderness, safezone or warzone). Needs a restart.
+luckperms:
+  land_contexts: true
+
 # ── Integrations ─────────────────────────────────────────────────────
 # PlaceholderAPI placeholders. If PAPI is missing they simply are not
 # registered: %df_faction_tag%, %df_faction_power%, %df_at_chunk_faction%…
@@ -1336,6 +1849,11 @@ discord:
     - war-ended
     - faction-created
     - faction-disbanded
+    - conquest-won
+    - outpost-taken
+    - season-ended
+    - season-week
+    - season-base
   # Each faction can also point its own notices at its own channel with
   # /df discord &lt;webhook&gt;: land being hit, wars declared on it, members
   # kicked or banned, large withdrawals.
@@ -1344,14 +1862,91 @@ discord:
   faction_cooldown_seconds: 60
   # A bank withdrawal of at least this much is announced. 0 = never.
   big_withdrawal: 100000.0
+  # Once a week, while a season is running: the three best factions, what each
+  # has gained since the week before and the time left. It goes to webhook_url,
+  # and only if season-week is in the list above.
+  weekly:
+    day: monday
+    hour: &quot;18:00&quot;
+  # A role and a private voice channel for each of the best factions of /df top.
+  # They change hands on their own: a faction that drops out loses both, and so
+  # does whoever leaves the faction. Only what DominionForge made is touched.
+  # Needs DiscordSRV or EssentialsX Discord Link, to know who is who, and a bot
+  # in your server with Manage Roles, Manage Channels, View Channels, Connect and Speak
+  # (the bot DiscordSRV already uses is fine). Put false and it deletes what it made.
+  top:
+    enabled: false
+    # Keep it secret: whoever has it controls the bot.
+    bot_token: &quot;&quot;
+    # Right click your server → Copy Server ID (with Developer Mode on). In quotes.
+    server_id: &quot;&quot;
+    places: 3
+    # Category where the voice channels go. Empty = at the top of the list.
+    category_id: &quot;&quot;
+    # Roles that can always get in, besides administrators.
+    staff_role_ids: []
+    refresh_minutes: 15
 
-# Territory drawn on the web map (Dynmap and/or BlueMap, if installed).
-# The territory OUTLINE is drawn, not one square per chunk.
+# Territory drawn on the web map: Dynmap, BlueMap, squaremap or Pl3xMap, whichever
+# you have installed. The territory OUTLINE is drawn, not one square per chunk, and
+# it turns red while the faction is at war.
 map:
   # How often it is redrawn. /df claimradius fires dozens of changes in a row,
   # so redrawing on every one would be wasted work. /df mapsync forces it now.
   refresh_minutes: 5
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+# ── Abuse limits ─────────────────────────────────────────────────────
+# Waits and hourly limits per player, so that nobody fills the chat, the
+# database or Discord by repeating a command. In both lists, 0 = no limit.
+# Whoever keeps trying is written down: /df audit abuse
+# (permission dominionforge.admin.abuse).
+antiabuse:
+  enabled: true
+  # Seconds between one use and the next. claim is /df claim and
+  # /df claimradius; the map menu and /df autoclaim do not wait.
+  cooldown_seconds:
+    create: 300
+    disband: 300
+    invite: 5
+    rename: 600
+    claim: 1
+  # Uses per hour. claim counts the map menu and /df autoclaim too.
+  max_per_hour:
+    create: 3
+    disband: 3
+    invite: 60
+    rename: 3
+    claim: 1000
+    # Messages to the whole server caused by one player: bounties, coin flips
+    # and streaks. Over the limit, only the players involved see them.
+    announce: 30
+    # The same messages, adding up every player.
+    announce_server: 120
+
+# ── Zones ────────────────────────────────────────────────────────────
+# /df zone: a leader paints an area of the faction&#x27;s land with a wand and
+# decides who may build, open chests or use doors in there: a treasure room
+# for officers, a workshop for allies. It never stops a raid or a war.
+# To turn it off: zones: false in modules.yml.
+zones:
+  # Zones per faction, 14 at most in the menu.
+  max_per_faction: 5
+  # Boxes one zone can be made of (32 at most).
+  max_pieces: 12
+  # Longest side of a box, in blocks (256 at most).
+  max_side: 64
+  # A box marked on a flat floor still covers this many blocks up, so the
+  # chests standing on it are inside.
+  min_height: 5
+
+# ── Trusted players ──────────────────────────────────────────────────
+# /df trust: a faction lets one player in by name, from inside or outside the
+# faction, and picks what they may do: only the doors, only the chests...
+# To turn it off: trust: false in modules.yml.
+trust:
+  # Players each faction may have on its list.
+  max_per_faction: 20
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

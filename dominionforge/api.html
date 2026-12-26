@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — Developer API · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Developer API</h1><p>DominionForge gives other plugins three things:</p>
+<ul>
+<li>a <strong>read-only service</strong> with 53 functions, registered in Bukkit's <code>ServicesManager</code>;</li>
+<li><strong>30 Bukkit events</strong>, 15 of which can be cancelled;</li>
+<li><strong><code>extensions()</code></strong>, to add your own subcommands, upgrades, rank permissions, mission types, shop
+items, map markers and placeholders.</li>
+</ul>
+<p>None of the 53 functions changes a faction. To stop something from happening, cancel its event.</p>
+<pre><code class="language-java">RegisteredServiceProvider&lt;DominionForgeApi&gt; rsp =
+    getServer().getServicesManager().getRegistration(DominionForgeApi.class);
+if (rsp == null) return;              // DominionForge is not installed
+DominionForgeApi api = rsp.getProvider();
+</code></pre>
+<p>Add <code>DominionForge</code> to the <code>softdepend</code> (or <code>depend</code>) of your <code>plugin.yml</code> so it loads first.</p>
+<h2 id="events">Events</h2>
+<p>They are normal Bukkit events: register a <code>Listener</code> and use <code>@EventHandler</code>.</p>
+<pre><code class="language-java">@EventHandler(ignoreCancelled = true)
+public void onClaim(FactionClaimEvent e) {
+    if (e.getWorld().equals(&quot;spawn&quot;)) e.setCancelled(true);
+}
+</code></pre>
+<p>The player who tried it reads the <code>api-cancelled</code> line of the language file. No money, invite or
+land is lost when you cancel.</p>
+<h3 id="factions-and-members">Factions and members</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Cancellable</th>
+<th>When</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FactionCreateEvent</code></td>
+<td>yes</td>
+<td>A player creates a faction. The faction does not exist yet, so the service does not know it</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getTag</code>, <code>getName</code></td>
+</tr>
+<tr>
+<td><code>FactionDisbandEvent</code></td>
+<td>yes, unless forced</td>
+<td>A faction is about to disappear. Its data can still be read. <code>getPlayer</code> is null on a season reset</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getTag</code>, <code>isForced</code></td>
+</tr>
+<tr>
+<td><code>FactionRenameEvent</code></td>
+<td>yes</td>
+<td>The tag changes</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getOldTag</code>, <code>getNewTag</code></td>
+</tr>
+<tr>
+<td><code>FactionInviteEvent</code></td>
+<td>yes</td>
+<td>A member invites a player</td>
+<td><code>getFactionUuid</code>, <code>getInviter</code>, <code>getInvited</code></td>
+</tr>
+<tr>
+<td><code>FactionJoinEvent</code></td>
+<td>yes</td>
+<td>A player joins. <code>getReason</code>: <code>INVITED</code>, <code>OPEN</code>, <code>ALT</code></td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getReason</code></td>
+</tr>
+<tr>
+<td><code>FactionLeaveEvent</code></td>
+<td>yes, unless forced</td>
+<td>A member leaves. <code>getReason</code>: <code>LEFT</code>, <code>KICKED</code>, <code>BANNED</code>, <code>REMOVED</code> (unpaid tax, forced). <code>getActor</code> is null when nobody did it</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getActor</code>, <code>getReason</code>, <code>isForced</code></td>
+</tr>
+<tr>
+<td><code>FactionRankChangeEvent</code></td>
+<td>yes, unless forced</td>
+<td>Promote or demote. Forced when the rank was deleted and its members move to another</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getActor</code>, <code>getOldRank</code>, <code>getNewRank</code>, <code>isForced</code></td>
+</tr>
+<tr>
+<td><code>FactionLeaderChangeEvent</code></td>
+<td>yes</td>
+<td><code>/df transfer</code></td>
+<td><code>getFactionUuid</code>, <code>getOldLeader</code>, <code>getNewLeader</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="land">Land</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Cancellable</th>
+<th>When</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FactionClaimEvent</code></td>
+<td>yes, unless forced</td>
+<td>One chunk is claimed (a radius claim fires one per chunk). <code>getReason</code>: <code>CLAIM</code>, <code>OVERCLAIM</code>, <code>WAR</code>. <code>getPreviousOwner</code> is the faction that <strong>loses</strong> the chunk, or null</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getWorld</code>, <code>getChunkX</code>, <code>getChunkZ</code>, <code>getPreviousOwner</code>, <code>getReason</code>, <code>isForced</code></td>
+</tr>
+<tr>
+<td><code>FactionUnclaimEvent</code></td>
+<td>yes, unless forced</td>
+<td>One chunk is released. <code>getReason</code>: <code>PLAYER</code>, <code>UPKEEP</code> (unpaid, forced)</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getWorld</code>, <code>getChunkX</code>, <code>getChunkZ</code>, <code>getReason</code>, <code>isForced</code></td>
+</tr>
+<tr>
+<td><code>FactionHomeChangeEvent</code></td>
+<td>yes, unless forced</td>
+<td>The home is set, or removed when <code>isCleared</code>. Forced when its land was lost</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getWorld</code>, <code>getX</code>, <code>getY</code>, <code>getZ</code>, <code>isCleared</code>, <code>isForced</code></td>
+</tr>
+</tbody>
+</table>
+<p>Disbanding frees all the land at once and fires only <code>FactionDisbandEvent</code>. Imports and
+<code>/df adminzone</code> fire nothing.</p>
+<h3 id="relations-and-wars">Relations and wars</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Cancellable</th>
+<th>When</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FactionRelationChangeEvent</code></td>
+<td>yes</td>
+<td>The relation really changes: an accepted ally or truce, a declared enemy, or back to neutral. A proposal alone fires nothing</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getOtherFactionUuid</code>, <code>getOldRelation</code>, <code>getNewRelation</code></td>
+</tr>
+<tr>
+<td><code>FactionWarDeclareEvent</code></td>
+<td>yes</td>
+<td>A war is declared</td>
+<td><code>getWarUuid</code>, <code>getAttacker</code>, <code>getDefender</code>, <code>getPlayer</code>, <code>getStartsAt</code></td>
+</tr>
+<tr>
+<td><code>FactionWarStartEvent</code></td>
+<td>no</td>
+<td>The countdown ends and the war begins</td>
+<td><code>getWarUuid</code>, <code>getAttacker</code>, <code>getDefender</code>, <code>getEndsAt</code></td>
+</tr>
+<tr>
+<td><code>FactionSiegeEvent</code></td>
+<td>no</td>
+<td>The siege of the objective chunk changes. <code>getPhase</code>: <code>ADVANCING</code>, <code>CONTESTED</code>, <code>ABANDONED</code>, <code>CAPTURED</code>, <code>LOST</code> (the defender no longer owns the chunk)</td>
+<td><code>getWarUuid</code>, <code>getAttacker</code>, <code>getDefender</code>, <code>getWorld</code>, <code>getChunkX</code>, <code>getChunkZ</code>, <code>getPhase</code></td>
+</tr>
+<tr>
+<td><code>FactionWarEndEvent</code></td>
+<td>no</td>
+<td>The war is over. <code>getResult</code>: <code>ATTACKER_WIN</code>, <code>DEFENDER_WIN</code>, <code>DRAW</code>, <code>CANCELLED</code>, <code>DISBANDED</code></td>
+<td><code>getWarUuid</code>, <code>getAttacker</code>, <code>getDefender</code>, <code>getResult</code></td>
+</tr>
+<tr>
+<td><code>FactionRaidableChangeEvent</code></td>
+<td>no</td>
+<td>With DTR on, the faction becomes raidable or recovers</td>
+<td><code>getFactionUuid</code>, <code>isRaidable</code>, <code>getDtr</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="bank-upgrades-and-events">Bank, upgrades and events</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Cancellable</th>
+<th>When</th>
+<th>What it carries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FactionBankEvent</code></td>
+<td>yes</td>
+<td>A member moves money. <code>getAction</code>: <code>DEPOSIT</code>, <code>WITHDRAW</code>. Taxes, rewards and purchases do not fire it</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getAction</code>, <code>getAmount</code></td>
+</tr>
+<tr>
+<td><code>FactionUpgradeEvent</code></td>
+<td>yes</td>
+<td>An upgrade is bought and the bank can pay for it. <code>getLevel</code> is the level it will have</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code>, <code>getUpgrade</code>, <code>getLevel</code>, <code>getCost</code></td>
+</tr>
+<tr>
+<td><code>FactionMissionCompleteEvent</code></td>
+<td>no</td>
+<td>A mission is finished and its reward has been given</td>
+<td><code>getFactionUuid</code>, <code>getPlayer</code> (<code>null</code> for wars, sieges, base value and playtime: nobody finished it alone), <code>getMissionKey</code>, <code>isWeekly</code> (also <code>true</code> for season missions)</td>
+</tr>
+<tr>
+<td><code>ConquestZoneCaptureEvent</code></td>
+<td>no</td>
+<td>A faction takes a conquest zone. <code>getPreviousFactionUuid</code> is null if nobody held it</td>
+<td><code>getArena</code>, <code>getZone</code>, <code>getFactionUuid</code>, <code>getPreviousFactionUuid</code></td>
+</tr>
+<tr>
+<td><code>ConquestWinEvent</code></td>
+<td>no</td>
+<td>A conquest is won and its prize has been given</td>
+<td><code>getArena</code>, <code>getFactionUuid</code>, <code>getScore</code></td>
+</tr>
+<tr>
+<td><code>OutpostCaptureEvent</code></td>
+<td>no</td>
+<td>A faction takes an outpost. <code>getPreviousFactionUuid</code> is null if nobody held it</td>
+<td><code>getOutpost</code>, <code>getFactionUuid</code>, <code>getPreviousFactionUuid</code></td>
+</tr>
+<tr>
+<td><code>SeasonEndEvent</code></td>
+<td>no</td>
+<td>A season has ended. <code>getWinners</code> goes from first to third and can be shorter</td>
+<td><code>getSeason</code>, <code>getWinners</code></td>
+</tr>
+<tr>
+<td><code>SeasonBaseEvent</code></td>
+<td>no</td>
+<td>The vote for the base of the season has closed with a winner</td>
+<td><code>getSeason</code>, <code>getFactionUuid</code>, <code>getVotes</code></td>
+</tr>
+<tr>
+<td><code>SeasonStartEvent</code></td>
+<td>no</td>
+<td><code>/df season reset</code> has finished and a new season begins</td>
+<td><code>getSeason</code></td>
+</tr>
+<tr>
+<td><code>OutpostBonusEvent</code></td>
+<td>no</td>
+<td>The daily bonus of an outpost has been given</td>
+<td><code>getOutpost</code>, <code>getFactionUuid</code>, <code>getPoints</code>, <code>getMoney</code></td>
+</tr>
+<tr>
+<td><code>KothCaptureEvent</code></td>
+<td>no</td>
+<td>A KOTH is won and its reward has been given. <code>getFactionUuid</code> is null for a player with no faction</td>
+<td><code>getKoth</code>, <code>getPlayer</code>, <code>getFactionUuid</code></td>
+</tr>
+<tr>
+<td><code>StreakChangeEvent</code></td>
+<td>no</td>
+<td>A kill streak goes up or is lost. <code>getReason</code>: <code>KILL</code>, <code>DEATH</code>, <code>OFFLINE</code>, <code>RESET</code></td>
+<td><code>getPlayer</code>, <code>getFrom</code>, <code>getTo</code>, <code>getReason</code></td>
+</tr>
+<tr>
+<td><code>BountyClaimEvent</code></td>
+<td>no</td>
+<td>A streak bounty is paid</td>
+<td><code>getKiller</code>, <code>getVictim</code>, <code>getAmount</code>, <code>getVictimStreak</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="good-to-know">Good to know</h3>
+<ul>
+<li>
+<p>A cancellable event fires <strong>before</strong> the change, once every rule of DominionForge has already said
+yes. The service still answers with the old data. If the database or the economy fails right after,
+the change does not happen even though nobody cancelled it.</p>
+</li>
+<li>
+<p>On a <strong>forced</strong> event <code>setCancelled(true)</code> does nothing. Check <code>isForced()</code> if you need to know.</p>
+</li>
+<li>Players come as <code>UUID</code>, because the target of a kick or an invite may be offline.</li>
+<li>On Folia the event runs on the thread of the region or command that caused it.</li>
+<li>Do not run slow work inside a listener: it runs in the middle of the command.</li>
+</ul>
+<h2 id="the-service">The service</h2>
+<pre><code class="language-java">DominionForgeApi api = ...;
+api.factionByTag(&quot;Wolves&quot;).ifPresent(f -&gt; getLogger().info(f.name() + &quot;: &quot; + f.claims() + &quot; chunks&quot;));
+</code></pre>
+<p>An unknown faction or player never throws: you get an empty <code>Optional</code>, an empty list, <code>0</code> or <code>false</code>.
+No argument may be null, except where the table says so.</p>
+<h3 id="factions">Factions</h3>
+<p><code>FactionSnapshot</code> carries <code>uuid</code>, <code>tag</code>, <code>name</code>, <code>claims</code>, <code>power</code>, <code>claimsAllowed</code>, <code>bankBalance</code>,
+<code>membersTotal</code>, <code>membersOnline</code> and <code>vaultRows</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>factions()</code></td>
+<td>Every faction, without safe zone and war zone</td>
+</tr>
+<tr>
+<td><code>factionCount()</code></td>
+<td>How many there are. Cheaper than <code>factions().size()</code></td>
+</tr>
+<tr>
+<td><code>faction(uuid)</code></td>
+<td>One faction</td>
+</tr>
+<tr>
+<td><code>factionByTag(tag)</code></td>
+<td>One faction, upper or lower case</td>
+</tr>
+<tr>
+<td><code>factionOf(player)</code></td>
+<td>The faction of a player, online or not</td>
+</tr>
+<tr>
+<td><code>factionAtChunk(world, chunkX, chunkZ)</code></td>
+<td>The owner of a chunk. <strong>Chunk</strong> coordinates (<code>block &gt;&gt; 4</code>)</td>
+</tr>
+<tr>
+<td><code>factionAt(location)</code></td>
+<td>The owner of a place</td>
+</tr>
+<tr>
+<td><code>description(uuid)</code></td>
+<td>Its description, or an empty text</td>
+</tr>
+<tr>
+<td><code>createdAt(uuid)</code></td>
+<td>When it was created, in milliseconds</td>
+</tr>
+<tr>
+<td><code>open(uuid)</code></td>
+<td>Whether anyone can join without an invite</td>
+</tr>
+<tr>
+<td><code>peaceful(uuid)</code></td>
+<td>Whether it is peaceful</td>
+</tr>
+<tr>
+<td><code>home(uuid)</code></td>
+<td>World, coordinates and angle of its home</td>
+</tr>
+<tr>
+<td><code>warps(uuid)</code></td>
+<td>The names of its warps</td>
+</tr>
+<tr>
+<td><code>value(uuid)</code></td>
+<td>The value <code>/df top</code> shows</td>
+</tr>
+<tr>
+<td><code>topPosition(uuid)</code></td>
+<td>Its place in the top, 1 is the first. 0 if it has none. Refreshed every 10 seconds</td>
+</tr>
+<tr>
+<td><code>top(limit)</code></td>
+<td>The first factions of the top. 0 gives all of them</td>
+</tr>
+<tr>
+<td><code>points(uuid)</code></td>
+<td>Its points</td>
+</tr>
+</tbody>
+</table>
+<h3 id="members">Members</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leader(uuid)</code></td>
+<td>The leader</td>
+</tr>
+<tr>
+<td><code>members(uuid)</code></td>
+<td>Every member, online or not</td>
+</tr>
+<tr>
+<td><code>onlineMembers(uuid)</code></td>
+<td>The members who are online</td>
+</tr>
+<tr>
+<td><code>ranks(uuid)</code></td>
+<td>The names of its ranks, highest first</td>
+</tr>
+<tr>
+<td><code>rankOf(player)</code></td>
+<td>The rank of a player</td>
+</tr>
+<tr>
+<td><code>hasFactionPermission(player, permission)</code></td>
+<td>Whether their rank has a faction permission: <code>BUILD</code>, <code>CLAIM</code>, <code>INVITE</code>, <code>BANK_WITHDRAW</code>… (the names of <code>/df perm</code>)</td>
+</tr>
+<tr>
+<td><code>playerPower(player)</code></td>
+<td>The power of a player</td>
+</tr>
+<tr>
+<td><code>reputation(player)</code></td>
+<td>The reputation of a player, from -5 to 5</td>
+</tr>
+<tr>
+<td><code>invitesOf(player)</code></td>
+<td>The factions that have invited them</td>
+</tr>
+<tr>
+<td><code>inCombat(player)</code></td>
+<td>Whether they are in combat</td>
+</tr>
+<tr>
+<td><code>killStreak(player)</code></td>
+<td>Their current streak</td>
+</tr>
+</tbody>
+</table>
+<h3 id="land_1">Land</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claims(uuid)</code></td>
+<td>Every chunk of a faction</td>
+</tr>
+<tr>
+<td><code>loneChunk(world, chunkX, chunkZ)</code></td>
+<td>Whether the chunk has no neighbor of the same faction</td>
+</tr>
+<tr>
+<td><code>safezone(world, chunkX, chunkZ)</code></td>
+<td>Whether it is safe zone</td>
+</tr>
+<tr>
+<td><code>warzone(world, chunkX, chunkZ)</code></td>
+<td>Whether it is war zone</td>
+</tr>
+<tr>
+<td><code>wilderness(world, chunkX, chunkZ)</code></td>
+<td>Whether nobody owns it</td>
+</tr>
+<tr>
+<td><code>canBuild(player, location)</code></td>
+<td>Whether DominionForge lets them place blocks there. It does not know about the admin bypass or other protection plugins. <code>false</code> for a null place</td>
+</tr>
+</tbody>
+</table>
+<h3 id="relations-wars-and-raids">Relations, wars and raids</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>relation(a, b)</code></td>
+<td><code>ENEMY</code>, <code>NEUTRAL</code>, <code>TRUCE</code> or <code>ALLY</code></td>
+</tr>
+<tr>
+<td><code>relations(uuid)</code></td>
+<td>Every established relation of a faction. Neutral ones and proposals are left out</td>
+</tr>
+<tr>
+<td><code>coalition(uuid)</code></td>
+<td>The name of its coalition</td>
+</tr>
+<tr>
+<td><code>coalitionMembers(uuid)</code></td>
+<td>The factions of its coalition, itself included</td>
+</tr>
+<tr>
+<td><code>wars()</code></td>
+<td>Every war, waiting or active, with its start, its end and how far the capture is (0 to 1)</td>
+</tr>
+<tr>
+<td><code>warsOf(uuid)</code></td>
+<td>The wars of a faction</td>
+</tr>
+<tr>
+<td><code>atWar(a, b)</code></td>
+<td>Whether both are in an active war with each other</td>
+</tr>
+<tr>
+<td><code>shielded(uuid)</code></td>
+<td>Whether a raid shield covers it right now</td>
+</tr>
+<tr>
+<td><code>dtr(uuid)</code></td>
+<td>Its DTR, 0 with DTR off</td>
+</tr>
+<tr>
+<td><code>maxDtr(uuid)</code></td>
+<td>Its highest DTR, 0 with DTR off</td>
+</tr>
+<tr>
+<td><code>raidable(uuid)</code></td>
+<td>Whether it can be raided because of its DTR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="progress">Progress</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upgrades()</code></td>
+<td>The keys of every upgrade</td>
+</tr>
+<tr>
+<td><code>upgradeLevel(uuid, upgrade)</code></td>
+<td>The level of one upgrade</td>
+</tr>
+<tr>
+<td><code>missions(uuid)</code></td>
+<td>The missions of today and this week, with the progress of the faction</td>
+</tr>
+<tr>
+<td><code>runningKoths()</code></td>
+<td>The KOTHs being fought, who holds them and the seconds left</td>
+</tr>
+<tr>
+<td><code>runningConquest()</code></td>
+<td>The conquest being fought: points per faction, who holds each zone (null = nobody) and the seconds left (-1 = no limit). Empty when there is none</td>
+</tr>
+<tr>
+<td><code>season()</code></td>
+<td>The current season: number, first day, end date (0 = none), whether it is over and until when the vote is open (0 = closed)</td>
+</tr>
+<tr>
+<td><code>hall(season)</code></td>
+<td>Hall of fame of a season: places 1 to 3, and 0 for the base of the season (<code>worth</code> = votes)</td>
+</tr>
+<tr>
+<td><code>outposts()</code></td>
+<td>Every outpost: where it is, who holds it (null = nobody) and since when</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cost">Cost</h3>
+<ul>
+<li>
+<p>Everything is read from memory, except the first look at a player who is offline and in no faction
+(one query), and the first bank balance of a faction or power of a player after a restart.</p>
+</li>
+<li>
+<p><code>factions()</code>, <code>value(uuid)</code> and <code>top(limit)</code> go through a lot of data. Call them every few seconds at
+most, not on every tick.</p>
+</li>
+<li>
+<p>What you get is a copy taken at that moment. It does not update on its own.</p>
+</li>
+</ul>
+<h2 id="adding-your-own-pieces">Adding your own pieces</h2>
+<p><code>api.extensions()</code> puts what your plugin adds inside the menus and commands of DominionForge. Call it
+from your <code>onEnable</code>, with <code>depend: [DominionForge]</code> in your <code>plugin.yml</code>, and pass your plugin first:</p>
+<pre><code class="language-java">Extensions ext = api.extensions();
+ext.upgrade(this, new UpgradeSpec(&quot;speed&quot;, &quot;Swift miners&quot;, &quot;Speed {value} while mining your land&quot;,
+    Material.SUGAR, 3, 5_000, 2.0, 1));
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command(plugin, FactionCommand)</code></td>
+<td>A <code>/df &lt;name&gt;</code> subcommand, in <code>/df help</code> and in tab completion. With an <code>icon()</code> it is also a button in <code>/df gui</code></td>
+</tr>
+<tr>
+<td><code>upgrade(plugin, UpgradeSpec)</code></td>
+<td>An upgrade in <code>/df upgrade</code>, paid from the faction bank. Up to 21 between all plugins. Keys have 16 characters at most</td>
+</tr>
+<tr>
+<td><code>permission(plugin, PermissionSpec)</code></td>
+<td>A permission in the ranks menu. Up to 23 between all plugins</td>
+</tr>
+<tr>
+<td><code>missionType(plugin, MissionTypeSpec)</code></td>
+<td>A type the server owner can use in <code>missions.pool</code></td>
+</tr>
+<tr>
+<td><code>shopItem(plugin, ShopItemSpec)</code></td>
+<td>An item in <code>/df shop</code>. Return <code>false</code> from the delivery and the points go back</td>
+</tr>
+<tr>
+<td><code>map(plugin, MapProvider)</code></td>
+<td>A symbol, color and icon over a chunk in <code>/df map</code> and <code>/df mapgui</code>. Return null to leave the chunk alone</td>
+</tr>
+<tr>
+<td><code>placeholder(plugin, key, PlaceholderProvider)</code></td>
+<td><code>%df_&lt;key&gt;%</code> in PlaceholderAPI</td>
+</tr>
+<tr>
+<td><code>unregister(plugin)</code></td>
+<td>Takes away everything your plugin added. It happens on its own when your plugin is disabled</td>
+</tr>
+<tr>
+<td><code>upgradeEffect(uuid, upgrade)</code></td>
+<td>Level × effect per level, or 0 with the upgrade turned off. What your listener needs</td>
+</tr>
+<tr>
+<td><code>missionProgress(uuid, player, type, target, amount)</code></td>
+<td>Adds progress to the running missions of that type</td>
+</tr>
+</tbody>
+</table>
+<h3 id="good-to-know_1">Good to know</h3>
+<ul>
+<li>
+<p>A name that is already taken throws <code>IllegalArgumentException</code>. So does a name that belongs to a module turned off
+in <code>modules.yml</code>.</p>
+</li>
+<li>
+<p>Names and descriptions are shown as plain text: color codes are removed. In an upgrade, <code>{value}</code> is replaced
+by the effect of the current level.</p>
+</li>
+<li>
+<p>The server owner can change your upgrade in <code>config.yml</code>, under <code>upgrades.&lt;key&gt;</code>: <code>enabled</code>, <code>max_level</code>,
+<code>cost</code>, <code>cost_growth</code> and <code>per_level</code>.</p>
+</li>
+<li>
+<p>Levels already bought and permissions already given stay in the database while your plugin is away, and
+come back with it.</p>
+</li>
+<li>
+<p>Only the leader has a new permission. The rest of the ranks get it from the ranks menu. Check it with
+<code>hasFactionPermission(player, "YOUR_KEY")</code>.</p>
+</li>
+<li>
+<p>If your code throws, the console says which plugin it was and in which piece (three times at most for each
+one). The player keeps their points and the menu still opens.</p>
+</li>
+<li>
+<p><code>MapProvider</code> is asked for every chunk on the screen (225 in <code>/df map</code>) and a placeholder can be
+asked from any thread. Answer both from memory.</p>
+</li>
+</ul>
+<p>The whole example, with one of each, is in <code>examples/api-example</code>.</p>
+<h2 id="example-announce-wars-in-chat">Example: announce wars in chat</h2>
+<pre><code class="language-java">public final class WarNews extends JavaPlugin implements Listener {
+
+    @Override public void onEnable() {
+        getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    @EventHandler
+    public void onStart(FactionWarStartEvent e) {
+        DominionForgeApi api = getServer().getServicesManager().load(DominionForgeApi.class);
+        String a = api.faction(e.getAttacker()).map(f -&gt; f.tag()).orElse(&quot;?&quot;);
+        String d = api.faction(e.getDefender()).map(f -&gt; f.tag()).orElse(&quot;?&quot;);
+        getServer().broadcastMessage(a + &quot; and &quot; + d + &quot; are at war!&quot;);
+    }
+}
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

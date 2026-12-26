@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — Placeholders · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Placeholders</h1><p>Requires <strong>PlaceholderAPI</strong>. The expansion registers itself at startup; the console banner says
+<code>PAPI</code> when it did. Nothing else to install.</p>
+<p>Check any of these with <code>/papi parse me %df_faction_tag%</code>.</p>
+<h2 id="the-players-faction">The player's faction</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_faction_name%</code></td>
+<td><code>Los Reyes</code></td>
+<td>Empty if the player has no faction</td>
+</tr>
+<tr>
+<td><code>%df_faction_tag%</code></td>
+<td><code>reyes</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>%df_faction_power%</code></td>
+<td><code>23.4</code></td>
+<td>Live total, not the stored column</td>
+</tr>
+<tr>
+<td><code>%df_faction_power_max%</code></td>
+<td><code>45.0</code></td>
+<td>Theoretical ceiling: members × (base + activity cap)</td>
+</tr>
+<tr>
+<td><code>%df_faction_claims%</code></td>
+<td><code>11</code></td>
+<td>Chunks currently held</td>
+</tr>
+<tr>
+<td><code>%df_faction_claims_max%</code></td>
+<td><code>23</code></td>
+<td>How many the current power supports</td>
+</tr>
+<tr>
+<td><code>%df_faction_members_total%</code></td>
+<td><code>9</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>%df_faction_members_online%</code></td>
+<td><code>3</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>%df_faction_value%</code></td>
+<td><code>18420</code></td>
+<td>What <code>/df top</code> sorts by, with the weights from <code>top.*</code></td>
+</tr>
+<tr>
+<td><code>%df_faction_points%</code></td>
+<td><code>140</code></td>
+<td>The faction's points (<code>/df points</code>)</td>
+</tr>
+<tr>
+<td><code>%df_faction_dtr%</code></td>
+<td><code>3.10</code></td>
+<td>The faction's DTR now (empty when <code>dtr.enabled</code> is off)</td>
+</tr>
+<tr>
+<td><code>%df_faction_dtr_max%</code></td>
+<td><code>5.50</code></td>
+<td>Its maximum with the members it has</td>
+</tr>
+<tr>
+<td><code>%df_faction_dtr_status%</code></td>
+<td><code>FROZEN</code></td>
+<td><code>FULL</code>, <code>REGENERATING</code>, <code>FROZEN</code> or <code>RAIDABLE</code></td>
+</tr>
+<tr>
+<td><code>%df_faction_raidable%</code></td>
+<td><code>false</code></td>
+<td><code>true</code> while its DTR is 0 or below</td>
+</tr>
+<tr>
+<td><code>%df_faction_top_rank%</code></td>
+<td><code>4</code></td>
+<td>Position in <code>/df top</code>; empty for the two server zones</td>
+</tr>
+<tr>
+<td><code>%df_faction_leader%</code></td>
+<td><code>Ana</code></td>
+<td>Name of its leader</td>
+</tr>
+<tr>
+<td><code>%df_faction_description%</code></td>
+<td><code>We never sleep</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>%df_faction_founded%</code></td>
+<td><code>2026-12-24</code></td>
+<td>The day it was created</td>
+</tr>
+<tr>
+<td><code>%df_faction_bank%</code></td>
+<td><code>125000</code></td>
+<td>Money in its bank, without decimals</td>
+</tr>
+<tr>
+<td><code>%df_faction_allies%</code> · <code>%df_faction_truces%</code> · <code>%df_faction_enemies%</code></td>
+<td><code>2</code></td>
+<td>How many factions of each kind</td>
+</tr>
+<tr>
+<td><code>%df_faction_open%</code></td>
+<td><code>false</code></td>
+<td><code>true</code> if anybody can join</td>
+</tr>
+<tr>
+<td><code>%df_faction_at_war%</code></td>
+<td><code>true</code></td>
+<td><code>true</code> while one of its wars is being fought</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-player">The player</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_player_rank%</code></td>
+<td><code>Officer</code></td>
+</tr>
+<tr>
+<td><code>%df_player_rank_name%</code></td>
+<td>The same rank in the language of the server: <code>Oficial</code> with <code>language: es</code>. Use this one in chat and tab, and <code>player_rank</code> in conditions</td>
+</tr>
+<tr>
+<td><code>%df_player_power%</code></td>
+<td><code>7.5</code></td>
+</tr>
+<tr>
+<td><code>%df_player_reputation%</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>%df_player_in_faction%</code></td>
+<td><code>true</code> or <code>false</code></td>
+</tr>
+<tr>
+<td><code>%df_player_title%</code></td>
+<td>The title their leader gave them (<code>/df title</code>); empty without one</td>
+</tr>
+<tr>
+<td><code>%df_player_chat%</code></td>
+<td><code>PUBLIC</code>, <code>FACTION</code> or <code>ALLY</code>: where they are writing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kill-streaks-streaksenabled">Kill streaks (<code>streaks.enabled</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_streak%</code></td>
+<td><code>7</code></td>
+<td>Valid kills in a row; <code>0</code> after dying</td>
+</tr>
+<tr>
+<td><code>%df_streak_best%</code></td>
+<td><code>12</code></td>
+<td>Longest streak ever; kept across restarts</td>
+</tr>
+<tr>
+<td><code>%df_streak_kills%</code></td>
+<td><code>140</code></td>
+<td>Kills that counted for a streak, ever</td>
+</tr>
+<tr>
+<td><code>%df_streak_earned%</code></td>
+<td><code>2350</code></td>
+<td>Bounty money collected, ever</td>
+</tr>
+<tr>
+<td><code>%df_streak_bounty%</code></td>
+<td><code>100</code></td>
+<td>What whoever kills the player collects now; <code>0</code> below <code>streaks.bounty.from-streak</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="conquest">Conquest</h2>
+<p>They answer from memory and are empty (or <code>0</code>) when no conquest is being fought.</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_conquest_arena%</code></td>
+<td><code>Castle</code></td>
+<td>Arena being fought</td>
+</tr>
+<tr>
+<td><code>%df_conquest_time%</code></td>
+<td><code>12:31</code></td>
+<td>Time left; <code>∞</code> without a limit</td>
+</tr>
+<tr>
+<td><code>%df_conquest_goal%</code></td>
+<td><code>1000</code></td>
+<td>Points to win</td>
+</tr>
+<tr>
+<td><code>%df_conquest_score%</code></td>
+<td><code>420</code></td>
+<td>Points of the player's faction</td>
+</tr>
+<tr>
+<td><code>%df_conquest_rank%</code></td>
+<td><code>2</code></td>
+<td>Its place; <code>0</code> if it has not scored</td>
+</tr>
+<tr>
+<td><code>%df_conquest_zones%</code></td>
+<td><code>3</code></td>
+<td>Zones it holds now</td>
+</tr>
+<tr>
+<td><code>%df_conquest_leader%</code> · <code>%df_conquest_leader_score%</code></td>
+<td><code>Wolves</code> · <code>610</code></td>
+<td>The faction in front and its points</td>
+</tr>
+<tr>
+<td><code>%df_conquest_top_1%</code> · <code>%df_conquest_top_1_score%</code></td>
+<td><code>Wolves</code> · <code>610</code></td>
+<td>Any place, from 1 to 99</td>
+</tr>
+<tr>
+<td><code>%df_conquest_zone_&lt;zone&gt;%</code></td>
+<td><code>Wolves</code></td>
+<td>Who holds that zone</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hcf-rules">HCF rules</h2>
+<p>Empty (or <code>0</code>) while <code>hcf_rules</code> is off.</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_hcf_timer%</code></td>
+<td><code>29:41</code></td>
+<td>Protection the player has left; empty without one</td>
+</tr>
+<tr>
+<td><code>%df_hcf_lives%</code></td>
+<td><code>2</code></td>
+<td>Their lives</td>
+</tr>
+<tr>
+<td><code>%df_hcf_phase%</code></td>
+<td><code>SOTW</code></td>
+<td><code>NORMAL</code>, <code>SOTW</code> or <code>EOTW</code></td>
+</tr>
+<tr>
+<td><code>%df_hcf_phase_time%</code></td>
+<td><code>1:12:30</code></td>
+<td>What is left of the start of the map; empty in the other phases</td>
+</tr>
+</tbody>
+</table>
+<h2 id="outposts">Outposts</h2>
+<table>
+<thead>
+<tr>
+<th>placeholder</th>
+<th>example</th>
+<th>what it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_outposts%</code></td>
+<td><code>2</code></td>
+<td>Outposts held by the player's faction</td>
+</tr>
+<tr>
+<td><code>%df_outpost_owner_&lt;name&gt;%</code></td>
+<td><code>Wolves</code></td>
+<td>Who holds that outpost; empty if nobody does</td>
+</tr>
+<tr>
+<td><code>%df_outpost_bonus_at%</code></td>
+<td><code>20:00</code></td>
+<td>Hour of the daily bonus</td>
+</tr>
+<tr>
+<td><code>%df_season%</code></td>
+<td><code>3</code></td>
+<td>Number of the season</td>
+</tr>
+<tr>
+<td><code>%df_season_ends_in%</code></td>
+<td><code>12 days</code></td>
+<td>Time left; empty if it has no date</td>
+</tr>
+<tr>
+<td><code>%df_season_winner_1%</code> · <code>%df_season_winner_2%</code> · <code>%df_season_winner_3%</code></td>
+<td><code>Wolves</code></td>
+<td>Top 3 of the last season that ended</td>
+</tr>
+<tr>
+<td><code>%df_season_base%</code></td>
+<td><code>Wolves</code></td>
+<td>Its base of the season</td>
+</tr>
+<tr>
+<td><code>%df_outpost_bonus_in%</code></td>
+<td><code>3 h 12 min</code></td>
+<td>Time left until the next one</td>
+</tr>
+</tbody>
+</table>
+<h2 id="relative">Relative</h2>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%df_relation_&lt;tag&gt;%</code></td>
+<td><code>ENEMY</code>, <code>NEUTRAL</code>, <code>TRUCE</code> or <code>ALLY</code> against that faction</td>
+</tr>
+<tr>
+<td><code>%df_at_chunk_faction%</code></td>
+<td>Name of the faction owning the chunk the player stands in, or the <code>papi.wilderness_label</code> from config</td>
+</tr>
+<tr>
+<td><code>%df_at_chunk_relation%</code></td>
+<td><code>OWN</code> in your own territory, otherwise the relation. Empty on unclaimed land</td>
+</tr>
+<tr>
+<td><code>%df_at_chunk_relation_name%</code></td>
+<td>The same in the language of the server: <code>Enemiga</code></td>
+</tr>
+<tr>
+<td><code>%df_at_chunk_color%</code></td>
+<td>Color of that relation (<code>relation_colors</code> in the config), to put before <code>%df_at_chunk_faction%</code></td>
+</tr>
+<tr>
+<td><code>%df_at_chunk_tag%</code></td>
+<td>Tag of the owner; empty on unclaimed land</td>
+</tr>
+<tr>
+<td><code>%df_at_chunk_own%</code></td>
+<td><code>true</code> on the land of the player's faction</td>
+</tr>
+</tbody>
+</table>
+<h2 id="between-two-players">Between two players</h2>
+<p>These depend on who is looking, so the same name can be red for one player and green for another.
+They work in plugins that support relational placeholders, such as TAB.</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%rel_df_relation_color%</code></td>
+<td><code>§c</code></td>
+<td>The color of the relation. Put it before the name</td>
+</tr>
+<tr>
+<td><code>%rel_df_relation_color_tag%</code></td>
+<td><code>&lt;red&gt;</code></td>
+<td>The same for plugins that read MiniMessage</td>
+</tr>
+<tr>
+<td><code>%rel_df_relation_tag%</code></td>
+<td><code>[Wolves]</code></td>
+<td>The faction tag already in its color, as <code>relation_chat.tag</code> draws it; empty without a faction</td>
+</tr>
+<tr>
+<td><code>%rel_df_relation%</code></td>
+<td><code>ENEMY</code></td>
+<td><code>OWN</code>, <code>ALLY</code>, <code>TRUCE</code>, <code>ENEMY</code>, <code>NEUTRAL</code> or <code>NONE</code> (no faction)</td>
+</tr>
+<tr>
+<td><code>%rel_df_relation_name%</code></td>
+<td><code>Enemy</code></td>
+<td>The same in the language of the server</td>
+</tr>
+<tr>
+<td><code>%rel_df_same_faction%</code></td>
+<td><code>false</code></td>
+<td><code>true</code> for the players of one faction</td>
+</tr>
+</tbody>
+</table>
+<p>With TAB, the tab list and the name above the head, in <code>groups.yml</code>:</p>
+<pre><code class="language-yaml">_DEFAULT_:
+  tabprefix: &quot;%rel_df_relation_tag%%rel_df_relation_color%&quot;
+  tagprefix: &quot;%rel_df_relation_color%&quot;
+</code></pre>
+<h2 id="two-conventions-worth-knowing">Two conventions worth knowing</h2>
+<p><strong>Empty string vs. unsubstituted.</strong> A placeholder that exists but does not apply (a player with no
+faction) returns an empty string, so your scoreboard line collapses cleanly. A placeholder that
+does not exist is left untouched — if you see a literal <code>%df_something%</code> on screen, that name is
+wrong, not broken.</p>
+<p><strong>Tags are case-insensitive.</strong> <code>%df_relation_REYES%</code> and <code>%df_relation_reyes%</code> are the same thing.</p>
+<h2 id="example-a-scoreboard-line">Example: a scoreboard line</h2>
+<pre><code>&amp;8» &amp;7Faction: &amp;f%df_faction_name%
+&amp;8» &amp;7Power: &amp;f%df_faction_power%&amp;8/&amp;7%df_faction_power_max%
+&amp;8» &amp;7Claims: &amp;f%df_faction_claims%&amp;8/&amp;7%df_faction_claims_max%
+&amp;8» &amp;7Standing in: &amp;f%df_at_chunk_faction% &amp;8(%df_at_chunk_relation%)
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

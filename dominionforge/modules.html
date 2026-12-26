@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — Turning parts off · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Turning parts off</h1><p><code>plugins/DominionForge/modules.yml</code> has one line for each of the 21 parts of the plugin. Set one to <code>false</code> and restart: that part
+loads no listeners, timers or commands, and its button leaves the menus. What players had saved in it stays in the database
+and comes back when you turn it on again.</p>
+<p>A part set to <code>true</code> still follows its own section of <code>config.yml</code>: <code>missions: true</code> does nothing until <code>missions.enabled</code> is
+true there. If a part cannot start, it stays off, the console says why and the rest of the plugin works.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it is</th>
+<th>Commands that go with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fly</code></td>
+<td>Flight inside your own land</td>
+<td><code>/df fly</code></td>
+</tr>
+<tr>
+<td><code>missions</code></td>
+<td>Daily, weekly and season missions</td>
+<td><code>/df missions</code></td>
+</tr>
+<tr>
+<td><code>shop</code></td>
+<td>The faction shop, paid with points</td>
+<td><code>/df shop</code></td>
+</tr>
+<tr>
+<td><code>cannon</code></td>
+<td>TNT bank, TNT wand, dispenser filling and sand bots</td>
+<td><code>/df tnt</code>, <code>/df tntfill</code>, <code>/df tntwand</code>, <code>/df sandbot</code></td>
+</tr>
+<tr>
+<td><code>chunkbuster</code></td>
+<td>Chunk busters</td>
+<td><code>/df chunkbuster</code></td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>KOTH, bounties and coin flips</td>
+<td><code>/df koth</code>, <code>/df bounty</code>, <code>/df coinflip</code></td>
+</tr>
+<tr>
+<td><code>conquest</code></td>
+<td>Three to five zones that score at the same time</td>
+<td><code>/df conquest</code></td>
+</tr>
+<tr>
+<td><code>outposts</code></td>
+<td>Places that give a daily bonus. While it is off nobody is paid; who holds each one is kept</td>
+<td><code>/df outpost</code></td>
+</tr>
+<tr>
+<td><code>seasons</code></td>
+<td>Prizes, hall of fame and base contest. <code>/df season reset</code> still works, but pays nobody</td>
+<td><code>/df hall</code></td>
+</tr>
+<tr>
+<td><code>streaks</code></td>
+<td>Kill streaks and the price on a head</td>
+<td><code>/df streak</code></td>
+</tr>
+<tr>
+<td><code>enderchest</code></td>
+<td>The custom ender chest and its signs</td>
+<td><code>/df enderchest</code></td>
+</tr>
+<tr>
+<td><code>gate</code></td>
+<td>Safe promotions and the join and kick rules</td>
+<td><code>/df safepromote</code>, <code>/df promotions</code></td>
+</tr>
+<tr>
+<td><code>raidguard</code></td>
+<td>Protection against raid exploits</td>
+<td></td>
+</tr>
+<tr>
+<td><code>siegehud</code></td>
+<td>The panel and the report when a base is blown up</td>
+<td></td>
+</tr>
+<tr>
+<td><code>maps</code></td>
+<td>Faction land on Dynmap, BlueMap, squaremap and Pl3xMap</td>
+<td><code>/df mapsync</code></td>
+</tr>
+<tr>
+<td><code>discord</code></td>
+<td>Discord messages, for the server and for each faction</td>
+<td><code>/df discord</code></td>
+</tr>
+<tr>
+<td><code>antiabuse</code></td>
+<td>Waits and hourly limits for creating, inviting, claiming and more</td>
+<td></td>
+</tr>
+<tr>
+<td><code>zones</code></td>
+<td>Areas inside your land with their own access. While it is off they protect nothing</td>
+<td><code>/df zone</code></td>
+</tr>
+<tr>
+<td><code>classes</code></td>
+<td>HCF classes: Bard, Archer, Rogue and Miner</td>
+<td><code>/df classes</code></td>
+</tr>
+<tr>
+<td><code>hcfrules</code></td>
+<td>PvP timer, deathbans, lives, crowbar and the start and end of the map</td>
+<td><code>/df hcf</code>, <code>/df pvp</code>, <code>/df lives</code>, <code>/df crowbar</code>, <code>/df sotw</code>, <code>/df eotw</code></td>
+</tr>
+<tr>
+<td><code>trust</code></td>
+<td>Players let into the land by name. While it is off nobody gets in that way</td>
+<td><code>/df trust</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every setting inside each part is in <a href="settings.html">Settings explained</a>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='permissions.html'>Permissions</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

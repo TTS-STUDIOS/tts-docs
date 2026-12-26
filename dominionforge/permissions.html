@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DominionForge — Permissions · TTS-Studio docs</title>
+<meta name="description" content="Factions, wars, KOTH and raids, ready from a menu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class=' activo' href='../dominionforge/index.html'>DominionForge</a>
+<ul class='nav-sub'><li><a href='../dominionforge/commands.html'>Commands and permissions</a></li><li><a href='../dominionforge/config.html'>Configuration reference</a></li><li><a href='../dominionforge/api.html'>Developer API</a></li><li><a href='../dominionforge/guide.html'>DominionForge guide</a></li><li><a href='../dominionforge/modules.html'>Turning parts off</a></li><li><a href='../dominionforge/permissions.html'>Permissions</a></li><li><a href='../dominionforge/placeholders.html'>Placeholders</a></li><li><a href='../dominionforge/profiles.html'>Setup and the six profiles</a></li><li><a href='../dominionforge/settings.html'>Settings explained</a></li><li><a href='../dominionforge/updating.html'>Updating to 3.0</a></li><li><a href='../dominionforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class='' href='../atlasforge/index.html'>AtlasForge</a>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>DominionForge</a></p><h1>Permissions</h1><p>Two independent layers. A server permission decides whether you may <em>type</em> the command; the rank
+permission decides whether your faction lets you <em>do</em> it.</p>
+<h2 id="server-permissions-luckperms-and-friends">Server permissions (LuckPerms and friends)</h2>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Default</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dominionforge.use</code></td>
+<td>everyone</td>
+<td><code>/df info</code>, <code>/df gui</code>, <code>/df chat</code>, <code>/df map</code>…</td>
+</tr>
+<tr>
+<td><code>dominionforge.create</code></td>
+<td>everyone</td>
+<td><code>/df create</code></td>
+</tr>
+<tr>
+<td><code>dominionforge.admin</code></td>
+<td>op</td>
+<td><code>/df setup</code>, <code>/df preset</code>, <code>/df reload</code>, <code>/df adminconfig</code>, <code>/df adminzone</code>, <code>/df adminpower</code>, <code>/df import</code>, <code>/df mapsync</code>, <code>/df bench</code></td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.bypass</code></td>
+<td>op</td>
+<td>Ignores claim protection</td>
+</tr>
+<tr>
+<td><code>dominionforge.anticheat.notify</code></td>
+<td>op</td>
+<td>Gets told when someone breaks blocks faster than a pickaxe allows (<code>anticheat.max-block-breaks.*</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.anticheat.seeinvis</code></td>
+<td>op</td>
+<td>Keeps seeing players standing inside an invisibility region (<code>anticheat.invis-regions</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.raidguard.phase</code></td>
+<td>op</td>
+<td>Walks through full blocks without being sent back (<code>raidguard.phase</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.raidguard.exploits</code></td>
+<td>op</td>
+<td>Skips the nether roof, the crop dupe, the item dupe and the book limit</td>
+</tr>
+<tr>
+<td><code>dominionforge.raidguard.pearl</code></td>
+<td>op</td>
+<td>Throws pearls with no cooldown, from inside blocks and into any land</td>
+</tr>
+<tr>
+<td><code>dominionforge.raidguard.loot</code></td>
+<td>op</td>
+<td>Picks up loot still protected for whoever made the kill</td>
+</tr>
+<tr>
+<td><code>dominionforge.cannon.give</code></td>
+<td>op</td>
+<td>Hands out TNT wands and sand bots (<code>/df tntwand</code>, <code>/df sandbot</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.cannon.fill.free</code></td>
+<td>op</td>
+<td>Fills dispensers with <code>/df tntfill</code> without paying the TNT</td>
+</tr>
+<tr>
+<td><code>dominionforge.chunkbuster.give</code></td>
+<td>op</td>
+<td>Hands out chunkbusters (<code>/df chunkbuster</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.chunkbuster.bypass</code></td>
+<td>op</td>
+<td>Uses a chunkbuster with no faction, no rank and no cooldown</td>
+</tr>
+<tr>
+<td><code>dominionforge.build.give</code></td>
+<td>op</td>
+<td>Hands out sell wands and crop hoppers (<code>/df sellwand</code>, <code>/df crophopper</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.build.craft.bypass</code></td>
+<td>op</td>
+<td>Crafts what the <code>denied-crafts</code> list forbids</td>
+</tr>
+<tr>
+<td><code>dominionforge.printer.bypass</code></td>
+<td>op</td>
+<td>Uses the printer outside their own faction's land</td>
+</tr>
+<tr>
+<td><code>dominionforge.streak.admin</code></td>
+<td>op</td>
+<td>Starts a bounty hunt and resets streaks (<code>/df streak event</code>, <code>stop</code>, <code>reset</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.arena.admin</code></td>
+<td>op</td>
+<td>Builds and removes the ready-made KOTH and conquest arenas (<code>/df arena</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.conquest.admin</code></td>
+<td>op</td>
+<td>Sets up, starts and stops conquests (<code>/df conquest start</code>, <code>stop</code>, <code>addzone</code>, <code>delzone</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.outpost.admin</code></td>
+<td>op</td>
+<td>Sets up and removes outposts (<code>/df outpost add</code>, <code>remove</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.koth.admin</code></td>
+<td>op</td>
+<td>Starts and stops KOTH events (<code>/df koth start</code>, <code>/df koth stop</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.commands.bypass</code></td>
+<td>op</td>
+<td>Skips the blocked-command list entirely</td>
+</tr>
+<tr>
+<td><code>dominionforge.commands.warmup.damage</code></td>
+<td>—</td>
+<td>Being hit does not cancel their command warmup</td>
+</tr>
+<tr>
+<td><code>dominionforge.commands.warmup.move</code></td>
+<td>—</td>
+<td>Moving does not cancel their command warmup</td>
+</tr>
+<tr>
+<td><code>dominionforge.commands.colons</code></td>
+<td>—</td>
+<td>May type <code>/namespace:command</code>, if the config forbids it</td>
+</tr>
+<tr>
+<td><code>dominionforge.tab.&lt;rank&gt;</code></td>
+<td>—</td>
+<td>Shows that rank's tab-completion list; highest priority wins</td>
+</tr>
+<tr>
+<td><code>dominionforge.rename.protected</code></td>
+<td>op</td>
+<td>Renames the materials listed in <code>items.rename-protected</code></td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.expire</code></td>
+<td>op</td>
+<td>Gives an item a deadline (<code>/df expire</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.enderchest</code></td>
+<td>op</td>
+<td>Opens somebody else's ender chest (<code>/df enderchest &lt;player&gt;</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.elevator.use</code></td>
+<td>everyone</td>
+<td>Rides <code>[Elevator]</code> signs</td>
+</tr>
+<tr>
+<td><code>dominionforge.elevator.create</code></td>
+<td>everyone</td>
+<td>Builds <code>[Elevator]</code> signs</td>
+</tr>
+<tr>
+<td><code>dominionforge.enderchest.rows.1</code> … <code>.6</code></td>
+<td>— (<code>.6</code> op)</td>
+<td>The ender chest ladder: 9, 18, 27, 36, 45 and 54 slots</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.chatspy</code></td>
+<td>op</td>
+<td>Reads every faction and ally chat (<code>/df chatspy</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.ahome</code></td>
+<td>op</td>
+<td>Sends a player to their faction home (<code>/df ahome</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.peaceful</code></td>
+<td>op</td>
+<td>Makes a faction peaceful (<code>/df peaceful</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.permanent</code></td>
+<td>op</td>
+<td>Makes a faction permanent (<code>/df permanent</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.powerboost</code></td>
+<td>op</td>
+<td>Gives a faction or a player extra power (<code>/df powerboost</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.fly</code></td>
+<td>everyone</td>
+<td><code>/df fly</code>, when <code>fly.enabled</code> is on</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.strike</code></td>
+<td>op</td>
+<td>Adds and clears faction strikes (<code>/df strike add</code>, <code>/df strike clear</code>)</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.season</code></td>
+<td>op</td>
+<td><code>/df season end</code>, <code>ends</code>, <code>vote close</code> and <code>reset</code>, <code>/df grace &lt;hours&gt;</code>, <code>/df reserve</code></td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.dtr</code></td>
+<td>op</td>
+<td><code>/df dtr set</code>, <code>/df dtr freeze</code>, <code>/df dtr reset</code></td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.hcf</code></td>
+<td>op</td>
+<td><code>/df sotw</code> and <code>/df eotw</code> <code>start</code> and <code>stop</code>, <code>/df lives give</code>, <code>take</code>, <code>set</code> and <code>lift</code>, <code>/df pvp give</code> and <code>clear</code></td>
+</tr>
+<tr>
+<td><code>dominionforge.crowbar.give</code></td>
+<td>op</td>
+<td><code>/df crowbar</code>: hands out crowbars</td>
+</tr>
+<tr>
+<td><code>dominionforge.deathban.bypass</code></td>
+<td>op</td>
+<td>Dying never keeps this player out of the server</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.tax</code></td>
+<td>op</td>
+<td><code>/df tax run</code>: the daily tax collection now</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.abuse</code></td>
+<td>op</td>
+<td><code>/df audit abuse</code>: who keeps hitting the abuse limits</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.doctor</code></td>
+<td>op</td>
+<td><code>/df doctor</code>: looks for problems and writes the support report</td>
+</tr>
+<tr>
+<td><code>dominionforge.mapdownload.allow</code></td>
+<td>—</td>
+<td>May play with a map-downloader mod installed</td>
+</tr>
+<tr>
+<td><code>dominionforge.gate.notify</code></td>
+<td>op</td>
+<td>Hears about somebody caught with a map downloader</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.safepromote</code></td>
+<td>op</td>
+<td>Hands a rank over (<code>/df safepromote</code>) — this is what the shop runs</td>
+</tr>
+<tr>
+<td><code>dominionforge.admin.promotions</code></td>
+<td>op</td>
+<td>Reads the promotion record (<code>/df promotions</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>dominionforge.mapdownload.allow</code> is <strong><code>false</code>, not <code>op</code></strong>, on purpose. AWD — the
+plugin this replaces — ships its equivalent as <code>default: op</code>, so every operator
+may download the whole map, which is the exact thing it exists to stop. Grant it
+by hand to whoever needs it.</p>
+<h2 id="rank-permissions-inside-the-faction">Rank permissions (inside the faction)</h2>
+<p>Every faction is created with four ranks. <code>/df rank</code> opens the matrix and toggles any of these per
+rank; <code>/df rank create</code> adds your own (up to 8).</p>
+<h3 id="blocks-and-interaction-inside-your-own-claims">Blocks and interaction inside your own claims</h3>
+<p><code>BUILD</code> · <code>BREAK</code> · <code>CONTAINER_USE</code> · <code>DOOR_USE</code> · <code>BUTTON_USE</code> · <code>REDSTONE_USE</code>
+<code>STATION_USE</code> (furnaces, anvils, enchanting, brewing) · <code>DECOR_USE</code> (item frames, armor stands) ·
+<code>VEHICLE_USE</code> (placing and breaking boats and minecarts) · <code>ANIMAL_USE</code> · <code>TRADE_USE</code> (villagers) ·
+<code>SPAWNER_MANAGE</code> (placing and breaking spawners, on top of <code>BUILD</code> or <code>BREAK</code>)</p>
+<h3 id="membership">Membership</h3>
+<p><code>INVITE</code> · <code>KICK</code> · <code>BAN_MANAGE</code> · <code>PROMOTE</code> · <code>TITLE_SET</code> · <code>RANK_MANAGE</code> · <code>MANAGE_FACTION</code> · <code>AUDIT_VIEW</code></p>
+<h3 id="territory">Territory</h3>
+<p><code>CLAIM</code> · <code>UNCLAIM</code> · <code>REGION_MANAGE</code> · <code>TRUST_MANAGE</code> · <code>SHIELD_MANAGE</code></p>
+<h3 id="diplomacy">Diplomacy</h3>
+<p><code>RELATION_MANAGE</code> · <code>WAR_DECLARE</code></p>
+<h3 id="chest-and-bank">Chest and bank</h3>
+<p><code>VAULT_DEPOSIT</code> · <code>VAULT_WITHDRAW</code> · <code>BANK_DEPOSIT</code> · <code>BANK_WITHDRAW</code> · <code>TNT_WITHDRAW</code> · <code>UPGRADE_BUY</code> · <code>SHOP_BUY</code></p>
+<h3 id="warps-and-home">Warps and home</h3>
+<p><code>WARP_USE</code> · <code>WARP_CREATE</code> · <code>HOME_USE</code> · <code>HOME_SET</code></p>
+<h3 id="interface">Interface</h3>
+<p><code>MAP_VIEW</code> · <code>BORDER_TOGGLE</code></p>
+<p><strong>Updating from 2.x.</strong> There were 26 permissions and now there are 40. On the first start every rank
+gets the new ones that match what it could already do: a rank with <code>CONTAINER_USE</code> keeps furnaces and
+item frames, one with <code>KICK</code> keeps bans and the log, one with <code>BANK_WITHDRAW</code> keeps upgrades and the
+shop. Nobody loses anything. In factions created from now on, recruits start without <code>TNT_WITHDRAW</code>
+and <code>SHIELD_MANAGE</code>, and members without <code>SHIELD_MANAGE</code>.</p>
+<h3 id="what-other-factions-may-do-in-your-land-df-perm">What other factions may do in your land (<code>/df perm</code>)</h3>
+<p>Ranks are for your own members. Everyone else is covered by a second matrix, one row per
+relation — <strong>ally, truce, neutral, enemy</strong> — and one column per action: <strong>build, break, doors,
+buttons, redstone, containers</strong>. Out of the box every cell is denied, which is how earlier
+versions behaved. <code>/df perm</code> opens it as a menu; <code>/df perm ally doors allow</code> sets one cell from
+chat. Changing it needs the <code>RELATION_MANAGE</code> rank permission. A player with no faction is never
+covered by it, and the safezone and warzone ignore it.</p>
+<h3 id="one-player-by-name-df-trust">One player by name (<code>/df trust</code>)</h3>
+<p><code>/df trust</code> opens a list of players with their own row of the same six actions, whether they are in the
+faction or not. A friend from outside can have only the doors, and a recruit can have the chests without
+a promotion. It adds to what the rank or the relation already gives; it never takes away.</p>
+<ul>
+<li>It covers all the land except painted zones. Each zone shows the same players as extra rows, denied until someone allows them there.</li>
+<li>While their faction is an enemy, an outsider has no access. It comes back when the relation changes.</li>
+<li>A member who leaves, is kicked or is banned drops off the list and out of every zone.</li>
+<li>Changing it needs <code>TRUST_MANAGE</code>. Nobody changes their own row or that of an equal or higher rank, and nobody gives a permission they do not have.</li>
+</ul>
+<h3 id="zones-inside-your-land-df-zone">Zones inside your land (<code>/df zone</code>)</h3>
+<p>A zone is a painted area with its own matrix: one row per rank plus allies, truces and trusted players, one column per
+action (build, break, chests, doors, buttons, redstone). Inside it, that matrix replaces both the rank
+permissions and <code>/df perm</code>. The leader can always do everything. Nobody changes the row of their own
+rank or of a higher one. A renamed rank keeps its access and a deleted one loses it. Wars, raidable factions and the
+<code>protection</code> section of <code>config.yml</code> work the same inside a zone as outside.</p>
+<p>Which rank permission each command asks for:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Rank permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/df desc</code>, <code>/df open</code>, <code>/df tag</code>, <code>/df announce</code>, <code>/df unclaim all</code></td>
+<td><code>MANAGE_FACTION</code> (<code>/df unclaim all</code> also <code>UNCLAIM</code>)</td>
+</tr>
+<tr>
+<td><code>/df ban</code>, <code>/df unban</code></td>
+<td><code>BAN_MANAGE</code>, and a rank above the member being banned</td>
+</tr>
+<tr>
+<td><code>/df title</code></td>
+<td><code>TITLE_SET</code> and a rank above the member — anyone may set their own</td>
+</tr>
+<tr>
+<td><code>/df deinvite</code></td>
+<td><code>INVITE</code></td>
+</tr>
+<tr>
+<td><code>/df perm</code> (changing it)</td>
+<td><code>RELATION_MANAGE</code></td>
+</tr>
+<tr>
+<td><code>/df upgrade</code> (buying)</td>
+<td><code>UPGRADE_BUY</code></td>
+</tr>
+<tr>
+<td><code>/df shop buy</code></td>
+<td><code>SHOP_BUY</code></td>
+</tr>
+<tr>
+<td><code>/df trust</code> (changing it)</td>
+<td><code>TRUST_MANAGE</code></td>
+</tr>
+<tr>
+<td><code>/df zone</code> (creating, painting, changing)</td>
+<td><code>REGION_MANAGE</code> (only the leader out of the box), and the zone has to be open to your own rank</td>
+</tr>
+<tr>
+<td><code>/df audit</code></td>
+<td><code>AUDIT_VIEW</code></td>
+</tr>
+<tr>
+<td><code>/df discord</code> (setting it)</td>
+<td><code>MANAGE_FACTION</code></td>
+</tr>
+<tr>
+<td><code>/df checks on\|off</code>, <code>/df spawnerchunk</code></td>
+<td><code>MANAGE_FACTION</code></td>
+</tr>
+<tr>
+<td><code>/df alt invite</code> / <code>/df alt kick</code></td>
+<td><code>INVITE</code> / <code>KICK</code></td>
+</tr>
+<tr>
+<td><code>/df focus</code></td>
+<td><code>KICK</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="defaults">Defaults</h2>
+<p>What the four starting ranks can do in a new faction. The leader has all 40.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>What it allows</th>
+<th>Officer</th>
+<th>Member</th>
+<th>Recruit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BUILD</code></td>
+<td><strong>Build.</strong> Place blocks on your land.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BREAK</code></td>
+<td><strong>Break.</strong> Break blocks on your land.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>CONTAINER_USE</code></td>
+<td><strong>Chests.</strong> Open chests, barrels and hoppers.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>DOOR_USE</code></td>
+<td><strong>Doors.</strong> Use doors, trapdoors and beds.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BUTTON_USE</code></td>
+<td><strong>Buttons and levers.</strong> Pressure plates too.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>REDSTONE_USE</code></td>
+<td><strong>Redstone.</strong> Set repeaters and comparators.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>STATION_USE</code></td>
+<td><strong>Furnaces and tables.</strong> Furnaces, anvils, enchanting and brewing.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>DECOR_USE</code></td>
+<td><strong>Frames and stands.</strong> Take or change what frames and stands hold.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>VEHICLE_USE</code></td>
+<td><strong>Boats and minecarts.</strong> Place them and break them.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ANIMAL_USE</code></td>
+<td><strong>Animals.</strong> Hit them, breed them and use them.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TRADE_USE</code></td>
+<td><strong>Villagers.</strong> Trade with the ones on your land.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SPAWNER_MANAGE</code></td>
+<td><strong>Spawners.</strong> Place and break mob spawners.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>INVITE</code></td>
+<td><strong>Invite.</strong> Invite players to the faction.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>KICK</code></td>
+<td><strong>Kick.</strong> Kick lower ranks.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BAN_MANAGE</code></td>
+<td><strong>Ban.</strong> Ban players from the faction and lift bans.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PROMOTE</code></td>
+<td><strong>Promote and demote.</strong> Change the rank of lower members.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TITLE_SET</code></td>
+<td><strong>Titles.</strong> Give titles to lower members.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>RANK_MANAGE</code></td>
+<td><strong>Edit ranks.</strong> Create ranks and change these permissions.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MANAGE_FACTION</code></td>
+<td><strong>Faction settings.</strong> Description, tag, taxes and announcements.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>AUDIT_VIEW</code></td>
+<td><strong>Read the log.</strong> See who did what in /df audit.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>CLAIM</code></td>
+<td><strong>Claim.</strong> Claim land for the faction.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>UNCLAIM</code></td>
+<td><strong>Unclaim.</strong> Give up faction land.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>REGION_MANAGE</code></td>
+<td><strong>Zones.</strong> Create and change zones with /df zone.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TRUST_MANAGE</code></td>
+<td><strong>Trust players.</strong> Let one player in with /df trust.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SHIELD_MANAGE</code></td>
+<td><strong>Shield.</strong> Pick the shield hours.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>RELATION_MANAGE</code></td>
+<td><strong>Relations.</strong> Allies, truces and enemies.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>WAR_DECLARE</code></td>
+<td><strong>Wars.</strong> Declare wars and set the objective.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>VAULT_DEPOSIT</code></td>
+<td><strong>Vault: put in.</strong> Store items in /df vault.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>VAULT_WITHDRAW</code></td>
+<td><strong>Vault: take out.</strong> Take items from /df vault.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BANK_DEPOSIT</code></td>
+<td><strong>Bank: put in.</strong> Put money in the bank.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BANK_WITHDRAW</code></td>
+<td><strong>Bank: take out.</strong> Take money from the bank.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TNT_WITHDRAW</code></td>
+<td><strong>Take TNT.</strong> Take TNT from the TNT bank.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>UPGRADE_BUY</code></td>
+<td><strong>Buy upgrades.</strong> Spend bank money on upgrades.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>SHOP_BUY</code></td>
+<td><strong>Buy in the shop.</strong> Spend the faction points.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>WARP_USE</code></td>
+<td><strong>Use warps.</strong> Travel to the faction warps.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>WARP_CREATE</code></td>
+<td><strong>Create warps.</strong> Create and delete warps.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>HOME_USE</code></td>
+<td><strong>Go home.</strong> Use /df home.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>HOME_SET</code></td>
+<td><strong>Move the home.</strong> Change where /df home is.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MAP_VIEW</code></td>
+<td><strong>See the map.</strong> Use /df map.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>BORDER_TOGGLE</code></td>
+<td><strong>See borders.</strong> Show the chunk borders.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Leader always keeps every permission</strong> — toggling one off does nothing. A faction with no one
+able to manage it is a support ticket waiting to happen.</p>
+<p>Note that <code>VAULT_WITHDRAW</code> also covers the two indirect ways of emptying a chest: shift-clicking a
+stack out, and swapping with the hotbar number keys. Both ask for the same permission as a plain
+click.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='api.html'>Developer API</a></li><li><a href='guide.html'>DominionForge guide</a></li><li><a href='modules.html'>Turning parts off</a></li><li><a href='placeholders.html'>Placeholders</a></li><li><a href='profiles.html'>Setup and the six profiles</a></li><li><a href='settings.html'>Settings explained</a></li><li><a href='updating.html'>Updating to 3.0</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
