@@ -62,7 +62,17 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>Changelog</h1><h2 id='v1-10-3'>1.10.3 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>Changelog</h1><h2 id='v1-11-0'>1.11.0 <small>2026-12-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>A hit while the spot was still being searched did not stop the trip, so <code>/rtp</code> worked as an escape from a fight. Now it stops it and nothing is charged. With <code>warmup-seconds: 0</code> a hit still does not stop it.</li>
+<li>A trip that failed erased the previous <code>/rtp back</code> spot.</li>
+<li><code>/rtp</code> no longer lands on a soul campfire.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>combat.ask-plugins</code> (on by default, also in configs that don't have the line): <code>/rtp</code> and <code>/rtp back</code> are refused while CombatLogger, CombatLogX, PvPManager or DeluxeCombat says the player is fighting. <code>safertp.bypass.combat</code> and <code>/rtp other</code> skip it. Message: <code>combat-blocked</code>.</li>
+<li><code>rtp-failed</code>: the player is told when another plugin or the server refuses the teleport. Before, nothing was said.</li>
+</ul><h2 id='v1-10-3'>1.10.3 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>With no wait (<code>warmup-seconds: 0</code>, or a <code>warmup-skip</code> world), walking or taking a hit while typing <code>/rtp</code> no longer cancels the trip.</li>
 </ul><h2 id='v1-10-2'>1.10.2 <small>2026-12-24</small></h2><h3 id="changed">Changed</h3>

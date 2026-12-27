@@ -62,7 +62,24 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Changelog</h1><h2 id='v1-8-1'>1.8.1 <small>2026-12-17</small></h2><h3 id="added">Added</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SmartHomes</a></p><h1>Changelog</h1><h2 id='v1-9-0'>1.9.0 <small>2026-12-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>A hit while the destination was still loading said "Teleport cancelled", but the player travelled and paid anyway, so <code>/home</code> worked as an escape from a fight. Now the trip stops and costs nothing.</li>
+<li>Walking once the countdown had ended said "Teleport cancelled" and the player travelled. Now it says nothing and the trip goes on.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>combat.ask-plugins</code> (on by default, also in configs that don't have the line): <code>/home</code> and <code>/back</code> are refused while CombatLogger, CombatLogX, PvPManager or DeluxeCombat says the player is fighting. <code>smarthomes.bypass.combat</code> skips it. <code>combat.block-seconds</code> stays for servers without any of them.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The countdown is cancelled by leaving the block, as its message always said. Before, moving more than half a block inside it was enough.</li>
+<li><code>combat-blocked</code> now reads "You can't teleport while you are fighting." Language files you already have keep their text.</li>
+</ul>
+<h3 id="documentation">Documentation</h3>
+<ul>
+<li>Wiki (EN/ES) rewritten from the 1.8.0 code: public homes and <code>/home visit</code> were described as a planned feature, <code>%smarthomes_cooldown%</code> does not exist (<code>%smarthomes_remaining%</code> does), config pages listed keys that never existed (<code>messages.yml</code>, <code>homes.allow-unsafe-warn</code>, <code>cancel-on-move</code>). Added bonus homes, public and per-world caps, world rules, ClaimsForge, safe arrival and arrival shield.</li>
+</ul><h2 id='v1-8-1'>1.8.1 <small>2026-12-17</small></h2><h3 id="added">Added</h3>
 <ul>
 <li><code>sethome.allowed-worlds</code>: whitelist of worlds where <code>/sethome</code> works. Empty means every world; a world in both <code>allowed-worlds</code> and <code>blocked-worlds</code> stays blocked. <code>smarthomes.bypass.worlds</code> skips it.</li>
 <li><code>aliases.home</code>, <code>aliases.homes</code>, <code>aliases.sethome</code> and <code>aliases.delhome</code>: extra command names (for example <code>casa</code> and <code>casas</code>), empty by default. Applied on startup and <code>/sh reload</code>; an alias already taken by another plugin is skipped with a console warning.</li>

@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SafeRTP writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>config-version</code>, <code>default-world</code>, <code>menu</code>, <code>min-playtime-hours</code>, <code>back</code>, <code>arrival</code>, <code>cache</code>, <code>respect</code>, <code>claims-margin</code>, <code>discovery</code>.</p><pre class='config'><code># SafeRTP Configuration
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SafeRTP</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> SafeRTP writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>language</code>, <code>config-version</code>, <code>default-world</code>, <code>menu</code>, <code>min-playtime-hours</code>, <code>combat</code>, <code>back</code>, <code>arrival</code>, <code>cache</code>, <code>respect</code>, <code>claims-margin</code>, <code>discovery</code>.</p><pre class='config'><code># SafeRTP Configuration
 # World-specific settings are in worlds.yml
 
 # Active language. ISO-639-1 two-letter code (lowercase).
@@ -118,6 +118,15 @@ menu:
 min-playtime-hours: {}
 #  world_nether: 5
 #  world_the_end: 20
+
+# ============================================================
+# COMBAT
+# ============================================================
+# /rtp and /rtp back are refused while CombatLogger, CombatLogX, PvPManager or
+# DeluxeCombat (whichever is installed) says the player is fighting.
+# safertp.bypass.combat and /rtp other skip it. false = never ask.
+combat:
+  ask-plugins: true
 
 # ============================================================
 # BACK COMMAND  (v1.1.0)
