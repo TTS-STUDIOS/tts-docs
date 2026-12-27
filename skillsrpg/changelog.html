@@ -62,7 +62,18 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2026-12-26</small></h2><h3 id="fixed">Fixed</h3>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>SkillsRPG</a></p><h1>Changelog</h1><h2 id='v3-0-2'>3.0.2 <small>2026-12-26</small></h2><h3 id="fixed">Fixed</h3>
+<ul>
+<li>DominionForge was never asked, so traps and hooks worked on allies and inside a safe zone. Now abilities do nothing to players in a safe zone, in your own faction, allied, in a truce or in a peaceful faction, and companions do not touch blocks in land that is not yours. It is on after updating, with nothing to add. <code>integrations.dominionforge.respect-pvp-flag: false</code> turns the part about players off.</li>
+<li>Traps still slowed down players inside a no-PvP area. Now traps, zones, chains and bursts leave them alone, like the abilities with a target.</li>
+<li>ClaimsForge: every claim stopped abilities against players, also with its <code>pvp</code> flag on or when the owner was the one fighting. Now it is the same as with a sword.</li>
+<li>WorldGuard, GriefPrevention, Towny and Residence: standing in a no-PvP area and casting at somebody outside is no longer possible.</li>
+<li>Residence 6: the companion abilities that touch blocks never worked, not even at home.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Mana also stops coming back in the fights of CombatLogX, PvPManager and DeluxeCombat, not only of CombatLogger. Same switch: <code>integrations.combatlogger.share-combat-state</code>.</li>
+</ul><h2 id='v3-0-1'>3.0.1 <small>2026-12-26</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>XP lost while the database could not be used. It happened with SQLite when another program (a backup, for example) kept the file locked for more than three seconds, and with MySQL while it was down:</li>
 <li>A player who joined, or left, at that moment lost the XP of that visit with SQLite.</li>
@@ -225,11 +236,6 @@ Now the XP is kept and added as soon as the database is back, also if the player
 <li>XP bonuses from companions did nothing on small sources: 5% of 4 XP was rounded to 0. They now add up as promised on average.</li>
 <li>Parties: sources worth 1 XP (stone, dirt, crops) gave every mate the full XP instead of <code>share-percent</code>. Mates now get the configured share on average.</li>
 <li>One player waiting for another server no longer delays the loading of the rest.</li>
-</ul><h2 id='v2-0-4'>2.0.4 <small>2026-12-25</small></h2><h3 id="fixed">Fixed</h3>
-<ul>
-<li>With MySQL, the progress of a player who left while the database was down was lost. It now waits in memory and is saved when the database is back.</li>
-<li>With MySQL, a player who joined while the database was down stayed without skills until the next login. They load on their own when it is back.</li>
-<li><code>skillsrpg.use.ability.*</code> was declared but never checked. A player with it set to false now casts nothing: no mana spent, no cooldown, no message. A single ability can be switched off or back on with <code>skillsrpg.use.ability.&lt;ability&gt;</code>.</li>
 </ul><h2 id='v2-0-3'>2.0.3 <small>2026-12-23</small></h2><h3 id="fixed">Fixed</h3>
 <ul>
 <li>Tunneler, the reward of Mining level 25, did nothing on recent Minecraft versions: it launched the player so fast that the server took it for a cheat and sent them back. It now travels its 12 blocks. The top ranks of Miner's Step and Charge had the same problem and now go as far as the server allows. The other launches keep the range they had.</li>
