@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Getting it out · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -63,7 +63,7 @@
 </li>
 </ul></nav>
   <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Getting it out</h1><h2 id="schematics">Schematics</h2>
-<pre><code>/atlas export &lt;name&gt; [--format sponge|sponge2|mcedit|litematic]
+<pre><code>/atlas export &lt;name&gt; [--format sponge|sponge2|mcedit|litematic|nbt|datapack]
 </code></pre>
 <p>Writes the WorldEdit selection to <code>plugins/AtlasForge/schematics/</code>. Block states and block entities
 (chests, signs, beds) go with it.</p>
@@ -96,15 +96,101 @@
 <td><code>.litematic</code></td>
 <td>Litematica, straight into its <code>schematics</code> folder</td>
 </tr>
+<tr>
+<td><code>nbt</code></td>
+<td><code>.nbt</code>, the game's own structure</td>
+<td>a structure block, with no plugins</td>
+</tr>
+<tr>
+<td><code>datapack</code></td>
+<td><code>.zip</code>, a data pack</td>
+<td>a server or a single-player world with no plugins</td>
+</tr>
 </tbody>
 </table>
 <p>From the console there is no selection, so give the two corners:</p>
 <pre><code>/atlas export town-east --from 700,60,700 --to 940,120,940 --world world
 </code></pre>
-<h2 id="a-top-down-picture">A top-down picture</h2>
-<pre><code>/atlas render &lt;x1&gt; &lt;z1&gt; &lt;x2&gt; &lt;z2&gt; [world]
+<p>Item frames, armour stands, paintings and animals stay out of every format.</p>
+<h3 id="a-structure-block">A structure block</h3>
+<pre><code>/atlas export house --format nbt
 </code></pre>
-<p>Saves a PNG of the area seen from above to <code>plugins/AtlasForge/renders/</code>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>Put the file in <code>world/generated/minecraft/structures/</code> (from Minecraft 26.1 on, <code>structure/</code>, without the
+final s) and load it by its name in a structure block. The chat tells you the folder of your version. The block
+loads builds of more than 48 blocks too, although it cannot save them back. A structure takes up to 4,000,000
+blocks, and the name goes in lower case.</p>
+<h3 id="a-data-pack">A data pack</h3>
+<pre><code>/atlas export town --format datapack
+</code></pre>
+<p>Put the zip in the <code>datapacks</code> folder of the world and run <code>/reload</code>. Then:</p>
+<pre><code>/function atlasforge:town            its north-west bottom corner goes where you stand
+/function atlasforge:town_centered   it goes around you
+</code></pre>
+<p>The whole build has to fit in the area the server keeps loaded around you. If it does not, nothing is placed and
+the chat says so: use <code>_centered</code> or raise <code>view-distance</code>. The game settles sand, gravel and water as usual, and
+there is no undo. A file opens in the version it was made with and in later ones.</p>
+<h2 id="pictures">Pictures</h2>
+<pre><code>/atlas render top|iso|cut [x1 z1 x2 z2] [world]
+</code></pre>
+<p>Saves a PNG to <code>plugins/AtlasForge/renders/</code>. With no coordinates it draws your WorldEdit selection or, if you
+have none, the town you stand in or beside. A selection less than 3 blocks tall counts as an area, and the render finds the
+height by itself.</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>top</code></td>
+<td>A map from above, one pixel per block</td>
+</tr>
+<tr>
+<td><code>iso</code></td>
+<td>The place in 3D, seen from a corner, with sun and shadows</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>The place sliced open, with its rooms, cellars and caves in sight</td>
+</tr>
+</tbody>
+</table>
+<p><code>iso</code> looks the way you look, and <code>cut</code> does too, slicing where you stand. From the console, or from outside the
+area, the slice goes through the middle.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--look north</code> ... <code>northwest</code></td>
+<td>Which way the picture looks</td>
+</tr>
+<tr>
+<td><code>--at 12</code></td>
+<td><code>cut</code>: how many blocks in from the near side the slice goes</td>
+</tr>
+<tr>
+<td><code>--depth 40</code></td>
+<td>How much ground to draw under the lowest point. 5 in <code>iso</code>, 24 in <code>cut</code>; raise it for a dungeon</td>
+</tr>
+<tr>
+<td><code>--size 3840</code></td>
+<td>Longest side in pixels, 320 to 4096. 1920 if you say nothing</td>
+</tr>
+<tr>
+<td><code>--background none</code></td>
+<td>Transparent, to paste the build on a poster. Also <code>sky</code> or a colour like <code>#1e2127</code></td>
+</tr>
+</tbody>
+</table>
+<p>The drawing is done off the main thread. <code>top</code> takes up to 4096 blocks a side; <code>iso</code> and <code>cut</code>, 1024 blocks a side
+and 40 million blocks in all. Blocks from custom-block plugins show as the block underneath.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

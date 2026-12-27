@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Houses, roofs and pieces · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -110,7 +110,8 @@ downstairs, bedrooms upstairs). No room is left without a light.</p>
 <pre><code>/atlas roof &lt;shape&gt; &lt;block&gt; [pitch]
 </code></pre>
 <p>Select the building with the WorldEdit wand. The command finds the walls and roofs them. Shapes are
-<code>gable</code>, <code>hip</code>, <code>pyramid</code> and <code>flat</code>; pitch runs from 0 to 4, and 1 is an ordinary roof.</p>
+<code>gable</code>, <code>hip</code>, <code>pyramid</code>, <code>flat</code>, <code>shed</code>, <code>mansard</code>, <code>gambrel</code>, <code>dome</code>, <code>spire</code> and <code>sawtooth</code>; pitch
+runs from 0 to 4, and 1 is an ordinary roof. The same names work under <code>roof.shapes</code> in a style file.</p>
 <h2 id="pieces">Pieces</h2>
 <pre><code>/atlas piece                         list them
 /atlas piece &lt;name&gt; [culture]        place one where you stand
@@ -121,7 +122,8 @@ of the blocks of the culture you give it.</p>
 <h2 id="cultures">Cultures</h2>
 <p>A culture is a YAML file: which block each part of a building is made of, roof shapes and pitch,
 facade features, and how yards are kept. The bundled ones are <code>medieval</code>, <code>nordic</code>, <code>japanese</code>,
-<code>alpine</code>, <code>mediterranean</code>, <code>desert</code>, <code>stone</code> and <code>ruins</code>.</p>
+<code>alpine</code>, <code>mediterranean</code>, <code>desert</code>, <code>stone</code>, <code>ruins</code>, <code>elven</code>, <code>dwarven</code>, <code>gothic</code>, <code>pirate</code>,
+<code>stilt</code>, <code>savanna</code>, <code>classic</code> and <code>nether</code>.</p>
 <p>To make your own, copy one into <code>plugins/AtlasForge/cultures/</code>, rename it and change what you like.
 <code>base:</code> names a culture to start from, so the file only has to say what differs.</p>
 <p>A part can be one block or several with weights. Add <code>patch</code> to lay them in patches instead of
@@ -148,7 +150,7 @@ is how often a house keeps the blocks above, and each variant only lists the par
 /atlas culture &lt;name&gt;          what one is made of
 /atlas culture check &lt;name&gt;    what is wrong with a file
 /atlas culture reload          pick up changes without a restart
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

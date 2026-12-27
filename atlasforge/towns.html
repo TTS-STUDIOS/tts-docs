@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Towns · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -79,7 +79,7 @@ the easy way over a hill and plots sit where the slope lets them.</p>
 <tbody>
 <tr>
 <td><code>--culture</code></td>
-<td><code>medieval</code>, <code>nordic</code>, <code>japanese</code>, <code>alpine</code>, <code>mediterranean</code>, <code>desert</code>, <code>stone</code>, <code>ruins</code>, or your own</td>
+<td><code>medieval</code>, <code>nordic</code>, <code>desert</code>, <code>stone</code>, <code>ruins</code>, <code>mediterranean</code>, <code>japanese</code>, <code>alpine</code>, <code>elven</code>, <code>dwarven</code>, <code>pirate</code>, <code>stilt</code>, <code>savanna</code>, <code>classic</code>, <code>gothic</code>, <code>nether</code>, or your own</td>
 <td>Blocks, roof shapes, facades, yards</td>
 </tr>
 <tr>
@@ -90,7 +90,32 @@ the easy way over a hill and plots sit where the slope lets them.</p>
 <tr>
 <td><code>--villagers</code></td>
 <td>switch</td>
-<td>A named villager at each house door (cleric at the church, up to 60); <code>/atlas undo</code> sends them away</td>
+<td>A named villager at each house door (cleric at the church, up to <code>villagers.max-per-town</code>: 40, and never more than 60 even if you write a higher number); <code>/atlas undo</code> sends them away</td>
+</tr>
+<tr>
+<td><code>--life</code></td>
+<td>switch</td>
+<td>Animals, chimney smoke, a bell, crops, signs and books</td>
+</tr>
+<tr>
+<td><code>--layout</code></td>
+<td><code>organic</code>, <code>grid</code>, <code>radial</code>, <code>road</code>, <code>harbor</code></td>
+<td>How the streets run</td>
+</tr>
+<tr>
+<td><code>--snow</code></td>
+<td><code>auto</code>, <code>always</code>, <code>never</code></td>
+<td>See <a href="#snow">Snow</a></td>
+</tr>
+<tr>
+<td><code>--kits</code></td>
+<td><code>off</code>, <code>only</code>, <code>50</code>, names</td>
+<td>How many of the houses are <a href="your-builds.html">your own</a></td>
+</tr>
+<tr>
+<td><code>--instant</code></td>
+<td>switch</td>
+<td>Builds it at once, without the animation</td>
 </tr>
 <tr>
 <td><code>--state</code></td>
@@ -106,6 +131,16 @@ the easy way over a hill and plots sit where the slope lets them.</p>
 <td><code>--preview</code></td>
 <td>switch</td>
 <td>Shows the town in glass and builds nothing</td>
+</tr>
+<tr>
+<td><code>--grow</code></td>
+<td>switch</td>
+<td>Makes the town you stand in bigger, on its own layout</td>
+</tr>
+<tr>
+<td><code>--extend</code></td>
+<td>switch</td>
+<td>Adds a quarter beside the nearest town</td>
 </tr>
 <tr>
 <td><code>--x --z --world</code></td>
@@ -127,15 +162,40 @@ the landmarks in yellow. Nothing in the world changes.</p>
 <li>The glass keeps its chunks loaded while it hangs there, so a preview made from the console is still
 there when someone flies over to look.</li>
 </ul>
+<h2 id="a-town-that-grows">A town that grows</h2>
+<pre><code>/atlas town 5 nordic --grow
+/atlas town 15 --grow
+/atlas town 40 --grow
+</code></pre>
+<p>The first one builds a hamlet and keeps room for a town of 40. Run it again, standing in the town, with
+a bigger number and the same streets get longer and new houses go up on them.</p>
+<ul>
+<li>Houses that already stand are not touched: chests, furniture and whatever players changed stay.</li>
+<li>Landmarks (church, inn, smithy, castle) go to the new plots.</li>
+<li>A new plot where somebody has built in the meantime is left alone, and the chat says how many were.</li>
+<li>Culture, detail, state, layout and seed are the ones of the first town, whatever you type.</li>
+<li><code>/atlas undo</code> takes back only the last step.</li>
+</ul>
+<p>A town started without <code>--grow</code> was laid out for the houses it has, and one from an earlier version of
+AtlasForge has another layout. For those, <code>/atlas town &lt;houses&gt; --extend</code> adds a quarter beside them.</p>
 <h2 id="another-house-on-one-plot">Another house on one plot</h2>
 <p><code>/atlas reroll</code> gives the plot you are standing on a different house. Stand on the house or in its
 yard. Only that plot, its path to the street and its yard are rebuilt; every other building, door and
 path stays as it was. Run it again for another one.</p>
 <p>The church and the inn take turns too: the church comes back with a taller or lower nave, a taller
 tower or the tower in the other back corner, and the inn with other rooms and its door elsewhere under
-the porch. A plot the town left empty stays empty. Towns built before this command existed have no
+the porch. In towns of 14 plots or more, plots 3 to 5 (when they are big enough) become a smithy
+(forge, anvil, grindstone; at the top detail a blast furnace, lava and a chimney), a market hall
+(stalls under the arcade) and a town hall (three storeys and a bell at the top detail). Detail follows the
+plot size: small, medium, large. All three have an indoor stair and take turns like the inn. A plot the town left empty stays empty. Towns built before this command existed have no
 record, so they cannot be rerolled.</p>
 <p>From the console: <code>/atlas reroll --x &lt;x&gt; --z &lt;z&gt; --world &lt;world&gt;</code>, with any block of the plot.</p>
+<h2 id="snow">Snow</h2>
+<p>With <code>towns.snow: auto</code> in <code>config.yml</code>, every house looks at the ground and the biome under its own
+roof: it is white where it snows and bare where it does not. A town on the edge of a snowy biome comes
+out half white. Streets follow the ground they run on.</p>
+<p><code>/atlas town 15 nordic --snow always</code> covers the whole town, <code>never</code> leaves it bare. The edge stays the
+same when the town grows or a house is rerolled.</p>
 <h2 id="hillsides">Hillsides</h2>
 <ul>
 <li>
@@ -160,7 +220,12 @@ town next to the first and it goes around it.</li>
 <h2 id="yards">Yards</h2>
 <p>Most houses get a yard when the plot has room: a fence with a gate, a vegetable plot, paths, and a
 few pieces such as a woodpile or a bench. The culture decides the fence, the crops and the path
-block. Door fronts and the cells under windows are kept clear.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+block. Door fronts and the cells under windows are kept clear.</p>
+<h2 id="lava-water-and-plots-left-over">Lava, water and plots left over</h2>
+<p>Roads never cross lava. A natural lava pool within 24 blocks of the town is covered with the ground around it, up
+to 1,500 blocks of lava; bigger ones, like the crater of a volcano, stay. Where digging would let water or lava out,
+the opening is closed with the rock beside it. <code>/atlas undo</code> puts all of it back.</p>
+<p>When no house fits on a plot, it becomes an orchard with its fence and gate, and the message at the end says so.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

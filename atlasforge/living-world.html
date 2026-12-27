@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtlasForge — Living world · TTS-Studio docs</title>
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Living world</h1><p>Towns, ruins and dungeons that appear on their own ahead of players who explore. It is off until you
+switch it on, and it changes your map: try it on a copy first.</p>
+<pre><code>/atlas living on            switch it on for the world you stand in (from the console: /atlas living on &lt;world&gt;)
+/atlas living               is it on, how many there are, and why the last place was turned down
+/atlas living list [page]   where they are, nearest first; click one to get its /tp
+/atlas living remove [n]    take away the nearest one, or number n, and put the ground back
+/atlas living off           nothing new appears; what is there stays
+/atlas living reload        read config.yml again
+</code></pre>
+<p>Permission: <code>atlasforge.living</code> (operators). It is not part of <code>atlasforge.use</code>.</p>
+<h2 id="what-appears">What appears</h2>
+<p>The biome decides the style: sandstone in the desert, stilt houses in swamps and jungles, snow roofs in
+the cold. Towns have 4 to 12 houses and villagers; ruins are smaller and empty. A dungeon opens in the
+clearest spot nearby, and the trees over its entrance are felled whole. Its chests are empty unless
+<code>dungeons.loot.enabled</code> is <code>true</code>.</p>
+<h2 id="where-it-never-builds">Where it never builds</h2>
+<ul>
+<li>Within 64 blocks of a player, or 400 of the spawn.</li>
+<li>
+<p>Inside or next to a WorldGuard region or a ClaimsForge, DominionForge or GriefPrevention claim. Other
+claim plugins are not asked: their land is only safe if players have lived on it.</p>
+</li>
+<li>
+<p>On land where players have spent more than two minutes.</p>
+</li>
+<li>Where there is a chest, a bed, a sign, or a village, portal or other structure of the game.</li>
+<li>In the Nether, the End, the sea, on steep ground, or outside the world border.</li>
+</ul>
+<p>If a claim plugin changes and can no longer be asked, nothing appears while it is installed and the
+console says so once.</p>
+<h2 id="if-the-server-stops-halfway">If the server stops halfway</h2>
+<p>Each structure is written down, with the ground it covers, before its first block. If the server
+crashes while one is going up, the next start puts the ground back, says so in the console, and the
+place can be used again. This also happens with the living world switched off.</p>
+<h2 id="settings">Settings</h2>
+<p>Everything is under <code>living-world</code> in <code>config.yml</code>: how far apart (<code>spacing</code>), how often
+(<code>every-seconds</code>), how many per world, how much of each kind, houses per town, villagers and styles.
+Nothing starts while the server's average tick is slower than <code>skip-above-mspt</code>, or while somebody is
+building with AtlasForge.</p>
+<h2 id="for-developers">For developers</h2>
+<p><code>LivingStructureEvent</code> is called on the main thread before anything is placed, with the world, the kind,
+the style and the box. Cancel it to keep that place as it is.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

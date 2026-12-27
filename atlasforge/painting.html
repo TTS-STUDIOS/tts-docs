@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Painting · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -70,8 +70,138 @@
 /atlas paint #noise[cellular,20,3,stone,1,sand]
 </code></pre>
 <p>FAWE-style patterns such as <code>#vor[5][stone,sand]</code> work too.</p>
-<p><code>#flat</code>, <code>#hillside</code>, <code>#cliff</code> and <code>#slope[min,max]</code> keep to the ground you can see: the top of each
-column and the faces of steps and cliffs. Add <code>#depth[0,3]</code> to reach that far under it.</p>
+<p>A mask says where. Write as many as you like, separated by spaces: a block has to pass them all. <code>!</code> in
+front turns one round (<code>!#plant</code>). They work in <code>/atlas paint</code>, <code>/atlas gradient</code> and <code>/atlas brush</code>, and
+tab finishes them for you.</p>
+<table>
+<thead>
+<tr>
+<th>Mask</th>
+<th>Lets through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stone,dirt</code></td>
+<td>Those blocks.</td>
+</tr>
+<tr>
+<td><code>#like[oak]</code></td>
+<td>Every block with that word in its name: <code>#like[stairs,slab]</code>.</td>
+</tr>
+<tr>
+<td><code>#natural</code></td>
+<td>Ground: grass, dirt, sand, stone, ores... Not what players build.</td>
+</tr>
+<tr>
+<td><code>#plant</code></td>
+<td>Flowers, grass, bushes, vines, crops.</td>
+</tr>
+<tr>
+<td><code>#solid</code>, <code>#air</code></td>
+<td>Solid blocks, or air.</td>
+</tr>
+<tr>
+<td><code>#exposed</code></td>
+<td>Blocks with air on top.</td>
+</tr>
+<tr>
+<td><code>#sky</code></td>
+<td>Blocks with nothing but air, water or plants above: roofs, treetops, open ground.</td>
+</tr>
+<tr>
+<td><code>#ceiling</code></td>
+<td>Blocks with air under them.</td>
+</tr>
+<tr>
+<td><code>#wall</code></td>
+<td>Upright faces two blocks high or more.</td>
+</tr>
+<tr>
+<td><code>#corner</code></td>
+<td>Where two of those faces meet.</td>
+</tr>
+<tr>
+<td><code>#facing[north]</code></td>
+<td>Walls and slopes that look that way: <code>north</code>, <code>south</code>, <code>east</code>, <code>west</code>, or several.</td>
+</tr>
+<tr>
+<td><code>#flat</code>, <code>#hillside</code>, <code>#cliff</code></td>
+<td>Ground up to 15 degrees, from 15 to 50, and steeper.</td>
+</tr>
+<tr>
+<td><code>#slope[0,15]</code></td>
+<td>Ground between those degrees.</td>
+</tr>
+<tr>
+<td><code>#ledge[3]</code></td>
+<td>The rim of a drop of 3 blocks or more.</td>
+</tr>
+<tr>
+<td><code>#foot[3]</code></td>
+<td>The ground at the bottom of one.</td>
+</tr>
+<tr>
+<td><code>#hollow[6,1]</code></td>
+<td>Ground 1 block or more below what is around it, 6 blocks away.</td>
+</tr>
+<tr>
+<td><code>#crest[6,1]</code></td>
+<td>The same, above it.</td>
+</tr>
+<tr>
+<td><code>#shore[3]</code></td>
+<td>Dry ground up to 3 blocks from water.</td>
+</tr>
+<tr>
+<td><code>#underwater[1,5]</code></td>
+<td>The bed of rivers, lakes and seas with that much water on top.</td>
+</tr>
+<tr>
+<td><code>#height[-64,70]</code>, <code>#depth[0,3]</code></td>
+<td>Between two heights, or that far under the surface.</td>
+</tr>
+<tr>
+<td><code>#near[water,3]</code></td>
+<td>Within 3 blocks of water.</td>
+</tr>
+<tr>
+<td><code>#beside[water]</code></td>
+<td>With water touching one of its four sides.</td>
+</tr>
+<tr>
+<td><code>#above[stone]</code>, <code>#below[stone]</code></td>
+<td>Right on top of stone, or right under it.</td>
+</tr>
+<tr>
+<td><code>#biome[plains]</code></td>
+<td>Inside that biome, or several.</td>
+</tr>
+<tr>
+<td><code>#noise[cellular,20,0.5]</code>, <code>#edge[cellular,20,0.5]</code></td>
+<td>Patches of a noise, or only their outline.</td>
+</tr>
+<tr>
+<td><code>#scatter[0.3]</code></td>
+<td>Three blocks in ten.</td>
+</tr>
+<tr>
+<td><code>#gradient[60,80]</code></td>
+<td>All of them at 60, fewer and fewer up to 80.</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers in <code>#ledge</code>, <code>#foot</code>, <code>#hollow</code>, <code>#crest</code>, <code>#shore</code> and <code>#underwater</code> can be left out.</p>
+<p>Every mask has a Spanish name too: <code>#cielo</code>, <code>#techo</code>, <code>#pared</code>, <code>#esquina</code>, <code>#repisa</code>, <code>#pie</code>, <code>#hondonada</code>,
+<code>#cresta</code>, <code>#mirando[norte]</code>, <code>#junto</code>, <code>#parecido</code>, <code>#planta</code>, <code>#orilla</code>, <code>#sumergido</code>, <code>#bioma</code>...</p>
+<p>Slabs, stairs and plants stay as they are unless you name them: <code>#like[stairs]</code>, <code>#plant</code>.</p>
+<p>The ones about ground (<code>#flat</code>, <code>#hillside</code>, <code>#cliff</code>, <code>#slope</code>, <code>#ledge</code>, <code>#foot</code>, <code>#hollow</code>, <code>#crest</code>,
+<code>#facing</code>, <code>#shore</code>, <code>#underwater</code>) keep to the ground you can see. Add <code>#depth[0,3]</code> to reach that far
+under it.</p>
+<pre><code>/atlas paint gravel #shore[2] #natural
+/atlas paint mossy_cobblestone cobblestone #facing[north] #scatter[0.5]
+/atlas brush overlay 12 sand #underwater
+</code></pre>
 <h2 id="gradients">Gradients</h2>
 <pre><code>/atlas gradient &lt;blocks&gt; [mask…] [--by y|x|z|radial|sphere|depth]
 </code></pre>
@@ -93,16 +223,114 @@ it would use.</p>
 /atlas palette check &lt;a&gt; &lt;b&gt;        do these two blocks read apart, and from how far
 </code></pre>
 <h2 id="brushes">Brushes</h2>
-<pre><code>/atlas brush &lt;type&gt; [--size n] [--block b] [mask…]
+<pre><code>/atlas brushes
+/atlas brush &lt;type&gt; [--size n] [--block b] [mask…]
 </code></pre>
+<p><code>/atlas brushes</code> is the menu: the 28 brushes in four groups (shapes, land, surface and
+nature), what each one paints with, its size and its settings.
+Click a block in your own inventory to paint with it, then take the brush. It hands you a brush item of
+its own and takes it back when you put it away or leave. Bedrock players get the same as a form with
+sliders.</p>
 <p>Puts a brush in your hand; right click paints. Types: <code>blob</code>, <code>boulder</code>, <code>sphere</code>, <code>cylinder</code>,
-<code>cube</code>, <code>smooth</code>, <code>erode</code>, <code>scatter</code>, <code>draw</code>, <code>layer</code>, <code>tube</code>, <code>branch</code>, <code>roots</code>.</p>
+<code>cube</code>, <code>tube</code>, <code>fence</code>, <code>stamp</code>, <code>smooth</code>, <code>erode</code>, <code>heightmap</code>, <code>fluid</code>, <code>crack</code>, <code>scatter</code>, <code>layer</code>, <code>overlay</code>,
+<code>draw</code>, <code>path</code>, <code>splatter</code>, <code>spray</code>, <code>snow</code>, <code>blend</code>, <code>tree</code>, <code>branch</code>, <code>roots</code>, <code>vines</code>, <code>age</code>, <code>biome</code> (<code>tree</code> and <code>biome</code> in <a href="terrain.html">Terrain</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Brush</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>heightmap</code></td>
+<td>Raises the ground with a shape: <code>hill</code>, <code>ridge</code>, <code>peaks</code>, <code>mesa</code>, <code>dunes</code>, <code>crater</code> or <code>hollow</code>, turned a different way each time. Or with one of your pictures in <code>plugins/AtlasForge/heightmaps</code>, north up. Grass stays on top and flowers go up with it. Without <code>--height</code> it takes 0.6 of the size. It never digs next to water, into a cave or under a tree.</td>
+</tr>
+<tr>
+<td><code>fluid</code></td>
+<td>Fills a hollow with <code>water</code> or <code>lava</code>, <code>--depth</code> levels per click. When it would run out of the hollow, or past <code>--size</code>, it stops and tells you.</td>
+</tr>
+<tr>
+<td><code>overlay</code></td>
+<td>Changes the top <code>--depth</code> blocks of the ground for another block, and the side of the steps too. Builds stay.</td>
+</tr>
+<tr>
+<td><code>splatter</code></td>
+<td>Uneven patches on walls, floors and ceilings. <code>--density</code> is how much gets covered.</td>
+</tr>
+<tr>
+<td><code>spray</code></td>
+<td>Loose dots that build up while you hold right click.</td>
+</tr>
+<tr>
+<td><code>snow</code></td>
+<td>Piles up <code>--depth</code> layers per click and rounds off the steps. It settles on roofs and treetops, not on paths, water or ice.</td>
+</tr>
+<tr>
+<td><code>vines</code></td>
+<td>Vines on walls, and what you choose on ceilings: <code>glow_lichen</code>, <code>cave_vines</code>, <code>weeping_vines</code>, <code>hanging_roots</code>, <code>pointed_dripstone</code>, <code>spore_blossom</code>... up to <code>--length</code> long.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>Joins your clicks with a worn path, <code>--size</code> wide each way, with a bend or two. It only changes ground, and puts a slab on every step up when the block has one.</td>
+</tr>
+<tr>
+<td><code>fence</code></td>
+<td>Joins your clicks with a fence, a wall, iron bars or a hedge (any leaves), <code>--height</code> 1 to 4. It climbs with the ground and joins the fences and houses it touches.</td>
+</tr>
+<tr>
+<td><code>stamp</code></td>
+<td>One of the pieces (<code>wagon</code>, <code>ring-well</code>, <code>market-stall</code>... see <code>/atlas piece list</code>) or your own <code>.schem</code>, turned a different way each time. Several with commas: it picks one per click. With <code>--size</code> 3 or more it spreads several around.</td>
+</tr>
+<tr>
+<td><code>crack</code></td>
+<td>Splits the ground or a wall open, <code>--depth</code> deep in the middle and thinner at the ends, lined with the block you choose. It never lets water in, and on the ground it never cuts a floor of planks.</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td><code>old</code> (a bit of everything), <code>moss</code>, <code>cracks</code>, <code>rust</code> (copper) or <code>clean</code>, which makes it all new again. <code>--density</code> is how much gets it.</td>
+</tr>
+<tr>
+<td><code>blend</code></td>
+<td>Mixes the edge between two grounds, or two materials of a wall. Every click mixes them more.</td>
+</tr>
+</tbody>
+</table>
+<p><code>path</code> and <code>fence</code> go from click to click, up to 64 blocks and a minute apart. Sneak and click to start another one.</p>
+<p><code>stamp</code> reads <code>plugins/AtlasForge/schematics</code> (where <code>/atlas export</code> saves) and WorldEdit's own schematics
+folder. Air is left out. What chests, signs or banners hold is not copied.</p>
+<p>Splatter, spray and overlay leave chests and furnaces alone. Aim at leaves and only leaves are painted.</p>
 <pre><code>/atlas brush scatter --size 6 --block poppy,short_grass,oxeye_daisy --density 0.3
 /atlas brush tube --size 4 --height 12 --block stone_bricks
 /atlas brush branch --block oak_log --length 14
 /atlas brush layer --block snow --on anything
 /atlas brush draw --block dirt_path --size 1
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+/atlas brush heightmap 18 ridge --height 14
+/atlas brush fluid 16 water
+/atlas brush splatter 6 3%mossy_cobblestone,1%moss_block --density 0.4
+/atlas brush vines 6 vine,glow_lichen --length 8
+/atlas brush snow 10 --depth 3
+/atlas brush path 2 6%dirt_path,2%coarse_dirt
+/atlas brush fence spruce_fence
+/atlas brush stamp wagon,hay-cart
+/atlas brush stamp 14 my_oak,my_birch
+/atlas brush age 8 moss --density 0.6
+</code></pre>
+<h3 id="saved-and-ready-made-brushes">Saved and ready-made brushes</h3>
+<pre><code>/atlas brush save river path        keep the brush in your hand, mask and all
+/atlas brush saved                  the ones you saved and 14 ready to use
+/atlas brush load river path        back in your hand; ready-made ones too: load meadow
+/atlas brush rename 1 grey rock     by name or by number
+/atlas brush delete river path
+</code></pre>
+<p>In the menu, left click takes a brush, right click opens it to change it, and shift and right click
+twice deletes it. A brush with a mask or an option the menu doesn't have can only be taken.
+Each player keeps up to 56, in <code>plugins/AtlasForge/brushes/</code>.</p>
+<p>The ready-made ones are in <code>plugins/AtlasForge/brushes.yml</code>, one per line, written like the command:</p>
+<pre><code class="language-yaml">presets:
+  my-wall: &quot;cube --size 3 --block 3%stone_bricks,1%cracked_stone_bricks&quot;
+</code></pre>
+<p>It shows up as «My wall» the next time somebody opens the menu, without a restart.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

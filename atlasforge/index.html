@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — AtlasForge · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -62,82 +62,64 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>AtlasForge</h1><p class='linea'>Furnished towns that follow the ground they stand on</p><p class='version'>Current version <strong>2.0.1</strong> (2026-12-23) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>AtlasForge is a building toolkit for Paper 1.21.4 and newer. One command builds a whole town on the ground you already have: a square, streets, plots, furnished houses with yards, a church and an inn. It also makes the terrain to put the town on, paints it, and exports what you built. The town pictures on this page are screenshots from the game with the HUD hidden. The terrain, painting and export pictures further down are renders of worlds the plugin built.</p>
-<h2>Towns</h2><ul>
-<li><strong>Any size:</strong> ask for 1 to 200 houses, or say <code>small</code>, <code>medium</code> or <code>large</code>.</li>
-<li><strong>Built on the ground as it is:</strong> streets take the easy way over a hill and plots sit where the slope lets them.</li>
-<li><strong>Yards:</strong> a fence with a gate, a vegetable plot, paths and a few pieces such as a woodpile or a bench.</li>
-<li><strong>An honest count:</strong> when the ground can't take every house, the town tells you how many it seated and how much of the ground was too steep, under water or already built on.</li>
-<li><strong>Towns don't overlap:</strong> raise a second town next to the first and it goes around it.</li>
-<li><strong>Same seed, same town:</strong> a seed is a number or a word, and the same seed on the same ground builds the same thing.</li>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>AtlasForge</h1><p class='linea'>Towns, dungeons, arenas and terrain on the ground you already have</p><p class='version'>Current version <strong>3.0.0</strong> (2026-12-27) · <a href='changelog.html'>Changelog</a></p><p class='entradilla'>AtlasForge builds towns, dungeons, arenas and terrain in your world. You type one command or click in a menu, look at the result in coloured glass, and confirm. It works on the ground you already have, and <code>/atlas undo</code> takes it back.</p>
+<p>The wide pictures on this page are renders of worlds the plugin built. The clips are recorded in game and sped up.</p><figure class='clip'><img src='../media/atlasforge/gif-crece.gif' alt='From 5 houses to 40' loading='lazy' width='960' height='540'><figcaption>From 5 houses to 40</figcaption></figure><h2>Towns</h2><ul>
+<li><strong>1 to 200 houses:</strong> a square, streets and furnished houses with yards. Bigger towns get landmarks where the ground has room: a church, an inn, a smithy, a market hall, a town hall, a castle.</li>
+<li><strong>Built for hills:</strong> streets cross a slope instead of going straight up it, cuts are dressed with walls and banks, and a house over falling ground gets a cellar.</li>
+<li><strong>They grow:</strong> start with 5 houses using <code>--grow</code>, then take the same town to 15 and to 40. Houses that already stand are left alone, with whatever your players keep in them.</li>
+<li><strong>Snow house by house:</strong> a town on the edge of a snowy biome comes out half white.</li>
+<li><strong>Villagers:</strong> <code>--villagers</code> puts a named villager with a trade at the house doors, 40 per town unless you change it and never more than 60.</li>
+<li><strong>Signs of life:</strong> <code>--life</code> adds animals, chimney smoke, crops, signs and books.</li>
+<li><strong>Don't like a house?</strong> Stand on it and run <code>/atlas reroll</code>. The rest of the town stays as it was.</li>
 </ul>
-<figure class='clip'><img src='../media/atlasforge/gif-orbit.gif' alt='A whole town' loading='lazy' width='960' height='540'><figcaption>A whole town</figcaption></figure><figure class='clip'><img src='../media/atlasforge/gif-street.gif' alt='Walk the streets' loading='lazy' width='960' height='540'><figcaption>Walk the streets</figcaption></figure><h2>New in 2.0</h2><ul>
-<li><strong>Villagers:</strong> <code>/atlas town 25 --villagers</code> gives each house a named villager with a job that fits it. <code>/atlas undo</code> removes them with the town.</li>
-<li><strong>New quarters:</strong> <code>/atlas town 15 --extend</code> grows a new quarter next to the nearest built town, up to 40 blocks away, with its style, detail and state.</li>
-<li><strong>A score for your town:</strong> <code>/atlas judge</code> scores the town you stand in for variety, relief and light, with a line of advice for each weak spot.</li>
-<li><strong>Cornices between floors:</strong> a course of stairs runs between storeys on free walls. The bundled styles use it.</li>
-<li><strong>Style files you never edited are updated on start.</strong> The ones you edited are left as they are.</li>
-</ul><h2>Preview first</h2><p><code>/atlas town 30 --preview</code> reads the ground, works the town out and hangs it in coloured glass: streets at their real height, each house as a volume up to its ridge, the square in white and the landmarks in yellow. Nothing in the world changes. <code>/atlas confirm</code> builds what you saw, <code>/atlas cancel</code> throws it away, and glass you leave alone fades after five minutes. The two pictures above are the same ground with the same seed.</p><h2>Hillsides</h2><ul>
-<li><strong>Streets a cart could climb:</strong> they cross a slope rather than go straight up it. Where no such street leads anywhere, you get a street of steps.</li>
-<li><strong>No bare cuts:</strong> every cut into a hillside gets a grass bank, a rough stone wall, or a planted shelf with a second wall behind it.</li>
-<li><strong>Cellars:</strong> a house whose floor ends up three blocks or more above falling ground gets a cellar with a door on the low side, barred vents, barrels, a lantern and a hatch from the room above.</li>
-<li><strong>Windows that make sense:</strong> a ground-floor window that would face the hillside is left as wall.</li>
+<p>When the ground can't take every house you asked for, the town tells you how many it seated and why.</p><h2>Sixteen styles</h2><p>Elven, dwarven, gothic, pirate, stilt, savanna, classic and nether are new in 3.0. They join medieval, nordic, japanese, alpine, mediterranean, desert, stone and ruins. A style is one YAML file, so you can write your own and it shows up in the menu.</p>
+<figure class='clip'><img src='../media/atlasforge/gif-cristal.gif' alt='Glass first, then the town' loading='lazy' width='960' height='540'><figcaption>Glass first, then the town</figcaption></figure><h2>See it before it exists</h2><p><code>--preview</code> hangs the town in coloured glass, with streets at their real height and landmarks in yellow. <code>/atlas confirm</code> builds what you saw and <code>/atlas cancel</code> throws it away. Houses, dungeons and arenas have it too. Towns then rise layer by layer, and if the server is running slow the rest is placed at once.</p><h2>Your own builds in the mix</h2><ul>
+<li><strong>Bring a schematic:</strong> <code>/atlas kit import</code> turns it into a house, a building, a street piece or a dungeon room. It finds the door, turns it to the street and seats the build on the slope. Houses can be up to 34 blocks a side.</li>
+<li><strong>Each one in its climate:</strong> a desert house stays out of a snowy town. The climate is read from its blocks and you can change it.</li>
+<li><strong>Move them to another server:</strong> <code>/atlas kit pack</code> puts your builds in one file.</li>
 </ul>
-<figure class='clip'><img src='../media/atlasforge/gif-aerial.gif' alt='Aerial pass' loading='lazy' width='960' height='540'><figcaption>Aerial pass</figcaption></figure><h2>A town in any style</h2><p>The style decides the blocks, roof shapes, facades and how the yards are kept. <code>--state worn</code> or <code>--state ruined</code> ages every building, and <code>--detail humble</code>, <code>common</code> or <code>rich</code> sets how much goes into the streets and yards.</p><h2>Another house on one plot</h2><p>Stand on a house you don't like and run <code>/atlas reroll</code>. Only that plot, its yard and its path to the street are rebuilt. Run it again for another one. The church and the inn take turns too.</p><h2>Houses</h2><ul>
-<li><strong>Furnished inside:</strong> rooms with doors between them, windows, stairs or a ladder, and furniture that fits each room. No room is left without a light.</li>
-<li><strong>One house on its own:</strong> <code>/atlas house</code> builds one where you stand. <code>--preview</code> works here too.</li>
-</ul>
-
-<p>Nine forms: <code>box</code>, <code>l</code>, <code>t</code>, <code>l-front</code>, <code>shed</code>, <code>lean-to</code>, <code>u</code>, <code>l-shed</code> and <code>tower</code>. Sizes <code>small</code>, <code>medium</code> and <code>large</code>, or <code>--width</code> and <code>--length</code> from 5 to 64, from 1 to 8 floors, and <code>--facing</code> for the door.</p><h2>Styles and pieces</h2><ul>
-<li><strong>Eight styles in the box:</strong> medieval, nordic, japanese, alpine, mediterranean, desert, stone and ruins.</li>
-<li><strong>Your own:</strong> a style is one YAML file in <code>plugins/AtlasForge/cultures/</code>. <code>base:</code> names a style to start from, so the file only has to say what differs. <code>/atlas culture check</code> tells you what is wrong with a file, and <code>/atlas culture reload</code> picks up changes without a restart.</li>
-</ul>
-
-<p><strong>117 pieces:</strong> lamps, wells, fountains, stalls, benches, carts, hives, trees, planters and indoor furniture, each rated one to three stars. <code>/atlas piece</code> places one where you stand, made of the blocks of the style you give it, and <code>/atlas piece gallery</code> lays a whole style's pieces out in a row.</p>
-
-<p><strong>A roof for your own walls:</strong> select a building you made and <code>/atlas roof</code> puts a gable, hip, pyramid or flat roof on it, pitch 0 to 4.</p><h2>Terrain</h2><ul>
-<li><strong>Whole maps:</strong> <code>/atlas map</code> builds terrain over a box, with surface layers, a sea and a snow line. A 1024×1024 map is about 200 million blocks and takes a little over a minute from the console.</li>
-<li><strong>Relief in a selection:</strong> <code>/atlas terrain</code> fills your WorldEdit selection with one of 14 noises.</li>
-</ul>
-
-
-<p><strong>Erosion:</strong> five modes, from smoothing to melting. The pair above is one relief copied side by side, with the right one eroded.</p>
-
-<p><strong>Roads and rivers:</strong> walk the route, mark the points, and the road or the river follows them.</p><h2>Painting</h2><ul>
-<li><strong>Paint with masks:</strong> <code>/atlas paint moss_block #flat #near[water,3]</code> paints only where every mask agrees. FAWE patterns such as <code>#vor[5][stone,sand]</code> work too.</li>
-</ul>
-
-<ul>
-<li><strong>Gradients:</strong> join two blocks with <code>..</code> and the blocks in between are found by colour. Lay them by height, along an axis, out from a centre or through a sphere.</li>
-</ul>
-
-<ul>
-<li><strong>Brushes and palettes:</strong> 13 brushes, from boulders and roots to smoothing, and 27 palettes for the texture command. <code>/atlas palette check</code> tells you whether two blocks read apart, and from how far.</li>
-</ul><h2>Export</h2><ul>
-<li><strong>Schematics:</strong> <code>/atlas export</code> writes Sponge v3, Sponge v2, MCEdit or Litematica files, with block states, chests, signs and beds inside.</li>
-<li><strong>Top-down picture:</strong> <code>/atlas render</code> writes a PNG of any area, like the one above.</li>
-</ul><h2>Console</h2><p><code>map</code>, <code>town</code>, <code>reroll</code>, <code>piece</code>, <code>culture</code> and <code>export</code> run from the console or over RCON, so a script or another plugin can drive them. The result of a long job is written to the server log.</p><h2>Undo</h2><p><code>/atlas undo</code> takes back the last thing AtlasForge built for you, ten jobs deep, and nothing else. A <code>//set</code> you did afterwards stays where it is. Big jobs come back whole: we undo a 150-house town on an 840×840 map and count the blocks before and after.</p><h2>How to use it</h2><ol>
-<li><strong>Install:</strong> drop the jar into <code>/plugins</code> next to FastAsyncWorldEdit, restart once and paste your licence key into <code>config.yml</code>.</li>
-<li><strong>Preview:</strong> stand where you want the square and run <code>/atlas town 25 --preview</code>.</li>
+<figure class='clip'><img src='../media/atlasforge/gif-mazmorra.gif' alt='Down into the library' loading='lazy' width='960' height='540'><figcaption>Down into the library</figcaption></figure><h2>Dungeons</h2><ul>
+<li><strong>Six themes:</strong> crypt, mine, temple, fortress, library and ship, each with its own entrance on the surface.</li>
+<li><strong>3 to 24 rooms on the first level, and up to three levels:</strong> with treasure rooms, spike pits and a boss room at the far end. The boss is a spawner of a vanilla mob, such as a blaze or a wither skeleton.</li>
+<li><strong>Challenge rooms:</strong> levers to pull in the right order, guards to beat and floors that shoot darts. They open the gates, and reset half an hour after the last one opens, once nobody is inside.</li>
+<li><strong>Loot for each player:</strong> chests are empty until you turn loot on. Then everybody who opens one gets their own contents, from a table you edit.</li>
+</ul><h2>Arenas</h2><p>KOTH, conquest and duel, in three sizes and six themes, with stands, gates and the same cover for every side. The corners of each capture zone come out in the chat, ready for your KOTH plugin, which is the one that runs the match. <code>/atlas arena reset</code> leaves the arena like new afterwards, also from the console.</p><h2>Terrain</h2><ul>
+<li><strong>28 kinds of relief:</strong> volcanoes with a lake of lava, fjords, canyons, atolls, karst, badlands and more. One map can be up to 4 million columns, about 2000×2000.</li>
+<li><strong>Your own picture:</strong> drop a PNG or JPG in a folder and <code>/atlas map --image</code> makes it land.</li>
+<li><strong>Rivers and lakes:</strong> <code>/atlas river</code> starts where you stand and runs down to the sea. If a hill is in the way, it ends in a small lake.</li>
+<li><strong>Ten kinds of erosion,</strong> five of them new: water, wind, glacier, coast and heat.</li>
+<li><strong>Trees that are never the same twice:</strong> twelve kinds, from 5 to 48 blocks tall. Their leaves fall when the tree is cut down.</li>
+</ul><h2>Brushes and painting</h2><ul>
+<li><strong>28 brushes in a menu:</strong> hills, paths, fences, vines, snow, cracks, aging and stamps of your own schematics. Save the ones you like.</li>
+<li><strong>32 masks:</strong> paint only on cliffs, under water, in corners or in one biome.</li>
+<li><strong>Gradients:</strong> give two blocks and AtlasForge finds the ones in between by colour.</li>
+</ul><h2>Living world</h2><p>Off by default. Turn it on and small towns, ruins and dungeons appear ahead of players who explore, each in the style of its biome. They keep 64 blocks away from players and stay out of WorldGuard, ClaimsForge, DominionForge and GriefPrevention land. It changes your map, so try it on a copy first.</p><h2>Take it with you</h2><p>Export to Sponge, MCEdit, Litematica, structure blocks or a data pack that works on a server with no plugins. <code>/atlas render iso</code> draws your build in 3D and <code>/atlas render cut</code> slices it open.</p><h2>Single houses, roofs and pieces</h2><ul>
+<li><strong>One house:</strong> <code>/atlas house</code> builds one where you stand, in ten shapes and from 1 to 8 floors.</li>
+<li><strong>A roof for your own walls:</strong> select a building you made and <code>/atlas roof</code> puts a gable, hip, pyramid or flat roof on it.</li>
+<li><strong>255 pieces:</strong> lamps, wells, stalls, carts and indoor furniture, made of the blocks of the style you pick.</li>
+</ul><h2>How to use it</h2><ol>
+<li><strong>Install:</strong> put the jar in <code>/plugins</code> next to FastAsyncWorldEdit, restart, paste your licence key into <code>config.yml</code> and restart again.</li>
+<li><strong>Open the menu:</strong> <code>/atlas</code>. Pick a style, click a size and look at the glass.</li>
 <li><strong>Build:</strong> <code>/atlas confirm</code>. If you change your mind, <code>/atlas undo</code>.</li>
 </ol><h2>Commands and permissions</h2><ul>
-<li>Towns: <code>/atlas town</code>, <code>confirm</code>, <code>cancel</code>, <code>reroll</code>, <code>judge</code>.</li>
-<li>Houses and pieces: <code>/atlas house</code>, <code>roof</code>, <code>piece</code>, <code>culture</code>.</li>
-<li>Terrain: <code>/atlas map</code>, <code>terrain</code>, <code>erode</code>, <code>mark</code>, <code>road</code>, <code>river</code>.</li>
-<li>Painting: <code>/atlas paint</code>, <code>gradient</code>, <code>texture</code>, <code>brush</code>, <code>palette</code>.</li>
-<li>Output: <code>/atlas export</code>, <code>render</code>. And <code>/atlas undo</code>.</li>
-<li>The alias is <code>/af</code>. One permission, <code>atlasforge.use</code>, on for operators by default.</li>
-<li>Options go in order or by name, and tab completion names every one: <code>/atlas town 40 --culture nordic --seed 2026 --state worn --villagers</code>.</li>
+<li>Building: <code>/atlas town</code>, <code>house</code>, <code>roof</code>, <code>piece</code>, <code>kit</code>, <code>dungeon</code>, <code>arena</code>, <code>reroll</code>.</li>
+<li>Land: <code>/atlas map</code>, <code>terrain</code>, <code>erode</code>, <code>road</code>, <code>river</code>, <code>lake</code>, <code>tree</code>, <code>biome</code>, <code>living</code>.</li>
+<li>Painting: <code>/atlas brushes</code>, <code>paint</code>, <code>gradient</code>, <code>texture</code>, <code>palette</code>.</li>
+<li>Output: <code>/atlas export</code> and <code>render</code>. The alias is <code>/af</code>.</li>
+<li>Each group has its own permission, and all of them are for operators by default. You can switch whole groups off in <code>config.yml</code>.</li>
+<li>Messages come in English and Spanish, by the language of each player's game. Copy a file to add another.</li>
 </ul><h2>Requirements</h2><ul>
-<li>Paper 1.21.4 or newer, forks like Purpur included, on Java 21.</li>
+<li>Paper or Purpur, 1.21.4 or newer, 26.x included.</li>
+<li><strong>Not compatible with Folia.</strong> It doesn't run on plain Spigot either.</li>
 <li><a href="https://www.spigotmc.org/resources/fastasyncworldedit.13932/">FastAsyncWorldEdit</a>. Plain WorldEdit is not enough.</li>
-</ul><h2>FAQ</h2><p><strong>Does it need a flat area?</strong><br>No. Towns are made for hills. On ground that is mostly water or cliff the town comes out smaller and says why, and if not one house fits it builds nothing.</p>
-<p><strong>Will it build over what is already there?</strong><br>A town goes around other towns and anything else already standing. A map is different: <code>/atlas map</code> replaces the whole box you give it.</p>
-<p><strong>Can players use it?</strong><br>It is a tool for staff and builders. The permission is off for players by default.</p>
-<p><strong>Can I take a town to another server?</strong><br>Yes. Export it as a schematic or a Litematica file and paste it there.</p>
+<li>Bedrock players can use it through Geyser: the preview is an outline of glass blocks and the brushes are a form. We tested it with a Bedrock bot, not on a phone.</li>
+</ul><h2>Coming from 2.0?</h2><p>The update is free. Your settings stay as they were, the new ones are added with their comments, and the old file is kept as <code>config.old.yml</code>. Towns built with 2.0 stay as they are, but their houses can't be rerolled.</p><h2>FAQ</h2><p><strong>Will it build over my players' houses?</strong><br>A town goes around anything already standing, and it leaves other people's ClaimsForge and DominionForge claims alone. A map is different: <code>/atlas map</code> replaces the whole box you give it.</p>
+<p><strong>Does it need a flat area?</strong><br>No. If the ground is mostly water or cliff the town comes out smaller and says why.</p>
+<p><strong>Can players use it?</strong><br>It is a tool for staff and builders. The permissions are off for players by default.</p>
+<p><strong>How much can I undo?</strong><br>Your last 10 big jobs and, apart, your last 60 small ones, such as brush strokes, until the server restarts. Dungeons and arenas can be taken away later, also after a restart.</p>
 <p></p>
 <p></p>
-<p>For questions or bug reports, use the discussion tab on this page or our Discord. Every update is announced on our Discord.</p><h2>Servers using AtlasForge</h2><p></p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>For questions or bug reports, ask on our Discord.</p><h2>Servers using AtlasForge</h2><p></p><h2>Keep reading</h2><ul class='sigue'><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Recipes · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -62,49 +62,101 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Recipes</h1><p>Commands to copy. Change the coordinates and the seed.</p>
-<h2 id="a-village-on-gentle-hills">A village on gentle hills</h2>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Recipes</h1><p>Commands to copy. Change the coordinates and the seed. Every one was run on Paper 1.21.11 as it is written here.</p>
+<p>The recipes with no coordinates build where you stand. If the ground does not suit, the chat says why (too much
+water, too steep) and nothing changes: walk a bit further and try again.</p>
+<h2 id="1-a-village-on-gentle-hills">1. A village on gentle hills</h2>
 <pre><code>/atlas map 0 0 240 240 1492 hills --height 14 --base 68 --snow none
 /atlas town 30 medieval 1492 --x 120 --z 120
 </code></pre>
-<h2 id="a-hillside-village-with-cellars">A hillside village with cellars</h2>
+<p>The map replaces what is there, from 0,0 to 240,240. <code>/atlas undo</code> twice puts it back. From the console, leave out the
+<code>/</code> and add <code>--world world</code> to both.</p>
+<h2 id="2-a-hillside-village-with-cellars">2. A hillside village with cellars</h2>
 <p>Steeper relief puts more houses over falling ground, and those get cellars.</p>
 <pre><code>/atlas map 0 0 240 240 77 hills --height 34 --base 68 --snow none
 /atlas town 25 medieval 77 --x 120 --z 120
 </code></pre>
-<h2 id="a-hamlet-in-the-snow">A hamlet in the snow</h2>
+<p>Two of the 25 plots are too steep for a house and come out as orchards.</p>
+<h2 id="3-a-hamlet-in-the-snow">3. A hamlet in the snow</h2>
 <pre><code>/atlas map 0 0 200 200 9 hills --height 16 --base 88 --snow 95
-/atlas town small nordic 9 --x 100 --z 100
+/atlas town small nordic 9 --x 100 --z 100 --snow always
 </code></pre>
 <p>Keep the relief to hills. On <code>mountains</code> nearly all the ground is too steep for a house, and the
 town says so and builds nothing.</p>
-<h2 id="a-ruined-town-for-an-adventure-map">A ruined town for an adventure map</h2>
+<h2 id="4-a-ruined-town-for-an-adventure-map">4. A ruined town for an adventure map</h2>
 <pre><code>/atlas town 20 --culture stone --state ruined --detail humble
 </code></pre>
-<h2 id="a-rich-market-town">A rich market town</h2>
+<h2 id="5-a-rich-market-town">5. A rich market town</h2>
 <pre><code>/atlas town large --culture mediterranean --detail rich
 </code></pre>
-<h2 id="look-before-you-build-then-fix-the-one-house-you-dont-like">Look before you build, then fix the one house you don't like</h2>
+<p>Fifty houses. It looks at about 330 blocks each way, and wants most of it dry.</p>
+<h2 id="6-look-before-you-build-then-fix-the-one-house-you-dont-like">6. Look before you build, then fix the one house you don't like</h2>
 <pre><code>/atlas town 40 --preview
 /atlas confirm
-/atlas reroll
 </code></pre>
-<h2 id="two-towns-side-by-side">Two towns side by side</h2>
-<p>Build the first, walk to the edge and build the second. It reads the first as ground already taken
-and goes around it.</p>
-<h2 id="take-a-town-to-another-world-or-another-tool">Take a town to another world or another tool</h2>
-<p>Select it with the WorldEdit wand, then:</p>
-<pre><code>/atlas export my-town
+<p>Then stand on the house, or in its yard:</p>
+<pre><code>/atlas reroll
 </code></pre>
-<p>The file in <code>plugins/AtlasForge/schematics/</code> opens in Axiom and WorldEdit. For Litematica add
-<code>--format litematic</code>.</p>
-<h2 id="a-mossy-riverbank">A mossy riverbank</h2>
+<h2 id="7-a-hamlet-that-grows-with-your-server">7. A hamlet that grows with your server</h2>
+<pre><code>/atlas town 5 nordic --grow
+/atlas town 15 --grow
+/atlas town 40 --grow
+</code></pre>
+<p>Run the second and the third days or months later, standing in the town. The houses that are already there stay.</p>
+<h2 id="8-a-second-quarter-beside-a-town">8. A second quarter beside a town</h2>
+<pre><code>/atlas town 20 japanese
+</code></pre>
+<p>Walk about 100 blocks to one side and run:</p>
+<pre><code>/atlas town 15 --extend
+</code></pre>
+<p>It keeps the style of the first and goes around its houses.</p>
+<h2 id="9-a-dungeon-with-a-boss-room">9. A dungeon with a boss room</h2>
+<pre><code>/atlas dungeon crypt 8 --preview
+/atlas confirm
+</code></pre>
+<p>Eight rooms, three of them with a challenge. For chests with loot, see <a href="dungeons.html#loot">Dungeons</a>.</p>
+<h2 id="10-a-koth-arena-that-repairs-itself">10. A KOTH arena that repairs itself</h2>
+<pre><code>/atlas arena koth castle medium --name hill
+/atlas arena reset hill
+</code></pre>
+<p>The first builds it and gives the corners of the capture zone for your KOTH plugin. Have your plugin run the second from the
+console when each match ends.</p>
+<h2 id="11-an-island-from-a-picture">11. An island from a picture</h2>
+<pre><code>/atlas map --image example-island.png --height 40
+</code></pre>
+<p>The picture comes with the plugin, in <code>plugins/AtlasForge/heightmaps</code>. Put yours next to it: dark is low and light is high.</p>
+<h2 id="12-a-river-and-a-lake">12. A river, and a lake</h2>
+<p>Stand high up, on a hill or a mountain, for the river. It runs down to the sea by itself.</p>
+<pre><code>/atlas river
+</code></pre>
+<p>The lake goes where you stand:</p>
+<pre><code>/atlas lake 12
+</code></pre>
+<h2 id="13-a-mossy-riverbank">13. A mossy riverbank</h2>
+<p>Select the bank with the WorldEdit wand and paint it. Then hold any item, which becomes the brush, and right click the ground
+to scatter flowers:</p>
 <pre><code>/atlas paint moss_block #flat #near[water,3]
 /atlas brush scatter --size 5 --block short_grass,fern,poppy --density 0.25
 </code></pre>
-<h2 id="a-cliff-that-fades-from-stone-to-deepslate">A cliff that fades from stone to deepslate</h2>
-<pre><code>/atlas gradient stone..deepslate --by y --blend noise
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<h2 id="14-a-cliff-that-fades-from-stone-to-deepslate">14. A cliff that fades from stone to deepslate</h2>
+<p>Select the cliff first. The second list is what may change, so trees and grass stay as they are.</p>
+<pre><code>/atlas gradient stone..deepslate stone,andesite,granite,diorite --by y --blend noise
+</code></pre>
+<h2 id="15-a-picture-of-your-town-for-your-page">15. A picture of your town for your page</h2>
+<p>Stand in the town, look the way the picture should look, and run the first. When it says the picture is saved, run the
+second.</p>
+<pre><code>/atlas render iso --size 3840
+/atlas render cut
+</code></pre>
+<p>The first draws it in 3D; the second slices it where you stand and shows the houses inside.</p>
+<h2 id="16-take-a-town-to-another-world-or-another-tool">16. Take a town to another world or another tool</h2>
+<p>Select it with the WorldEdit wand, then:</p>
+<pre><code>/atlas export my-town
+/atlas export my-town --format litematic
+/atlas export my-town --format datapack
+</code></pre>
+<p>The first opens in Axiom and WorldEdit, the second in Litematica, and the third works in a world with no plugins. They
+are in <code>plugins/AtlasForge/schematics/</code>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

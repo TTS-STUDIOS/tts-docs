@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Configuration reference · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -62,7 +62,7 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> AtlasForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>license-key</code>, <code>brush</code>.</p><pre class='config'><code># AtlasForge
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Configuration reference</h1><p>This is the <code>config.yml</code> AtlasForge writes on first start, comments included. Every key you see here is the key the plugin reads; there are no hidden ones. Change a value, reload, and it applies.</p><p class='atajo'>Top-level sections: <code>license-key</code>, <code>language</code>, <code>protection</code>, <code>modules</code>, <code>brush</code>, <code>jobs</code>, <code>limits</code>, <code>showcase</code>, <code>judge</code>, <code>preview</code>, <code>export</code>, <code>animation</code>, <code>dungeons</code>, <code>towns</code>.</p><pre class='config'><code># AtlasForge
 #
 # Cultures, pieces and palettes have their own files next to this one. This
 # file only holds what is about your copy of the plugin.
@@ -73,11 +73,169 @@
 # licence server cannot be reached, AtlasForge keeps running.
 license-key: &quot;&quot;
 
+# Language of the messages: auto (each player&#x27;s game language), en or es. Files are in
+# plugins/AtlasForge/lang/; copy one to add a language (it takes effect at restart). Missing
+# lines fall back to English.
+language: auto
+
+protection:
+  # Builders cannot place blocks inside a ClaimsForge or DominionForge claim that is not theirs.
+  claims: true
+  # Blocks used by custom-block plugins (note blocks, tripwire, mushroom blocks) are never overwritten.
+  custom-blocks: true
+  # Every block placed is logged in CoreProtect under the builder (user #atlas-&lt;name&gt;).
+  coreprotect: true
+
+modules:
+  # Switch a group of commands off by setting it to false; it disappears from tab
+  # completion and answers that it is off. confirm, cancel, undo and help always stay.
+  terrain: true   # terrain, map, render, erode, noises, tree, biome
+  paint: true     # paint, gradient, texture, palette, brush
+  towns: true     # town, house, roof, reroll, judge, culture, piece
+  kits: true      # kit
+  dungeons: true  # dungeon
+  arenas: true    # arena
+  paths: true     # mark, clearmarks, road, river, lake
+  export: true    # export
+
 brush:
   # Biggest radius /atlas brush accepts on this server, 0.5 to 50. Lower it if big
   # strokes lag your server.
   max-size: 50
-</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+
+jobs:
+  # How many building jobs run at the same time on the whole server. The rest wait
+  # in a queue and each player is told their place. 1 is the gentlest, 2 the default.
+  max-parallel: 2
+
+limits:
+  # Most blocks one paint, gradient, erode, texture or map job may cover. A bigger
+  # selection is refused with a message; people can do it in pieces.
+  max-blocks-per-job: 50000000
+  # Memory one building job may hold of blocks waiting to be written. A big town
+  # past this is written out in neighbourhoods (tile by tile) instead of all at once.
+  max-memory-mb-per-job: 256
+
+showcase:
+  # Half side, in blocks, of the valley /atlas showcase raises around the player (40-200).
+  # It shrinks by itself if the area would pass limits.max-blocks-per-job.
+  radius: 80
+
+judge:
+  # Seconds a player waits between two judgements (the verdict is worked out off the main thread).
+  cooldown-seconds: 30
+
+preview:
+  # Most glass pieces and most held chunks one preview may use; the rest is left out.
+  max-pieces: 3000
+  max-chunks: 1500
+  # Bedrock players (Geyser/Floodgate) cannot see glass displays: they get a fake glass outline instead.
+  bedrock-outline: true
+
+export:
+  # Most files and most megabytes each of schematics/ and renders/ may hold; 0 = no limit.
+  max-files: 200
+  max-mb: 1024
+
+animation:
+  # Towns rise layer by layer from the ground up, with dust and a stone sound. --instant skips it.
+  enabled: true
+  blocks-per-tick: 4000
+  # If the server&#x27;s average tick is slower than this many ms, the rest is placed at once.
+  skip-above-mspt: 40
+  effects: true
+  # Sends the chunks of a finished building again to the players who can see it, this many per tick.
+  # The game does not need it. Turn it on (2 is enough) only if your players see missing blocks
+  # that come back when they rejoin. 0 = off.
+  repaint-chunks-per-tick: 0
+
+dungeons:
+  # Challenge rooms: levers to pull in order (shortest light to tallest), guards to beat and
+  # floors that shoot darts. They open the gates that seal the boss and other rooms.
+  # /atlas dungeon --challenges 0 to 8 overrides it for one dungeon.
+  challenges: true
+  # Minutes after the last gate opened until the challenges are ready again, once nobody is
+  # inside. 0 = they stay solved until /atlas dungeon reset.
+  reset-minutes: 30
+  # Nobody breaks levers, closed gates or loot chests with a pickaxe or an explosion. Builders in
+  # creative still can.
+  protect: true
+  # Guards drop nothing and give no experience, so nobody farms them. true = their usual drops.
+  guard-drops: false
+  loot:
+    # Off: dungeon chests are plain empty chests. On: each player who opens one gets their own
+    # contents, rolled from loot.yml, and finds what they left when they come back.
+    enabled: false
+    # Hours until a chest fills up again for the same player. 0 = once per player, ever.
+    refill-hours: 0
+
+towns:
+  # Snow on roofs, streets and yards: auto (each house by the ground and the biome
+  # under its own roof), always or never.
+  # /atlas town --snow always|never overrides it for one town.
+  snow: auto
+  # Street layout: organic (follows the ground), grid, radial, road or harbor. /atlas town --layout grid|radial|road|harbor overrides it.
+  layout: organic
+
+kits:
+  # Your own builds, brought in with /atlas kit import. Of every 100 houses in a town, how many are
+  # yours. /atlas town --kits off|only|50 overrides it for one town.
+  share: 40
+  # Of every 100 ordinary dungeon rooms, how many are yours (only builds imported as a room).
+  rooms-share: 40
+  # Longest side a schematic may have to be imported. 64 at most.
+  max-side: 48
+
+villagers:
+  # Most villagers one town may get, and most AtlasForge villagers in one world.
+  # max-per-town never goes over 60, even if you write a higher number.
+  max-per-town: 40
+  max-per-world: 400
+  # false = townsfolk without a trade (they only walk around and talk).
+  trading: true
+
+life:
+  # Most animals one town may get from /atlas town --life.
+  max-animals: 40
+
+living-world:
+  # Towns, ruins and dungeons that appear on their own ahead of players who explore, on land
+  # nobody has lived on. Off by default. /atlas living on switches it on for the world you stand
+  # in, /atlas living list says where they are and /atlas living remove takes one away.
+  # Try it on a copy of your map first.
+  enabled: false
+  # Worlds it works in. Only overworlds: nothing appears in the Nether or the End.
+  worlds: [world]
+  # One structure at most in every square of this many blocks (320 or more). Smaller = more of them.
+  spacing: 640
+  # At least this many seconds between one structure and the next (10 or more).
+  every-seconds: 30
+  # Most structures one world may get.
+  max-per-world: 100
+  # Never closer than this many blocks to a player (32 to 256) or to the world&#x27;s spawn.
+  away-from-players: 64
+  away-from-spawn: 400
+  # Nothing starts while the server&#x27;s average tick is slower than this many ms.
+  skip-above-mspt: 35
+  # Most milliseconds of each tick it may use to look the land over and settle villagers (0.1 to 20).
+  # Lower = lighter, but each structure takes longer to appear.
+  max-ms-per-tick: 1.0
+  # How often each kind comes up; 0 = never. Dungeon chests are empty unless dungeons.loot.enabled is true.
+  kinds:
+    town: 5
+    ruins: 3
+    dungeon: 2
+  # Houses in a town, 3 to 25. Ruins have about half.
+  houses: &quot;4-12&quot;
+  # Villagers in the towns (villagers.max-per-town and trading apply too).
+  villagers: true
+  # Land where players have spent more minutes than this is left alone. Land inside a WorldGuard
+  # region or a ClaimsForge, DominionForge or GriefPrevention claim is always left alone, and so
+  # is any place with a chest, a bed, a sign or a structure of the game.
+  untouched-minutes: 2
+  # Empty = each biome has its own styles (desert, snow, swamp...). Or name them: [medieval, nordic]
+  cultures: []
+</code></pre><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

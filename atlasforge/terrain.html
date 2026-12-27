@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AtlasForge — Terrain · TTS-Studio docs</title>
-<meta name="description" content="Furnished towns that follow the ground they stand on">
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <li><a class='' href='../shopforge/index.html'>ShopForge</a>
 </li>
 <li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
-<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
 </li>
 <li><a class='' href='../tradeforge/index.html'>TradeForge</a>
 </li>
@@ -78,7 +78,11 @@ about 200 million blocks and takes a little over a minute from the console.</p>
 <tbody>
 <tr>
 <td><code>terrain</code></td>
-<td>a kind of relief: <code>hills</code>, <code>mountains</code>, <code>rolling</code>, <code>plateau</code>, <code>mesa</code>, <code>dunes</code>, <code>islands</code>, <code>archipelago</code> and more; <code>/atlas noises</code> lists them</td>
+<td>a kind of relief: <code>hills</code>, <code>mountains</code>, <code>rolling</code>, <code>plateau</code>, <code>mesa</code>, <code>dunes</code>, <code>islands</code>, <code>archipelago</code> and the ones below; <code>/atlas noises</code> lists all 28</td>
+</tr>
+<tr>
+<td><code>--ground</code></td>
+<td>what it is made of: <code>green</code>, <code>desert</code>, <code>badlands</code>, <code>volcanic</code>, <code>ice</code> or <code>moon</code>. Each relief brings its own</td>
 </tr>
 <tr>
 <td><code>--height</code></td>
@@ -90,17 +94,123 @@ about 200 million blocks and takes a little over a minute from the console.</p>
 </tr>
 <tr>
 <td><code>--sea</code></td>
-<td>sea level, or -1000 for no sea</td>
+<td>sea level, or -1000 for no sea; <code>moon</code> ground has none unless you ask</td>
+</tr>
+<tr>
+<td><code>--rivers</code></td>
+<td>how many rivers run down from the heights, 0 to 12</td>
+</tr>
+<tr>
+<td><code>--image</code></td>
+<td>a picture of yours instead of a relief; see below</td>
 </tr>
 <tr>
 <td><code>--snow</code></td>
-<td>the height snow starts at, or <code>none</code></td>
+<td>the height snow starts at, or <code>none</code>; on <code>volcanic</code> ground the dark rock starts at 40 % of the height instead</td>
 </tr>
 </tbody>
 </table>
-<p>For a map a town will sit on, gentle relief and no snow work best:</p>
+<p>Where you can walk up, the ground is grass, sand or whatever the map is made of; where it is nearly a
+wall, it is rock: stone and andesite on green maps, terracotta in the badlands, sandstone in the desert.</p>
+<table>
+<thead>
+<tr>
+<th>Relief</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canyons</code></td>
+<td>flat tableland cut by deep, stepped gorges with a river at the bottom</td>
+</tr>
+<tr>
+<td><code>fjords</code></td>
+<td>snowy ranges split by long arms of sea</td>
+</tr>
+<tr>
+<td><code>buttes</code></td>
+<td>lone flat-topped rocks over a desert</td>
+</tr>
+<tr>
+<td><code>volcano</code></td>
+<td>big cones with a lake of lava in the crater</td>
+</tr>
+<tr>
+<td><code>atolls</code></td>
+<td>low rings of land around shallow lagoons</td>
+</tr>
+<tr>
+<td><code>glacier</code></td>
+<td>a wide tongue of cracked ice between peaks</td>
+</tr>
+<tr>
+<td><code>karst</code></td>
+<td>steep, round-topped towers standing in shallow water</td>
+</tr>
+<tr>
+<td><code>badlands</code></td>
+<td>banded terracotta ridges and dry gullies</td>
+</tr>
+<tr>
+<td><code>craters</code></td>
+<td>impact craters, large and small, on grey ground</td>
+</tr>
+<tr>
+<td><code>sinkholes</code></td>
+<td>green tableland with sheer round holes, some with water</td>
+</tr>
+<tr>
+<td><code>cliffs</code></td>
+<td>high land that drops sheer into the sea, with rock stacks off the coast</td>
+</tr>
+<tr>
+<td><code>valleys</code></td>
+<td>long valleys side by side, with a river in each</td>
+</tr>
+<tr>
+<td><code>barchans</code></td>
+<td>crescent dunes, all facing the same wind</td>
+</tr>
+<tr>
+<td><code>terraces</code></td>
+<td>hills cut into narrow steps you can walk up</td>
+</tr>
+</tbody>
+</table>
+<p>One volcano is about 250 blocks wide, so give it a map of 400×400 or more. A canyon map to start from:</p>
+<pre><code>/atlas map -200 -200 200 200 2026 canyons --height 80
+</code></pre>
+<p>Rivers are born high up and run downhill until they meet the sea, another river or a hollow with no
+way out, which they fill. Hollows on the way become lakes. Green hills with four of them:</p>
+<pre><code>/atlas map 0 0 383 383 21 hills --rivers 4
+</code></pre>
+<p>If the map has no room for that many, you get fewer and it says so. For a map a town will sit on, gentle relief and no snow work best:</p>
 <pre><code>/atlas map 700 700 940 940 1492 hills --height 14 --base 68 --snow none
 </code></pre>
+<h3 id="from-your-own-picture">From your own picture</h3>
+<p>Drop a PNG or JPG in <code>plugins/AtlasForge/heightmaps</code>; no restart needed. Dark is low, light is high.</p>
+<pre><code>/atlas map --image example-island.png --height 60
+/atlas map -512 -512 511 511 --image example-island.png --height 120
+</code></pre>
+<p>The first one builds it around you, one block per pixel. The second fits it to the box you give, and slopes
+stay smooth when the picture is smaller than the map. <code>example-island.png</code> comes with the plugin.</p>
+<ul>
+<li>The top of the picture is the north.</li>
+<li>The darkest shade in it ends up at <code>--base</code> and the lightest at <code>--base</code> plus <code>--height</code>, whatever the shades are.</li>
+<li>
+<p>The sea is where it is on any other map, a bit under a quarter of the way up. <code>--sea</code> moves it, and <code>--sea -1000</code>
+takes it away. To meet the sea of a normal world, <code>--base 50 --sea 62</code>.</p>
+</li>
+<li>
+<p>Transparent pixels are left alone: what is there stays.</p>
+</li>
+<li>16-bit PNGs work and give finer slopes. Up to 16,400 pixels a side.</li>
+<li><code>--ground</code>, <code>--snow</code>, <code>--rivers</code> and <code>--around</code> work as usual, and <code>/atlas undo</code> puts the land back.</li>
+<li>For a map in several pieces, cut every piece with a black pixel and a white one, or their heights will not match.</li>
+<li>A space in the file name is written as <code>_</code> in the command.</li>
+</ul>
+<p>From the console, give the four coordinates.</p>
 <h2 id="relief-inside-a-selection">Relief inside a selection</h2>
 <pre><code>/atlas terrain &lt;noise&gt; &lt;block&gt; [height] [zoom] [seed]
 </code></pre>
@@ -108,14 +218,152 @@ about 200 million blocks and takes a little over a minute from the console.</p>
 <h2 id="erosion">Erosion</h2>
 <pre><code>/atlas erode &lt;mode&gt; [strength] [passes]
 </code></pre>
-<p>Modes: <code>smooth</code>, <code>melt</code>, <code>fill</code>, <code>lift</code>, <code>float</code>. Strength 1 flattens and 10 barely touches.</p>
-<h2 id="roads-and-rivers">Roads and rivers</h2>
+<p>Works on the WorldEdit selection. Strength 1 does the most and 10 barely touches.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>smooth</code>, <code>melt</code>, <code>fill</code>, <code>lift</code>, <code>float</code></td>
+<td>block by block: round off, take away, close holes, grow, clear floating bits</td>
+</tr>
+<tr>
+<td><code>water</code></td>
+<td>rain cuts gullies in the slopes and leaves soft ground at the foot</td>
+</tr>
+<tr>
+<td><code>wind</code></td>
+<td>scours grooves and piles the ground up in the lee; it blows the way you look</td>
+</tr>
+<tr>
+<td><code>glacier</code></td>
+<td>opens the valleys into wide troughs with steep sides and a stony floor</td>
+</tr>
+<tr>
+<td><code>coast</code></td>
+<td>the sea eats into the shore: beaches in front, cliffs behind. Take some water into the selection</td>
+</tr>
+<tr>
+<td><code>thermal</code></td>
+<td>cliffs crumble and the rubble gathers at the foot</td>
+</tr>
+</tbody>
+</table>
+<p>The last five shape whole hillsides, so they need a selection of 16×16 or more; 100×100 and up looks
+best. They keep what is built, the trees and the shape of the ground at the border of the selection.</p>
+<h2 id="rivers-and-lakes">Rivers and lakes</h2>
+<pre><code>/atlas river [block] [width] [depth]
+/atlas lake [size] [depth] [block]
+</code></pre>
+<p>Stand on a hill and run <code>/atlas river</code>: it is born there, thin, and grows on its way down to the sea.
+It goes round builds and fells the trees in its bed. On a very steep slope it is born a little lower
+than where you stand, to avoid a trench. With two or more marks it runs through them instead, always
+downhill and with the same width; <code>/atlas clearmarks</code> forgets them.</p>
+<p>It goes round builds and round land claimed by somebody else (ClaimsForge, DominionForge). When the only
+way to the sea is a deep trench through a hill, it ends in a small lake instead, or asks you to try
+another slope. A river through your own marks goes where you say.</p>
+<p><code>/atlas lake</code> digs one where you stand, level and closed all round, even on a slope.</p>
+<h2 id="roads">Roads</h2>
 <p>Walk the route and run <code>/atlas mark</code> at each point, then:</p>
 <pre><code>/atlas road &lt;block&gt; [width] [thickness]
-/atlas river &lt;block&gt; [width] [depth]
 </code></pre>
-<p>The road is laid over the terrain along a curve through the marks; the river is dug through them.
-<code>/atlas clearmarks</code> starts over.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+<p>The road is laid over the terrain along a curve through the marks.
+<code>/atlas clearmarks</code> starts over.</p>
+<h2 id="trees">Trees</h2>
+<pre><code>/atlas tree [kinds] [height] [seed]
+/atlas brush tree [size] [kinds]
+</code></pre>
+<p><code>/atlas tree</code> grows one where you look. Every tree is new; the message gives its seed, and the same
+seed with the same height grows the same tree again.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it looks like</th>
+<th>Its own height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oak</code></td>
+<td>round, on thick limbs</td>
+<td>9 to 15</td>
+</tr>
+<tr>
+<td><code>birch</code></td>
+<td>slim and light</td>
+<td>9 to 15</td>
+</tr>
+<tr>
+<td><code>spruce</code></td>
+<td>a dark cone, layer on layer</td>
+<td>12 to 24</td>
+</tr>
+<tr>
+<td><code>pine</code></td>
+<td>bare trunk, flat tufts at the top</td>
+<td>14 to 24</td>
+</tr>
+<tr>
+<td><code>cypress</code></td>
+<td>a narrow flame</td>
+<td>9 to 18</td>
+</tr>
+<tr>
+<td><code>willow</code></td>
+<td>wide, with leaves hanging almost to the ground</td>
+<td>9 to 14</td>
+</tr>
+<tr>
+<td><code>cherry</code></td>
+<td>several trunks under a pink cloud</td>
+<td>8 to 13</td>
+</tr>
+<tr>
+<td><code>acacia</code></td>
+<td>leaning, with flat crowns</td>
+<td>8 to 13</td>
+</tr>
+<tr>
+<td><code>baobab</code></td>
+<td>a very thick trunk and a small crown</td>
+<td>14 to 22</td>
+</tr>
+<tr>
+<td><code>palm</code></td>
+<td>curved, with fronds</td>
+<td>8 to 14</td>
+</tr>
+<tr>
+<td><code>jungle</code></td>
+<td>a giant with buttress roots</td>
+<td>22 to 34</td>
+</tr>
+<tr>
+<td><code>dead</code></td>
+<td>bare branches</td>
+<td>7 to 13</td>
+</tr>
+</tbody>
+</table>
+<p><code>--height</code> takes 5 to 48. Name several with commas, or <code>any</code> for all of them:</p>
+<pre><code>/atlas brush tree 20 oak,birch,dead
+</code></pre>
+<p>Up to size 2 the brush grows one tree per click, on whatever you point at. From 3 on it plants a grove
+that wide, with room between the crowns, and only where a tree would grow: soil, or sand for palms,
+acacias, baobabs and dead trees. Trees never go through a build: what does not fit is left out, and if
+most of it does not fit, nothing is planted.</p>
+<h2 id="biomes">Biomes</h2>
+<pre><code>/atlas biome &lt;biome&gt;
+/atlas brush biome [size] &lt;biome&gt;
+</code></pre>
+<p>The first one takes the WorldEdit selection and the second paints by hand. Both reach from a little under
+the ground up to the sky, so caves keep their biome. The game stores biomes in cells of 4×4 blocks and
+blends the colours at the edge. The mobs, the snow and the rain of the new biome come with it.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
 </div>
 <div id="resultados" hidden></div>
 <footer class="pie">

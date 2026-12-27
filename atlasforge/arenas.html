@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtlasForge — Arenas · TTS-Studio docs</title>
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Arenas</h1><pre><code>/atlas arena &lt;koth|conquest|duel&gt; [theme] [small|medium|large] [--name hill] [--seed n] [--preview]
+</code></pre>
+<p>A sunken arena around you, with stands, gates and cover. Every side gets the same ground, so nobody starts
+with an advantage.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Sides</th>
+<th>Across, small / medium / large</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>koth</code></td>
+<td>4, one zone in the middle</td>
+<td>51 / 59 / 73 blocks</td>
+</tr>
+<tr>
+<td><code>conquest</code></td>
+<td>2, three zones in a line</td>
+<td>59 / 71 / 87 blocks</td>
+</tr>
+<tr>
+<td><code>duel</code></td>
+<td>2, no zone</td>
+<td>37 / 43 / 51 blocks</td>
+</tr>
+</tbody>
+</table>
+<p>Themes: <code>castle</code>, <code>desert</code>, <code>nether</code>, <code>jungle</code>, <code>ice</code> and <code>end</code>.</p>
+<p>It wants fairly dry and level ground: no more than 12% water and 18 blocks between the lowest and the highest point. If the
+place does not work, the chat gives the figure and nothing is built.</p>
+<h2 id="connecting-it-to-your-koth-plugin">Connecting it to your KOTH plugin</h2>
+<p>AtlasForge builds the arena; your event plugin runs the match. When it finishes, the chat and the console give the
+corners of each capture zone and where each side starts, ready to copy:</p>
+<pre><code>Arena hill done. 15,928 blocks in 448 ms. Seed 5916133332353883.
+ • Capture zone: 997,65,297 to 1003,68,303
+ • Where each side starts: 1020,64,300  1000,64,320  980,64,300  1000,64,280
+</code></pre>
+<h2 id="after-a-match">After a match</h2>
+<pre><code>/atlas arena reset hill
+</code></pre>
+<p>Puts the arena back as it was built and clears arrows and dropped items. It touches nothing outside the arena, and it
+works from the console, so your event plugin can run it when the match ends.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/atlas arena list</code></td>
+<td>Every arena, with its type, theme and place</td>
+</tr>
+<tr>
+<td><code>/atlas arena reset [name]</code></td>
+<td>Like new. Without a name, the nearest one</td>
+</tr>
+<tr>
+<td><code>/atlas arena undo [name]</code></td>
+<td>Takes it away and brings the ground back</td>
+</tr>
+</tbody>
+</table><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtlasForge — Your own builds · TTS-Studio docs</title>
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Your own builds</h1><p>Turn a schematic into something AtlasForge builds with: houses and buildings for its towns, street
+pieces, and rooms for its dungeons.</p>
+<h2 id="bringing-one-in">Bringing one in</h2>
+<p>Leave the file in <code>plugins/AtlasForge/schematics/</code> (or in FastAsyncWorldEdit's own folder) and run:</p>
+<pre><code>/atlas kit import &lt;schematic&gt; [house|building|piece|room]
+</code></pre>
+<p>Spaces in the file name become <code>_</code>; tab lists the files. A folder name ending in <code>/</code> imports
+everything inside it, and <code>folder/file</code> only that one.</p>
+<p>AtlasForge finds the front door and turns it to the street. Grass and dirt around the build are left
+behind, and their height tells it what sits level with the street. Cellars go underground. It tells
+you which side it took as the front; if it is not the right one:</p>
+<pre><code>/atlas kit import &lt;schematic&gt; --front west --overwrite
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What happens with it</th>
+<th>Largest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>house</code></td>
+<td>Towns mix it in with their own houses</td>
+<td>34 blocks a side in a town</td>
+</tr>
+<tr>
+<td><code>building</code></td>
+<td>The same, but once per town</td>
+<td>34 blocks a side in a town</td>
+</tr>
+<tr>
+<td><code>piece</code></td>
+<td>Stands in for a street or yard piece; say which with <code>--piece bench</code></td>
+<td>11×11, 16 high</td>
+</tr>
+<tr>
+<td><code>room</code></td>
+<td>Furnishes ordinary dungeon rooms; its chests and spawners work like the others</td>
+<td>9×9, 5 high</td>
+</tr>
+</tbody>
+</table>
+<p>Without a kind, AtlasForge picks one from the size. Other options: <code>--name</code>, <code>--weight 1-100</code> (how
+often it comes out), <code>--culture medieval,nordic</code> (only in those styles),
+<code>--climate cold|temperate|warm|any</code>.</p>
+<p><code>/atlas kit place &lt;build&gt;</code> puts one down in front of you, and <code>/atlas undo</code> takes it away.
+<code>/atlas kit list</code>, <code>info</code> and <code>remove</code> do what they say; removed builds are kept in <code>kits/removed</code>.</p>
+<h2 id="climate">Climate</h2>
+<p>Each house, building or piece goes to the towns of its climate. AtlasForge works it out from the blocks when you
+import it and tells you: sand, sandstone and terracotta are <code>warm</code>; snow, ice and spruce are <code>cold</code>; anything else
+is <code>temperate</code>. If it is not what you want, import it with <code>--climate</code> or change <code>climate:</code> in its file. <code>any</code> goes
+everywhere. A town takes the climate most of its land has: deserts, badlands and savannas are warm; snowy and
+taiga biomes and windswept hills are cold.</p>
+<p>Naming builds with <code>--kits</code> skips the climate.</p>
+<h2 id="in-towns">In towns</h2>
+<p>Of every 100 houses, <code>kits.share</code> in <code>config.yml</code> are yours (40). For one town:</p>
+<pre><code>/atlas town 20 --kits off
+/atlas town 20 --kits 75
+/atlas town 20 --kits red-barn,round-tower
+</code></pre>
+<p>The same house comes out three times at most in a town of up to 31 houses, and once more for every 8 houses from
+there on, so few builds do not turn into rows of copies. <code>--kits only</code> lifts that limit.</p>
+<p>They get their own plot, path, yard and foundations on a slope. <code>/atlas reroll</code> swaps one for
+another, and a town that grows keeps the ones it has.</p>
+<p>Each build has a file in <code>plugins/AtlasForge/kits/</code> with its front, the layer level with the street,
+its weight and its styles. Change it and run <code>/atlas kit reload</code>.</p>
+<h2 id="what-is-left-out">What is left out</h2>
+<ul>
+<li>Command blocks, structure blocks and jigsaws, unless an operator adds <code>--commands</code>.</li>
+<li>What chests, barrels and shulker boxes had inside.</li>
+<li>Signs that run something when clicked lose their text. Other signs, banners and heads keep theirs.</li>
+<li>Item frames, armour stands, paintings and mobs.</li>
+</ul>
+<h2 id="sharing-them">Sharing them</h2>
+<pre><code>/atlas kit pack &lt;file&gt; [builds]
+/atlas kit install &lt;file&gt;
+</code></pre>
+<p><code>pack</code> writes one <code>.atlaskit</code> file in <code>plugins/AtlasForge/kit-packs/</code>. On the other server, leave it
+in the same folder and run <code>install</code>. What you already have stays as it is unless you add
+<code>--overwrite</code>. Share only what you built: most builds for sale do not allow passing them on.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

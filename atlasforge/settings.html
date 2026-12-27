@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtlasForge — Settings and permissions · TTS-Studio docs</title>
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Settings and permissions</h1><h2 id="the-menu">The menu</h2>
+<p><code>/atlas</code> on its own opens a menu: three sizes of town, their styles, the brushes, the queue and undo. A click on a
+town shows it in glass first.</p>
+<h2 id="updating">Updating</h2>
+<p>When you update from an older version, the settings that are new are added to your <code>config.yml</code> with their
+comments, and yours stay as they were. The previous file is kept as <code>config.old.yml</code>.</p>
+<h2 id="permissions">Permissions</h2>
+<p>All of them default to op.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atlasforge.use</code></td>
+<td>Everything below except <code>living</code> and <code>anywhere</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.town</code></td>
+<td><code>town</code>, <code>reroll</code>, <code>judge</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.house</code></td>
+<td><code>house</code>, <code>roof</code>, <code>piece</code>, <code>culture</code>, <code>kit</code>, <code>dungeon</code>, <code>arena</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.terrain</code></td>
+<td><code>map</code>, <code>terrain</code>, <code>erode</code>, <code>road</code>, <code>river</code>, <code>lake</code>, <code>mark</code>, <code>tree</code>, <code>biome</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.paint</code></td>
+<td><code>paint</code>, <code>gradient</code>, <code>texture</code>, <code>brush</code>, <code>brushes</code>, <code>palette</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.export</code></td>
+<td><code>export</code>, <code>render</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.living</code></td>
+<td><code>living</code></td>
+</tr>
+<tr>
+<td><code>atlasforge.anywhere</code></td>
+<td>Typed coordinates and other worlds. It skips WorldGuard regions and FAWE limits, so builders should not have it</td>
+</tr>
+</tbody>
+</table>
+<p><code>help</code>, <code>info</code>, <code>undo</code>, <code>confirm</code> and <code>cancel</code> come with any of the first six. Tab only offers what the player may run.</p>
+<h2 id="configyml">config.yml</h2>
+<p>Restart the server after a change.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>language</code></td>
+<td><code>auto</code></td>
+<td>Each player's game language, or <code>en</code> or <code>es</code> for everybody</td>
+</tr>
+<tr>
+<td><code>modules.*</code></td>
+<td><code>true</code></td>
+<td>Switches a group of commands off</td>
+</tr>
+<tr>
+<td><code>protection.claims</code></td>
+<td><code>true</code></td>
+<td>No building in ClaimsForge or DominionForge claims that belong to someone else</td>
+</tr>
+<tr>
+<td><code>protection.custom-blocks</code></td>
+<td><code>true</code></td>
+<td>Leaves the blocks of custom-block plugins alone</td>
+</tr>
+<tr>
+<td><code>protection.coreprotect</code></td>
+<td><code>true</code></td>
+<td>Logs every block under the builder, as <code>#atlas-&lt;name&gt;</code></td>
+</tr>
+<tr>
+<td><code>jobs.max-parallel</code></td>
+<td><code>2</code></td>
+<td>Jobs that build at once. The rest wait in a queue</td>
+</tr>
+<tr>
+<td><code>limits.max-blocks-per-job</code></td>
+<td><code>50000000</code></td>
+<td>Biggest paint, gradient, erosion or map</td>
+</tr>
+<tr>
+<td><code>limits.max-memory-mb-per-job</code></td>
+<td><code>256</code></td>
+<td>Past this, a town is written in parts</td>
+</tr>
+<tr>
+<td><code>brush.max-size</code></td>
+<td><code>50</code></td>
+<td>Biggest brush radius</td>
+</tr>
+<tr>
+<td><code>animation.enabled</code></td>
+<td><code>true</code></td>
+<td>Towns rise layer by layer. <code>--instant</code> skips it for one town</td>
+</tr>
+<tr>
+<td><code>animation.blocks-per-tick</code></td>
+<td><code>4000</code></td>
+<td>How fast they rise</td>
+</tr>
+<tr>
+<td><code>animation.skip-above-mspt</code></td>
+<td><code>40</code></td>
+<td>On a server slower than this, the rest is placed at once</td>
+</tr>
+<tr>
+<td><code>preview.bedrock-outline</code></td>
+<td><code>true</code></td>
+<td>Bedrock players see an outline of glass blocks instead of the floating glass</td>
+</tr>
+<tr>
+<td><code>towns.snow</code></td>
+<td><code>auto</code></td>
+<td>See <a href="towns.html#snow">Towns</a></td>
+</tr>
+<tr>
+<td><code>towns.layout</code></td>
+<td><code>organic</code></td>
+<td>Street layout when <code>--layout</code> is not given</td>
+</tr>
+<tr>
+<td><code>villagers.max-per-town</code></td>
+<td><code>40</code></td>
+<td>Villagers in one town, 60 at most even if you write a higher number. <code>max-per-world</code> is 400</td>
+</tr>
+<tr>
+<td><code>dungeons.*</code></td>
+<td></td>
+<td>See <a href="dungeons.html">Dungeons</a></td>
+</tr>
+<tr>
+<td><code>kits.*</code></td>
+<td></td>
+<td>See <a href="your-builds.html">Your builds</a></td>
+</tr>
+<tr>
+<td><code>living-world.*</code></td>
+<td>off</td>
+<td>See <a href="living-world.html">Living world</a></td>
+</tr>
+<tr>
+<td><code>export.max-files</code>, <code>export.max-mb</code></td>
+<td><code>200</code>, <code>1024</code></td>
+<td>How much <code>schematics/</code> and <code>renders/</code> may hold</td>
+</tr>
+</tbody>
+</table>
+<h2 id="languages">Languages</h2>
+<p><code>plugins/AtlasForge/lang/</code> has <code>en.yml</code> and <code>es.yml</code>. Copy one to <code>fr.yml</code>, translate it and restart: players with
+the game in French get it. Lines you leave out come in English.</p>
+<h2 id="if-the-server-is-small">If the server is small</h2>
+<ul>
+<li><code>jobs.max-parallel: 1</code>, so two builders never build at once.</li>
+<li><code>animation.blocks-per-tick: 1500</code>, for towns that rise more slowly.</li>
+<li><code>brush.max-size: 15</code> and a lower <code>limits.max-blocks-per-job</code>.</li>
+</ul>
+<h2 id="lite">Lite</h2>
+<p>AtlasForge Lite is a separate free jar: towns of up to 20 houses in <code>medieval</code> and <code>nordic</code>, with preview, reroll and undo.
+To move to the full version, change the jar and delete <code>config.yml</code>, so the full one is written. Towns made with Lite stay,
+and <code>/atlas reroll</code> still works on them.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='dungeons.html'>Dungeons</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>

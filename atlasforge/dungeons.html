@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AtlasForge — Dungeons · TTS-Studio docs</title>
+<meta name="description" content="Towns, dungeons, arenas and terrain on the ground you already have">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head><body>
+<a class="saltar" href="#principal">Skip to content</a>
+<header class="cabecera">
+  <a class="marca" href="../index.html"><span class="glifo">&#9670;</span> TTS-STUDIO <em>docs</em></a>
+  <input id="buscar" type="search" placeholder="Search the docs" autocomplete="off">
+  <a class="cta" href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">Discord</a>
+  <button id="menu" aria-label="Menu">&#9776;</button>
+</header>
+<div class="disposicion">
+  <nav class="lateral" id="lateral"><a class='nav-inicio' href='../index.html'>All plugins</a>
+<p class='nav-grupo'>Server</p><ul class='nav-lista'><li><a class='' href='../ttscore/index.html'>TTSCore</a>
+</li></ul>
+<p class='nav-grupo'>Paid</p><ul class='nav-lista'>
+<li><a class='' href='../dominionforge/index.html'>DominionForge</a>
+</li>
+<li><a class='' href='../skillsrpg/index.html'>SkillsRPG</a>
+</li>
+<li><a class='' href='../questforge/index.html'>QuestForge</a>
+</li>
+<li><a class='' href='../shopforge/index.html'>ShopForge</a>
+</li>
+<li><a class=' activo' href='../atlasforge/index.html'>AtlasForge</a>
+<ul class='nav-sub'><li><a href='../atlasforge/commands.html'>Commands and permissions</a></li><li><a href='../atlasforge/config.html'>Configuration reference</a></li><li><a href='../atlasforge/arenas.html'>Arenas</a></li><li><a href='../atlasforge/console.html'>Running it without a player</a></li><li><a href='../atlasforge/dungeons.html'>Dungeons</a></li><li><a href='../atlasforge/export.html'>Getting it out</a></li><li><a href='../atlasforge/houses.html'>Houses, roofs and pieces</a></li><li><a href='../atlasforge/living-world.html'>Living world</a></li><li><a href='../atlasforge/painting.html'>Painting</a></li><li><a href='../atlasforge/recipes.html'>Recipes</a></li><li><a href='../atlasforge/settings.html'>Settings and permissions</a></li><li><a href='../atlasforge/terrain.html'>Terrain</a></li><li><a href='../atlasforge/towns.html'>Towns</a></li><li><a href='../atlasforge/your-builds.html'>Your own builds</a></li><li><a href='../atlasforge/changelog.html'>Changelog</a></li></ul>
+</li>
+<li><a class='' href='../tradeforge/index.html'>TradeForge</a>
+</li>
+<li><a class='' href='../itemforge/index.html'>ItemForge</a>
+</li>
+</ul>
+<p class='nav-grupo'>Free</p><ul class='nav-lista'>
+<li><a class='' href='../combatlogger/index.html'>CombatLogger</a>
+</li>
+<li><a class='' href='../claimsforge/index.html'>ClaimsForge</a>
+</li>
+<li><a class='' href='../crateforge/index.html'>CrateForge</a>
+</li>
+<li><a class='' href='../enchantsforge/index.html'>EnchantsForge</a>
+</li>
+<li><a class='' href='../smarthomes/index.html'>SmartHomes</a>
+</li>
+<li><a class='' href='../safertp/index.html'>SafeRTP</a>
+</li>
+<li><a class='' href='../particleforge/index.html'>ParticleForge</a>
+</li>
+<li><a class='' href='../chattychannels/index.html'>ChattyChannels</a>
+</li>
+<li><a class='' href='../betterdeathmessages/index.html'>BetterDeathMessages</a>
+</li>
+<li><a class='' href='../afkguard/index.html'>AfkGuard</a>
+</li>
+<li><a class='' href='../hudforge/index.html'>HudForge</a>
+</li>
+<li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
+</li>
+</ul></nav>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Dungeons</h1><pre><code>/atlas dungeon [theme] [rooms] [--levels 1-3] [--challenges 0-8] [--facing north] [--seed n] [--preview]
+</code></pre>
+<p>Digs rooms and corridors under the ground you stand on, with the entrance where you are. The ground above stays
+as it was. A player has to run this one: it needs somebody standing at the door.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Values</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>theme</td>
+<td><code>crypt</code>, <code>mine</code>, <code>temple</code>, <code>fortress</code>, <code>library</code>, <code>ship</code></td>
+<td>Blocks, furniture, monsters and the entrance: gravestones, a timber frame, a wrecked hull…</td>
+</tr>
+<tr>
+<td>rooms</td>
+<td>3 to 24, default 8</td>
+<td>Rooms on the first level</td>
+</tr>
+<tr>
+<td><code>--levels</code></td>
+<td>1 to 3, default 1</td>
+<td>Each level hangs under the boss room of the one above, down a ladder. Lower levels have fewer rooms</td>
+</tr>
+<tr>
+<td><code>--challenges</code></td>
+<td>0 to 8</td>
+<td>Challenge rooms. One for every three rooms unless you say otherwise</td>
+</tr>
+<tr>
+<td><code>--facing</code></td>
+<td><code>north</code>, <code>east</code>, <code>south</code>, <code>west</code></td>
+<td>Where the stairs go. Without it they go the way you look, or another way if that one does not fit</td>
+</tr>
+<tr>
+<td><code>--seed</code></td>
+<td>a number or a word</td>
+<td>The same seed in the same place digs the same dungeon</td>
+</tr>
+<tr>
+<td><code>--preview</code></td>
+<td>switch</td>
+<td>Shows the rooms in glass through the ground: red is the boss, yellow the treasure</td>
+</tr>
+</tbody>
+</table>
+<p>It needs solid rock below and a dry entrance. If the spot does not work, the chat says why and nothing is dug.</p>
+<h2 id="what-is-inside">What is inside</h2>
+<p>Every dungeon has a boss room at the far end, treasure rooms and ordinary rooms with chests and spawners. Long corridors
+can have a pit with spikes; you can jump it, and climb out if you fall.</p>
+<p>Challenge rooms open the gates that seal other rooms. On every level one of them opens the boss room, and a dungeon
+can always be finished.</p>
+<ul>
+<li><strong>Levers.</strong> Four of them. Pull them from the shortest light to the tallest. A wrong one wakes something up.</li>
+<li><strong>Guards.</strong> Beat them all.</li>
+<li><strong>Darts.</strong> Step where there are no pressure plates.</li>
+</ul>
+<p>Half an hour after the last gate opens, once nobody is inside, the challenges are ready again
+(<code>dungeons.reset-minutes</code>). <code>/atlas dungeon reset</code> does it now.</p>
+<h2 id="loot">Loot</h2>
+<p>Chests are empty until you turn loot on in <code>config.yml</code>:</p>
+<pre><code class="language-yaml">dungeons:
+  loot:
+    enabled: true
+    refill-hours: 0
+</code></pre>
+<p>From then on each player who opens a chest gets their own contents, so the first one in does not empty it for the
+rest. <code>refill-hours: 0</code> means once per player, ever.</p>
+<p><code>loot.yml</code> says what comes out, theme by theme, for ordinary chests (<code>room</code>) and for the boss's (<code>boss</code>):</p>
+<pre><code class="language-yaml">crypt:
+  boss:
+    rolls: 5-7
+    items:
+      - {item: diamond, amount: 1-2, weight: 4}
+      - {item: bow, amount: 1, weight: 5, enchanted: 10-20}
+</code></pre>
+<p><code>/atlas dungeon reload</code> reads it again without a restart and names any line it could not use.</p>
+<h2 id="changing-it-later">Changing it later</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/atlas dungeon reroll</code></td>
+<td>Gives the room you stand in another layout. The rest stays</td>
+</tr>
+<tr>
+<td><code>/atlas dungeon reset</code></td>
+<td>Shuts the gates and gets the challenges ready</td>
+</tr>
+<tr>
+<td><code>/atlas dungeon undo</code></td>
+<td>Fills the whole dungeon back in, also after a restart</td>
+</tr>
+</tbody>
+</table>
+<p>Your own schematics can be rooms too: see <a href="your-builds.html">Your builds</a>.</p><h2>Keep reading</h2><ul class='sigue'><li><a href='index.html'>Overview</a></li><li><a href='commands.html'>Commands and permissions</a></li><li><a href='config.html'>Configuration reference</a></li><li><a href='arenas.html'>Arenas</a></li><li><a href='console.html'>Running it without a player</a></li><li><a href='export.html'>Getting it out</a></li><li><a href='houses.html'>Houses, roofs and pieces</a></li><li><a href='living-world.html'>Living world</a></li><li><a href='painting.html'>Painting</a></li><li><a href='recipes.html'>Recipes</a></li><li><a href='settings.html'>Settings and permissions</a></li><li><a href='terrain.html'>Terrain</a></li><li><a href='towns.html'>Towns</a></li><li><a href='your-builds.html'>Your own builds</a></li><li><a href='changelog.html'>Changelog</a></li></ul></main>
+</div>
+<div id="resultados" hidden></div>
+<footer class="pie">
+  <p>TTS-Studio · Paper plugins. Questions go to <a href="https://discord.gg/248k6s6Qpv" target="_blank" rel="noopener">our Discord</a>, where a ticket gets you an answer faster than a review does.</p>
+</footer>
+<script>window.PAGINAS = [];</script>
+<script src="../buscar.js"></script>
+</body></html>
