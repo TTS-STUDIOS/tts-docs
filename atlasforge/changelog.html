@@ -62,7 +62,30 @@
 <li><a class='' href='../craftblockforge/index.html'>CraftBlockForge</a>
 </li>
 </ul></nav>
-  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Changelog</h1><h2 id='v3-0-0'>3.0.0 <small>2026-12-27</small></h2><p>Free if you already have AtlasForge. The short version:</p>
+  <main id="principal"><p class='miga'><a href='../index.html'>Plugins</a> / <a href='index.html'>AtlasForge</a></p><h1>Changelog</h1><h2 id='v3-0-1'>3.0.1 <small>2027-01-01</small></h2><p>Swap the jar and restart. Nothing to change in your settings.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li><code>/atlas showcase</code> now adds a castle and a dungeon to the valley and the town. The castle has a wall you can walk along, four towers, a gatehouse, a yard and a furnished keep. The dungeon has 3 to 8 rooms, never under the town, behind a ruined front with braziers whose smoke shows from afar. A lit path joins each of them to the streets of the town, and the land around them is shaped into slopes with grass and trees. The chat gives the coordinates of both. <code>/atlas undo</code> takes the four away one at a time. In a small valley with no room for one of them, the chat says so.</li>
+<li><code>/atlas showcase &lt;seed&gt;</code> run in the same spot raises the same valley again. The seed is in the chat each time.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>The showcase valley is gentler and has no snow of its own, so its town gets nearly all of its 15 houses. Before, it was often too steep and only half of them fitted.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>/atlas showcase</code> builds its town also for players without <code>atlasforge.anywhere</code>. They got the valley and an error.</li>
+<li>If the valley could not be made, the showcase stops there instead of building the town on the land that was already there.</li>
+<li>Towns in mangrove swamps and cherry groves no longer come out covered in snow.</li>
+<li>Savanna, stilt, elven and nether houses wear one tone per roof and per wall. Yellow, orange and black, or red, green and pink, were mixed on the same roof.</li>
+<li>The style files of 3.0.0 you never changed are replaced with the new ones. A file you edited stays as it is, with its old colours.</li>
+<li>Large and solid buildings no longer stop for minutes while AtlasForge looks for water that could leak into them.</li>
+<li><code>/atlas erode water</code> with several passes opens valleys and rounds the slopes. It could dig a pit with straight walls and a flat floor.</li>
+<li>A block in a mask means every state of it: <code>oak_stairs</code> only found the ones that looked north.</li>
+<li>Towns, houses, arenas, dungeons and the showcase castle on a superflat world dug through the bedrock. They leave it alone now.</li>
+<li>In Spanish, the chat says which way a dungeon's stairs go in Spanish too.</li>
+<li><code>config.yml</code> and the manual said CoreProtect logs every block. It logs what builders place; towns, maps and pieces placed by the console or by someone with <code>atlasforge.anywhere</code> are not logged.</li>
+</ul><h2 id='v3-0-0'>3.0.0 <small>2026-12-27</small></h2><p>Free if you already have AtlasForge. The short version:</p>
 <ul>
 <li>Towns grow: start with 5 houses and take the same town to 15 and to 40.</li>
 <li>Eight more styles, sixteen in all, and towns go up layer by layer.</li>

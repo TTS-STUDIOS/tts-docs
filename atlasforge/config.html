@@ -83,7 +83,8 @@ protection:
   claims: true
   # Blocks used by custom-block plugins (note blocks, tripwire, mushroom blocks) are never overwritten.
   custom-blocks: true
-  # Every block placed is logged in CoreProtect under the builder (user #atlas-&lt;name&gt;).
+  # What builders place is logged in CoreProtect as #atlas-&lt;name&gt;. Towns, maps and pieces placed by
+  # the console or by someone with atlasforge.anywhere (operators have it) are not logged.
   coreprotect: true
 
 modules:
